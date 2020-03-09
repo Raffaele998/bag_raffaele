@@ -1,0 +1,18 @@
+documentazione del formato del file plugins.json 
+
+il file contiene un vettore di oggetti, ognuno di questi e' composto dalle seguenti proprieta:
+
+id
+title
+icon
+url
+region
+type
+
+tipi di plugin:
+ 
+'' o panel	->	aggiunge un panel 
+tbar		->	aggiunge una toolbar alla container specificato in .region
+tabpanel	->
+class		->
+maptoolbar	->

@@ -1,0 +1,19 @@
+http://5.249.135.186:8080/geoserver/pdf/print.pdf?spec=
+http://5.249.135.186:8080/geoserver/pdf/create.json?spec=
+
+{
+  layout:"TestOK",
+  outputFilename:"bag1-print",
+  note:"Queste sono le note stampate in prima pagina",
+  layers: [
+    {
+      type: 'WMS',
+      layers: ['basic'],
+      baseURL: 'http://5.249.135.186:8080/geoserver/wms',
+      format: 'image/jpeg'
+    }
+  ],	
+  pages:[
+    {maptitle: "titolo"}
+  ]
+}

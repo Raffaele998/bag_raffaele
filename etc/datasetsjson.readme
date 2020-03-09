@@ -1,0 +1,32 @@
+datasets.json is a JSON (https://www.json.org/), describing layers tree in MTE.
+datasets.json is a vector of objects, describing the first level of a branches in layers tree.
+Each branch contains layers as leaves: the layer.
+[
+    {   "name": "a unique name for the branch",
+        "title": "the title of the branch shown in the layer tree"
+        "expanded": "boolean: true to expand branch on load, false otherwise",
+        "items": "vector containing the single layers as leaves" [
+            {   "name": "a unique name for the layer",
+                "title": "the title of the layer shown in the layer tree",
+                "type": "string: possible values are: ['vector', 'tsvector', 'raster', 'tsraster']",
+                "menu": "a vector of ????",
+                "tools": "possible tools in map toolbar *",
+                "visibility": "boolean: if true layer will be shown on load",
+                "references": "an object describing Openlayers (and not only), parameters" {
+                    "type": "type of layer: possible values [postgis, raster, rasdamn, geoserver]",
+                    "geoserverurl": "wms uri",
+                    "geoserverurlsrv: "eventual alternative wms url sending to the server",
+                    "geoserver": "wms layer",
+                    "datum": "eventual alternative resource for layer calcolus",
+                    "fiedfield": "field name or its alias used as id in geoserver sqlview if type is postgis",
+                    "idfiedl"":"filed name in postgis table used as id in geoserver sqlview if type is postgis",
+                },
+                "chart": "Highchart type to show chart",
+                "chartMode":"highchart or highstock",
+                "bounds":"Highchart Y axis min eand max: [min, max]"
+            }
+        ]
+    }
+]
+-----------------------------------
+* possible values: "info","attributeT","downloadlayer","ts",.....

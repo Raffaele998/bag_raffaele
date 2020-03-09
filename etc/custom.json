@@ -1,0 +1,185 @@
+{
+    "bingKey":"AkakbAJ8Rv9M5qxPXcTjraIU3gWVCMTBIbu7G1KyAQYrCqgEwjlVIHIBvlEYbBez",
+    "baseLayers":[
+        {   "type":"Bing",
+            "imagerySet":"AerialWithLabels",
+            "visible":true,
+            "title":"Bing Aerial (with labels)",
+            "disabled":false
+        },
+        {   "type":"Bing",
+            "imagerySet":"Aerial",
+            "visible":false,
+            "title":"Bing Aerial",
+            "disabled":false
+        },
+        {   "type":"OSM", 
+            "visible":true,
+            "title":"Open Street Map",
+            "disabled":false
+        }
+    ],
+    "bbextent":{
+        "left":993316.19,
+        "bottom":4883716.48,
+        "right":1092282.96,
+        "top":4986029.99
+    },
+    "opacita":0.75,
+    "view":{
+        "zoom":15,
+        "minZoom":0,
+        "maxZoom":19
+    },
+
+    "drawGeometry":"Polygon",
+    "userGeometryRemoteSave":true,
+    "userGeometrySave":{
+        "remote":false,
+        "url":"plugins/landsupport/landsupport.php",
+        "params":{
+            "act":"usergeom",
+            "sub":"create"
+        }
+    },
+    "userGeometryDelete":{
+        "remote":false,
+        "url":"plugins/landsupport/landsupport.php",
+        "params":{
+            "act":"usergeom",
+            "sub":"deleteUL"
+        }
+    },
+    "button":{
+        "icon":true,
+        "text":true,
+        "iconAlign":"left",
+        "textAlign":"center",
+        "menu":{
+            "icon":true,
+            "text":true,
+            "iconAlign":"left",
+            "textAlign":"center"
+        }
+    },
+    "tracking":{
+        "disabled": true,
+        "hidden":true
+    },
+    "print":{
+        "disabled": true,
+        "hidden":true,
+        "dpi": 150,
+        "dpiList":[
+            {"value":75, "description":"75 dpi"},
+            {"value":150, "description":"150 dpi"},
+            {"value":300, "description":"300 dpi"}
+        ],
+        "printProfile": "BagA4Landscape",
+        "printProfiles":[
+            {   "name":"BagA4Portrait",
+                "title":"A4 portrait"
+            },{
+                "name":"BagA4Landscape",
+                "title":"A4 landscape"
+            }
+        ]
+    },
+    "usepaging":false,
+    "layout":{
+        "language":"it",
+        "width":1000, 
+        "title":"MTE",
+        "north": {
+            "height": 0,
+            "collapsible": true
+        },
+        "south": {
+            "height": 0,
+            "collapsible": false
+        },
+        "east": {
+            "title":"Header definition in custom.js",
+            "width": "0",
+            "collapsible": true,
+            "collapsed":true,
+            "hidden":false
+        },
+        "west": {
+            "title":"Layers",
+            "icon": "",
+            "iconCls": "",
+            "width": "25%",
+            "collapsible": true,
+			"collapsed": false
+        }
+    },
+    "pluginTitle":{
+        "east":""
+    },
+    "header":{
+        "left":[
+        ],
+        "right":[
+            {
+                "image":"logo_aries.jpg",
+                "url":"http://www.ariespace.com/"
+            }
+        ]
+    },
+    "footer":{
+        "left":[
+
+        ],
+        "right":[
+            {
+                "image":"logo_aries.jpg",
+                "url":"http://www.ariespace.com/"
+            }
+        ]
+    },
+    "geoserver":{
+        "url":"http://188.213.169.177/geoserver/wms",
+		"urlsrv":"http://188.213.169.177/geoserver/wms",
+        "printUrl":"",
+        "defaultWorkspace":"landsupport"
+    },
+    "userprj":[
+        {
+            "srs": "EPSG:4326",			
+            "def": "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs "
+        },
+		{
+            "srs": "EPSG:4258",
+            "def": "+proj=longlat +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +no_defs"			
+        },
+        {
+            "srs": "EPSG:32630",
+            "def": "+proj=utm +zone=30 +datum=WGS84 +units=m +no_defs"
+        },
+        {
+            "srs": "EPSG:32633",
+            "def": "+proj=utm +zone=33 +datum=WGS84 +units=m +no_defs"
+        },
+        {
+            "srs": "EPSG:3035",
+            "def": "+proj=laea +lat_0=52 +lon_0=10 +x_0=4321000 +y_0=3210000 +ellps=GRS80 +units=m +axis=neu +no_defs"
+        },
+        {
+            "srs": "EPSG:3004",
+            "def": "+proj=tmerc +lat_0=0 +lon_0=15 +k=0.9996 +x_0=2520000 +y_0=0 +ellps=intl +units=m +no_defs"
+        },
+        {
+            "srs": "EPSG:3857",
+            "def": "+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext  +no_defs"
+        }
+		
+    ],
+    "skipGetCapabilities":false,
+	"graph": {
+		"width": 0,
+		"height": 0,
+		"style": "line",
+		"colors": ["#d43c39","#277aa6","#87a453","#2e9689","#d97721","#c5447d","#3366a5"]
+    }
+}

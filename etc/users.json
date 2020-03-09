@@ -1,0 +1,38 @@
+[
+	{ 	"name": "cedrino-posada",
+		"password": "areeirrigate",
+		"datasets": "datasets_a1.json",
+		"custom": "custom.json"
+	},
+	{ 	"name": "tirso",
+		"password": "areeirrigate",
+		"datasets": "datasets_a2.json",
+		"custom": "custom.json"
+	},
+	{ 	"name": "utente10",
+		"password": "49x5tj",
+		"datasets": "datasets.json",
+		"custom": "custom.json"
+	},
+	{ 	"name": "luigi",
+		"password": "maro77a0",
+		"datasets": "datasets_2.json",
+		"custom": "custom_2.json",
+		"admin": true
+	},
+	{ 	"name": "utente2",
+		"password": "impianti",
+		"datasets": "datasetsdemo.json",
+		"custom": "custom.json"
+	},
+    {   "name": "servizio",
+        "password": "misskl2p",
+        "datasets": "datasets.json",
+        "custom": "custom.json"
+    },
+	{   "name": "manutenzione",
+        "password": "impianti",
+        "datasets": "datasets.json",
+        "custom": "custom.json"
+    }
+]

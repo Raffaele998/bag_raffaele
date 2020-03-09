@@ -1,0 +1,12 @@
+tools predefiniti ( o di sisterma )
+
+info			: R V TR TV  : abilita pulsante "info" richiesta informazione singola su pixel/feature
+infoT			:     TR TV  : abilita pulsante "serie temporale" serie temporale   
+attributesT     :   V    TV  : abilita pulsante "tabella degli attributi" tabella degli attributi
+timetools       :     TR TV  : abilita slider   "time tools" navigazione temporaletemporale   
+ZSRaster        : R   TR     : questo layer e' usato come layer raster di dati per lo zonal statistics
+ZSVector        :   V    TV? : questo layer e' usato layer per lo zonal statistics (richiede selezione delle feature )
+SBMaster        :   V        : puo' essere usato come master per lo zonal statistics
+SBSlave         :   V        : puo' essere usato come slave per lo zonal statistics
+INTData         :   V    TV? : questo layer e' usato come layer vettoriale di dati per lo zonal statistics
+---INTVector       :   V    TV? : questo layer e' usato come layer vettoriale di selezione per lo zonal statiscs ( richiede selezione delle feature ) 

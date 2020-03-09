@@ -1,0 +1,88 @@
+<?php
+session_start();
+
+include_once('../etc/dbconfig.php');
+include_once('../etc/builduser.php');
+
+$un = (isset($_REQUEST["un"])) ? $_REQUEST["un"] : null;
+$pswd = (isset($_REQUEST["pswd"])) ? $_REQUEST["pswd"] : null;
+
+if(isset($_REQUEST['mode'])&&$_REQUEST['mode']=='admin'){
+	if($users_from_db){
+		$id = check_user_admin($un,$pswd);
+		if($id<0){
+			$result=false;
+		}
+		else {
+			$result=true;
+			$_SESSION['id']=$id;
+		}
+	}
+	else if (file_exists('../etc/users.json')) {
+		$users_s = file_get_contents('../etc/users.json',true);
+		$users = json_decode ($users_s,true);
+		$result = false;
+		for($i=0;$i<count($users);$i++) {
+			if(isset($users[$i]['admin']) && $users[$i]['admin']){
+				if ($users[$i]['name']==$un) {
+					$result = ($users[$i]['password']==$pswd);
+					if($result){
+						$_SESSION['id']=$i;
+					}
+				}
+			}
+		}
+	}
+	else {
+		$result = (( $un == $login) && ($pswd == $password)) ? true : false;
+	}
+}
+else{
+	if($users_from_db){
+		$id = check_user($un,$pswd);
+		if($id<0){
+			$result=false;
+		}
+		else {
+			$result=true;
+			$_SESSION['id']=$id;
+		}
+	}
+	else if (file_exists('../etc/users.json')) {
+		$users_s = file_get_contents('../etc/users.json',true);
+		$users = json_decode ($users_s,true);
+		$result = false;
+		for($i=0;$i<count($users);$i++) {
+			if ($users[$i]['name']==$un) {
+				$result = ($users[$i]['password']==$pswd);
+				if($result){
+					$_SESSION['id']=$i;
+				}
+			}
+		}
+	}
+	else {
+		$result = (( $un == $login) && ($pswd == $password)) ? true : false;
+	}
+}
+
+/*
+// salvataggio dei tentativi d'accesso
+$ip = $_SERVER['REMOTE_ADDR'];
+$nm = $_SERVER['REMOTE_HOST'];
+$dt = date('Y-m-d H:i:s');
+$logarr = array(
+	'time'=> $dt,
+	'ip'=> $ip,
+	'host'=> $nm,
+	'user'=> $un,
+	'pwd'=> $pswd,
+	'result'=> $result
+);
+$logtxt = json_encode($logarr) . ",\n";
+$f = fopen("../log/login_log.txt","a");
+fwrite($f,$logtxt);
+fclose($f);
+*/
+
+echo "{\"success\" : ".json_encode($result)."}";

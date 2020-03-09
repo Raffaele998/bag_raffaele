@@ -1,0 +1,5 @@
+documentazione del formato del file custom.json 
+
+sono OBBLIGATORI i blocchi: 
+
+view

@@ -1,0 +1,12 @@
+documentazione del formato del file users.json 
+
+il file users.json contiene le informazioni sugli utenti e le loro configurazioni,
+
+e' un vettore di record con i seguenti campi:
+
+1) "name"		...	il nome dell'utente
+2) "password"	... la sua 
+3) "datasets"	... il file .json con i parametri dei dataset per l'utente
+4) "custom"		... il file .json con i parametri di configurazione generali 
+
+

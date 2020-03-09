@@ -1,0 +1,106 @@
+<?php
+/*
+ * graph.php
+ *
+ * Copyright 2012 Luigi Marotta & Marco Colandrea@ariespace s.r.l <luigi.marotta@ariespace.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301, USA.
+ *
+ *
+ */
+
+ /**************************************************************
+ * estrazione dei dati da una timseries per i grafici
+ * act string non usato
+ * layer string
+ * x number x coordinate
+ * y number y coordinate
+ * srs string projection
+ **************************************************************/
+
+require_once('../etc/dbconfig.php');
+
+$dataset_f = '../etc/datasets.json';
+$dataset_s = file_get_contents($dataset_f);
+
+$datasets = json_decode($dataset_s,true);
+$extraparm = ''; // "[-l_srs srs_def] [-geoloc] [-wgs84]";
+
+	if (isset($_REQUEST['act']))
+		$act = $_REQUEST['act'];
+	else
+		$act = '';
+	if (isset($_REQUEST['debug']))
+		$dbg = $_REQUEST['debug'];
+	else
+		$dbg = false;
+	if ($dbg)
+		echo "DEBUG<br>";
+	if ($dbg) {
+		echo "$dataset_f<br>";
+		echo "$dataset_s<br>";
+		var_dump($datasets);echo "<br>";
+	}
+
+	$layer = $_REQUEST['layer']; 	//'ndvi';
+	if ($dbg)
+		echo "layer $layer<br>";
+
+	$x = $_REQUEST['x'];			// 1000;
+	$y = $_REQUEST['y'];			// 1030;
+	if (isset($_REQUEST['srs'])) {
+		$srs = $_REQUEST['srs'];
+		$extraparm = "-l_srs $srs";
+	}
+
+	foreach($datasets[0]['items'] as $ds) {
+		if ($ds['name']==$layer) {
+			if ($dbg)
+				echo "match<br>";
+			$dataset = $ds;
+		}
+	}
+
+	if ($dbg) {
+		var_dump($dataset);echo "<br>";
+	}
+
+	$dates = $dataset['date'];
+	$basename = $dataset['references']['datum'];
+	$result = '[';
+	$first=true;
+	foreach($dates as $dt) {
+		$srcfile = "../$datapath/$basename$dt.tif";
+		$cmd = "gdallocationinfo -valonly $extraparm $srcfile $x $y";
+		$res = array();
+		exec($cmd,$res);
+		if ($dbg) { echo "$cmd<br>";var_dump($res);echo "<br>";}
+		if (isset($res[0]))
+			$rr = $res[0];
+		else
+			$rr = 0;
+		if($first){
+			$coma="";
+			$first = !$first;
+		}else{
+			$coma=",";
+		}
+		$result .= $coma.'{date:' . "'$dt'" . ',value:' . $rr . '}';
+	}
+	$result .= ']';
+
+	echo $result;
+?>

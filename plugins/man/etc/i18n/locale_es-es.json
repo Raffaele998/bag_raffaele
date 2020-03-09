@@ -1,0 +1,14 @@
+{
+  "close": "Close",
+  "dashboard": "Dashboard",
+  "elaborations": "Elaborations",
+  "elaborationList": "Elaboration list",
+  "elaborationDetail": "Elaboration detail",
+  "evaluate":"Evaluate",
+  "geoData":"Maps",
+  "grids":"Grids",
+  "infos":"Infos",
+  "modelRequester":"Model requester",
+  "pendingelaborations": "Pending elaborations",
+  "toolbox": "Toolbox"
+}

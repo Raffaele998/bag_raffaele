@@ -1,0 +1,54 @@
+.man_edit{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/edit.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/edit.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 18px !important;
+}
+
+.man_newodl{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/forklift.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/forklift.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 18px !important;
+}
+
+.man_worker{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/user-hard-hat.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/user-hard-hat.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 18px !important;
+}
+
+.man_pdf{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/file-pdf.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/file-pdf.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 14px !important;
+}
+
+.man_archive{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/archive.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/archive.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 16px !important;
+}

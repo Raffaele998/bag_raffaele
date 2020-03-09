@@ -1,0 +1,216 @@
+/*Tabs*/
+.x-tab-active .layerPanel{
+  background-image: url("icone_disattivate/16X16_layer_disattivata.png");
+}
+.layerPanel{
+  background-image: url("icone_attive/16X16_layer.png");
+}
+.x-tab-active .legendPanel{
+	background-image: url("icone_disattivate/16x16_legenda_disattivata.png");
+}
+.legendPanel{
+	background-image: url("icone_attive/16x16_legenda.png");
+}
+.x-tab-active .preferencesPanel{
+	background-image: url("icone_disattivate/16x16_preferenze_disattivata.png");
+}
+.preferencesPanel{
+	background-image: url("icone_attive/16x16_preferenze.png");
+}
+.x-tab-active .pluginPanel{
+	background-image: url("icone_disattivate/16x16_plugin_disattivata.png");
+}
+.pluginPanel{
+	background-image: url("icone_attive/16x16_plugin.png");
+}
+.x-tab-active .info{
+	background-image: url("icone_bianche/16x16_info_disattivata.png");
+}
+.x-tab-active .attributeTable{
+	background-image: url("icone_bianche/16x16_tabella_attrib_disattivata.png");
+}
+.x-tab-active .graph{
+	background-image: url("icone_bianche/16x16_grafico_disattivata.png");
+}
+.graph{
+	background-image: url("icone_attive/16x16_grafico.png");
+}
+
+/*Trees*/
+.x-grid-tree-node-expanded .group{
+	background-image: url("icone_attive/16x16_cartella_aperta.png") !important;
+}
+.group{
+	background-image: url("icone_attive/16x16_cartella.png") !important;
+}
+.leaf{
+	background-image: url("icone_attive/16x16_mappa.png") !important;
+}
+
+/*Buttons*/
+.x-btn-disabled .zoomToExtentIcon{
+ 	background-image: url("icone_disattivate/16x16_zoom_estensione_disattivata.png");
+}
+.zoomToExtentIcon{
+ 	background-image: url("icone_attive/16x16_zoom_estensione.png");
+}
+.x-btn-disabled .zoomToLayerExtent{
+	background-image: url("icone_disattivate/16x16_zoom_layer_disattivata.png");
+}
+.zoomToLayerExtent{
+	background-image: url("icone_attive/16x16_zoom_layer.png");
+}
+.x-btn-disabled .measureActivate{
+	background-image: url("icone_disattivate/16x16_misura_disattivata.png");
+}
+.measureActivate{
+	background-image: url("icone_attive/16x16_misura.png");
+}
+.x-btn-disabled .measureNotActivate{
+	background-image: url("icone_disattivate/16x16_no_misura_disattivata.png");
+}
+.measureNotActivate{
+	background-image: url("icone_attive/16x16_no_misura.png");
+}
+.x-btn-disabled .drawTools{
+	background-image: url("icone_disattivate/16x16_disegna_disattivata.png");
+}
+.drawTools{
+	background-image: url("icone_attive/16x16_disegna.png");
+}
+.x-btn-disabled .save{
+	background-image: url("icone_disattivate/16x16_salva_disattivata.png");
+}
+.save{
+	background-image: url("icone_attive/16x16_salva.png");
+}
+.savew{
+	background-image: url("icone_bianche/16x16_salva_disattivata.png");
+}
+.x-btn-disabled .info{
+	background-image: url("icone_disattivate/16x16_info_disattivata.png");
+}
+.info{
+	background-image: url("icone_attive/16x16_info.png");
+}
+.x-btn-disabled .timeSeries{
+	background-image: url("icone_disattivate/16x16_serie_tempo_disattivata.png");
+}
+.timeSeries{
+	background-image: url("icone_attive/16x16_serie_tempo.png");
+}
+.x-btn-disabled .attributeTable{
+	background-image: url("icone_disattivate/16x16_tabella_attrib_disattivata.png");
+}
+.attributeTable{
+	background-image: url("icone_attive/16x16_tabella_attrib.png");
+}
+.x-btn-disabled .length{
+	background-image: url("icone_disattivate/16x16_lunghezza_disattivata.png");
+}
+.x-menu-item-disabled .length{
+	background-image: url("icone_disattivate/16x16_lunghezza_disattivata.png");
+}
+.length{
+	background-image: url("icone_attive/16x16_lunghezza.png");
+}
+.x-btn-disabled .area{
+	background-image: url("icone_disattivate/16x16_area_disattivata.png");
+}
+.x-menu-item-disabled .area{
+	background-image: url("icone_disattivate/16x16_area_disattivata.png");
+}
+.area{
+	background-image: url("icone_attive/16x16_area.png");
+}
+.x-btn-disabled .delete{
+	background-image: url("icone_disattivate/16x16_elimina_disattivata.png");
+}
+.x-menu-item-disabled .delete{
+	background-image: url("icone_disattivate/16x16_elimina_disattivata.png");
+}
+.delete{
+	background-image: url("icone_attive/16x16_elimina.png");
+}
+.x-btn-disabled .cancel{
+	background-image: url("icone_disattivate/16x16_cancella_disattivata.png");
+}
+.x-menu-item-disabled .cancel{
+	background-image: url("icone_disattivate/16x16_cancella_disattivata.png");
+}
+.cancel{
+	background-image: url("icone_attive/16x16_cancella.png");
+}
+.x-btn-disabled .modify{
+	background-image: url("icone_disattivate/16x16_modifica_disattivata.png");
+}
+.x-menu-item-disabled .modify{
+	background-image: url("icone_disattivate/16x16_modifica_disattivata.png");
+}
+.modify{
+	background-image: url("icone_attive/16x16_modifica.png");
+}
+.x-btn-disabled .select{
+	background-image: url("icone_disattivate/16x16_seleziona_disattivata.png");
+}
+.select{
+	background-image: url("icone_attive/16x16_seleziona.png");
+}
+.x-btn-disabled .deselect{
+	background-image: url("icone_disattivate/16x16_deseleziona_disattivata.png");
+}
+.deselect{
+	background-image: url("icone_attive/16x16_deseleziona.png");
+}
+.x-btn-disabled .print{
+	background-image: url("icone_disattivate/16x16_stampa_disattivata.png");
+}
+.print{
+	background-image: url("icone_attive/16x16_stampa.png");
+}
+.x-btn-disabled .zonalStatistics{
+	background-image: url("icone_disattivate/16x16_grafico_grigie.png");
+}
+.zonalStatistics{
+	background-image: url("icone_attive/16x16_grafico.png");
+}
+.x-btn-disabled .logout{
+	background-image: url("icone_disattivate/16x16_logout_disattivat.png");
+}
+.logout{
+	background-image: url("icone_attive/16x16_logout.png");
+}
+.x-btn-disabled .timeTools{
+	background-image: url("icone_disattivate/16x16_tool-temp_disattivata.png");
+}
+.timeTools{
+	background-image: url("icone_attive/16x16_tool-temp.png");
+}
+.mainIcon{
+	background-image: url("../logos/LANDSUPPORTh64.png");
+	width: 119px !important;
+  	height: 64px !important;
+  	font-size: 64px !important;
+  	/*color: #157fcc !important;*/
+  	background-position: center center;
+}
+.metadata{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/file-code.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/file-code.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 14px !important;
+}
+.abstract{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/file-pdf.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/file-pdf.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 14px !important;
+}

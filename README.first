@@ -1,0 +1,7 @@
+System Requirements to  install MTE
+	WEB SERVER (APACHE 2);
+	GEOSERVER;
+	POSTGRESQL(>= 9.3) + POSTGIS(>=2.1);
+	PHP5;
+	PHP5-PGSQL;
+	PHP5-INTL;
