@@ -299,20 +299,6 @@ function appInit()
                     });
                     Ext.getBody().unmask();
                     Ext.getBody().mask('Loading datasets ....');
-                    /*Ext.Ajax.request({
-                        async:false,
-                        timeout : timeout,
-                        url:"server/datasets.php",//"etc/datasets.json",
-                        success:function(response, opts) {
-                            datasets = Ext.decode(response.responseText);
-                            MTConfig.init(datasets);
-                            chkEditableLayers(datasets);
-                        },
-                        failure: function(response, opts) {
-			                Ext.getBody().unmask();
-                            console.error('server-side failure with status code ' + response.status);
-                        }
-                    });*/
 
                     userSRS();
                     layoutInit();

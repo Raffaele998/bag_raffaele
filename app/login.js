@@ -73,8 +73,7 @@ Ext.application({
 
         Ext.create('Ext.form.Panel', {
 
-			//title: (config.layout.title==undefined)? 'MTE Login': config.layout.title+ ' Login',
-			title: 'MTE Login ***',
+			title: (config.layout.title==undefined)? 'MTE Login': config.layout.title+ ' Login',
 		    url: 'server/login.php',
 		    method: 'POST',
 		    frame:true,
