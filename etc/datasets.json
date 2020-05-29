@@ -22,8 +22,8 @@
 		]
 	},
 	{
-		"name": "punti_2019",
-		"title": "punti_2019",
+		"name": "fpunti_2019",
+		"title": "Punti 2019",
 		"expanded": false,
 		"default":true,
 		"items": [
@@ -47,8 +47,8 @@
 		]
 	},
 	{
-		"name": "punti_2018",
-		"title": "punti_2018",
+		"name": "fpunti_2018",
+		"title": "Punti 2018",
 		"expanded": false,
 		"default":true,
 		"items": [

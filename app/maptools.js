@@ -1152,6 +1152,7 @@ function MapManager()
 
     }
 
+    this.layerZIndex=900000;
     /** add a layer to map and configure the layers tree
         config : object {
             visible: visible,
@@ -1321,6 +1322,7 @@ function MapManager()
                         };
                     break;
                 }
+                myConfig.zIndex=this.layerZIndex--;
                 if(typeof items.titleSuffix!='undefined'){
                     myConfig.MTConfig.titleSuffix=items.titleSuffix;
                 }
@@ -1542,22 +1544,42 @@ function MapManager()
                 var node=this.layerStore.getNodeById(datasetsName);
                 var allowDrop=false;
                 var allowDrag=false;
-                node.insertChild(0,{
-                    name : myConfig.MTConfig.name,
-                    text : myConfig.MTConfig.title,
-                    idx : Number(myConfig.MTConfig.idx),
-                    id: myConfig.MTConfig.name,
-                    group : myConfig.MTConfig.group,
-                    groupTItle: myConfig.MTConfig.groupTitle,
-                    type: myConfig.MTConfig.type,
-                    icon: icon,
-                    leaf : true,
-                    layer : layer,
-                    checked: layer.getVisible(),
-                    allowDrop : allowDrop,
-                    allowDrag : allowDrag,
-                    visible:!myConfig.MTConfig.MMHidden
-                });
+                if (config.dirictOrderLayer){
+                    node.appendChild({
+                        name : myConfig.MTConfig.name,
+                        text : myConfig.MTConfig.title,
+                        idx : Number(myConfig.MTConfig.idx),
+                        id: myConfig.MTConfig.name,
+                        group : myConfig.MTConfig.group,
+                        groupTItle: myConfig.MTConfig.groupTitle,
+                        type: myConfig.MTConfig.type,
+                        icon: icon,
+                        leaf : true,
+                        layer : layer,
+                        checked: layer.getVisible(),
+                        allowDrop : allowDrop,
+                        allowDrag : allowDrag,
+                        visible:!myConfig.MTConfig.MMHidden
+                    });
+                }
+                else{
+                    node.insertChild(0,{
+                        name : myConfig.MTConfig.name,
+                        text : myConfig.MTConfig.title,
+                        idx : Number(myConfig.MTConfig.idx),
+                        id: myConfig.MTConfig.name,
+                        group : myConfig.MTConfig.group,
+                        groupTItle: myConfig.MTConfig.groupTitle,
+                        type: myConfig.MTConfig.type,
+                        icon: icon,
+                        leaf : true,
+                        layer : layer,
+                        checked: layer.getVisible(),
+                        allowDrop : allowDrop,
+                        allowDrag : allowDrag,
+                        visible:!myConfig.MTConfig.MMHidden
+                    });
+                }
 
                 //if some layer is visibile add its legend to legend sotre
                 if((myConfig.MTConfig.group != 'baselayer') && (layer.getVisible())) {
@@ -1597,7 +1619,7 @@ function MapManager()
     }
 
     this.addElements=function(elements, parent)
-    {
+    {   
         for(var i in elements){
             if(elements[i].items!=undefined){
                 this.addLayerContainer(elements[i], parent);
@@ -2326,7 +2348,8 @@ function MapManager()
         }
         return output;
     };
-
+ 
+    this.HzIndex=100000
     /** Spercial layer: markers for info and time series */
     this.addMarkerLayer = function()
     {
@@ -2365,7 +2388,7 @@ function MapManager()
         var idx = this.map.getLayers().getArray().length;
         var vectorLayer = new ol.layer.Vector({
             source: vectorSource,
-            zIndex:100000,
+            zIndex: MM.HzIndex,
             visible: false,
             MTConfig: {
                 group: "special",
@@ -5269,7 +5292,6 @@ function MapManager()
     this._multi_graph_hc=function(data, title, precision, index, lay)
     {
         var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
-        console.log(lay.getProperties().MTConfig);
         var layerID = lay.getProperties().MTConfig.idx;
         var iconCls = 'graph';
         if (this.dataContainer != null) {
@@ -5280,7 +5302,6 @@ function MapManager()
 
             var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
 
-            console.log(data);
             var multiseries=[];
             var fields=[];
             var first,last;
@@ -5313,7 +5334,6 @@ function MapManager()
             for(var k in lay.getProperties().MTConfig.graphParams.charts){
                 var i=lay.getProperties().MTConfig.graphParams.charts[k].layer;
                 fields.push[{name:i}];
-                //console.log(lay.getProperties().MTConfig.chart);
 
                 multiseries.push(
                     {   name:i,
@@ -7296,6 +7316,7 @@ function MapManager()
         start=0;
         end=dates.length-1;
         found=false;
+        i=1;
         while(!found){
             if(end-start<=1){
                 found=true;

@@ -274,7 +274,17 @@ function layersInsert()
     for(var j = datasets.length-1 ;j >=0; j--) {
         var items = datasets[j].items;
         var Config;
-        for (var i = items.length-1; i >= 0; i--) {
+        var i;
+        for (var ii = 0; ii<items.length; ii++) {
+
+            ///order_layer
+            //debugger;
+            if(!config.dirictOrderLayer){
+                i=ii; 
+            }else{
+                i=items.length-ii-1;
+            }
+            console.log(i);
             if (typeof items[i].visibility != 'undefined') {
                 visible = items[i].visibility;
             } else {

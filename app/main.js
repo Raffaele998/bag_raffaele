@@ -290,6 +290,9 @@ function appInit()
                                     remote:false
                                 };
                             }
+                            //if(config.dirictOrderLayer==undefined){
+                                config.dirictOrderLayer=true
+                            //}
                         },
                         failure: function(response, opts) {
                             Ext.getBody().unmask();
