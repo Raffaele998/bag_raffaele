@@ -104,7 +104,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.2";
+    this.Version = "2.4.3";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -139,6 +139,8 @@ function MapManager()
             Aggiunta la possibilità di avere due o più grafici combinati di serie temporali diversi in un'unico grafico;
         20200212
             Aggiunta l'indicazione della versione nella GUI (tab layer);
+	20200529
+            Aggiunto l'ordinamento zIndex dei layer
     */
     this._graphServer='server/graph.php';
 
