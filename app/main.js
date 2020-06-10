@@ -234,7 +234,7 @@ function appInit()
     Ext.Ajax.request({
         async:false,
         timeout : timeout,
-        url:"etc/plugins.json",
+        url:"server/plugins.php",
         success:function(response, opts) {
             plugins = Ext.decode(response.responseText);
 
