@@ -1194,7 +1194,7 @@ function MapManager()
                             }
                         }
                         var source={};
-                        if(rasCheck('rasdaman')){
+                        if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
@@ -1243,7 +1243,7 @@ function MapManager()
                         }
                         params= {'LAYERS': items.references.geoserver + xdatex, 'TILED': true};
                         var source={};
-                        if(rasCheck('rasdaman')){
+                        if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,

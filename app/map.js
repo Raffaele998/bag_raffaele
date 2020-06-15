@@ -307,7 +307,7 @@ function layersInsert()
                         }
                     }
                     var source={};
-                    if(rasCheck('rasdaman')){
+                    if(rasCheck(geoserverurl)){
                         source=new ol.source.TileWMS(({
                             url: geoserverurl,
                             params: params,
@@ -356,7 +356,7 @@ function layersInsert()
                     }
                     params= {'LAYERS': items[i].references.geoserver + xdatex, 'TILED': true};
                     var source={};
-                    if(rasCheck('rasdaman')){
+                    if(rasCheck(geoserverurl)){
                         source=new ol.source.TileWMS(({
                             url: geoserverurl,
                             params: params,
