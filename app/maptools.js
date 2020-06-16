@@ -1155,6 +1155,7 @@ function MapManager()
     }
 
     this.layerZIndex=900000;
+    this.HzIndex=this.layerZIndex + 100000;
     /** add a layer to map and configure the layers tree
         config : object {
             visible: visible,
@@ -2351,7 +2352,6 @@ function MapManager()
         return output;
     };
  
-    this.HzIndex=100000
     /** Spercial layer: markers for info and time series */
     this.addMarkerLayer = function()
     {
