@@ -101,7 +101,7 @@ function layoutInit()
                 listeners: {
                     afterrender: MM.mapInit,
                     resize: function () {
-                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight-28];
+                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight-20];
                         MM.map.setSize(size);
                     }
                 }

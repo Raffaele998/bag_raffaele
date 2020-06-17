@@ -305,6 +305,33 @@ function appInit()
 
                     userSRS();
                     layoutInit();
+
+                    var popup = new ol.Overlay({
+                        element: document.getElementById('popup')
+                    });
+
+                    //Instantiate with some options and add the Control
+                    var geocoder = new Geocoder('nominatim', {
+                        provider: 'osm',
+                        lang: 'en',
+                        placeholder: 'Search for ...',
+                        limit: 5,
+                        debug: false,
+                        autoComplete: true,
+                        keepOpen: true
+                    });
+                    MM.map.addControl(geocoder);
+                    
+                    //Listen when an address is chosen
+                    geocoder.on('addresschosen', function (evt) {
+                        console.info(evt);
+                        window.setTimeout(function () {
+                            popup.setPosition(evt.coordinate);
+                            MM.map.addOverlay(popup);
+                        //popup.show(evt.coordinate, evt.address.formatted);
+                            }, 3000);
+                    });
+
                     Ext.getBody().unmask();
                     console.timeEnd(timeLabel);
                 }
