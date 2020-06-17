@@ -228,6 +228,10 @@ function MapManager()
     this.firstDate= null;
     this.lastDate= null;
 
+    this.maxIdx; //numero di layer caricati
+    this.layerZIndex=900000;
+    this.HzIndex=this.layerZIndex + 100000;
+
     /** */
     this.format= new ol.format.GeoJSON({
         defaultDataProjection: BaseProj
@@ -1154,8 +1158,6 @@ function MapManager()
 
     }
 
-    this.layerZIndex=900000;
-    this.HzIndex=this.layerZIndex + 100000;
     /** add a layer to map and configure the layers tree
         config : object {
             visible: visible,
@@ -1395,7 +1397,8 @@ function MapManager()
             myConfig.MTConfig.group = ((typeof myConfig.MTConfig.group != 'undefined') && (myConfig.MTConfig.group!=null)) ? myConfig.MTConfig.group : 'overlay';
             myConfig.MTConfig.groupTitle = ((typeof myConfig.MTConfig.groupTitle != 'undefined') && (myConfig.MTConfig.groupTitle!=null)) ? myConfig.MTConfig.groupTitle : myConfig.MTConfig.group;
             myConfig.MTConfig.groupExpanded = ((typeof myConfig.MTConfig.groupExpanded != 'undefined') && (myConfig.MTConfig.groupExpanded!=null)) ? myConfig.MTConfig.groupExpanded : true;
-            myConfig.MTConfig.idx = this.map.getLayers().getArray().length;
+            this.maxIdx++;
+            myConfig.MTConfig.idx = this.maxIdx; //this.map.getLayers().getArray().length;
             myConfig.MTConfig.name = ((typeof myConfig.MTConfig.name != 'undefined') && (myConfig.MTConfig.name!=null)) ? myConfig.MTConfig.name : myConfig.MTConfig.group + myConfig.MTConfig.id;
             myConfig.MTConfig.title = ((typeof myConfig.MTConfig.title != 'undefined') && (myConfig.MTConfig.title!=null)) ? myConfig.MTConfig.title : myConfig.MTConfig.group + myConfig.MTConfig.id;
             myConfig.MTConfig.date = (typeof myConfig.MTConfig.date != 'undefined') ? myConfig.MTConfig.date : null;
@@ -2093,7 +2096,8 @@ function MapManager()
 
     this.addMeasuresLayer = function()
     {
-        var idx = this.map.getLayers().getArray().length;
+        this.maxIdx++;
+        var idx = this.maxIdx; //this.map.getLayers().getArray().length;
 
         var mVector = new ol.layer.Vector({
             source: MM.source,
@@ -2387,7 +2391,8 @@ function MapManager()
             features: []//iconFeature]
         });
 
-        var idx = this.map.getLayers().getArray().length;
+        this.maxIdx++;
+        var idx = this.maxIdx; //this.map.getLayers().getArray().length;
         var vectorLayer = new ol.layer.Vector({
             source: vectorSource,
             zIndex: MM.HzIndex,
