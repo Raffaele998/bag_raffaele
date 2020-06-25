@@ -33,6 +33,10 @@
 .mouse_position{
     position: absolute;
     right: 8px;
-    top: 8px;
-    background-color: #ffffff !important;
+    top: 24px;
+    font-size: 14px !important;
+    padding: 5px;
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px #000000 !important;
+    background-color: rgba(0,0,0,0.3) !important;
 }

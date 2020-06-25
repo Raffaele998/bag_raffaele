@@ -12,6 +12,9 @@ var geolocation,accuracyFeature,trackPositionFeature,trackVector,lastTrack=null;
 
 function MapManager()
 {
+    this.maxIdx=0; //numero di layer caricati
+    this.layerZIndex=900000;
+    this.HzIndex=this.layerZIndex + 100000;
     /**Data models 
      * @type Ext.data.Model
     */
@@ -228,10 +231,6 @@ function MapManager()
     this.firstDate= null;
     this.lastDate= null;
 
-    this.maxIdx; //numero di layer caricati
-    this.layerZIndex=900000;
-    this.HzIndex=this.layerZIndex + 100000;
-
     /** */
     this.format= new ol.format.GeoJSON({
         defaultDataProjection: BaseProj
@@ -308,7 +307,7 @@ function MapManager()
         var mousePositionControl = new ol.control.MousePosition({
             className: 'mouse_position',
             coordinateFormat: function(coord){ //ol.coordinate.createStringXY(4),
-                var template='<p>&nbsp;&nbsp;Long.:{x}, Lat.:{y} (WGS84 EPSG:4326)&nbsp;&nbsp;</p>';
+                var template='<span>&nbsp;&nbsp;Long.:{x}, Lat.:{y} (WGS84 EPSG:4326)&nbsp;&nbsp;</span>';
                 return ol.coordinate.format(coord,template,4);
             },
             projection: 'EPSG:4326',
@@ -337,7 +336,7 @@ function MapManager()
                 collapsible: false
             })
             }).extend([
-            scaleLineControl,mousePositionControl
+                scaleLineControl,mousePositionControl
             ])
         });
 
@@ -1173,6 +1172,7 @@ function MapManager()
     */
     this.addLayer = function(int, items, datasetsName, datasetsTitle, datasetsExpanded)
     {   
+        //debugger;
         if((items.phantom == undefined) || (items.phantom==false)){
             if(int==1){
                 var myConfig, timeGroup, date, params, visible=false, def=true;
@@ -1397,8 +1397,8 @@ function MapManager()
             myConfig.MTConfig.group = ((typeof myConfig.MTConfig.group != 'undefined') && (myConfig.MTConfig.group!=null)) ? myConfig.MTConfig.group : 'overlay';
             myConfig.MTConfig.groupTitle = ((typeof myConfig.MTConfig.groupTitle != 'undefined') && (myConfig.MTConfig.groupTitle!=null)) ? myConfig.MTConfig.groupTitle : myConfig.MTConfig.group;
             myConfig.MTConfig.groupExpanded = ((typeof myConfig.MTConfig.groupExpanded != 'undefined') && (myConfig.MTConfig.groupExpanded!=null)) ? myConfig.MTConfig.groupExpanded : true;
-            this.maxIdx++;
-            myConfig.MTConfig.idx = this.maxIdx; //this.map.getLayers().getArray().length;
+            MM.maxIdx++;
+            myConfig.MTConfig.idx = MM.maxIdx; //this.map.getLayers().getArray().length;
             myConfig.MTConfig.name = ((typeof myConfig.MTConfig.name != 'undefined') && (myConfig.MTConfig.name!=null)) ? myConfig.MTConfig.name : myConfig.MTConfig.group + myConfig.MTConfig.id;
             myConfig.MTConfig.title = ((typeof myConfig.MTConfig.title != 'undefined') && (myConfig.MTConfig.title!=null)) ? myConfig.MTConfig.title : myConfig.MTConfig.group + myConfig.MTConfig.id;
             myConfig.MTConfig.date = (typeof myConfig.MTConfig.date != 'undefined') ? myConfig.MTConfig.date : null;
