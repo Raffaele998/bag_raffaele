@@ -2705,10 +2705,15 @@ function MapManager()
         this.layerStore.each(function(record){
             var tmp, nameSpace, uri, present = false;
             if(record.get('leaf') && (record.get('group') != 'baselayer')){
-                nameSpace = record.get('layer').getSource().getParams().LAYERS.split(':')[0];
                 var urlsrv=(record.get('layer').getProperties().MTConfig.geoserverurlsrv==undefined)?record.get('layer').getSource().getUrls()[0]: record.get('layer').getProperties().MTConfig.geoserverurlsrv;
-                
-                uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
+                var references=record.get('layer').getProperties().MTConfig.references;
+                if((references.type==undefined)||(references.type=='geoserver')||(references.type=='postgis')){
+                    nameSpace = record.get('layer').getSource().getParams().LAYERS.split(':')[0];
+                    uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
+                }
+                else{
+                    uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
+                }
 
                 for(var i = 0;i < wmsServers.length; i++){
                     present = (wmsServers[i] == uri) ? true : false;
@@ -4432,8 +4437,6 @@ function MapManager()
                 idx=i;
             }
         }
-        if(idx!=null)
-            console.log('geoserver layer: '+name +' layer: ' + MM.bboxes[idx].name +' id: ' + idx);
         return idx;
     }
 
