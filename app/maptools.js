@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.3";
+    this.Version = "2.4.4";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -142,8 +142,10 @@ function MapManager()
             Aggiunta la possibilità di avere due o più grafici combinati di serie temporali diversi in un'unico grafico;
         20200212
             Aggiunta l'indicazione della versione nella GUI (tab layer);
-	20200529
+	    20200529
             Aggiunto l'ordinamento zIndex dei layer
+        20200630
+            Ottimizata l'acquisizione dei boundign box dei layer e Corretti alcuni bugs
     */
     this._graphServer='server/graph.php';
 
@@ -211,7 +213,8 @@ function MapManager()
     this.layerEditable=false;
 
     this.toolBarSpecialEl= ['info','tS','aT','timetools','DrawTools','downloadlayer','deleteUL'];
-    this.bboxes= [];
+    this.bboxes= []; //boundigboxes container
+    this.bboxesMissed=0;
     //var layerType = lay.getProperties().MTConfig.type;
 
     this.selectedFeatures= [];
@@ -1327,6 +1330,8 @@ function MapManager()
                         };
                     break;
                 }
+                MM.bboxes.push({name:items.references.geoserver});
+                MM.bboxesMissed++;
                 myConfig.zIndex=this.layerZIndex--;
                 if(typeof items.titleSuffix!='undefined'){
                     myConfig.MTConfig.titleSuffix=items.titleSuffix;
@@ -4336,62 +4341,69 @@ function MapManager()
         for (var i = 0; i < layers.length; i++) {
             s0 = layers[i].Name;
             attr = layers[i].BoundingBox;
-            if(Array.isArray(attr)){
-                for (var j = 0; j < attr.length; j++) {
-                    if(attr[j].CRS.split(':')[0] == 'EPSG'){
-                        s1 = attr[j].CRS;
-                        if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+            var bboxId=MM._bboxToSet(s0);
+            if((bboxId!=null)&&(MM.bboxesMissed!=0)){
+                if(Array.isArray(attr)){
+                    for (var j = 0; j < attr.length; j++) {
+                        if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                            s1 = attr[j].CRS;
+                            if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+                                s2 = [
+                                    Number(attr[j].miny),
+                                    Number(attr[j].minx),
+                                    Number(attr[j].maxy),
+                                    Number(attr[j].maxx)
+                                ];
+                            }
+                            else{
+                                s2 = [
+                                    Number(attr[j].minx),
+                                    Number(attr[j].miny),
+                                    Number(attr[j].maxx),
+                                    Number(attr[j].maxy)
+                                ];
+                            }
+                            //data.push({name: s0, epsg: s1, bbox: s2});
+                            console.groupCollapsed('layerName: '+s0+' set!');
+                            console.table(s2);
+                            console.info('epsg: '+s1);
+                            console.groupEnd('layerName: '+s0+' set!');
+                        }
+                    }
+                }
+                else{
+                    if(attr.CRS.split(':')[0] == 'EPSG'){
+                        s1 = attr.CRS;
+                        if(attr.CRS.split(':')[1] == '4326'){
                             s2 = [
-                                Number(attr[j].miny),
-                                Number(attr[j].minx),
-                                Number(attr[j].maxy),
-                                Number(attr[j].maxx)
+                                Number(attr.miny),
+                                Number(attr.minx),
+                                Number(attr.maxy),
+                                Number(attr.maxx)
                             ];
                         }
                         else{
                             s2 = [
-                                Number(attr[j].minx),
-                                Number(attr[j].miny),
-                                Number(attr[j].maxx),
-                                Number(attr[j].maxy)
+                                Number(attr.minx),
+                                Number(attr.miny),
+                                Number(attr.maxx),
+                                Number(attr.maxy)
                             ];
                         }
-                        data.push({name: s0, epsg: s1, bbox: s2});
+                        //data.push({name: s0, epsg: s1, bbox: s2});
                         console.groupCollapsed('layerName: '+s0+' set!');
                         console.table(s2);
                         console.info('epsg: '+s1);
                         console.groupEnd('layerName: '+s0+' set!');
                     }
                 }
-            }
-            else{
-                if(attr.CRS.split(':')[0] == 'EPSG'){
-                    s1 = attr.CRS;
-                    if(attr.CRS.split(':')[1] == '4326'){
-                        s2 = [
-                            Number(attr.miny),
-                            Number(attr.minx),
-                            Number(attr.maxy),
-                            Number(attr.maxx)
-                        ];
-                    }
-                    else{
-                        s2 = [
-                            Number(attr.minx),
-                            Number(attr.miny),
-                            Number(attr.maxx),
-                            Number(attr.maxy)
-                        ];
-                    }
-                    data.push({name: s0, epsg: s1, bbox: s2});
-                    console.groupCollapsed('layerName: '+s0+' set!');
-                    console.table(s2);
-                    console.info('epsg: '+s1);
-                    console.groupEnd('layerName: '+s0+' set!');
-                }
+                MM.bboxes[bboxId].epsg=s1;
+                MM.bboxes[bboxId].bbox=s2;
+                MM.bboxesMissed--;
             }
         }
-        this.bboxes = this.bboxes.concat(data);
+
+        //this.bboxes = this.bboxes.concat(data);
         console.groupEnd('Seting Bounding Boxes Set');
         Ext.getBody().unmask();
     };
@@ -4407,6 +4419,23 @@ function MapManager()
 
         return bbox;
     };
+
+    this._bboxToSet = function(name)
+    {
+        var idx=null;
+        
+        for(var i=0;i<MM.bboxes.length; i++){
+            if(MM.bboxes[i].name==name && MM.bboxes[i].bbox==undefined){
+                idx=i;
+            }
+            else if(MM.bboxes[i].name==name.substring(0,MM.bboxes[i].name.length)&& MM.bboxes[i].bbox==undefined){
+                idx=i;
+            }
+        }
+        if(idx!=null)
+            console.log('geoserver layer: '+name +' layer: ' + MM.bboxes[idx].name +' id: ' + idx);
+        return idx;
+    }
 
     this.addToBbox=function(config)
     {
