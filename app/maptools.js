@@ -2703,7 +2703,7 @@ function MapManager()
     {
         var wmsServers = new Array;
         this.layerStore.each(function(record){
-            var tmp, nameSpace, uri, present = false;
+            var tmp, nameSpace, uri, present;
             if(record.get('leaf') && (record.get('group') != 'baselayer')){
                 var urlsrv=(record.get('layer').getProperties().MTConfig.geoserverurlsrv==undefined)?record.get('layer').getSource().getUrls()[0]: record.get('layer').getProperties().MTConfig.geoserverurlsrv;
                 var references=record.get('layer').getProperties().MTConfig.references;
@@ -2715,9 +2715,14 @@ function MapManager()
                     uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
                 }
 
+                present=false;
+                
                 for(var i = 0;i < wmsServers.length; i++){
+
                     present = (wmsServers[i] == uri) ? true : false;
+
                 }
+
                 if(!present){
                     wmsServers.push(uri);
                 }
