@@ -2606,8 +2606,10 @@ function MapManager()
                             if(layer.getProperties().MTConfig.type == 'GeoJSON'){
                                 layerNAME = layer.getProperties().MTConfig.name;
                             } else {
-                                layerNAME = layer.getSource().getParams().LAYERS;
+                                //layerNAME = layer.getSource().getParams().LAYERS;
+                                layerNAME = layer.getProperties().MTConfig.references.geoserver;
                             }
+                            //console.log(layerNAME);
                             if(MM._getBbox(layerNAME) != null){
                                 Ext.getCmp('ZoomToLayerExtent').setDisabled(false);
                             }
@@ -2716,7 +2718,7 @@ function MapManager()
                 }
 
                 present=false;
-                
+
                 for(var i = 0;i < wmsServers.length; i++){
 
                     present = (wmsServers[i] == uri) ? true : false;
