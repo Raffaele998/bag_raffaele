@@ -14,9 +14,6 @@ var standard_data = {
 	},
 	vector: {
 		find: function(lay,record,custom) {
-			console.log(lay);
-			console.log(record);
-			console.log(custom);
 			var rc = {success:false};
 			if (true){
 				var params = {
@@ -32,7 +29,6 @@ var standard_data = {
 		                	timeout : timeout,
 		                	params: params,
 		                	success: function (response, opts) {
-		                    	console.log(response.responseText);
 								var resp = Ext.JSON.decode(response.responseText);
 								rc.success = true;
 								rc.gid = resp.gid;
@@ -49,9 +45,6 @@ var standard_data = {
 			return rc;
 		},
 		add: function(lay,record,custom) {
-			console.log(lay);
-			console.log(record);
-			console.log(custom);
 			var rc = {success:true};
 			if (true) {
 				var params = {
@@ -68,7 +61,6 @@ var standard_data = {
 		                	timeout : timeout,
 		                	params: params,
 		                	success: function (response, opts) {
-		                    	console.log(response.responseText);
 								rc.success=true;
 		                	},
 		                	failure: function (response, opts) {
@@ -80,9 +72,6 @@ var standard_data = {
 			return rc;
 		},
 		update: function(lay,record,custom) {
-			console.log(lay);
-			console.log(record);
-			console.log(custom);
 			var rc = {success:true};
 			if (false) {
 				var params = {
@@ -99,7 +88,6 @@ var standard_data = {
 		                	timeout : timeout,
 		                	params: params,
 		                	success: function (response, opts) {
-		                    	console.log(response.responseText);
 								rc.success=true;
 		                	},
 		                	failure: function (response, opts) {
@@ -112,10 +100,6 @@ var standard_data = {
 
 		},
 		destroy: function(lay,record,custom) {
-			console.log("destroy");
-			console.log(lay);
-			console.log(record);
-			console.log(custom);
 
 			var rc = {success:false};
 			if (true) {
@@ -144,7 +128,6 @@ var standard_data = {
 		            				timeout : timeout,
 		            				params: params,
 		            				success: function (response, opts) {
-		              					console.log(response.responseText);
 										var resp = Ext.JSON.decode(response.responseText);
 										var now=new Date;
             							MM.selectedLayer.getSource().updateParams({"time":now.toISOString()});
@@ -165,10 +148,6 @@ var standard_data = {
 	},
 	tsvector: {
 		timeseries: function(lay,record,custom) {
-			console.log("timeseries");
-			console.log(lay);
-			console.log(record);
-			console.log(custom);
 			var type = 'tsvector0';
 			var url = '';
 			var layer = MM._getLayerByName(lay);
@@ -189,9 +168,6 @@ var standard_data = {
 // custom -> extra data
 //
 function plugins_dispatcher(plugin,lay,record,custom) {
-	//console.log(plugin);
-	//console.log(lay);
-	//console.log(record);
 	var cmd = plugin.split('.');
 	if (cmd[0]=='plugins') {
 		plugins_data[cmd[1]][cmd[2]](lay,record,custom);

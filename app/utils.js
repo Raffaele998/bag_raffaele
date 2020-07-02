@@ -235,14 +235,12 @@ function getDateIdx(name,date)
 // ritorna dati identificativi dell'utente come fornmiti dal SERVER!!!!
 function whoami() {
 	var resp = readSyncAjax('server/req.php?mode=whoami');
-	console.log(resp);
 	var rr = Ext.JSON.decode(resp);
 	return rr;
 }
 
 //verifica se può essere applicato il JSON.
 function isJson(string,opts){
-    console.log(opts);
     var toReturn;
     try{
         toReturn=JSON.parse(string);

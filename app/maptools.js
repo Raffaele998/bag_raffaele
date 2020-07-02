@@ -2609,7 +2609,6 @@ function MapManager()
                                 //layerNAME = layer.getSource().getParams().LAYERS;
                                 layerNAME = layer.getProperties().MTConfig.references.geoserver;
                             }
-                            //console.log(layerNAME);
                             if(MM._getBbox(layerNAME) != null){
                                 Ext.getCmp('ZoomToLayerExtent').setDisabled(false);
                             }
