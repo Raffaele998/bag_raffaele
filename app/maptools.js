@@ -214,7 +214,7 @@ function MapManager()
     this.measureLayer= null;
     this.layerEditable=false;
 
-    this.toolBarSpecialEl= ['info','tS','aT','timetools','DrawTools','downloadlayer','deleteUL'];
+    this.toolBarSpecialEl= ['info','tS','aT','timetools','downloadlayer','deleteUL'];//['info','tS','aT','timetools','DrawTools','downloadlayer','deleteUL'];
     this.bboxes= []; //boundigboxes container
     this.bboxesMissed=0;
     //var layerType = lay.getProperties().MTConfig.type;
@@ -560,11 +560,9 @@ function MapManager()
             var coor= evt.coordinate;
             var srs= MM.map.getView().getProjection().getCode();
             var viewResolution= MM.map.getView().getResolution();
+            var aTEnabled, zSTEnabled;
 
             var lay= MM.selectedLayer;
-            var aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
-            var zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
-
 
             if(MM.clickOnMapMode==null){
 
@@ -574,6 +572,8 @@ function MapManager()
                     Ext.Msg.alert(locale.info,locale.selectLayer);
                 }
                 else{
+                    aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                    zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if((aTEnabled)){
                         if(lay.getProperties().MTConfig.type != 'GeoJSON'){
                             var url= lay.getSource().getGetFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
@@ -599,6 +599,8 @@ function MapManager()
                     Ext.Msg.alert(locale.info,locale.selectLayer);
                 }
                 else{
+                    aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                    zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
@@ -620,6 +622,8 @@ function MapManager()
                     Ext.Msg.alert(locale.info,locale.selectLayer);
                 }
                 else{
+                    aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                    zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
