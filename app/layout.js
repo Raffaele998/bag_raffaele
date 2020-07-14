@@ -97,11 +97,11 @@ function layoutInit()
                     title : (config.layout.center.title!=undefined)?config.layout.center.title: null,
                     icon : (config.layout.center.icon!=undefined)?config.layout.center.icon: null
                 }:null,
-                html: '<div id="map"></div><div id="progressbar"></div>',
+                html: '<div id="progressbar" class="progressbar"></div><div id="map" class="map"></div>',
                 listeners: {
                     afterrender: MM.mapInit,
                     resize: function () {
-                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight-18];
+                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight];
                         MM.map.setSize(size);
                     }
                 }

@@ -1,0 +1,1083 @@
+[{
+		"name": "generali",
+		"title": "Layer Generali",
+		"expanded": true,
+		"items": [{
+				"name": "limiti_comunali",
+				"title": "Comuni",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT","downloadlayer"],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:limiti_comunali",
+					"type": "postgis",
+					"datum": "limiti_comunali",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+			}
+		]
+	},
+	{
+		"name": "fpunti_2019",
+		"title": "Punti 2019",
+		"expanded": false,
+		"default":true,
+		"items": [
+			{
+				"name": "punti_2019",
+				"title": "Punti 2019",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": true,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:punti_2019",
+					"type": "postgis",
+					"datum": "punti_2019",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+			}
+		]
+	},
+	{
+		"name": "fpunti_2018",
+		"title": "Punti 2018",
+		"expanded": false,
+		"default":true,
+		"items": [
+			{
+				"name": "punti_2018",
+				"title": "Punti 2018",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:punti_2018",
+					"type": "postgis",
+					"datum": "punti_2018",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+			}
+		]
+	},
+	{
+		"name": "Cedrino-Posada",
+		"title": "Cedrino-Posada",
+		"expanded": true,
+		"items": [
+		{
+			"name": "CP_catastali",
+			"title": "Catastali",
+			"type": "vector",
+			"menu": [],
+			"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+			"visibility": false,
+			"default": true,
+			"references": {
+			"geoserver": "sardegna:catastali_a1",
+			"type": "postgis",
+			"datum": "catastali_a1",
+			"fidfield": "gid",
+			"idfield": "gid",
+			"precalculated": false
+			}	
+		},
+		{	"name":	"jrc_a1_20190723",
+				"title": "Classificazione Veg-NoVeg 20190723",
+				"type":"raster",
+				"menu":[],
+				"tools":["info"],
+				"visibility":true,
+				"default":true,
+				"references": {
+		    		"geoserver": "sardegna:jrc_a1_20190723",
+		    		"datum": "jrc_a1_20190723.tif"
+			    },
+			    "chart": "line",
+			    "um": "",
+			    "bounds": [0,1]		
+		},
+		{	"name":	"jrc_a1_20190718",
+				"title": "Classificazione Veg-NoVeg 20190718",
+				"type":"raster",
+				"menu":[],
+				"tools":["info"],
+				"visibility":false,
+				"default":false,
+				"references": {
+		    		"geoserver": "sardegna:jrc_a1_20190718",
+		    		"datum": "jrc_a1_20190718.tif"
+			    },
+			    "chart": "line",
+			    "um": "",
+			    "bounds": [0,1]		
+		},
+		{	"name":	"jrc_a1_bin",
+				"title": "Classificazione Veg-NoVeg 20190713",
+				"type":"raster",
+				"menu":[],
+				"tools":["info"],
+				"visibility":false,
+				"default":false,
+				"references": {
+		    		"geoserver": "sardegna:jrc_a1_bin",
+		    		"datum": "jrc_a1_bin.tif"
+			    },
+			    "chart": "line",
+			    "um": "",
+			    "bounds": [0,1]		
+		},
+		{	"name":	"2018_class_a1",
+				"title": "Classificazione estiva 2018 C-P",
+				"type":"raster",
+				"menu":[],
+				"tools":["info"],
+				"visibility":true,
+				"default":true,
+				"references": {
+		    		"geoserver": "sardegna:2018_class_a1",
+		    		"datum": "2018_class_a1.tif"
+			    },
+			    "chart": "line",
+			    "um": "",
+			    "bounds": [0,1]		
+		},
+		{
+				"name": "condotte_cedrino_32632",
+				"title": "Condotte Cedrino",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": true,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:condotte_cedrino_32632",
+					"type": "postgis",
+					"datum": "condotte_cedrino_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "camera_manovra_condotta_diga_32632",
+				"title": "Camera di manovra - Condotta diga",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:camera_manovra_condotta_diga_32632",
+					"type": "postgis",
+					"datum": "camera_manovra_condotta_diga_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "condotta_comino_berchida_32632",
+				"title": "Condotta Comino - Berchida",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:condotta_comino_berchida_32632",
+					"type": "postgis",
+					"datum": "condotta_comino_berchida_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "condotta_comiziale_1_32632",
+				"title": "Condotta Comiziale",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:condotta_comiziale_1_32632",
+					"type": "postgis",
+					"datum": "condotta_comiziale_1_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "condotta_diga_32632",
+				"title": "Condotta Diga",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:condotta_diga_32632",
+					"type": "postgis",
+					"datum": "condotta_diga_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "condotta_principale_32632",
+				"title": "Condotta Principale",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:condotta_principale_32632",
+					"type": "postgis",
+					"datum": "condotta_principale_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "condotta_secondaria_32632",
+				"title": "Condotta Secondaria",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:condotta_secondaria_32632",
+					"type": "postgis",
+					"datum": "condotta_secondaria_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "contatori_letture_x_differenza_32632",
+				"title": "Contatori letture per differenza",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:contatori_letture_x_differenza_32632",
+					"type": "postgis",
+					"datum": "contatori_letture_x_differenza_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "contatori_x_singola_utenza",
+				"title": "Contatori per singola utenza",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:contatori_x_singola_utenza",
+					"type": "postgis",
+					"datum": "contatori_x_singola_utenza",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "delimitazione_zone_montaggio_contatori_irrigui",
+				"title": "Zone montaggio contatori irrigui",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:delimitazione_zone_montaggio_contatori_irrigui",
+					"type": "postgis",
+					"datum": "delimitazione_zone_montaggio_contatori_irrigui",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "derivazione_comiziale_1_32632",
+				"title": "Derivazione Comiziale",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:derivazione_comiziale_1_32632",
+					"type": "postgis",
+					"datum": "derivazione_comiziale_1_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "idranti_32632",
+				"title": "Idranti",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:idranti_32632",
+					"type": "postgis",
+					"datum": "idranti_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "nessun_contatore_installato_32632",
+				"title": "Nessun contatore installato",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:nessun_contatore_installato_32632",
+					"type": "postgis",
+					"datum": "nessun_contatore_installato_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "pozzetti_derivazione_32632",
+				"title": "Pozzetti di derivazione",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:pozzetti_derivazione_32632",
+					"type": "postgis",
+					"datum": "pozzetti_derivazione_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "saracinesca_32632",
+				"title": "Saracinesche",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:saracinesca_32632",
+					"type": "postgis",
+					"datum": "saracinesca_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "scarico_32632",
+				"title": "Scarichi",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:scarico_32632",
+					"type": "postgis",
+					"datum": "scarico_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "ubicazione_potenziale_posada_32632",
+				"title": "Ubicazione potenziale Posada",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:ubicazione_potenziale_posada_32632",
+					"type": "postgis",
+					"datum": "ubicazione_potenziale_posada_32632",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "solo_contatore_DN_80",
+				"title": "Solo contatore DN 80",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": false,
+				"default": false,
+				"references": {
+					"geoserver": "sardegna:solo_contatore_DN_80",
+					"type": "postgis",
+					"datum": "solo_contatore_DN_80",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "CP_subcomprnesori",
+				"title": "Sub-Comprensori",
+				"type": "vector",
+				"menu": [],
+				"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+				"visibility": true,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:cedrino_posada",
+					"type": "postgis",
+					"datum": "cedrino_posada",
+					"fidfield": "gid",
+					"idfield": "gid",
+					"precalculated": false
+				}
+		},
+		{
+				"name": "atm_fc_a1",
+				"title": "Falsi colori",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info", "timetools"],
+				"date": [
+					"20160330","20160419","20160618","20160628","20160708",
+					"20160718","20160728","20160807","20160827","20160906",
+					"20161016",
+					"20170104","20170114","20170223","20170315","20170404",
+					"20170414","20170424","20170504","20170514","20170603",
+			 		"20170613","20170623","20170703","20170708","20170713",
+					"20170723","20170802","20170807","20170812","20170817",
+					"20170822","20170827","20170901","20170916","20170921",
+					"20171006","20171011","20171016","20171021","20171130",
+					"20171205","20171225",
+					"20180218","20180419","20180424",
+					"20180429","20180519","20180603","20180703","20180708",
+					"20180713","20180718","20180728","20180802","20180807",
+		  			"20180812","20180817","20180822","20180901","20180911",
+					"20181016","20181021","20181026","20181205","20181225",
+					"20190108","20190114","20190115","20190119","20190129",
+					"20190208","20190213","20190216","20190218","20190225",
+					"20190228","20190315","20190325","20190329","20190330",
+					"20190405","20190414","20190430","20190507","20190516",
+					"20190523","20190603","20190613","20190618","20190623",
+					"20190628","20190703","20190708","20190713","20190718",
+					"20190723","20190802","20190807","20190812","20190817"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:atm_fc_a1_",
+					"datum": "atm_fc_8b_a1_"
+				},
+				"chart": "line",
+				"bounds": [0, 1]
+			},
+			{
+				"name": "atm_nc_a1",
+				"title": "Colori naturali",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info", "timetools"],
+				"date": [
+					"20160330","20160419","20160618","20160628","20160708",
+					"20160718","20160728","20160807","20160827","20160906",
+					"20161016",
+					"20170104","20170114","20170223","20170315","20170404",
+					"20170414","20170424","20170504","20170514","20170603",
+			 		"20170613","20170623","20170703","20170708","20170713",
+					"20170723","20170802","20170807","20170812","20170817",
+					"20170822","20170827","20170901","20170916","20170921",
+					"20171006","20171011","20171016","20171021","20171130",
+					"20171205","20171225",
+					"20180218","20180419","20180424",
+					"20180429","20180519","20180603","20180703","20180708",
+					"20180713","20180718","20180728","20180802","20180807",
+		  			"20180812","20180817","20180822","20180901","20180911",
+					"20181016","20181021","20181026","20181205","20181225",
+					"20190108","20190114","20190115","20190119","20190129",
+					"20190208","20190213","20190216","20190218","20190225",
+					"20190228","20190315","20190325","20190329","20190330",
+					"20190405","20190414","20190430","20190507","20190516",
+					"20190523","20190603","20190613","20190618","20190623",
+					"20190628","20190703","20190708","20190713","20190718",
+					"20190723","20190802","20190807","20190812","20190817"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:atm_nc_a1_",
+					"datum": "atm_nc_8b_a1_"
+				},
+				"chart": "line",
+				"bounds": [0, 1]
+			},
+			{
+				"name": "ndvi_a1",
+				"title": "Serie temporali C.P. NDVI",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info","infoT","timetools", "ZSRaster"],
+				"date": [
+					"20160330","20160419","20160618","20160628","20160708",
+					"20160718","20160728","20160807","20160827","20160906",
+					"20161016",
+					"20170104","20170114","20170223","20170315","20170404",
+					"20170414","20170424","20170504","20170514","20170603",
+			 		"20170613","20170623","20170703","20170708","20170713",
+					"20170723","20170802","20170807","20170812","20170817",
+					"20170822","20170827","20170901","20170916","20170921",
+					"20171006","20171011","20171016","20171021","20171130",
+					"20171205","20171225",
+					"20180218","20180419","20180424",
+					"20180429","20180519","20180603","20180703","20180708",
+					"20180713","20180718","20180728","20180802","20180807",
+		  			"20180812","20180817","20180822","20180901","20180911",
+					"20181016","20181021","20181026","20181205","20181225",
+					"20190108","20190114","20190115","20190119","20190129",
+					"20190208","20190213","20190216","20190218","20190225",
+					"20190228","20190315","20190325","20190329","20190330",
+					"20190405","20190414","20190430","20190507","20190516",
+					"20190523","20190603","20190613","20190618","20190623",
+					"20190628","20190703","20190708","20190713","20190718",
+					"20190723","20190802","20190807","20190812","20190817"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:ndvi_a1_",
+					"datum": "ndvi_sub_fill_a1_"
+				},
+				"chart": "line",
+				"bounds": [0, 1]
+			},
+			{	"name":	"dtm_a1",
+				"title": "C.P. DTM",
+				"type":"raster",
+				"menu":[],
+				"tools":["info"],
+				"visibility":false,
+				"default":true,
+				"references": {
+		    		"geoserver": "sardegna:dtm_a1",
+		    		"datum": "dtm_a1.tif"
+			    },
+			    "chart": "line",
+			    "um": "",
+			    "bounds": [0,1]		
+			}
+		]
+	},
+	{
+		"name": "MVT_subcomprensori",
+		"title": "Media Valle del Tirso",
+		"expanded": true,
+		"items": [
+			{
+					"name": "MVT_catastali",
+					"title": "Catastali",
+					"type": "vector",
+					"menu": [],
+					"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+					"visibility": false,
+					"default": true,
+					"references": {
+						"geoserver": "sardegna:catastali_a2",
+						"type": "postgis",
+						"datum": "catastali_a2",
+						"fidfield": "id",
+						"idfield": "id",
+						"precalculated": false
+					}
+			},
+			{		"name":	"jrc_a2_20190731",
+					"title": "Classificazione Veg-NoVeg 20190731",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":true,
+					"default":true,
+					"references": {
+						"geoserver": "sardegna:jrc_a2_20190731",
+						"datum": "jrc_a2_20190731.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{		"name":	"jrc_a2_20190726",
+					"title": "Classificazione Veg-NoVeg 20190726",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":false,
+					"default":false,
+					"references": {
+						"geoserver": "sardegna:jrc_a2_20190726",
+						"datum": "jrc_a2_20190726.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{		"name":	"jrc_a2_20190723",
+					"title": "Classificazione Veg-NoVeg 20190723",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":false,
+					"default":false,
+					"references": {
+						"geoserver": "sardegna:jrc_a2_20190723",
+						"datum": "jrc_a2_20190723.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{		"name":	"jrc_a2_20190721",
+					"title": "Classificazione Veg-NoVeg 20190721",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":false,
+					"default":false,
+					"references": {
+						"geoserver": "sardegna:jrc_a2_20190721",
+						"datum": "jrc_a2_20190721.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{		"name":	"jrc_a2_20190718",
+					"title": "Classificazione Veg-NoVeg 20190718",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":false,
+					"default":false,
+					"references": {
+						"geoserver": "sardegna:jrc_a2_20190718",
+						"datum": "jrc_a2_20190718.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{		"name":	"jrc_a2_bin",
+					"title": "Classificazione Veg-NoVeg 20190713",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":false,
+					"default":false,
+					"references": {
+						"geoserver": "sardegna:jrc_a2_bin",
+						"datum": "jrc_a2_bin.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{	"name":	"2018_class_a2",
+					"title": "Classificazione estiva 2018 MVT",
+					"type":"raster",
+					"menu":[],
+					"tools":["info"],
+					"visibility":true,
+					"default":true,
+					"references": {
+						"geoserver": "sardegna:2018_class_a2",
+						"datum": "2018_class_a2.tif"
+					},
+					"chart": "line",
+					"um": "",
+					"bounds": [0,1]		
+			},
+			{
+					"name": "Medi_Valle_Del_Tirso",
+					"title": "Sub-Comprensori",
+					"type": "vector",
+					"menu": [],
+					"tools": ["info", "attributesT", "ZSVector","downloadlayer"],
+					"visibility": true,
+					"default": true,
+					"references": {
+						"geoserver": "sardegna:media_valle_del_tirso",
+						"type": "postgis",
+						"datum": "media_valle_del_tirso",
+						"fidfield": "gid",
+						"idfield": "gid",
+						"precalculated": false
+					},
+						"grid": {
+						"fields": [
+						{"dataIndex":"gid","text":"ID","hidden":false},
+						{"dataIndex":"subcompren","text":"Sub-Comprensori"}
+					]
+				}
+			},
+			{
+				"name": "atm_fc_a2",
+				"title": "Falsi colori",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info", "timetools"],
+				"date": [
+					"20160113","20160219","20160310","20160330","20160412",
+					"20160419","20160429","20160522","20160611","20160618",
+					"20160628","20160708","20160711","20160718","20160721",
+					"20160728","20160731","20160807","20160810","20160820",
+					"20160827","20160906","20160909","20160926","20160929",
+					"20161016","20161019","20161115","20161118","20161128",
+					"20161208","20161215","20161218","20161228",
+					"20170104","20170107","20170216","20170308","20170315",
+					"20170328","20170404","20170407","20170414","20170424",
+					"20170504","20170507","20170514","20170517","20170527",
+					"20170603","20170613","20170616","20170623","20170626",
+					"20170703","20170706","20170711","20170713","20170718",
+					"20170721","20170723","20170731","20170802","20170805",
+					"20170807","20170812","20170815","20170817","20170822",
+					"20170825","20170827","20170830","20170901","20170914",
+					"20170916","20170921","20170929","20171004","20171006",
+					"20171011","20171014","20171016","20171019","20171021",
+					"20171024","20171026","20171103","20171123","20171203",
+					"20171213","20171218","20171223","20171225",
+					"20180117",
+					"20180124","20180129","20180206","20180313","20180402",
+					"20180417","20180422","20180429","20180512","20180517",
+					"20180524","20180618","20180621","20180701","20180703",
+					"20180708","20180713","20180718","20180721","20180726",
+					"20180731","20180802","20180807","20180817","20180825",
+					"20180827","20180830","20180904","20180906","20180911",
+					"20180914","20180924","20180926","20180929","20181011",
+					"20181014","20181016","20181019","20181021","20181024",
+					"20181031","20181108","20181205","20181208","20181225",
+					"20190107","20190112","20190115","20190206","20190213",
+					"20190216","20190218","20190221","20190223","20190225",
+					"20190226","20190228","20190303","20190304","20190310",
+					"20190318","20190323","20190325","20190328","20190329",
+					"20190330","20190405","20190414","20190417","20190419",
+					"20190430","20190502","20190507","20190516","20190523",
+					"20190524","20190603","20190611","20190613","20190616",
+					"20190618","20190626","20190628","20190701","20190703",
+					"20190706","20190708","20190711","20190713","20190718",
+					"20190721","20190723","20190726","20190731","20190802",
+					"20190805","20190807","20190810","20190812","20190815",
+					"20190817","20190820","20190825"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:atm_fc_a2_",
+					"datum": "atm_fc_8b_a2_"
+				},
+				"chart": "line",
+				"bounds": [0, 1]
+			},
+			{
+				"name": "atm_nc_a2",
+				"title": "Colori naturali",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info", "timetools"],
+				"date": [
+					"20160113","20160219","20160310","20160330","20160412",
+					"20160419","20160429","20160522","20160611","20160618",
+					"20160628","20160708","20160711","20160718","20160721",
+					"20160728","20160731","20160807","20160810","20160820",
+					"20160827","20160906","20160909","20160926","20160929",
+					"20161016","20161019","20161115","20161118","20161128",
+					"20161208","20161215","20161218","20161228",
+					"20170104","20170107","20170216","20170308","20170315",
+					"20170328","20170404","20170407","20170414","20170424",
+					"20170504","20170507","20170514","20170517","20170527",
+					"20170603","20170613","20170616","20170623","20170626",
+					"20170703","20170706","20170711","20170713","20170718",
+					"20170721","20170723","20170731","20170802","20170805",
+					"20170807","20170812","20170815","20170817","20170822",
+					"20170825","20170827","20170830","20170901","20170914",
+					"20170916","20170921","20170929","20171004","20171006",
+					"20171011","20171014","20171016","20171019","20171021",
+					"20171024","20171026","20171103","20171123","20171203",
+					"20171213","20171218","20171223","20171225",
+					"20180117",
+					"20180124","20180129","20180206","20180313","20180402",
+					"20180417","20180422","20180429","20180512","20180517",
+					"20180524","20180618","20180621","20180701","20180703",
+					"20180708","20180713","20180718","20180721","20180726",
+					"20180731","20180802","20180807","20180817","20180825",
+					"20180827","20180830","20180904","20180906","20180911",
+					"20180914","20180924","20180926","20180929","20181011",
+					"20181014","20181016","20181019","20181021","20181024",
+					"20181031","20181108","20181205","20181208","20181225",
+					"20190107","20190112","20190115","20190206","20190213",
+					"20190216","20190218","20190221","20190223","20190225",
+					"20190226","20190228","20190303","20190304","20190310",
+					"20190318","20190323","20190325","20190328","20190329",
+					"20190330","20190405","20190414","20190417","20190419",
+					"20190430","20190502","20190507","20190516","20190523",
+					"20190524","20190603","20190611","20190613","20190616",
+					"20190618","20190626","20190628","20190701","20190703",
+					"20190706","20190708","20190711","20190713","20190718",
+					"20190721","20190723","20190726","20190731","20190802",
+					"20190805","20190807","20190810","20190812","20190815",
+					"20190817","20190820","20190825"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:atm_nc_a2_",
+					"datum": "atm_nc_8b_a2_"
+				},
+				"chart": "line",
+				"bounds": [0, 1]
+			},
+			{
+				"name": "ndvi_a2",
+				"title": "Serie temporali M.V.T. NDVI combo",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info","infoT","timetools", "ZSRaster"],
+				"cippa":["20161016","20161019","20161115","20161118","20161128"],
+				"date": [
+					"20160113","20160219","20160310","20160330","20160412",
+					"20160419","20160429","20160522","20160611","20160618",
+					"20160628","20160708","20160711","20160718","20160721",
+					"20160728","20160731","20160807","20160810","20160820",
+					"20160827","20160906","20160909","20160926","20160929",
+					
+					"20161208","20161215","20161218","20161228",
+					"20170104","20170107","20170216","20170308","20170315",
+					"20170328","20170404","20170407","20170414","20170424",
+					"20170504","20170507","20170514","20170517","20170527",
+					"20170603","20170613","20170616","20170623","20170626",
+					"20170703","20170706","20170711","20170713","20170718",
+					"20170721","20170723","20170731","20170802","20170805",
+					"20170807","20170812","20170815","20170817","20170822",
+					"20170825","20170827","20170830","20170901","20170914",
+					"20170916","20170921","20170929","20171004","20171006",
+					"20171011","20171014","20171016","20171019","20171021",
+					"20171024","20171026","20171103","20171123","20171203",
+					"20171213","20171218","20171223","20171225",
+					"20180117",
+					"20180124","20180129","20180206","20180313","20180402",
+					"20180417","20180422","20180429","20180512","20180517",
+					"20180524","20180618","20180621","20180701","20180703",
+					"20180708","20180713","20180718","20180721","20180726",
+					"20180731","20180802","20180807","20180817","20180825",
+					"20180827","20180830","20180904","20180906","20180911",
+					"20180914","20180924","20180926","20180929","20181011",
+					"20181014","20181016","20181019","20181021","20181024",
+					"20181031","20181108","20181205","20181208","20181225",
+					"20190107","20190112","20190115","20190206","20190213",
+					"20190216","20190218","20190221","20190223","20190225",
+					"20190226","20190228","20190303","20190304","20190310",
+					"20190318","20190323","20190325","20190328","20190329",
+					"20190330","20190405","20190414","20190417","20190419",
+					"20190430","20190502","20190507","20190516","20190523",
+					"20190524","20190603","20190611","20190613","20190616",
+					"20190618","20190626","20190628","20190701","20190703",
+					"20190706","20190708","20190711","20190713","20190718",
+					"20190721","20190723","20190726","20190731","20190802",
+					"20190805","20190807","20190810","20190812","20190815",
+					"20190817","20190820","20190825"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:ndvi_a2_",
+					"datum": "ndvi_sub_fill_a2_"
+				},
+				"graphParams":{
+					"yaxis":[
+						{	"name":"ndvi_a2",
+							"title":"NDVI",
+							"um":"",
+                            "color":"#87a453",
+							"bouds":[0,1]
+						},
+						{	"name":"ndvi_a1",
+							"um":"pippi",
+							"title":"CLP",
+							"position":"right",
+                            "color":"#42f5e3",
+							"bouds":[0,10]
+						}
+					],
+					"charts":[
+						{	"layer":"ndvi_a2",
+							"chart":"line",
+                            "color":"#87a453",
+							"yaxis":"ndvi_a2"
+						},
+						{	"layer":"clp_ndvi_a2",
+							"chart":"column",
+                            "color":"#42f5e3",
+							"yaxis":"ndvi_a1"
+						}
+					]
+				},
+				"chart": "line",
+				"bounds": [0, 1]
+			},
+			{
+				"name": "clp_ndvi_a2",
+				"title": "Serie temporali M.V.T. NDVI hidden",
+				"type": "tsraster",
+				"menu": [],
+				"tools": ["info","infoT","timetools", "ZSRaster"],
+				"date": [
+					"20160113","20160219","20160310","20160330","20160412",
+					"20160419","20160429","20160522","20160611","20160618",
+					"20160628","20160708","20160711","20160718","20160721",
+					"20160728","20160731","20160807","20160810","20160820",
+					"20160827","20160906","20160909","20160926","20160929",
+					"20161016","20161019","20161115","20161118","20161128",
+					"20161208","20161215","20161218","20161228",
+					"20170104","20170107","20170216","20170308","20170315",
+					"20170328","20170404","20170407","20170414","20170424",
+					"20170504","20170507","20170514","20170517","20170527",
+					"20170603","20170613","20170616","20170623","20170626",
+					"20170703","20170706","20170711","20170713","20170718",
+					"20170721","20170723","20170731","20170802","20170805",
+					"20170807","20170812","20170815","20170817","20170822",
+					"20170825","20170827","20170830","20170901","20170914",
+					"20170916","20170921","20170929","20171004","20171006",
+					"20171011","20171014","20171016","20171019","20171021",
+					"20171024","20171026","20171103","20171123","20171203",
+					"20171213","20171218","20171223","20171225",
+					"20180117",
+					"20180124","20180129","20180206","20180313","20180402",
+					"20180417","20180422","20180429","20180512","20180517",
+					"20180524","20180618","20180621","20180701","20180703",
+					"20180708","20180713","20180718","20180721","20180726",
+					"20180731","20180802","20180807","20180817","20180825",
+					"20180827","20180830","20180904","20180906","20180911",
+					"20180914","20180924","20180926","20180929","20181011",
+					"20181014","20181016","20181019","20181021","20181024",
+					"20181031","20181108","20181205","20181208","20181225",
+					"20190107","20190112","20190115","20190206","20190213",
+					"20190216","20190218","20190221","20190223","20190225",
+					"20190226","20190228","20190303","20190304","20190310",
+					"20190318","20190323","20190325","20190328","20190329",
+					"20190330","20190405","20190414","20190417","20190419",
+					"20190430","20190502","20190507","20190516","20190523",
+					"20190524","20190603","20190611","20190613","20190616",
+					"20190618","20190626","20190628","20190701","20190703",
+					"20190706","20190708","20190711","20190713","20190718",
+					"20190721","20190723","20190726","20190731","20190802",
+					"20190805","20190807","20190810","20190812","20190815",
+					"20190817","20190820","20190825"
+				],
+				"visibility": false,
+				"default": true,
+				"references": {
+					"geoserver": "sardegna:ndvi_a2_",
+					"datum": "clp_ndvi_sub_fill_a2_"
+				},
+				"chart": "line",
+				"bounds": [0, 1],
+				"phantom":true
+			},
+			{	"name":	"dtm_a2",
+				"title": "M.V.T. DTM",
+				"type":"raster",
+				"menu":[],
+				"tools":["info"],
+				"visibility":false,
+				"default":true,
+				"references": {
+		    		"geoserver": "sardegna:dtm_a2",
+		    		"datum": "dtm_a2.tif"
+			    },
+			    "chart": "line",
+			    "um": "",
+			    "bounds": [0,1]		
+			}
+		]
+	},
+	{
+		"name": "Immagine ad alta risoluzione",
+		"title": "Immagine ad alta risoluzione",
+		"expanded": true,
+		"default":true,
+		"items": [
+			{
+				"name": "atm_nc_8b_ps_20170922",
+				"title": "Colori Naturali 2017-09-22",
+				"type": "raster",
+				"menu": [],
+				"tools": ["info"],
+				"visibility":false,
+				"default":true,
+				"references": {
+					"geoserver": "sardegna:atm_nc_8b_ps_20170922",
+					"datum": "atm_nc_8b_ps_20170922.tif"
+				},
+				"chart": "line",
+				"um": "",
+				"bounds": [0, 4]
+			},
+			{
+				"name": "atm_fc_8b_ps_20170922",
+				"title": "Falsi colori 2017-09-22",
+				"type": "raster",
+				"menu": [],
+				"tools": ["info"],
+				"visibility":false,
+				"default":true,
+				"references": {
+					"geoserver": "sardegna:atm_fc_8b_ps_20170922",
+					"datum": "atm_fc_8b_ps_20170922.tif"
+				},
+				"chart": "line",
+				"um": "",
+				"bounds": [0, 4]
+			}
+		]
+	}
+]

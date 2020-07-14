@@ -1,4 +1,4 @@
-.tooltip {
+.ol-tooltip {
   position: relative;
   background: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
@@ -7,17 +7,17 @@
   opacity: 0.7;
   white-space: nowrap;
 }
-.tooltip-measure {
+.ol-tooltip-measure {
   opacity: 1;
   font-weight: bold;
 }
-.tooltip-static {
+.ol-tooltip-static {
   background-color: #ffcc33;
   color: black;
   border: 1px solid white;
 }
-.tooltip-measure:before,
-.tooltip-static:before {
+.ol-tooltip-measure:before,
+.ol-tooltip-static:before {
   border-top: 6px solid rgba(0, 0, 0, 0.5);
   border-right: 6px solid transparent;
   border-left: 6px solid transparent;
@@ -27,7 +27,7 @@
   margin-left: -7px;
   left: 50%;
 }
-.tooltip-static:before {
+.ol-tooltip-static:before {
   border-top-color: #ffcc33;
 }
 .mouse_position{
@@ -39,4 +39,20 @@
     color: #ffffff !important;
     text-shadow: 2px 2px 4px #000000 !important;
     background-color: rgba(0,0,0,0.3) !important;
+}
+
+.mapcontainer {
+  width: 100%;
+  height: 100%;
+}
+
+.progressbar {
+  width: 100%;
+  height: 20px;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 20px !important;
 }

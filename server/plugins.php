@@ -21,7 +21,7 @@
 	else {
 //		echo "b";
 		if ($user_id==null) {
-			echo "c"; 
+//			echo "c"; 
 			$plugins="plugins.json";
 		}
 		else if(file_exists('../etc/users.json')){

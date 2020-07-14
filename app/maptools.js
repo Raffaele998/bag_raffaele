@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.4";
+    this.Version = "2.4.5";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -146,6 +146,8 @@ function MapManager()
             Aggiunto l'ordinamento zIndex dei layer
         20200630
             Ottimizata l'acquisizione dei boundign box dei layer e Corretti alcuni bugs
+        20200713
+            Openlayer aggiornata alla 6.3.1
     */
     this._graphServer='server/graph.php';
 
@@ -199,7 +201,7 @@ function MapManager()
     this.markerLayer= null;
     this.selectedLayer= null;
 
-    this.clickOnMapMode=0;
+    this.clickOnMapMode=null;
 
     /*this.infoEnabled= 1;
     this.tSEnabled= 2;
@@ -335,16 +337,18 @@ function MapManager()
             renderer: 'canvas',
             view: view,
             controls: ol.control.defaults({
-            attributionOptions: /** @type {olx.control.AttributionOptions} */ ({
-                collapsible: false
-            })
+                attributionOptions: /** @type {olx.control.AttributionOptions} */ ({
+                    collapsible: false
+                })
             }).extend([
                 scaleLineControl,mousePositionControl
             ])
         });
 
-        //first zoom on map extent;
-        map.getView().fit(extent,map.getSize());//map.getView().fitExtent(extent, map.getSize());
+        //first zoom on map extent;   
+        map.once('postcompose',function(evnt){
+            MM.map.getView().fit(MM.extent, {size: MM.map.getSize()});    
+        })
 
         // MapManager
         //set map
@@ -539,7 +543,7 @@ function MapManager()
             }
         });
     }
-    
+
     /**setMap
     * Registers ol.map object and set some events
     * @param map (ol.map)
@@ -558,14 +562,18 @@ function MapManager()
             var viewResolution= MM.map.getView().getResolution();
 
             var lay= MM.selectedLayer;
-            if((lay==null)&&(!MM.drawing)){
-                Ext.Msg.alert(locale.info,locale.selectLayer);
-            }
-            else{
-                var aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
-                var zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
+            var aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+            var zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
 
-                if(MM.clickOnMapMode==0){
+
+            if(MM.clickOnMapMode==null){
+
+            }
+            else if(MM.clickOnMapMode==0){
+                if((lay==null)&&(!MM.drawing)){
+                    Ext.Msg.alert(locale.info,locale.selectLayer);
+                }
+                else{
                     if((aTEnabled)){
                         if(lay.getProperties().MTConfig.type != 'GeoJSON'){
                             var url= lay.getSource().getGetFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
@@ -585,7 +593,12 @@ function MapManager()
                         }
                     }
                 }
-                else if(MM.clickOnMapMode==1){
+            }
+            else if(MM.clickOnMapMode==1){
+                if((lay==null)&&(!MM.drawing)){
+                    Ext.Msg.alert(locale.info,locale.selectLayer);
+                }
+                else{
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
@@ -601,7 +614,12 @@ function MapManager()
                         }
                     }
                 }
-                else if(MM.clickOnMapMode==2){
+            }
+            else if(MM.clickOnMapMode==2){
+                if((lay==null)&&(!MM.drawing)){
+                    Ext.Msg.alert(locale.info,locale.selectLayer);
+                }
+                else{
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
@@ -616,16 +634,14 @@ function MapManager()
                         }
                     }
                 }
-                else if(MM.clickOnMapMode==3){
-                    MM.deleteLayerFeature(MM.selectedLayer,coor);
-                }
-                else{
-                    for(var i in plugins.plugins){
-                        if(plugins.plugins[i].type=='maptoolbar'){
-                            if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
-                                plugins_data[plugins.plugins[i].id].execute(evt);
-                            }
-                        }
+            }
+            else if(MM.clickOnMapMode==3){
+                MM.deleteLayerFeature(MM.selectedLayer,coor);
+            }
+            else{
+                for(var i in plugins.plugins){
+                    if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
+                        plugins_data[plugins.plugins[i].id].execute(evt);
                     }
                 }
             }
@@ -2239,7 +2255,7 @@ function MapManager()
 
         MM.draw.on('drawend',
             function(evt) {
-                MM.measureTooltipElement.className = 'tooltip tooltip-static';
+                MM.measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
                 MM.measureTooltip.setOffset([0, -7]);
                 // unset sketch
                 MM.sketch = null;
@@ -2259,7 +2275,8 @@ function MapManager()
         this.helpTooltipElement;
         this.measureTooltipElement = null;
         this.measureLayer.getSource().clear();
-        this.map.unByKey(this.pointerMoveHandler);
+        ol.Observable.unByKey(this.pointerMoveHandler);
+        //this.map.unByKey(this.pointerMoveHandler);
         this._createHelpTooltip(false)
         var openOverlays = this.map.getOverlays().clear();
         this.measureActive = false;
@@ -2274,7 +2291,7 @@ function MapManager()
                 this.helpTooltipElement.parentNode.removeChild(this.helpTooltipElement);
             }
             this.helpTooltipElement = document.createElement('div');
-            this.helpTooltipElement.className = 'tooltip hidden';
+            this.helpTooltipElement.className = 'ol-tooltip hidden';
             MM.helpTooltip = new ol.Overlay({
                 element: MM.helpTooltipElement,
                 offset: [15, 0],
@@ -2296,7 +2313,7 @@ function MapManager()
                 this.measureTooltipElement.parentNode.removeChild(this.measureTooltipElement);
             }
             this.measureTooltipElement = document.createElement('div');
-            this.measureTooltipElement.className = 'tooltip tooltip-measure';
+            this.measureTooltipElement.className = 'ol-tooltip ol-tooltip-measure';
             this.measureTooltip = new ol.Overlay({
                 element: MM.measureTooltipElement,
                 offset: [0, -15],
@@ -2345,10 +2362,11 @@ function MapManager()
     {
         var area;
         if (true /*geodesicCheckbox.checked*/) {
-            var sourceProj = MM.map.getView().getProjection();
-            var geom = /** @type {ol.geom.Polygon} */(polygon.clone().transform(sourceProj, 'EPSG:4326'));
-            var coordinates = geom.getLinearRing(0).getCoordinates();
-            area = Math.abs(ol.sphere.getArea(geom));//this.wgs84Sphere.geodesicArea(coordinates));
+            //var sourceProj = MM.map.getView().getProjection();
+            //var geom = /** @type {ol.geom.Polygon} */(polygon.clone().transform(sourceProj, 'EPSG:4326'));
+            //var coordinates = geom.getLinearRing(0).getCoordinates();
+            //area = Math.abs(ol.sphere.getArea(geom));//this.wgs84Sphere.geodesicArea(coordinates));
+            area= ol.sphere.getArea(polygon);
         } else {
             area = polygon.getArea();
         }
@@ -3548,7 +3566,7 @@ function MapManager()
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.zoomToExtent.hidden: false,
                 handler: function(){
                     if(MM.extent != null){
-                        MM.map.getView().fit(MM.extent, MM.map.getSize());
+                        MM.map.getView().fit(MM.extent, {size: MM.map.getSize()});
                     }
                 }
             },
@@ -3599,7 +3617,7 @@ function MapManager()
                             bbox = MM._getBbox(layerName);
                         }
                         extention = (bbox != null) ? ol.proj.transformExtent(bbox.bbox, bbox.epsg, MM.map.getView().getProjection().getCode()) : MM.extent;
-                        MM.map.getView().fit(extention, MM.map.getSize());
+                        MM.map.getView().fit(extention, {size: MM.map.getSize()});
                     }
                     else{
                         Ext.Msg.alert(locale.alert,locale.noLayerSelected);
@@ -4232,6 +4250,7 @@ function MapManager()
             scrollable: true,
             dock: 'top',
             items:mapToolBarItems,
+            height: 50,
             listeners:{
                 afterrender(tbar,eOpts){
                     for(var i in plugins.plugins){
@@ -6719,7 +6738,7 @@ function MapManager()
             MM.map.getView().getProjection().getCode()
         );
         var extent = geometry.getExtent();
-        MM.map.getView().fit(extent, MM.map.getSize());
+        MM.map.getView().fit(extent, {size: MM.map.getSize()});
     }
 
     this._getDataForExport = function(store,title)
