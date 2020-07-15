@@ -22,8 +22,7 @@
 			}
 		]
     },
-    {
-		"name": "EODATA",
+    {   "name": "EODATA",
 		"title": "COALA Products and EO Data",
 		"expanded": true,
 		"items": [
@@ -203,6 +202,35 @@
                 "references": {
                     "geoserver": "coala:albedo_",
                     "datum": "albedo_sub_fill_"
+                },
+                "graphParams":{
+                    "yaxis":[
+                        {	"name":"albedo_",
+                            "um":"",
+                            "title":"Albedo",
+                            "color":"#42f5e3",
+                            "bounds":[0,1]
+                        },
+                        {	"name":"cwr_",
+                            "title":"CRW",
+                            "um":"",
+                            "position":"right",
+                            "color":"#87a453",
+                            "bounds":[0,5]
+                        }
+                    ],
+                    "charts":[
+                        {	"layer":"cwr_",
+                            "chart":"line",
+                            "yaxis":"cwr_",
+                            "color":"#42f5e3"
+                        },
+                        {    "layer":"albedo_",
+                           "chart":"line",
+                           "yaxis":"albedo_",
+                           "color":"#87a453"
+                        }
+                    ]
                 },
                 "chart": "line",
                 "bounds": [0, 1]

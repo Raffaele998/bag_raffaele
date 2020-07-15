@@ -5400,7 +5400,7 @@ function MapManager()
                         }
                     },
                     min:(yaxiss.bounds!=undefined)?yaxiss.bounds[0]:null,
-                    max:(yaxiss.bounds!=undefined)?yaxiss.bounds[0]:null
+                    max:(yaxiss.bounds!=undefined)?yaxiss.bounds[1]:null
                 });
             }
             for(var k in lay.getProperties().MTConfig.graphParams.charts){
@@ -5467,8 +5467,8 @@ function MapManager()
             };
 
             if(Ext.getCmp('graphContainer' + layerID)!=undefined){
-                //Ext.getCmp('graphContainer' + layerID).destroy();
-                //MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
+                Ext.getCmp('graphContainer' + layerID).destroy();
+                MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
             }
 
             var container = new Ext.create('Ext.panel.Panel', {
