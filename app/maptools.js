@@ -576,7 +576,7 @@ function MapManager()
                     zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if((aTEnabled)){
                         if(lay.getProperties().MTConfig.type != 'GeoJSON'){
-                            var url= lay.getSource().getGetFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
+                            var url= lay.getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
                             MM._requestParse('wfs-reverse', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.table, {coor:coor}, ctrlKey);
                         }
                         else{
@@ -585,7 +585,7 @@ function MapManager()
                     }
                     else if((zSTEnabled)){
                         if(lay.getProperties().MTConfig.type != 'GeoJSON'){
-                            var url= lay.getSource().getGetFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
+                            var url= lay.getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
                             MM._requestParse('wfs-reverse2zs', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.table, {coor:coor}, ctrlKey);
                         }
                         else{
@@ -606,7 +606,7 @@ function MapManager()
                     }
                     else{
                         if(lay.getProperties().MTConfig.type != 'GeoJSON'){
-                            var url= lay.getSource().getGetFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
+                            var url= lay.getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
                             if (url) { //info su raster singolo o vettoriale
                                 MM._requestParse('wms', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.info, {coor:coor},ctrlKey);
                             }
@@ -3987,7 +3987,7 @@ function MapManager()
                         }
                         else if(MM.clickOnMapMode==1){
                             console.info('info disabled');
-                            MM.setCOMM(0);
+                            MM.setCOMM(null);
                             //MM.infoEnabled=false;
                         }
                     }
@@ -4051,6 +4051,10 @@ function MapManager()
                     toggle: function(btn,pressed,eOpts){
                         if(pressed){
                             btn.toggle(false);
+                            MM.setCOMM(0)
+                        }
+                        else if(MM.clickOnMapMode==0){
+                            MM.setCOMM(null);
                         }
                     }
                 }

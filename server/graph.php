@@ -405,14 +405,16 @@ $def_highspeed = true;
 					}
 				}
 				fclose($f1);
+				chmod($srcfile1,0644);
 				if ($dbg) {
-					echo "--- srcfile dump<br>";
+					echo "--- srcfile '$srcfile1'dump<br>";
 					readfile($srcfile1);
 					echo "<br>";
 				}
 				$cmd = "/opt/gdalx/gdallocationinfoex -valonly $pixels $extraparm -f $srcfile1 $x $y";
-				exec($cmd,$res);
-				if ($dbg) { echo "--- $cmd<br>";var_dump($res);echo "<br>";}
+				//$cmd = "cat $srcfile1";
+				$cmdreply = exec($cmd,$res,$cmdrc);
+				if ($dbg) { echo "--- CMD '$cmd'<br>";echo "--- CMDRC '$cmdrc'<br>--- CMDREPLY '$cmdreply'<br>";echo "--- RESDUMP<br>";var_dump($res);echo "<br>";}
 				$result = '[';
 				$comma = '';
 				for($i=0;$i<count($xdates);$i++) {

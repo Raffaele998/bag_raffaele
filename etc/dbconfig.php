@@ -3,7 +3,7 @@
 //Modify constants with data needed to access your own database
 $host = '188.213.169.177';
 $dbport = '5432';
-$dbname = 'sardegna';
+$dbname = 'coala';
 $dbuser = 'postgres';
 $dbpwd = 'ariespac3';
 $schema = '';
@@ -13,7 +13,7 @@ $gsworkspace = 'sardegna';
 $datapath = 'raster';
 
 //login
-$login='sardegna';
+$login='coala';
 $password='ariespace';
 
 //True per la costruzione dinamica di custom.json e dataset.json
