@@ -126,6 +126,7 @@
     "userName": "Nombre del Usuario",
     "usePoint": "Usa Point",
     "usePolygon": "Usa Polygon",
+    "useSelectedPoint": "Use selected point",
 
 	"vectorForIntersection" : "Data vector for intersection",
     "vectorForSubLayer": "Vectors for selection **",
@@ -134,6 +135,7 @@
     "workspace": "Workspace",
 
     "zonalStatistics": "Estadistica zonal",
+    "zoomToPoints": "Zoom to points",
     "zoomToExtent": "Zoom general",
     "zoomToLayerExtent": "Zoom a la capa",
     "zoomToSelection": "Zoom a los registros seleccionados"

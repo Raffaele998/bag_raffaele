@@ -61,14 +61,28 @@ function layoutInit()
                 }]
             },
             {   region: 'south',
-                id : 'south',
+                id : 'outersouth',
                 height:(config.layout.south.height==0)?300:config.layout.south.height,
                 collapsible: true,
                 split:true,
                 layout : 'fit',
                 collapsed: true,
-                xtype: 'tabpanel',
-                items:[]
+                xtype: 'panel',
+                items:[{
+                    id:'south',
+                    xtype : 'tabpanel',
+                    activeTab : 0,
+                    items:[]
+                }],
+                tools:[
+                    {
+                        iconCls: 'far fa-window-restore',
+                        id: 'soutDetachButton',
+                        tooltip: 'Detach',
+                        detach: true,
+                        handler: layoutDetach
+                    }
+                ]
             },
             {   region: 'east',
                 id:'outereast',
@@ -138,6 +152,52 @@ function layoutInit()
         cls:'left-align'
     });
     p.updateProgress(1,'Ready');
+}
+
+var dSoutnBuffer = 200;
+Ext.create('Ext.window.Window', {
+    detachOnRemove: true,
+    id: 'dSouth',
+    width: window.innerWidth - dSoutnBuffer, //800,
+    height: window.innerHeight - dSoutnBuffer, //600,
+    closable: false,
+    maximizable: true,
+    collapsible: true,
+    constrain: true,
+    layout: 'fit',
+    scrollable: true,
+    //alwaysOnTop:true,
+    items: []
+});
+
+function layoutDetach(btn, event) {
+    var mainPanel = Ext.getCmp('outersouth');
+    var panel = Ext.getCmp('south');
+    var win = Ext.getCmp('dSouth');
+    var button = Ext.getCmp('soutDetachButton');
+    win.setTitle(mainPanel.getTitle());
+    if (button.detach) {
+        mainPanel.remove(panel, false);
+        mainPanel.hide();
+        win.add(panel);
+        win.show();
+        button.setIconCls('far fa-window-maximize');
+        button.setTooltip('Attach');
+        button.detach = false;
+        win.addTool(button);
+        button.setIconCls('far fa-window-maximize');
+    } else {
+        mainPanel.show();
+        mainPanel.expand();
+        win.remove(panel, false);
+        mainPanel.add(panel);
+        win.hide();
+        mainPanel.setLayout('fit');
+        button.setTooltip('Dettach');
+        button.setIconCls('far fa-window-restore');
+        Ext.getCmp('soutDetachButton').detach = true;
+        mainPanel.addTool(button);
+    }
 }
 
 var p;

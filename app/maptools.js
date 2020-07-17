@@ -85,7 +85,7 @@ function MapManager()
                 {   text: locale.baseLayers,
                     id:'baselayer',
                     group: 'baselayer',
-                    iconCls:'group',
+                    iconCls: "fas fa-folders layerTreeBlue",//'group',
                     expanded:true,
                     children: [],
                     checked:null
@@ -148,6 +148,10 @@ function MapManager()
             Ottimizata l'acquisizione dei boundign box dei layer e Corretti alcuni bugs
         20200713
             Openlayer aggiornata alla 6.3.1
+        20200716
+            Aggiunto il supporto per avere un grafico a partire dai punti usati per un altro.
+        2020717
+            Aggiunto marker per punti
     */
     this._graphServer='server/graph.php';
 
@@ -246,11 +250,11 @@ function MapManager()
      * @type object
     */
     this.defaultMapIcons={
-        vector: "resources/icone/icone_attive/16x16_mappa.png",
-        raster: "resources/icone/icone_attive/16x16_mappa.png",
-        tsraster: "resources/icone/icone_attive/16x16_serie_tempo.png",
-        praster: "resources/icone/icone_attive/16x16_serie_generica.png",
-	    tsvector: "resources/icone/icone_attive/16x16_serie_tempo.png"
+        vector: "fas fa-vector-square layerTreeBlue", //"resources/icone/icone_attive/16x16_mappa.png",
+        raster: "fad fa-map layerTreeBlue", //"resources/icone/icone_attive/16x16_mappa.png",
+        tsraster: "fad fa-layer-group layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_tempo.png",
+        praster: "fas fa-file layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_generica.png",
+	    tsvector: "fas fa-bazer-curve layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_tempo.png"
     }
 
     /**Set state of info group button in map toolbar
@@ -387,6 +391,7 @@ function MapManager()
                     group : 'baselayer',
                     name : 'Bing Aerial',
                     title : 'Bing Aerial',
+                    icon: "fad fa-globe-stand layerTreeBlue",
                     tools : []
                 }
             },'baselayer');
@@ -398,6 +403,7 @@ function MapManager()
                     group : 'baselayer',
                     name : 'OSM_basic',
                     title : 'Open Street Map',
+                    icon: "fad fa-globe-stand layerTreeBlue",
                     tools : []
                 }
             },'baselayer');
@@ -418,6 +424,7 @@ function MapManager()
                                 MTConfig : {
                                     group : 'baselayer',
                                     name : 'baselayer'+i,
+                                    icon: "fad fa-globe-stand layerTreeBlue",
                                     title : config.baseLayers[i].title,
                                     tools : []
                                 }
@@ -432,6 +439,7 @@ function MapManager()
                                 MTConfig : {
                                     group : 'baselayer',
                                     name : 'baselayer'+i,
+                                    icon: "fad fa-globe-stand layerTreeBlue",
                                     title : config.baseLayers[i].title,
                                     tools : []
                                 }
@@ -599,8 +607,8 @@ function MapManager()
                     Ext.Msg.alert(locale.info,locale.selectLayer);
                 }
                 else{
-                    aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
-                    zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
+                    //aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                    //zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
@@ -622,8 +630,8 @@ function MapManager()
                     Ext.Msg.alert(locale.info,locale.selectLayer);
                 }
                 else{
-                    aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
-                    zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
+                    //aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                    //zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
@@ -693,318 +701,318 @@ function MapManager()
      */
     this._addDrawInteraction=function()
     {
-      this.drawArea= new ol.interaction.Draw({
-          source: MM.source,
-          type: /** @type {ol.geom.GeometryType} */ (this.drawGeometry),
-          snapTolerance: 12,
-          style: new ol.style.Style({
-              fill: new ol.style.Fill({
-                  color: 'rgba(255, 255, 255, 0.2)'
-              }),
-              stroke: new ol.style.Stroke({
-                  color: 'rgba(0, 0, 0, 0.5)',
-                  lineDash: [10, 10],
-                  width: 2
-              }),
-              image: new ol.style.Circle({
-                  radius: 5,
-                  stroke: new ol.style.Stroke({
-                      color: 'rgba(0, 0, 0, 0.7)'
-                  }),
-                  fill: new ol.style.Fill({
-                      color: 'rgba(255, 255, 255, 0.2)'
-                  })
-              })
-          })
-      });
+        this.drawArea= new ol.interaction.Draw({
+            source: MM.source,
+            type: /** @type {ol.geom.GeometryType} */ (this.drawGeometry),
+            snapTolerance: 12,
+            style: new ol.style.Style({
+                fill: new ol.style.Fill({
+                    color: 'rgba(255, 255, 255, 0.2)'
+                }),
+                stroke: new ol.style.Stroke({
+                    color: 'rgba(0, 0, 0, 0.5)',
+                    lineDash: [10, 10],
+                    width: 2
+                }),
+                image: new ol.style.Circle({
+                    radius: 5,
+                    stroke: new ol.style.Stroke({
+                        color: 'rgba(0, 0, 0, 0.7)'
+                    }),
+                    fill: new ol.style.Fill({
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    })
+                })
+            })
+        });
 
-      this.drawArea.on('drawend',
-          function(evt) {
-            if(drawOnUserLayer){
-                var firstField= {
-                    fieldLabel: locale.attributeName,
-                    locales:['attributeName'],
-                    name: 'attrName',
-                    validator:function (val) {
-                        errMsg = "\"gid\" :" + locale.notValid;
-                        return (val.toLowerCase() != 'gid') ? true : errMsg;
-                    },
-                    allowBlank: false
-                };
-
-                var gidField = {
-                    type: 'numberfield',
-                    name: 'gid',
-                    value: 0,
-                    hidden: true
-                }
-
-                if(MM.measureLayer.getSource().getFeatures().length > 0){
-                    var ff = MM.measureLayer.getSource().getFeatures();
-                    var firstFeat = ff[ff.length - 1].getProperties();
-                    for(field in firstFeat.attributes){
-                        if(field != 'geometry'){
-                            if(field == 'gid'){
-                                gidField = {
-                                    type: 'numberfield',
-                                    name: 'gid',
-                                    value: Number(firstFeat.attributes[field])+1,
-                                    hidden: true
-                                }
-                            }
-                            else {
-                                firstField= {
-                                    fieldLabel: locale.attributeName,
-                                    locales:['attributeName'],
-                                    name: 'attrName',
-                                    value: field,
-                                    readOnly: true,
-                                    allowBlank: false
-                                }
-                            }
-
-                        }
-                    }
-                }
-
-                var fields=[gidField,firstField,
-                    {
-                        fieldLabel: locale.attributeValue,
-                        locales:['attributeValue'],
-                        name: 'attrValue',
+        this.drawArea.on('drawend',
+            function(evt) {
+                if(drawOnUserLayer){
+                    var firstField= {
+                        fieldLabel: locale.attributeName,
+                        locales:['attributeName'],
+                        name: 'attrName',
+                        validator:function (val) {
+                            errMsg = "\"gid\" :" + locale.notValid;
+                            return (val.toLowerCase() != 'gid') ? true : errMsg;
+                        },
                         allowBlank: false
-                    }
-                ];
+                    };
 
-                // Reset and Submit buttons
-                var buttons = [{
-                    text: locale.cancel,
-                    locales:['cancel'],
-                    handler: function() {
-                        this.up('form').getForm().reset();
-                        var vSource = MM.measureLayer.getSource();
-                        var features = vSource.getFeatures();
-                        vSource.removeFeature(features[features.length - 1]);
-                        Ext.getCmp('AttrInfo').close();
+                    var gidField = {
+                        type: 'numberfield',
+                        name: 'gid',
+                        value: 0,
+                        hidden: true
                     }
-                }, {
-                    text: locale.submit,
-                    locales:['submit'],
-                    formBind: true, //only enabled once the form is valid
-                    disabled: true,
-                    handler: function() {
-                        var form = this.up('form').getForm();
-                        if (form.isValid()) {
-                            var properties = {};
-                            properties.attributes= {};
-                            properties.attributes['gid']= form.getValues().gid;
-                            properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
-                            form.owner.myAttr.feature.setProperties(properties);
+
+                    if(MM.measureLayer.getSource().getFeatures().length > 0){
+                        var ff = MM.measureLayer.getSource().getFeatures();
+                        var firstFeat = ff[ff.length - 1].getProperties();
+                        for(field in firstFeat.attributes){
+                            if(field != 'geometry'){
+                                if(field == 'gid'){
+                                    gidField = {
+                                        type: 'numberfield',
+                                        name: 'gid',
+                                        value: Number(firstFeat.attributes[field])+1,
+                                        hidden: true
+                                    }
+                                }
+                                else {
+                                    firstField= {
+                                        fieldLabel: locale.attributeName,
+                                        locales:['attributeName'],
+                                        name: 'attrName',
+                                        value: field,
+                                        readOnly: true,
+                                        allowBlank: false
+                                    }
+                                }
+
+                            }
                         }
-                        Ext.getCmp('AttrInfo').close();
                     }
-                }];
 
-                var form = formCreate("",fields,buttons,"",evt);
-              }
-              else {
-                  var lay=MM.selectedLayer;
-                  if(MM.measureLayer.getSource().getFeatures().length > 0){
-                      var ff = MM.measureLayer.getSource().getFeatures();
-                      var firstFeat = ff[ff.length - 1].getProperties();
-                      var fields,button,form;
-                      for(field in firstFeat.attributes){
-                          if(field != 'geometry'){
-                              if(field == 'gid'){
-                                  gidField = {
-                                      type: 'numberfield',
-                                      name: 'gid',
-                                      value: Number(firstFeat.attributes[field])+1,
-                                      hidden: true
-                                  }
-                              }
-                              else {
-                                  firstField= {
-                                      fieldLabel: locale.attributeName,
-                                      locales:['attributeName'],
-                                      name: 'attrName',
-                                      value: field,
-                                      readOnly: true,
-                                      allowBlank: false
-                                  }
-                              }
+                    var fields=[gidField,firstField,
+                        {
+                            fieldLabel: locale.attributeValue,
+                            locales:['attributeValue'],
+                            name: 'attrValue',
+                            allowBlank: false
+                        }
+                    ];
 
-                          }
-                      }
-                  }
+                    // Reset and Submit buttons
+                    var buttons = [{
+                        text: locale.cancel,
+                        locales:['cancel'],
+                        handler: function() {
+                            this.up('form').getForm().reset();
+                            var vSource = MM.measureLayer.getSource();
+                            var features = vSource.getFeatures();
+                            vSource.removeFeature(features[features.length - 1]);
+                            Ext.getCmp('AttrInfo').close();
+                        }
+                    }, {
+                        text: locale.submit,
+                        locales:['submit'],
+                        formBind: true, //only enabled once the form is valid
+                        disabled: true,
+                        handler: function() {
+                            var form = this.up('form').getForm();
+                            if (form.isValid()) {
+                                var properties = {};
+                                properties.attributes= {};
+                                properties.attributes['gid']= form.getValues().gid;
+                                properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
+                                form.owner.myAttr.feature.setProperties(properties);
+                            }
+                            Ext.getCmp('AttrInfo').close();
+                        }
+                    }];
 
-                  if(lay.getProperties().MTConfig.edit!=null){
-                      var tblFields;
-                      var button = Ext.getCmp('DrawTools');
-                      button.setDisabled(true);
-                      Ext.Ajax.request({
-                           async: false,
-                           url: 'server/req.php',
-                           timeout : timeout,
-                           params: {
-                               mode: 'geomfields',
-                               params:Ext.JSON.encode({
-                                   layer_name: lay.getProperties().MTConfig.name
-                               })
-                           },
-                           success: function (response, opts) {
-                               tblFields=Ext.JSON.decode(response.responseText).fields;
-                           },
-                           failure: function (response, opts) {
-                               console.error('server-side failure with status code ' + response.status);
-                           }
-                      });
-                      fields=[];
-                      for(var i in tblFields){
-                          fields.push({
-                              fieldLabel: tblFields[i].title,
-                              name: tblFields[i].name,
-                              xtype:MM._dbTypeToXtype(tblFields[i].type),
-                              allowBlank:false
-                          })
-                      }
-                      buttons = [{
+                    var form = formCreate("",fields,buttons,"",evt);
+                }
+                else {
+                    var lay=MM.selectedLayer;
+                    if(MM.measureLayer.getSource().getFeatures().length > 0){
+                        var ff = MM.measureLayer.getSource().getFeatures();
+                        var firstFeat = ff[ff.length - 1].getProperties();
+                        var fields,button,form;
+                        for(field in firstFeat.attributes){
+                            if(field != 'geometry'){
+                                if(field == 'gid'){
+                                    gidField = {
+                                        type: 'numberfield',
+                                        name: 'gid',
+                                        value: Number(firstFeat.attributes[field])+1,
+                                        hidden: true
+                                    }
+                                }
+                                else {
+                                    firstField= {
+                                        fieldLabel: locale.attributeName,
+                                        locales:['attributeName'],
+                                        name: 'attrName',
+                                        value: field,
+                                        readOnly: true,
+                                        allowBlank: false
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+
+                    if(lay.getProperties().MTConfig.edit!=null){
+                        var tblFields;
+                        var button = Ext.getCmp('DrawTools');
+                        button.setDisabled(true);
+                        Ext.Ajax.request({
+                            async: false,
+                            url: 'server/req.php',
+                            timeout : timeout,
+                            params: {
+                                mode: 'geomfields',
+                                params:Ext.JSON.encode({
+                                    layer_name: lay.getProperties().MTConfig.name
+                                })
+                            },
+                            success: function (response, opts) {
+                                tblFields=Ext.JSON.decode(response.responseText).fields;
+                            },
+                            failure: function (response, opts) {
+                                console.error('server-side failure with status code ' + response.status);
+                            }
+                        });
+                        fields=[];
+                        for(var i in tblFields){
+                            fields.push({
+                                fieldLabel: tblFields[i].title,
+                                name: tblFields[i].name,
+                                xtype:MM._dbTypeToXtype(tblFields[i].type),
+                                allowBlank:false
+                            })
+                        }
+                        buttons = [{
+                                text: locale.cancel,
+                                locales:['cancel'],
+                                handler: function() {
+                                    var button = Ext.getCmp('DrawTools');
+                                    if(config.button.text){
+                                        button.setText(locale.draw + ' ('+MM.drawGeometry+')');
+                                    }
+                                    if(config.button.icon){
+                                        button.setIconCls('drawTools');
+                                    }
+                                    button.setTooltip(locale.draw + ' ('+MM.drawGeometry+')');
+                                    button.locales=['draw','draw'];
+                                    Ext.getCmp('suspend').setDisabled(true);
+                                    Ext.getCmp('deletefeature').setDisabled(true);
+                                    Ext.getCmp('cancellayer').setDisabled(true);
+                                    button.setDisabled(false);
+                                    MM._clearDrawd();
+                                    Ext.getCmp('AttrInfo').close();
+                                }
+                            }, {
+                            text: locale.submit,
+                            locales:['submit'],
+                            formBind: true, //only enabled once the form is valid
+                            disabled: true,
+                            handler: function() {
+                                var form = this.up('form').getForm();
+                                if (form.isValid()) {
+                                    var lay=MM.selectedLayer;
+                                    var geoJson = MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
+                                    var record=form.getValues();
+                                    var response=plugins_dispatcher(lay.getProperties().MTConfig.edit.add, lay.getProperties().MTConfig.name, record, geoJson);
+                                    if(response.success){
+                                        var button = Ext.getCmp('DrawTools');
+                                        if(config.button.text){
+                                            button.setText(locale.draw + ' ('+MM.drawGeometry+')');
+                                        }
+                                        if(config.button.icon){
+                                            button.setIconCls('drawTools');
+                                        }
+                                        button.setTooltip(locale.draw + ' ('+MM.drawGeometry+')');
+                                        button.locales=['draw','draw'];
+                                        Ext.getCmp('suspend').setDisabled(true);
+                                        Ext.getCmp('deletefeature').setDisabled(true);
+                                        Ext.getCmp('cancellayer').setDisabled(true);
+                                        button.setDisabled(false);
+                                        MM._clearDrawd();
+                                        var now=new Date;
+                                        lay.getSource().updateParams({"time":now.toISOString()});
+                                        Ext.getCmp('AttrInfo').close();
+                                    }
+                                    else{
+                                        console.error(response);
+                                    }
+                                }
+                                //Ext.getCmp('AttrInfo').close();
+                                }
+                            }];
+
+                        form = formCreate("",fields,buttons,"",null);
+                    }
+                    else{
+                        var firstField= {
+                            fieldLabel: locale.attributeName,
+                            locales:['attributeName'],
+                            name: 'attrName',
+                            validator:function (val) {
+                                errMsg = "\"gid\" :" + locale.notValid;
+                                return (val.toLowerCase() != 'gid') ? true : errMsg;
+                            },
+                            allowBlank: false
+                        };
+
+                        var gidField = {
+                            type: 'numberfield',
+                            name: 'gid',
+                            value: 0,
+                            hidden: true
+                        }
+
+                        fields=[gidField,firstField,
+                            {
+                                fieldLabel: locale.attributeValue,
+                                locales:['attributeValue'],
+                                name: 'attrValue',
+                                allowBlank: false
+                            }
+                        ];
+
+                        // Reset and Submit buttons
+                        buttons = [{
                             text: locale.cancel,
                             locales:['cancel'],
                             handler: function() {
-                                var button = Ext.getCmp('DrawTools');
-                                if(config.button.text){
-                                    button.setText(locale.draw);
-                                }
-                                if(config.button.icon){
-                                    button.setIconCls('drawTools');
-                                }
-                                button.setTooltip(locale.draw);
-                                button.locales=['draw','draw'];
-                                Ext.getCmp('suspend').setDisabled(true);
-                                Ext.getCmp('deletefeature').setDisabled(true);
-                                Ext.getCmp('cancellayer').setDisabled(true);
-                                button.setDisabled(false);
-                                MM._clearDrawd();
+                                this.up('form').getForm().reset();
+                                var vSource = MM.measureLayer.getSource();
+                                var features = vSource.getFeatures();
+                                vSource.removeFeature(features[features.length - 1]);
                                 Ext.getCmp('AttrInfo').close();
                             }
                         }, {
-                          text: locale.submit,
-                          locales:['submit'],
-                          formBind: true, //only enabled once the form is valid
-                          disabled: true,
-                          handler: function() {
-                              var form = this.up('form').getForm();
-                              if (form.isValid()) {
-                                  var lay=MM.selectedLayer;
-                                  var geoJson = MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
-                                  var record=form.getValues();
-                                  var response=plugins_dispatcher(lay.getProperties().MTConfig.edit.add, lay.getProperties().MTConfig.name, record, geoJson);
-                                  if(response.success){
-                                      var button = Ext.getCmp('DrawTools');
-                                      if(config.button.text){
-                                          button.setText(locale.draw);
-                                      }
-                                      if(config.button.icon){
-                                          button.setIconCls('drawTools');
-                                      }
-                                      button.setTooltip(locale.draw);
-                                      button.locales=['draw','draw'];
-                                      Ext.getCmp('suspend').setDisabled(true);
-                                      Ext.getCmp('deletefeature').setDisabled(true);
-                                      Ext.getCmp('cancellayer').setDisabled(true);
-                                      button.setDisabled(false);
-                                      MM._clearDrawd();
-                                      var now=new Date;
-                                      lay.getSource().updateParams({"time":now.toISOString()});
-                                      Ext.getCmp('AttrInfo').close();
-                                  }
-                                  else{
-                                      console.error(response);
-                                  }
-                              }
-                              //Ext.getCmp('AttrInfo').close();
+                            text: locale.submit,
+                            locales:['submit'],
+                            formBind: true, //only enabled once the form is valid
+                            disabled: true,
+                            handler: function() {
+                                var form = this.up('form').getForm();
+                                if (form.isValid()) {
+                                    var properties = {};
+                                    properties.attributes= {};
+                                    properties.attributes['gid']= form.getValues().gid;
+                                    properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
+                                    form.owner.myAttr.feature.setProperties(properties);
+                                }
+                                Ext.getCmp('AttrInfo').close();
                             }
                         }];
 
-                      form = formCreate("",fields,buttons,"",null);
-                  }
-                  else{
-                      var firstField= {
-                          fieldLabel: locale.attributeName,
-                          locales:['attributeName'],
-                          name: 'attrName',
-                          validator:function (val) {
-                              errMsg = "\"gid\" :" + locale.notValid;
-                              return (val.toLowerCase() != 'gid') ? true : errMsg;
-                          },
-                          allowBlank: false
-                      };
+                        form = formCreate("",fields,buttons,"",evt);
+                    }
+                }
+                Ext.create('Ext.window.Window', {
+                    title: locale.attribute,
+                    locales:['attribute'],
+                    id: 'AttrInfo',
+                    height: 200,
+                    width: 400,
+                    layout: 'fit',
+                    closable: false,
+                    items: form
+                }).show();
 
-                      var gidField = {
-                          type: 'numberfield',
-                          name: 'gid',
-                          value: 0,
-                          hidden: true
-                      }
+            }, this
+        );
 
-                      fields=[gidField,firstField,
-                          {
-                              fieldLabel: locale.attributeValue,
-                              locales:['attributeValue'],
-                              name: 'attrValue',
-                              allowBlank: false
-                          }
-                      ];
-
-                      // Reset and Submit buttons
-                      buttons = [{
-                          text: locale.cancel,
-                          locales:['cancel'],
-                          handler: function() {
-                              this.up('form').getForm().reset();
-                              var vSource = MM.measureLayer.getSource();
-                              var features = vSource.getFeatures();
-                              vSource.removeFeature(features[features.length - 1]);
-                              Ext.getCmp('AttrInfo').close();
-                          }
-                      }, {
-                          text: locale.submit,
-                          locales:['submit'],
-                          formBind: true, //only enabled once the form is valid
-                          disabled: true,
-                          handler: function() {
-                              var form = this.up('form').getForm();
-                              if (form.isValid()) {
-                                  var properties = {};
-                                  properties.attributes= {};
-                                  properties.attributes['gid']= form.getValues().gid;
-                                  properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
-                                  form.owner.myAttr.feature.setProperties(properties);
-                              }
-                              Ext.getCmp('AttrInfo').close();
-                          }
-                      }];
-
-                      form = formCreate("",fields,buttons,"",evt);
-                  }
-              }
-              Ext.create('Ext.window.Window', {
-                  title: locale.attribute,
-                  locales:['attribute'],
-                  id: 'AttrInfo',
-                  height: 200,
-                  width: 400,
-                  layout: 'fit',
-                  closable: false,
-                  items: form
-              }).show();
-
-          }, this
-      );
-
-      map.addInteraction(this.drawArea);
-      this.drawArea.setActive(false);
+        map.addInteraction(this.drawArea);
+        this.drawArea.setActive(false);
     }
 
 
@@ -1195,7 +1203,6 @@ function MapManager()
     */
     this.addLayer = function(int, items, datasetsName, datasetsTitle, datasetsExpanded)
     {   
-        //debugger;
         if((items.phantom == undefined) || (items.phantom==false)){
             if(int==1){
                 var myConfig, timeGroup, date, params, visible=false, def=true;
@@ -1485,6 +1492,7 @@ function MapManager()
             if(icon==null){
                 switch(myConfig.MTConfig.type){
                     case "vector":
+                    case "GeoJSON":
                         icon = this.defaultMapIcons.vector;
                     break;
                     case "raster":
@@ -1499,6 +1507,10 @@ function MapManager()
                     break;
                     case "tsvector":
                         icon = this.defaultMapIcons.tsvector;
+                    break;
+                }
+                if(myConfig.MTConfig.graphParams!=undefined){
+                    icon= this.defaultMapIcons.tsraster.replace("layerTreeBlue", "layerTreeRed");
                 }
             }
 
@@ -1575,41 +1587,28 @@ function MapManager()
                 var node=this.layerStore.getNodeById(datasetsName);
                 var allowDrop=false;
                 var allowDrag=false;
+                var ccConfig={
+                    name : myConfig.MTConfig.name,
+                    text : myConfig.MTConfig.title,
+                    idx : Number(myConfig.MTConfig.idx),
+                    id: myConfig.MTConfig.name,
+                    group : myConfig.MTConfig.group,
+                    groupTItle: myConfig.MTConfig.groupTitle,
+                    type: myConfig.MTConfig.type,
+                    iconCls: icon,
+                    leaf : true,
+                    layer : layer,
+                    checked: layer.getVisible(),
+                    allowDrop : allowDrop,
+                    allowDrag : allowDrag,
+                    visible:!myConfig.MTConfig.MMHidden
+                };
+
                 if (config.dirictOrderLayer){
-                    node.appendChild({
-                        name : myConfig.MTConfig.name,
-                        text : myConfig.MTConfig.title,
-                        idx : Number(myConfig.MTConfig.idx),
-                        id: myConfig.MTConfig.name,
-                        group : myConfig.MTConfig.group,
-                        groupTItle: myConfig.MTConfig.groupTitle,
-                        type: myConfig.MTConfig.type,
-                        icon: icon,
-                        leaf : true,
-                        layer : layer,
-                        checked: layer.getVisible(),
-                        allowDrop : allowDrop,
-                        allowDrag : allowDrag,
-                        visible:!myConfig.MTConfig.MMHidden
-                    });
+                    node.appendChild(ccConfig);
                 }
                 else{
-                    node.insertChild(0,{
-                        name : myConfig.MTConfig.name,
-                        text : myConfig.MTConfig.title,
-                        idx : Number(myConfig.MTConfig.idx),
-                        id: myConfig.MTConfig.name,
-                        group : myConfig.MTConfig.group,
-                        groupTItle: myConfig.MTConfig.groupTitle,
-                        type: myConfig.MTConfig.type,
-                        icon: icon,
-                        leaf : true,
-                        layer : layer,
-                        checked: layer.getVisible(),
-                        allowDrop : allowDrop,
-                        allowDrag : allowDrag,
-                        visible:!myConfig.MTConfig.MMHidden
-                    });
+                    node.insertChild(0,ccConfig);
                 }
 
                 //if some layer is visibile add its legend to legend sotre
@@ -1637,7 +1636,7 @@ function MapManager()
 
             node.appendChild({
                 text: Config.title,
-                iconCls: 'group',
+                iconCls: "fas fa-folders layerTreeBlue",
                 //idx: count,
                 id: Config.name,
                 group: Config.name,
@@ -1766,7 +1765,8 @@ function MapManager()
                     handler: function(){
                         Ext.getCmp('userLayerName').close();
                     }
-                },{ text: locale.submit,
+                },
+                { text: locale.submit,
                     locales:['submit'],
                     formBind: true, //only enabled once the form is valid
                     disabled: true,
@@ -1817,7 +1817,8 @@ function MapManager()
                         handler: function(){
                             Ext.getCmp('userLayerName').close();
                         }
-                    },{ text: locale.submit,
+                    },
+                    {   text: locale.submit,
                         locales:['submit'],
                         formBind: true, //only enabled once the form is valid
                         disabled: true,
@@ -1849,7 +1850,8 @@ function MapManager()
                         handler: function(){
                             Ext.getCmp('userLayerName').close();
                         }
-                    },{ text: locale.submit,
+                    },
+                    { text: locale.submit,
                         locales:['submit'],
                         formBind: true, //only enabled once the form is valid
                         disabled: true,
@@ -1927,7 +1929,7 @@ function MapManager()
                                     group: action.result.group,
                                     groupTitle: action.result.grouptitle,
                                     groupExpanded: true,
-                                    type:item.type,
+                                    type: item.type,
                                     name: item.name,
                                     title: item.title,
                                     titlePrefix: item.title,
@@ -2483,6 +2485,7 @@ function MapManager()
                     text: labelTxt,
                     fill: new ol.style.Fill({color:  colorH}),
                     stroke: new ol.style.Stroke({color: '#ffffff', width: 3}),
+                    offsetY: -75/4,
                     textAlign: 'center'
                 });
                 break;
@@ -2532,7 +2535,16 @@ function MapManager()
                 color: colorH,//'#000000',
                 width: 6
             }),
-            image: new ol.style.Circle({
+            image: new ol.style.Icon({
+                color: colorH,
+                //crosOrigin: 'anonymous',
+                //opacity: 0.5,
+                scale: 0.25,
+                anchor: [0.5, 1],
+                //imgSize: [40,20],
+                src: "resources/icone/marker.svg"
+            })
+            /*image: new ol.style.Circle({
                 radius: 12,
                 fill: new ol.style.Fill({
                     color: colorH
@@ -2541,7 +2553,7 @@ function MapManager()
                     color: '#ffffff',
                     width: 3
                 })
-            }),
+            })*/,
             text: label
         });
 
@@ -2578,6 +2590,20 @@ function MapManager()
             }
         }
     };
+
+    this.markerGetFeatureById = function(id)
+    {
+        var marker=this.markerLayer;
+        var features=marker.getSource().getFeatures();
+        var foundFeatures=[];
+        for (var i = 0; i < features.length; i++){
+            var properties = features[i].getProperties();
+            if(properties['layerId'] == id){
+                foundFeatures.push(features[i]);
+            }
+        }
+        return foundFeatures;
+    }
 
     this.setLayerWidth = function(width)
     {
@@ -3920,15 +3946,17 @@ function MapManager()
                                 MM._clearDrawd();
                                 var button = Ext.getCmp('DrawTools');
                                 if(config.button.text){
-                                    button.setText(locale.draw);
+                                    button.setText(locale.draw + ' ('+MM.drawGeometry+')');
                                 }
                                 if(config.button.icon){
                                     button.setIconCls('drawTools');
                                 }
-                                button.setTooltip(locale.draw);
+                                button.setTooltip(locale.draw + ' ('+MM.drawGeometry+')');
                                 button.locales=['draw','draw'];
                                 Ext.getCmp('suspend').setDisabled(true);
                                 Ext.getCmp('deletefeature').setDisabled(true);
+                                Ext.getCmp('geometryPolygon').setDisabled(false);
+                                Ext.getCmp('geometryPoint').setDisabled(false);
                                 b.setDisabled(true);
                             }
                         }
@@ -4497,7 +4525,7 @@ function MapManager()
             if(this.bboxes[i].name == layerName){
                 MM.bboxes.splice(0,i);
             }
-        }  
+        }
     }
 
     this._legendURL = function(layer)
@@ -4889,6 +4917,19 @@ function MapManager()
 
     this._graphRequestParse = function(url,lay,coor,srs)
     {
+        if(typeof url=="object"){
+            //{url:MM_graphServer,layer:lay,coordinate:coor,srs:srs,color:color}
+            var gconfig=url;
+            url=gconfig.url;
+            lay=gconfig.layer;
+            coor=gconfig.coordinate;
+            srs=gconfig.srs;
+            var color=gconfig.color;
+        }
+        else{
+            color=null;
+        }
+
         var start=(getCookie('from') == null) ? '' : dateToString(new Date(getCookie('from')));
         var end=(getCookie('to') == null) ? '' : dateToString(new Date(getCookie('to')));
         var store=this._timeGroupStore;
@@ -4925,17 +4966,18 @@ function MapManager()
                 var geometryType = 'Point';
                 var featLength= MM.markerLayer.getSource().getFeatures().length;
                 var colorLength = config.graph.colors.length;
-                var color = config.graph.colors[featLength%colorLength];
+                color = (color==null)? config.graph.colors[featLength%colorLength] : color;
                 var title = lay.getProperties().MTConfig.titlePrefix;
                 if (lay.getProperties().MTConfig.graphParams!=undefined){
                     var layerID = lay.getProperties().MTConfig.idx;
                     MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
-                    MM.setMarker(geometryType, coor, srs, featLength, '#000000', 'graphPoint'+lay.getProperties().MTConfig.idx,'graph', title);
+                    MM.setMarker(geometryType, coor, srs, featLength, color, 'graphPoint'+lay.getProperties().MTConfig.idx,'graph', title);
                 }
                 else{
                     MM.setMarker(geometryType, coor, srs, featLength, color, 'graphPoint'+lay.getProperties().MTConfig.idx,'graph', title);
                 }
-                MM._graph(res, title, 2, featLength, lay);
+
+                MM._graph({data:res, title:title, precision:2, index:featLength, layer:lay, color:color});
             },
             failure: function (response, opts) {
                 console.error('Server-side failure with status code ' + response.status);
@@ -4943,26 +4985,33 @@ function MapManager()
       });
     };
 
-    this._graph= function(data, title, precision, index, lay)
+    this._graph= function(gconfig)
     {
-        var chartMode = (lay.getProperties().MTConfig.chartMode == null) ? 'highchart' : lay.getProperties().MTConfig.chartMode;
+        var chartMode = (gconfig.layer.getProperties().MTConfig.chartMode == null) ? 'highchart' : gconfig.layer.getProperties().MTConfig.chartMode;
         if(chartMode=='highstock'){
-            this._graph_hs(data, title, precision, index, lay);
+            this._graph_hs(gconfig);
         }
         else {
-            this._graph_hc(data, title, precision, index, lay);
+            this._graph_hs(gconfig);
         }
     }
 
-    this._graph_hs = function(data, title, precision, index, lay)
+    this._graph_hs = function(gconfig)
     {
+        var data=gconfig.data;
+        var title=gconfig.title;
+        var precision=gconfig.precision;
+        var index=gconfig.index;
+        var lay=gconfig.layer;
+        var color=gconfig.color;
+
         if (lay.getProperties().MTConfig.graphParams!=undefined){
             var graphParams=lay.getProperties().MTConfig.graphParams;
             var testo='';
             for (var i in graphParams){
                 testo+=graphParams[i].title+" - ";
             }
-            alert(testo);
+            this._multi_graph_hc(gconfig)
         }
         else
         {
@@ -4971,8 +5020,8 @@ function MapManager()
             var iconCls = 'graph';
             if (this.dataContainer != null) {
 
-                if (MM.dataContainer.collapsed) {
-                    MM.dataContainer.expand();
+                if (MM.dataContainer.up('panel').collapsed) {
+                    MM.dataContainer.up('panel').expand();
                 }
 
                 var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
@@ -5005,7 +5054,7 @@ function MapManager()
                     }
 
                     var timeLen=fData[fData.length - 1].time-fData[0].time;
-                    var tickInterval= (24 * 3600 * 1000) * 7; //this._getChartTickInterval(timeLen);
+                    var tickInterval= (24 * 3600 * 1000) * 7;
                     var step=this._getChartStep(timeLen, tickInterval);
                     var xAxis = {
                         plotLines: [{ // mark the weekend
@@ -5014,17 +5063,7 @@ function MapManager()
                             value: MM._strToDate(lay.getProperties().MTConfig.date),
                             dashStyle: 'dot'
                         }],
-                        type: 'datetime',
-                        /*tickInterval: tickInterval,
-                        dateTimeLabelFormats: {
-                            day: '%d/%m/%y',
-                            week: '%d/%m/%y',
-                            month: '%d/%m/%y',
-                            year: '%y'
-                        }*//*,
-                        labels:{
-                            step:step
-                        }*/
+                        type: 'datetime'
                     };
                     var yAxis = {
                         labels: {
@@ -5045,6 +5084,18 @@ function MapManager()
                         yAxis.min = lay.getProperties().MTConfig.bounds[0];
                         yAxis.max = lay.getProperties().MTConfig.bounds[1];
                     }
+
+                    var tbar=[
+                        "->",
+                        {   text: locale.useSelectedPoint,
+                            locales:['useSelectedPoint'],
+                            handler: MM.reusePoint
+                        },
+                        {   text: locale.zoomToPoints,
+                            locales: ['zoomToPoints'],
+                            handler: MM.zoomToPoints
+                        }
+                    ];
                     
                     var container = new Ext.create('Ext.panel.Panel', {
                         title: title + ' - ' + locale.graph,
@@ -5054,10 +5105,10 @@ function MapManager()
                         timeLen:timeLen, 
                         tickInterval:tickInterval,
                         idChart:'graph' + layerID,
+                        tbar:tbar,
                         items: [{
                             xtype: 'highstock',
                             id:'graph' + layerID,
-                            //initAnimAfterLoad: false,
                             series: [{
                                 name: title + ' ' + index,
                                 dataIndex: 'value',
@@ -5068,7 +5119,7 @@ function MapManager()
                                     radius: 4
                                 },
                                 plot: chartType,
-                                color:config.graph.colors[index%config.graph.colors.length],
+                                color: color, //config.graph.colors[index%config.graph.colors.length],
                                 getData: function(record) {
                                     return [ record.data.time, record.data.value];
                                 }
@@ -5159,7 +5210,7 @@ function MapManager()
                         },
                         plot: chartType,
                         showInNavigator:true,
-                        color:config.graph.colors[index%config.graph.colors.length],
+                        color: color, //config.graph.colors[index%config.graph.colors.length],
                         getData: function(record) {
                             return [ record.data.time, record.data.value];
                         }
@@ -5173,15 +5224,22 @@ function MapManager()
         }
     };
 
-    this._graph_hc = function(data, title, precision, index, lay)
+    this._graph_hc = function(gconfig)
     {
+        var data=gconfig.data;
+        var title=gconfig.title;
+        var precision=gconfig.precision;
+        var index=gconfig.index;
+        var lay=gconfig.layer;
+        var color=gconfig.color;
+
         if (lay.getProperties().MTConfig.graphParams!=undefined){
             var graphParams=lay.getProperties().MTConfig.graphParams;
             var testo='';
             for (var i in graphParams){
                 testo+=graphParams[i].title+" - ";
             }
-            this._multi_graph_hc(data, title, precision, index, lay)
+            this._multi_graph_hc(gconfig)
         }
         else{
             var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
@@ -5189,8 +5247,8 @@ function MapManager()
             var iconCls = 'graph';
             if (this.dataContainer != null) {
 
-                if (MM.dataContainer.collapsed) {
-                    MM.dataContainer.expand();
+                if (MM.dataContainer.up('panel').collapsed) {
+                    MM.dataContainer.up('panel').expand();
                 }
 
                 var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
@@ -5245,6 +5303,18 @@ function MapManager()
                         yAxis.max = lay.getProperties().MTConfig.bounds[1];
                     }
 
+                    var tbar=[
+                        "->",
+                        {   text: locale.useSelectedPoint,
+                            locales:['useSelectedPoint'],
+                            handler: MM.reusePoint
+                        },
+                        {   text: locale.zoomToPoints,
+                            locales: ['zoomToPoints'],
+                            handler: MM.zoomToPoints
+                        }
+                    ];
+
                     var container = new Ext.create('Ext.panel.Panel', {
                         title: title + ' - ' + locale.graph,
                         id: 'graphContainer' + layerID,
@@ -5253,6 +5323,7 @@ function MapManager()
                         timeLen:timeLen, 
                         tickInterval:tickInterval,
                         idChart:'graph' + layerID,
+                        tbar:tbar,
                         items: [{
                             xtype: 'highchart',
                             id:'graph' + layerID,
@@ -5262,7 +5333,7 @@ function MapManager()
                                 dataIndex: 'y',
                                 yField: 'y',
                                 type: chartType,
-                                color:config.graph.colors[index%config.graph.colors.length],
+                                color: color, //config.graph.colors[index%config.graph.colors.length],
                                 data: fData
                             }],
                             xField: 'x',
@@ -5340,7 +5411,7 @@ function MapManager()
                             visible: false,
                             updateNoRecord: true,
                             data: null,
-                            color:config.graph.colors[index%config.graph.colors.length]
+                            color: color,//config.graph.colors[index%config.graph.colors.length]
                         }], true);
                     }
 
@@ -5350,7 +5421,7 @@ function MapManager()
                         yField: 'y',
                         type:chartType,
                         data: fData,
-                        color:config.graph.colors[index%config.graph.colors.length]
+                        color: color, //config.graph.colors[index%config.graph.colors.length]
                     }], true);
 
                     var container = h.ownerCt;
@@ -5361,15 +5432,22 @@ function MapManager()
         }
     };
 
-    this._multi_graph_hc=function(data, title, precision, index, lay)
+    this._multi_graph_hc=function(gconfig)
     {
+        var data=gconfig.data;
+        var title=gconfig.title;
+        var precision=gconfig.precision;
+        var index=gconfig.index;
+        var lay=gconfig.layer;
+        var color=gconfig.color;
+
         var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
         var layerID = lay.getProperties().MTConfig.idx;
         var iconCls = 'graph';
         if (this.dataContainer != null) {
 
-            if (MM.dataContainer.collapsed) {
-                MM.dataContainer.expand();
+            if (MM.dataContainer.up('panel').collapsed) {
+                MM.dataContainer.up('panel').expand();
             }
 
             var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
@@ -5412,7 +5490,9 @@ function MapManager()
                         dataIndex:i,
                         type:lay.getProperties().MTConfig.graphParams.charts[k].chart, 
                         yAxis:lay.getProperties().MTConfig.graphParams.charts[k].yaxis,
-                        color:lay.getProperties().MTConfig.graphParams.charts[k].color
+                        color: color, //lay.getProperties().MTConfig.graphParams.charts[k].color
+                        dashStyle: (lay.getProperties().MTConfig.graphParams.charts[k].dashStyle==undefined)?"Solid":lay.getProperties().MTConfig.graphParams.charts[k].dashStyle
+                        //'Dash' | 'DashDot' | 'Dot' | 'LongDash' | 'LongDashDot' | 'LongDashDotDot' | 'ShortDash' | 'ShortDashDot' | 'ShortDashDotDot' | 'ShortDot' | 'Solid'
                     }
                 );
 
@@ -5468,8 +5548,19 @@ function MapManager()
 
             if(Ext.getCmp('graphContainer' + layerID)!=undefined){
                 Ext.getCmp('graphContainer' + layerID).destroy();
-                MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
             }
+
+            var tbar=[
+                "->",
+                {   text: locale.useSelectedPoint,
+                    locales:['useSelectedPoint'],
+                    handler: MM.reusePoint
+                },
+                {   text: locale.zoomToPoints,
+                    locales: ['zoomToPoints'],
+                    handler: MM.zoomToPoints
+                }
+            ];
 
             var container = new Ext.create('Ext.panel.Panel', {
                 title: title + ' - ' + locale.graph,
@@ -5479,6 +5570,7 @@ function MapManager()
                 timeLen:timeLen, 
                 tickInterval:tickInterval,
                 idChart:'graph' + layerID,
+                tbar:tbar,
                 items: [{
                     xtype: 'highchart',
                     id:'graph' + layerID,
@@ -5552,6 +5644,66 @@ function MapManager()
         }
     }
 
+    this.reusePoint=function(btn, eopts)
+    {
+        var panelId=btn.up('panel').getId();
+        var btns=MM.markerGetFeatureById(panelId.replace('Container','Point'));
+        var layerIdx=panelId.replace('graphContainer','');
+
+        var lay=MM.selectedLayer;
+        if(btns.length>0){
+            if(lay!=null){
+                if(lay.getProperties().MTConfig.idx==layerIdx){
+                    Ext.Msg.alert(locale.alert,locale.selectLayer);
+                    console.info("Bisogna selezionare un layer diverso da quello di origini.");
+                }
+                else if(lay.getProperties().MTConfig.type=='tsraster'){
+                    if (lay.getProperties().MTConfig.graphParams!=undefined){
+                        var l=btns.length-1;
+                        coor=btns[l].getGeometry().getCoordinates();
+                        srs=MM.map.getView().getProjection().getCode();
+                        color=btns[l].getStyle().getStroke().getColor();
+                        var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color};
+                        MM._graphRequestParse(gconfig);
+                    }
+                    else{
+                        for(var i in btns){
+                            coor=btns[i].getGeometry().getCoordinates();
+                            srs=MM.map.getView().getProjection().getCode();
+                            color=btns[i].getStyle().getStroke().getColor();
+                            var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color};
+                            MM._graphRequestParse(gconfig);
+                        }
+                    }
+                }
+                else {
+                    Ext.Msg.alert(locale.alert,locale.noTimeSeriesSelected);
+                }
+            }
+            else{
+                Ext.Msg.alert(locale.alert, locale.selectLayer);
+            }
+        }
+        else{
+            console.error('Nessun punto, metodo "reusePoint"');
+        }
+    }
+    this.zoomToPoints=function(btn,eOpts)
+    {
+        var panelId=btn.up('panel').getId();
+        var btns=MM.markerGetFeatureById(panelId.replace('Container','Point'));
+        //var layerIdx=panelId.replace('graphContainer','');
+        console.log(btns);
+        if(btns.length>0){
+            var coors=[];
+            var newGeom=new ol.source.Vector({
+                features:btns
+            });
+            var buffer=1000;
+            MM.map.getView().fit(ol.extent.buffer(newGeom.getExtent(),buffer),{size:MM.map.getSize()});
+        }
+    }
+
     this._graph2 = function(store)
     {
         this._graph2_hc(store); //used in zonala statistic mode
@@ -5568,8 +5720,8 @@ function MapManager()
         var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
         var iconCls = 'graph';
 
-        if (this.dataContainer.collapsed) {
-            this.dataContainer.expand();
+        if (MM.dataContainer.up('panel').collapsed) {
+            MM.dataContainer.up('panel').expand();
         }
 
         var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
@@ -5657,6 +5809,18 @@ function MapManager()
                     yAxis.max = lay.getProperties().MTConfig.bounds[1];
                 }
 
+                var tbar=[
+                    "->",
+                    {   text: locale.useSelectedPoint,
+                        locales:['useSelectedPoint'],
+                        handler: MM.reusePoint
+                    },
+                    {   text: locale.zoomToLayerExtent,
+                        locales: ['zoomToLayerExtent'],
+                        handler: MM.zoomToPoints
+                    }
+                ];
+
                 var container = new Ext.create('Ext.panel.Panel', {
                     title: title + ' - ' + locale.graph,
                     id: 'graphContainer' + layerID,
@@ -5665,6 +5829,7 @@ function MapManager()
                     timeLen:timeLen, 
                     tickInterval:tickInterval,
                     idChart:'graph' + layerID,
+                    tbar:tbar,
                     items: [{
                         xtype: 'highchart',
                         id:'graph' + layerID,
@@ -6537,7 +6702,7 @@ function MapManager()
 
             container.setTitle(title);
             container.setIconCls(iconCls);
-            MM.dataContainer.collapsed ? MM.dataContainer.expand() : null;
+            MM.dataContainer.up('panel').collapsed ? MM.dataContainer.up('panel').expand() : null;
             MM.dataContainer.setActiveTab(container);
         }
         else{
@@ -7429,7 +7594,7 @@ function MapManager()
                         mode: 'view',
                         //modes: ['code', 'form', 'text', 'tree', 'view'], // allowed modes
                         onError: function (err) {
-                          alert(err.toString());
+                            alert(err.toString());
                         },
                         onModeChange: function (newMode, oldMode) {
                           console.info('Mode switched from', oldMode, 'to', newMode);

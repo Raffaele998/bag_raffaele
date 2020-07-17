@@ -208,14 +208,12 @@
                         {	"name":"albedo_",
                             "um":"",
                             "title":"Albedo",
-                            "color":"#42f5e3",
                             "bounds":[0,1]
                         },
                         {	"name":"cwr_",
                             "title":"CRW",
                             "um":"",
                             "position":"right",
-                            "color":"#87a453",
                             "bounds":[0,5]
                         }
                     ],
@@ -223,12 +221,12 @@
                         {	"layer":"cwr_",
                             "chart":"line",
                             "yaxis":"cwr_",
-                            "color":"#42f5e3"
+                            "dashStyle":"ShortDashDot"
                         },
-                        {    "layer":"albedo_",
-                           "chart":"line",
+                        {   "layer":"albedo_",
+                           "chart":"column",
                            "yaxis":"albedo_",
-                           "color":"#87a453"
+                           "dashStyle":"solid"
                         }
                     ]
                 },

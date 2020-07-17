@@ -1,3 +1,12 @@
+/*icone*/
+.layerTreeBlue {
+  color: #3892d3 !important;
+}
+
+.layerTreeRed {
+  color: #d33838 !important;
+}
+
 .ol-tooltip {
   position: relative;
   background: rgba(0, 0, 0, 0.5);
