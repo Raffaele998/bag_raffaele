@@ -5089,10 +5089,12 @@ function MapManager()
                         "->",
                         {   text: locale.useSelectedPoint,
                             locales:['useSelectedPoint'],
+                            iconCls: 'fas fa-recycle',
                             handler: MM.reusePoint
                         },
                         {   text: locale.zoomToPoints,
                             locales: ['zoomToPoints'],
+                            iconCls:'fas fa-search-location',
                             handler: MM.zoomToPoints
                         }
                     ];
