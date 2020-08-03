@@ -4992,7 +4992,7 @@ function MapManager()
             this._graph_hs(gconfig);
         }
         else {
-            this._graph_hs(gconfig);
+            this._graph_hc(gconfig);
         }
     }
 
