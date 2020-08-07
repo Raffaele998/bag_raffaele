@@ -312,9 +312,10 @@ function appInit()
                         element: document.getElementById('popup')
                     });
 
+                    var provider=myProvider({url:'plugins/geocoding/geoprov.php'});
                     //Instantiate with some options and add the Control
                     var geocoder = new Geocoder('nominatim', {
-                        provider: 'osm',
+                        provider: provider, //'osm',
                         lang: 'en',
                         placeholder: 'Search for ...',
                         limit: 5,
@@ -327,11 +328,12 @@ function appInit()
                     //Listen when an address is chosen
                     geocoder.on('addresschosen', function (evt) {
                         console.info(evt);
-                        window.setTimeout(function () {
+                        MM.map.getView().fit(evt.bbox,{size:MM.map.getSize()});
+                        /*window.setTimeout(function () {
                             popup.setPosition(evt.coordinate);
                             MM.map.addOverlay(popup);
                         //popup.show(evt.coordinate, evt.address.formatted);
-                            }, 3000);
+                            }, 3000);*/
                     });
 
                     Ext.getBody().unmask();
@@ -347,6 +349,58 @@ function appInit()
         }
     });
 
+}
+
+function myProvider(options) {
+    var url = options.url;
+    return {
+        /**
+         * Get the url, query string parameters and optional JSONP callback
+         * name to be used to perform a search.
+         * @param {object} options Options object with query, key, lang,
+         * countrycodes and limit properties.
+         * @return {object} Parameters for search request
+         */
+        getParameters: function(opt) {
+            return {
+                url: url,
+                //callbackName: 'callback',
+                params: {
+                    query: opt.query,
+                },
+            };
+        },
+        /**
+         * Given the results of performing a search return an array of results
+         * @param {object} data returned following a search request
+         * @return {Array} Array of search results
+         */
+        handleResponse: function(results) {
+            // The API returns a GeoJSON FeatureCollection
+            if (results && results.features && results.features.length) {
+            return results.features.map(function(feature) {
+                console.log(feature);
+                var coor=feature.geometry.coordinates;//ol.proj.transform(feature.geometry.coordinates , 'EPSG:4326', 'EPSG:3857');
+                console.log(coor);
+                var bbox=feature.bbox;//ol.proj.transformExtent(feature.bbox, 'EPSG:4326', 'EPSG:3857');
+                console.log(bbox);
+                return {
+                    lon: coor[0],//feature.geometry.coordinates[0],
+                    lat: coor[1],//feature.geometry.coordinates[1],
+                    address: {
+                        // Simply return a name in this case, could also return road,
+                        // building, house_number, city, town, village, state,
+                        // country
+                        name: feature.properties.search_full,
+                    },
+                    bbox: bbox //feature.bbox,
+                };
+            });
+            } else {
+                return;
+            }
+        },
+    };
 }
 
 function chkEditableLayers(datasets)

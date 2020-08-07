@@ -309,7 +309,7 @@ function MapManager()
     {
         
         var bbox=config.bbextent;
-        var extent = ol.proj.transform([bbox.left, bbox.bottom, bbox.right, bbox.top], 'EPSG:900913', 'EPSG:3857');
+        var extent = ol.proj.transformExtent([bbox.left, bbox.bottom, bbox.right, bbox.top], 'EPSG:900913', 'EPSG:3857');
 
         scaleLineControl = new ol.control.ScaleLine();
 
