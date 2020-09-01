@@ -606,13 +606,13 @@ switch($mode){
 				//echo "<b>RS</b> '$rs'</br>";
 				$rsx = json_decode($rs,true);
 				//var_dump($rsx);echo '<br>';
-				if (isset($rsx[0]['mean']))
-					if ($rsx[0]['mean']==null)
-						$rr = 'null';
+				if (isset($rsx[0]['value']))
+					if ($rsx[0]['value']==null)
+						$rr = null;
 					else
-						$rr = $rsx[0]['mean'] /* *$scalef */ ;
+						$rr = $rsx[0]['value'] /* *$scalef */ ;
 				else 	
-					$rr = 'null';
+					$rr = null;
 				
 				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
 				$response['mymode'] = 'raster1ab';

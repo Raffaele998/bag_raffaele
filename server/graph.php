@@ -308,62 +308,117 @@ $def_highspeed = true;
 					$ef = ($end!='' ? $end->format("Y-m-d") : 'unset' );
 					echo "--- datelimit $sf, $ef<br>";
 				}
-				foreach($dates as $dt) {
-					$dtx = new DateTime($dt);
-					$ok = true;
-					if ($teststart) {
-						if ($dtx<$start)
-							$ok = false;
+				if(true) {
+					foreach($dates as $dt) {
+						$dtx = new DateTime($dt);
+						$ok = true;
+						if ($teststart) {
+							if ($dtx<$start)
+								$ok = false;
+						}
+						if ($testend) {
+							if ($dtx>$end)
+								$ok = false;
+						}
+						if ($ok) {
+							if ($dbg) { echo "--- adding $dt <br>";}
+							$xdates[] = $dt;
+							$xres[$dt] = null;
+						}
+						else {
+							if ($dbg) { echo "--- skipping $dt by date <br>";}
+						}
 					}
-					if ($testend) {
-						if ($dtx>$end)
-							$ok = false;
+					if($dbg) {
+						echo "--- count " . count($dates) . ' ' . count($xdates) . "<br>";
+						echo "--- range " . $xdates[0] . ' ' . $xdates[count($xdates)-1] . "<br>";
 					}
-					if ($ok) {
-						if ($dbg) { echo "--- adding $dt <br>";}
-						$xdates[] = $dt;
-					}
-					else {
-						if ($dbg) { echo "--- skipping $dt by date <br>";}
-					}
-				}
-
-				$srsx = explode(':',$srs);
-				$crs = $srsx[1];
-				$bs = $basename;
-				if ($dbg)
-					echo "<b>BS</b> $bs<br>";
-				$result = '[';
-				$comma = '';
-				$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
-				$nnc = 0;
-				foreach($xdates as $xdt) {
-					$time = substr($xdt,0,4) . '-' . substr($xdt,4,2) . '-' . substr($xdt,6,2);
-					$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg";
+					$srsx = explode(':',$srs);
+					$crs = $srsx[1];
+					$bs = $basename;
+					$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
+					if ($dbg)
+						echo "<b>BS</b> $bs<br>";
+					$times = substr($xdates[0],0,4) . '-' . substr($xdates[0],4,2) . '-' . substr($xdates[0],6,2);
+					$timee = substr($xdates[count($xdates)-1],0,4) . '-' . substr($xdates[count($xdates)-1],4,2) . '-' . substr($xdates[count($xdates)-1],6,2);
+					$url = "$bs?date=$timee&dateFrom=$times&srcSrid=$crs&srid=$crs&geometry=$gg";
 					if ($dbg)
 						echo "<b>$url</b><br>";
-//					$rr = 0.4;
-//					if ($nnc<20) {
-						$rs = @file_get_contents($url);						// MC skippa eventuali errori di rasdaman
-						if ($dbg)
-							echo "<b>RS</b> '$rs'</br>";
-						$rsx = json_decode($rs,true);
-						if ($dbg) {
-							var_dump($rsx);echo '<br>';
-						}
-						if (isset($rsx[0]['mean']))
-							if ($rsx[0]['mean']==null)
-								$rr = 'null';
-							else
-								$rr = $rsx[0]['mean'] /* *$scalef */ ;
-						else 	
-							$rr = 'null';
-//						$nnc++;
-//					}
-					$result .= $comma.'{"date":' . "\"$xdt\"" . ',"value":' . $rr . '}';
-					$comma = ',';
+					$rs = @file_get_contents($url);						
+					$rsx = json_decode($rs,TRUE);
+					if ($dbg) {
+						echo "<b>RS</b> '$rs'</br>";
+						echo "<b>RSX</b>";var_dump($rsx);echo "</br>";
+					}
+					for($i=0;$i<count($rsx);$i++) {
+						$dd = str_replace('-','',$rsx[$i]['date']);
+						if($dbg)
+							echo $rsx[$i]['date'] . ' ' . $dd . "<br>";
+ 						$xres[$dd] = $rsx[$i]['value'];
+					}
+					for($i=0;$i<count($xdates);$i++) {
+						$res[] = [ 'date'=>$xdates[$i],'value'=>$xres[$xdates[$i]] ];
+					}
+					$result = json_encode($res);
 				}
-				$result .= ']';
+				else {
+					foreach($dates as $dt) {
+						$dtx = new DateTime($dt);
+						$ok = true;
+						if ($teststart) {
+							if ($dtx<$start)
+								$ok = false;
+						}
+						if ($testend) {
+							if ($dtx>$end)
+								$ok = false;
+						}
+						if ($ok) {
+							if ($dbg) { echo "--- adding $dt <br>";}
+							$xdates[] = $dt;
+						}
+						else {
+							if ($dbg) { echo "--- skipping $dt by date <br>";}
+						}
+					}
+
+					$srsx = explode(':',$srs);
+					$crs = $srsx[1];
+					$bs = $basename;
+					if ($dbg)
+						echo "<b>BS</b> $bs<br>";
+					$result = '[';
+					$comma = '';
+					$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
+					$nnc = 0;
+					foreach($xdates as $xdt) {
+						$time = substr($xdt,0,4) . '-' . substr($xdt,4,2) . '-' . substr($xdt,6,2);
+						$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg";
+						if ($dbg)
+							echo "<b>$url</b><br>";
+//						$rr = 0.4;
+//						if ($nnc<20) {
+							$rs = @file_get_contents($url);						// MC skippa eventuali errori di rasdaman
+							if ($dbg)
+								echo "<b>RS</b> '$rs'</br>";
+							$rsx = json_decode($rs,true);
+							if ($dbg) {
+								var_dump($rsx);echo '<br>';
+							}
+							if (isset($rsx[0]['mean']))
+								if ($rsx[0]['mean']==null)
+									$rr = 'null';
+								else
+									$rr = $rsx[0]['mean'] /* *$scalef */ ;
+							else 	
+								$rr = 'null';
+//							$nnc++;
+//						}
+						$result .= $comma.'{"date":' . "\"$xdt\"" . ',"value":' . $rr . '}';
+						$comma = ',';
+					}
+					$result .= ']';
+				}
 			}
 		}
 		else if (isset($dataset['references']['type']) && $dataset['references']['type']=='rasdaman') {

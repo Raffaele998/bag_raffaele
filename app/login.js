@@ -93,7 +93,7 @@ Ext.application({
 		        fieldLabel: locale.userName,
 		        locales:['userName'],
 		        name: 'un',
-		        emptyText: 'Type demo for demo version',
+		        //emptyText: 'Type demo for demo version',
 		        listeners: {
 	                specialkey: function(field, e){
 	                    if (e.getKey() == e.ENTER) {
@@ -108,7 +108,7 @@ Ext.application({
 					fieldLabel: locale.password,
 					locales:['password'],
 					name: 'pswd',
-					emptyText: 'Type demo for demo version',
+					//emptyText: 'Type demo for demo version',
 					inputType: 'password',
 					listeners: {
 						specialkey: function(field, e){
