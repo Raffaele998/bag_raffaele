@@ -225,7 +225,203 @@ $def_highspeed = true;
 		else {
 			$basename = $dataset['references']['datum'];
 		}
-		if (isset($dataset['references']['type']) && $dataset['references']['type']=='rasdaman') {
+		if (isset($dataset['references']['type']) && $dataset['references']['type']=='xyz') {
+/*
+{
+	"name":"boku_ndvi_",
+	"title":"NDVI Boku XYZ",
+	"type":"tsraster",
+	"menu":[],
+	"tools":["timetools","info","infoT"],
+	"date":[
+		"20190302","20190304","20190307","20190309","20190314",
+		"20190317","20190319","20190327","20190401","20190403",
+		"20190406","20190408","20190411","20190413","20190416",
+		"20190418","20190426","20190428","20190503","20190506",
+		"20190508","20190511","20190513","20190516","20190518",
+		"20190523","20190526","20190528","20190531","20190602",
+		"20190605","20190607","20190615","20190617","20190620",
+		"20190622","20190625","20190627","20190630","20190702",
+		"20190705","20190710","20190715","20190720","20190722",
+		"20190730","20190801","20190804","20190806","20190809",
+		"20190811","20190814","20190816","20190819","20190821",
+		"20190824","20190826","20190829","20190831","20190903",
+		"20190905","20190908","20190910","20190913","20190915",
+		"20190918","20190920","20190923","20190925","20190928",
+		"20190930","20191003","20191008","20191010","20191013",
+		"20191015","20191018","20191020","20191023","20191028",
+		"20191104","20191107","20191109","20191112","20191114",
+		"20191117","20191119","20191122","20191124","20191127",
+		"20191129","20191202","20191204","20191207","20191209",
+		"20191212","20191214","20191217","20191219","20191222",
+		"20191224","20191227","20200101","20200103","20200108",
+		"20200111","20200113","20200116","20200118","20200121",
+		"20200126","20200131","20200202","20200205","20200210",
+		"20200212","20200215","20200217","20200220","20200222",
+		"20200225","20200227","20200301","20200306","20200308",
+		"20200311","20200313","20200316","20200318","20200321",
+		"20200323","20200326","20200328","20200331","20200402",
+		"20200405","20200410","20200412","20200415","20200417",
+		"20200422","20200425","20200427","20200430","20200505",
+		"20200510","20200512","20200515","20200517","20200520",
+		"20200522","20200525","20200530","20200601","20200604",
+		"20200606","20200609","20200611","20200614","20200621",
+		"20200624","20200626","20200629","20200701","20200704",
+		"20200706","20200709","20200714","20200716","20200719",
+		"20200721","20200724","20200726","20200729","20200731",
+		"20200803","20200805","20200810","20200813","20200818",
+		"20200820","20200823","20200825"
+	],
+	"visibility":false,
+	"default":true,
+	"references":{
+		"type":"xyz",
+		"geoserverurl":"https:\/\/ivfl-arc.boku.ac.at\/api\/type\/ndvi\/date\/{date}\/xyz\/{x}_{y}_{z}",
+		"geoserver":"",
+		"datum":"https://ivfl-arc.boku.ac.at/api/type/ndvi/timeseries",
+		"styleUrl":"https:\/\/ivfl-arc.boku.ac.at\/api\/type\/ndvi\/legend?fontColor=black&height=100&width=25&fontSize=12"
+	},
+	"chart":"column",
+	"bounds":[0,1]
+}
+
+
+*/
+
+			if ($dbg) {
+				echo "<b>XYZ(BOKU) MODE</b><br>";
+			}
+			$scalef = .001;
+			if (is_array($basename)) {			// DA COMPLETARE
+				$basenames = $basename;
+				$result = '[';
+				foreach($basenames as $basename) {
+					$result .= '[';
+					$comma = '';
+				}
+				$result = substr($result,0,-1);	// remove last comma!
+				$result .= ']';
+			}
+			else {
+				if ($dbg) {
+					$sf = ($start!='' ?  $start->format("Y-m-d") : 'unset');
+					$ef = ($end!='' ? $end->format("Y-m-d") : 'unset' );
+					echo "--- datelimit $sf, $ef<br>";
+				}
+				if(true) {
+					foreach($dates as $dt) {
+						$dtx = new DateTime($dt);
+						$ok = true;
+						if ($teststart) {
+							if ($dtx<$start)
+								$ok = false;
+						}
+						if ($testend) {
+							if ($dtx>$end)
+								$ok = false;
+						}
+						if ($ok) {
+							if ($dbg) { echo "--- adding $dt <br>";}
+							$xdates[] = $dt;
+							$xres[$dt] = null;
+						}
+						else {
+							if ($dbg) { echo "--- skipping $dt by date <br>";}
+						}
+					}
+					if($dbg) {
+						echo "--- count " . count($dates) . ' ' . count($xdates) . "<br>";
+						echo "--- range " . $xdates[0] . ' ' . $xdates[count($xdates)-1] . "<br>";
+					}
+					$srsx = explode(':',$srs);
+					$crs = $srsx[1];
+					$bs = $basename;
+					$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
+					if ($dbg)
+						echo "<b>BS</b> $bs<br>";
+					$times = substr($xdates[0],0,4) . '-' . substr($xdates[0],4,2) . '-' . substr($xdates[0],6,2);
+					$timee = substr($xdates[count($xdates)-1],0,4) . '-' . substr($xdates[count($xdates)-1],4,2) . '-' . substr($xdates[count($xdates)-1],6,2);
+					$url = "$bs?date=$timee&dateFrom=$times&srcSrid=$crs&srid=$crs&geometry=$gg";
+					if ($dbg)
+						echo "<b>$url</b><br>";
+					$rs = @file_get_contents($url);						
+					$rsx = json_decode($rs,TRUE);
+					if ($dbg) {
+						echo "<b>RS</b> '$rs'</br>";
+						echo "<b>RSX</b>";var_dump($rsx);echo "</br>";
+					}
+					for($i=0;$i<count($rsx);$i++) {
+						$dd = str_replace('-','',$rsx[$i]['date']);
+						if($dbg)
+							echo $rsx[$i]['date'] . ' ' . $dd . "<br>";
+ 						$xres[$dd] = $rsx[$i]['value'];
+					}
+					for($i=0;$i<count($xdates);$i++) {
+						$res[] = [ 'date'=>$xdates[$i],'value'=>$xres[$xdates[$i]] ];
+					}
+					$result = json_encode($res);
+				}
+				else {
+					foreach($dates as $dt) {
+						$dtx = new DateTime($dt);
+						$ok = true;
+						if ($teststart) {
+							if ($dtx<$start)
+								$ok = false;
+						}
+						if ($testend) {
+							if ($dtx>$end)
+								$ok = false;
+						}
+						if ($ok) {
+							if ($dbg) { echo "--- adding $dt <br>";}
+							$xdates[] = $dt;
+						}
+						else {
+							if ($dbg) { echo "--- skipping $dt by date <br>";}
+						}
+					}
+
+					$srsx = explode(':',$srs);
+					$crs = $srsx[1];
+					$bs = $basename;
+					if ($dbg)
+						echo "<b>BS</b> $bs<br>";
+					$result = '[';
+					$comma = '';
+					$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
+					$nnc = 0;
+					foreach($xdates as $xdt) {
+						$time = substr($xdt,0,4) . '-' . substr($xdt,4,2) . '-' . substr($xdt,6,2);
+						$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg";
+						if ($dbg)
+							echo "<b>$url</b><br>";
+//						$rr = 0.4;
+//						if ($nnc<20) {
+							$rs = @file_get_contents($url);						// MC skippa eventuali errori di rasdaman
+							if ($dbg)
+								echo "<b>RS</b> '$rs'</br>";
+							$rsx = json_decode($rs,true);
+							if ($dbg) {
+								var_dump($rsx);echo '<br>';
+							}
+							if (isset($rsx[0]['mean']))
+								if ($rsx[0]['mean']==null)
+									$rr = 'null';
+								else
+									$rr = $rsx[0]['mean'] /* *$scalef */ ;
+							else 	
+								$rr = 'null';
+//							$nnc++;
+//						}
+						$result .= $comma.'{"date":' . "\"$xdt\"" . ',"value":' . $rr . '}';
+						$comma = ',';
+					}
+					$result .= ']';
+				}
+			}
+		}
+		else if (isset($dataset['references']['type']) && $dataset['references']['type']=='rasdaman') {
 			if ($dbg) {
 				echo "<b>RASDAMAN MODE</b><br>";
 			}

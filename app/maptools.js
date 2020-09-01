@@ -614,9 +614,15 @@ function MapManager()
                     }
                     else{
                         if(lay.getProperties().MTConfig.type != 'GeoJSON'){
-                            var url= lay.getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
-                            if (url) { //info su raster singolo o vettoriale
+                            if(lay.getProperties().MTConfig.references.type=='xyz'){
+                                var url=null;
                                 MM._requestParse('wms', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.info, {coor:coor},ctrlKey);
+                            }
+                            else{
+                                var url= lay.getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
+                                if (url) { //info su raster singolo o vettoriale
+                                    MM._requestParse('wms', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.info, {coor:coor},ctrlKey);
+                                }
                             }
                         }
                         else{
@@ -1165,6 +1171,7 @@ function MapManager()
 
     }
 
+    //load datasets.json via server and arrages layers
     this.layersArrange=function()
     {
         Ext.Ajax.request({
@@ -1227,7 +1234,16 @@ function MapManager()
                             }
                         }
                         var source={};
-                        if(rasCheck(geoserverurl)){
+                        if((items.references.type!=undefined)&&(items.references.type=='xyz')){
+                            source=new ol.source.XYZ(({
+                                url: geoserverurl,
+                                crossOrigin:'anonymous',
+                                //params: params,
+                                //projection: 'EPSG:3035',
+                                serverType: 'xyz'
+                            }));
+                        }
+                        else if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
@@ -1276,7 +1292,18 @@ function MapManager()
                         }
                         params= {'LAYERS': items.references.geoserver + xdatex, 'TILED': true};
                         var source={};
-                        if(rasCheck(geoserverurl)){
+                        if((items.references.type!=undefined)&&(items.references.type=='xyz')){
+                            var xyzdate=dateToRas(date);
+                            var xyzurl=geoserverurl.replace("{date}",xyzdate);
+                            source=new ol.source.XYZ(({
+                                url: xyzurl,
+                                crossOrigin:'anonymous',
+                                //params: params,
+                                //projection: 'EPSG:3035',
+                                serverType: 'xyz'
+                            }));
+                        }
+                        else if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
@@ -1530,59 +1557,7 @@ function MapManager()
                         layer=new ol.layer.Tile(myConfig);
                     break;
                 }
-                //var layer = (myConfig.MTConfig.type == 'GeoJSON') ? new ol.layer.Vector(myConfig) : new ol.layer.Tile(myConfig);
                 map.addLayer(layer);
-
-                /*var rootNode=this.layerStore.getRootNode();
-
-                //check if a container for current group exist
-                var isGroup=false;
-                var count=1;
-                rootNode.eachChild(function(nodes){
-                    if (myConfig.MTConfig.group == nodes.get('group')){
-                        isGroup=true;
-                    }
-                    count++;
-                });
-
-                //if container for current group doesn't exist is created
-                if(!isGroup){
-                    rootNode.appendChild({
-                        text: myConfig.MTConfig.groupTitle,
-                        iconCls: 'group',
-                        idx: count,
-                        id: datasetsName,
-                        group: myConfig.MTConfig.group,
-                        expanded: myConfig.MTConfig.groupExpanded,
-                        checked:false,
-                        children: []
-                    });
-                }
-
-                //add a leaf to the group container
-                rootNode.eachChild(function(cN){
-                    var allowDrop=false;
-                    var allowDrag=false;
-                    if(cN.get('group')==myConfig.MTConfig.group){
-                        cN.insertChild(0,{
-                            name : myConfig.MTConfig.name,
-                            text : myConfig.MTConfig.title,
-                            idx : Number(myConfig.MTConfig.idx),
-                            id: myConfig.MTConfig.name,
-                            group : myConfig.MTConfig.group,
-                            groupTItle: myConfig.MTConfig.groupTitle,
-                            type: myConfig.MTConfig.type,
-                            icon: icon,
-                            leaf : true,
-                            layer : layer,
-                            checked: layer.getVisible(),
-                            allowDrop : allowDrop,
-                            allowDrag : allowDrag,
-                            visible:!myConfig.MTConfig.MMHidden
-                        });
-                    }
-                });
-                */
 
                 var node=this.layerStore.getNodeById(datasetsName);
                 var allowDrop=false;
@@ -4547,6 +4522,9 @@ function MapManager()
                         style=layer.getSource().getParams().LAYERS;
                         style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
                     }
+                    else if(MTConfig.references.type=="xyz"){
+                        //TODO legend per xyz
+                    }
                     else{
                         legendURL=urls[0];
                         layers=layer.getSource().getParams().LAYERS;
@@ -4634,6 +4612,15 @@ function MapManager()
                 gid:gid,
                 coor:coor
               }
+            }
+            else if(lay.getProperties().MTConfig.references.type=='xyz'){
+                requestParams={
+                    service:'DIRECT',
+                    layer_name:layerName,
+                    coor:coor,
+                    date:MM.selectedLayer.getProperties().MTConfig.date,
+                    srid:MM.map.getView().getProjection().getCode()
+                }
             }
             else{
               requestParams = this._urlMapServicesParser(url,geoserverurlsrv);
@@ -7251,18 +7238,30 @@ function MapManager()
 
     this._rasterCng = function(layer,newDate)
     {
-        var workspace = layer.getSource().getParams().LAYERS.split(':')[0];
+        var serverMapType=(layer.getProperties().MTConfig.references.type==undefined)?'normal':layer.getProperties().MTConfig.references.type;
         var name = layer.getProperties().MTConfig.name;
-        var layTitle = layer.getProperties().MTConfig.titlePrefix;
         var lay = name + newDate;
         var newLAYERS = workspace + ":" + lay;
-        var newRef;
-        if((layer.getProperties().MTConfig.references.type!=undefined)&&(layer.getProperties().MTConfig.references.type=='rasdaman')){
+        var layTitle = layer.getProperties().MTConfig.titlePrefix;
+        switch(serverMapType){
+            case 'xyz':
+                layer.getSource().clear();
+                var xyzdate=dateToRas(newDate);
+                var newXyzUrl=layer.getProperties().MTConfig.references.geoserverurl.replace("{date}",xyzdate);
+                layer.getSource().setUrl(newXyzUrl);
+            break;
+            default:
+                var workspace = layer.getSource().getParams().LAYERS.split(':')[0];
+                var newRef;
+                if((layer.getProperties().MTConfig.references.type!=undefined)&&(layer.getProperties().MTConfig.references.type=='rasdaman')){
 
-            newRef = layer.getProperties().MTConfig.references.geoserver + '"'+dateToRas(newDate)+'"';
-        }
-        else{
-            newRef = layer.getProperties().MTConfig.references.geoserver + newDate
+                    newRef = layer.getProperties().MTConfig.references.geoserver + '"'+dateToRas(newDate)+'"';
+                }
+                else{
+                    newRef = layer.getProperties().MTConfig.references.geoserver + newDate
+                }
+                layer.getSource().updateParams({LAYERS: newRef});
+            break;
         }
 
         var lId=layer.getProperties().MTConfig.idx;
@@ -7290,8 +7289,7 @@ function MapManager()
         }
 
         layer.getProperties().MTConfig.date = newDate;
-
-        layer.getSource().updateParams({LAYERS: newRef});
+        //layer.getSource().updateParams({LAYERS: newRef});
 
         var idx=layer.getProperties().MTConfig.idx;
         if(this.legendStore.findExact('idx',idx) > -1){

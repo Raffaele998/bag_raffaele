@@ -576,7 +576,46 @@ switch($mode){
 				$rs1 = str_replace('{','',str_replace('}','',$rs));
 				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rs1)));
 				$response['mymode'] = 'raster1';
+			}
+			else if ( ($datas['type']=='raster') && isset($datas['references']['type']) && $datas['references']['type']=='xyz') {
+				// DA IMPLEMENTARE!!!
+				$success = true;
+				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>666)));
+				$response['mymode'] = 'raster1aa';
+			}
+			else if ( ($datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='xyz') {
+				$success = true;
+				//var_dump($_REQUEST);echo "<br>";
+				//var_dump($_REQUEST['params']);echo "<br>";
+				//var_dump($datas);echo "<br>";
+				$bs = $datas['references']['datum'];
+				$params = json_decode($_REQUEST['params'],true);
+				$xdt = $params['date'];
+				$x = $params['coor'][0];
+				$y = $params['coor'][1];
+				$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
+				$srs = $params['srid'];
+				$srsx = explode(':',$srs);
+				$crs = $srsx[1];
+				$time = substr($xdt,0,4) . '-' . substr($xdt,4,2) . '-' . substr($xdt,6,2);
+				$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg";
+				//echo "xdt $xdt time $time bs $bs gg $gg<br>";
+				//echo "url $url<br>";
 
+				$rs = file_get_contents($url);						// MC skippa eventuali errori di rasdaman
+				//echo "<b>RS</b> '$rs'</br>";
+				$rsx = json_decode($rs,true);
+				//var_dump($rsx);echo '<br>';
+				if (isset($rsx[0]['value']))
+					if ($rsx[0]['value']==null)
+						$rr = null;
+					else
+						$rr = $rsx[0]['value'] /* *$scalef */ ;
+				else 	
+					$rr = null;
+				
+				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
+				$response['mymode'] = 'raster1ab';
 			}
 			else {
 				$url = build_url($base,$params,$limit,$start,$sort,$filter);
