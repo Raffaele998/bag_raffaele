@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.6";
+    this.Version = "2.4.7";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -150,8 +150,11 @@ function MapManager()
             Openlayer aggiornata alla 6.3.1
         20200716
             Aggiunto il supporto per avere un grafico a partire dai punti usati per un altro.
-        2020717
+        20200717
             Aggiunto marker per punti
+        20200831
+            Aggiunto il support per il server xyz boku
+            versione 2.4.7
     */
     this._graphServer='server/graph.php';
 
