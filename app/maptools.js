@@ -155,6 +155,8 @@ function MapManager()
         20200831
             Aggiunto il support per il server xyz boku
             versione 2.4.7
+        20201009
+            Supporto per la proiezione definita nel dataset.
     */
     this._graphServer='server/graph.php';
 
@@ -1198,7 +1200,7 @@ function MapManager()
 
     }
 
-    /** add a layer to map and configure the layers tree
+    /** add a layer from dtatasets.json to map and configure the layers tree
         config : object {
             visible: visible,
             source: new ol.source.TileWMS(/** @type {olx.source.TileWMSOptions}  ({
@@ -1226,6 +1228,9 @@ function MapManager()
                 var geoserverurl=(typeof items.references.geoserverurl != 'undefined')?items.references.geoserverurl: config.geoserver.url;
                 var geoserverurlsrv=(typeof items.references.geoserverurlsrv != 'undefined')?items.references.geoserverurlsrv: config.geoserver.urlsrv;
                 geoserverurlsrv=(typeof geoserverurlsrv==undefined)?geoserverurl:geoserverurlsrv;
+                if(typeof items.references.projection=='undefined'){
+                    items.references.projection=null;
+                }
                 switch (items.type) {
                     case 'raster':
                     case 'vector':
@@ -1241,8 +1246,6 @@ function MapManager()
                             source=new ol.source.XYZ(({
                                 url: geoserverurl,
                                 crossOrigin:'anonymous',
-                                //params: params,
-                                //projection: 'EPSG:3035',
                                 serverType: 'xyz'
                             }));
                         }
@@ -1250,7 +1253,8 @@ function MapManager()
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                projection: 'EPSG:3035',
+                                //projection: 'EPSG:3035',
+                                projection: items.references.projection,
                                 serverType: 'geoserver'
                             }))
                         }
@@ -1258,7 +1262,8 @@ function MapManager()
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                serverType: 'geoserver'
+                                serverType: 'geoserver',
+                                projection: items.references.projection
                             }))
                         }
                         myConfig = {
@@ -1310,15 +1315,17 @@ function MapManager()
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                projection: 'EPSG:3035',
-                                serverType: 'geoserver'
+                                //projection: 'EPSG:3035',
+                                serverType: 'geoserver',
+                                projection: items.references.projection
                             }))
                         }
                         else{
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                serverType: 'geoserver'
+                                serverType: 'geoserver',
+                                projection: items.references.projection
                             }))
                         }
                         if(typeof items.references.extraParams!= 'undefined'){
@@ -1362,7 +1369,8 @@ function MapManager()
                             source: new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                serverType: 'geoserver'
+                                serverType: 'geoserver',
+                                projection: items.references.projection
                             })),
                             MTConfig: {
                                 group: datasetsName,
