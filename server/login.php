@@ -45,7 +45,13 @@ else{
 		}
 		else {
 			$result=true;
-			$_SESSION['id']=$id;
+            if (is_array($id)) {
+                $uid = $id['id'];
+            }
+            else {
+                $uid = $id;
+            }
+			$_SESSION['id']=$uid;
 		}
 	}
 	else if (file_exists('../etc/users.json')) {
@@ -86,3 +92,4 @@ fclose($f);
 */
 
 echo "{\"success\" : ".json_encode($result)."}";
+?>

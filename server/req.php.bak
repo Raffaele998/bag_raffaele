@@ -171,6 +171,8 @@ function to_coord($i,$j,$w,$h,$bb,$srid) {
 
 function build_url_rasdaman($base,$params,$limit,$start,$sort,$filter,$datas,$nolimit=false) {
 	global $dbg;
+	global $crsserver;
+
 	if ($dbg) {
 		echo "<b>build_url_rasdaman</b> $base<br>";
 		debugging('<b>params</b>',$params);
@@ -195,13 +197,30 @@ function build_url_rasdaman($base,$params,$limit,$start,$sort,$filter,$datas,$no
 
 	$crsx = explode(':',$params['crs']);
 	$crs = $crsx[1];
+	if ($datas['type']=='raster') {
+		if ($cov=='EU_IMP_3035') {
+			$subset = "X($x,$x)&subset=Y($y,$y)";
+		}
+		else {
+			$subset = "Lon($x,$x)&subset=Lat($y,$y)";
+		}
+	}
+	else if($datas['type']=='tsraster') {
+		$covx = explode('&',$cov);
+		if ($covx[0]=='EU_IMP_3035') {
+			$subset = "X($x,$x)&subset=Y($y,$y)";
+		}
+		else {
+			$subset = "Lon($x,$x)&subset=Lat($y,$y)";
+		}
+	}
 	if ($datas['type']=='raster')
-		$url = "$bs?&service=WCS&version=2.0.1&request=GetCoverage&coverageId=$cov&subset=Lon($x,$x)&subset=Lat($y,$y)&subsettingCrs=http://www.opengis.net/def/crs/EPSG/0/$crs&format=text/csv";
+		$url = "$bs?&service=WCS&version=2.0.1&request=GetCoverage&coverageId=$cov&subset=$subset&subsettingCrs=$crsserver/$crs&format=text/csv";
 	else if ($datas['type']=='tsraster') {
 		$covx = explode('&',$cov);
 		$timex = explode('=',$covx[1]);
 		$time = substr($timex[1],1,-1); // substr($timex[1],0,4) . '-' . substr($timex[1],4,2) . '-' . substr($timex[1],6,2);
-		$url = "$bs?&service=WCS&version=2.0.1&request=GetCoverage&coverageId=$covx[0]&subset=ansi(%22$time%22)&subset=Lon($x,$x)&subset=Lat($y,$y)&subsettingCrs=http://www.opengis.net/def/crs/EPSG/0/$crs&format=text/csv";
+		$url = "$bs?&service=WCS&version=2.0.1&request=GetCoverage&coverageId=$covx[0]&subset=ansi(%22$time%22)&subset=$subset&subsettingCrs=$crsserver/$crs&format=text/csv";
 	}
 	return $url;
 }
@@ -557,7 +576,46 @@ switch($mode){
 				$rs1 = str_replace('{','',str_replace('}','',$rs));
 				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rs1)));
 				$response['mymode'] = 'raster1';
+			}
+			else if ( ($datas['type']=='raster') && isset($datas['references']['type']) && $datas['references']['type']=='xyz') {
+				// DA IMPLEMENTARE!!!
+				$success = true;
+				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>666)));
+				$response['mymode'] = 'raster1aa';
+			}
+			else if ( ($datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='xyz') {
+				$success = true;
+				//var_dump($_REQUEST);echo "<br>";
+				//var_dump($_REQUEST['params']);echo "<br>";
+				//var_dump($datas);echo "<br>";
+				$bs = $datas['references']['datum'];
+				$params = json_decode($_REQUEST['params'],true);
+				$xdt = $params['date'];
+				$x = $params['coor'][0];
+				$y = $params['coor'][1];
+				$gg = '{"type":"Point","coordinates":[' . $x . ',' . $y . ']}';
+				$srs = $params['srid'];
+				$srsx = explode(':',$srs);
+				$crs = $srsx[1];
+				$time = substr($xdt,0,4) . '-' . substr($xdt,4,2) . '-' . substr($xdt,6,2);
+				$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg";
+				//echo "xdt $xdt time $time bs $bs gg $gg<br>";
+				//echo "url $url<br>";
 
+				$rs = file_get_contents($url);						// MC skippa eventuali errori di rasdaman
+				//echo "<b>RS</b> '$rs'</br>";
+				$rsx = json_decode($rs,true);
+				//var_dump($rsx);echo '<br>';
+				if (isset($rsx[0]['value']))
+					if ($rsx[0]['value']==null)
+						$rr = null;
+					else
+						$rr = $rsx[0]['value'] /* *$scalef */ ;
+				else 	
+					$rr = null;
+				
+				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
+				$response['mymode'] = 'raster1ab';
 			}
 			else {
 				$url = build_url($base,$params,$limit,$start,$sort,$filter);

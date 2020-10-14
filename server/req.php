@@ -583,6 +583,36 @@ switch($mode){
 				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>666)));
 				$response['mymode'] = 'raster1aa';
 			}
+			else if ( ($datas['type']=='raster') && isset($datas['references']['type']) && $datas['references']['type']=='AE') {
+				// DA IMPLEMENTARE!!!
+				//echo "<b>PRE</b> ";var_dump($params);echo"<br>";
+				$params['info_format'] = 'text/html';
+				//echo "<b>POST</b> ";var_dump($params);echo"<br>";
+
+				$url = build_url($base,$params,$limit,$start,$sort,$filter);
+				//echo "<b>URL</b> $url<br>";
+
+				$html = file_get_contents($url);		
+				//echo $html;
+				//echo "<br>";
+				$xp = '/([\x00-\xff]+)NationalCadastralReference\<\/th\>\<td\>([.]+)\<\/td\>\<\/tr\>([\x00-\xff]+)/';
+				$xp = '/([\x00-\xff]+)(NationalCadastralReference)(\<\/th\>\<td\>)(.+)_(.+)\.(.+)(\<\/td\>\<\/tr\>)([\x00-\xff]+)/';
+				//$html = "pippo\npluto";
+				//$xp = '/([\x00-\xff]+)(.+)/';
+				$rc= preg_match($xp,$html,$mm);
+				//echo "RC $rc "; var_dump(count($mm)); echo " ";echo "$mm[4] $mm[5] $mm[6]"; echo "<br>";
+ 
+				$mm[5] = substr($mm[5],0,-2);
+				$success = true;
+				$data = [
+					[
+						"Comune"=>$mm[4],"Foglio"=>$mm[5],"Particella"=>$mm[6]
+					]
+				];
+
+				$response = array('success'=>$success, 'totaldata'=>count($data), 'data'=>$data);
+				$response['mymode'] = 'rasterAE';
+			}
 			else if ( ($datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='xyz') {
 				$success = true;
 				//var_dump($_REQUEST);echo "<br>";
@@ -663,10 +693,17 @@ switch($mode){
 			//$typename = "typename=$params[typename]";
 			$outputformat = "outputformat=application/json";
 			$url = $base."?".$service."&".$request."&".$typename."&".$outputformat;
+			if ($dbg) {
+				echo "<b>URL</b> $url<br>";
+			}
 			$res = json_decode(file_get_contents($url), true);
+			if ($dbg) {
+				echo "<b>RESP</b> ";var_dump($res);echo "<br>";
+			}
 			$response = fields_parser($res);
 			//aggiungere geometry,srs,fidx?
-		} else if ($layer_type == 'tsvector'){		// DA COMPLETARE IN VERSIONE GENERALE
+		} 
+		else if ($layer_type == 'tsvector'){		// DA COMPLETARE IN VERSIONE GENERALE
 			$doelab = true;
 			switch($params['service']){
 				case "DIRECT":						// usato solo dal tsvector per anas ??
@@ -700,7 +737,24 @@ switch($mode){
 				//aggiungere geometry,srs,fidx?
 			}
 		} else {		// PER I RASTER
-			$response = array(array("name"=>"GRAY_INDEX", "type" => "float"));
+			$layer_name = $params['layer_name'];
+			if ($dbg) 
+				echo "ln '$layer_name'<br>";
+			
+			$datas = find('datasets','layer_name',$layer_name);
+			if ($dbg) {
+				var_dump($datas);echo "<br>";
+			}
+			if ( ($datas['type']=='raster') && isset($datas['references']['type']) && $datas['references']['type']=='AE') {
+				$response = [
+					["name"=>"Comune", "type" => "string"],
+					["name"=>"Foglio", "type" => "string"],
+					["name"=>"Particella", "type" => "string"],
+				];
+			}
+			else {
+				$response = array(array("name"=>"GRAY_INDEX", "type" => "float"));
+			}
 		}
 	break;
 	case 'page':
