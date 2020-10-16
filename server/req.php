@@ -47,28 +47,36 @@ function find($where, $what, $how)
 			switch($what){
 				case "layer_name":
 					if($dbg) debugging("searching layer: ", $how);
-					for($i = 0; $i<count($datasets); $i++) {
-						foreach($datasets[$i]['items'] as $ds) {
-							if ($ds['name']==$how) {
-								if($dbg) debugging("layer found: ", $ds);
-								$to_return = $ds;
-							}
-						}
-					}
+// ORA
+					$rc = recursive_find($datasets,$how);
+					$to_return = $rc[1];
+// ERA:
+//					for($i = 0; $i<count($datasets); $i++) {
+//						foreach($datasets[$i]['items'] as $ds) {
+//							if ($ds['name']==$how) {
+//								if($dbg) debugging("layer found: ", $ds);
+//								$to_return = $ds;
+//							}
+//						}
+//					}
 					if ($datasets_plugin!=null) {
 						$pp = strrpos('$',$how);
 						if (!($pp===false)) {
 							$how = substr($how,0,$pp-1);
 						}
 						if($dbg) debugging("searching layer: ", $how);
-						for($i = 0; $i<count($datasets_plugin); $i++) {
-							foreach($datasets_plugin[$i]['items'] as $ds) {
-								if ($ds['name']==$how) {
-									if($dbg) debugging("layer found: ", $ds);
-									$to_return = $ds;
-								}
-							}
-						}
+// ORA
+						$rc = recursive_find($datasets_plugin,$how);
+						$to_return = $rc[1];
+// ERA:
+//						for($i = 0; $i<count($datasets_plugin); $i++) {
+//							foreach($datasets_plugin[$i]['items'] as $ds) {
+//								if ($ds['name']==$how) {
+//									if($dbg) debugging("layer found: ", $ds);
+//									$to_return = $ds;
+//								}
+//							}
+//						}
 					}
 					if($dbg && !isset($to_return)) debugging("layer not found", $how);
 				break;
@@ -89,25 +97,30 @@ function request_parser($res)
 	    $tmp = $res['crs']['properties']['name'];
         $srs = "EPSG:".explode('::',$tmp)[count(explode('::',$tmp)) - 1];
 	}
-    if (count($res['features']) > 0 ){
-//       	if ($res['features'][0]['geometry'] != null) {
-//            $coor = $res['features'][0]['geometry']['coordinates'];
-//            $geometryType = $res['features'][0]['geometry']['type'];
-//        }
-		$feats = $res['features'];
-        for ($i = 0; $i < count($feats); $i++) {
-            array_push($data,$feats[$i]['properties']);
-            if($feats[$i]['geometry'] != null){
-                $data[count($data) - 1]['geometry'] = $feats[$i]['geometry'];
-                $data[count($data) - 1]['srs'] = $srs;
-                $data[count($data) - 1]['fidx'] = $feats[$i]['id'];
-            }
-        }
-    }
-
-	if ($total_data=='unknown') {
-		$total_data=count($res['features']);
+//--	echo "<b>RES</b> " ; var_dump($res);echo "<br>";
+	if ($res===null) {
+		$total_data=0;
 	}
+	else {
+	    if (count($res['features']) > 0 ){
+//  	     	if ($res['features'][0]['geometry'] != null) {
+//      	      $coor = $res['features'][0]['geometry']['coordinates'];
+//          	  $geometryType = $res['features'][0]['geometry']['type'];
+//        	}
+			$feats = $res['features'];
+        	for ($i = 0; $i < count($feats); $i++) {
+            	array_push($data,$feats[$i]['properties']);
+            	if($feats[$i]['geometry'] != null){
+                	$data[count($data) - 1]['geometry'] = $feats[$i]['geometry'];
+                	$data[count($data) - 1]['srs'] = $srs;
+                	$data[count($data) - 1]['fidx'] = $feats[$i]['id'];
+            	}
+        	}
+		}
+		if ($total_data=='unknown') {
+			$total_data=count($res['features']);
+		}
+    }
 
     $success=(count($data)>0);
     return array('success'=>$success, 'totaldata' => $total_data, 'data'=>$data);
@@ -340,6 +353,7 @@ function udt2js_type($s) {
 session_start();
 
 require_once('../etc/dbconfig.php');
+require_once('find_layer.php');
 require_once('xlslib.php');
 
 global $connection;

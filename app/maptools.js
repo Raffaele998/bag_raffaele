@@ -2431,7 +2431,7 @@ function MapManager()
     {
         var labelTxt;
         var marker=this.markerLayer;
-        
+
         var opacity = 0;
 
         if(typeof infoType == 'undefined'){
@@ -5713,12 +5713,12 @@ function MapManager()
     {
         var datum, mySeries = {}, series = new Array();
         var layer = store.config.layer;
-        var title = layer;
         var idfield = store.config.idfield;
         var lay = this._findLayerByName(layer);
         var layerID = lay.getProperties().MTConfig.idx;
         var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
         var iconCls = 'graph';
+        var title = lay.getProperties().MTConfig.titlePrefix;
 
         if (MM.dataContainer.up('panel').collapsed) {
             MM.dataContainer.up('panel').expand();
@@ -5778,8 +5778,8 @@ function MapManager()
                         dashStyle: 'dot'
                     }],
                     type: 'datetime',
-                    tickInterval: tickInterval,
-                    dateTimeLabelFormats: {
+                    //tickInterval: tickInterval,
+                    /*dateTimeLabelFormats: {
                         day: '%d.%m',
                         week: '%d.%m',
                         month: '%m.%y',
@@ -5787,7 +5787,7 @@ function MapManager()
                     },
                     labels:{
                         step:step
-                    }
+                    }*/
                 };
                 var yAxis = {
                     labels: {
@@ -5877,6 +5877,7 @@ function MapManager()
                     listeners: {
                         close: function (panel, eOpts) {
                             MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
+                            MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
                         }
                     },
                     resize: function(panel, eOpts){
@@ -8013,4 +8014,131 @@ function rasCheck(url)
         }
     };
     return checked;
+}
+
+function exportPDF()
+{
+    var HTML_Width = $("#map").width();
+    var HTML_Height = $("#map").height();
+    var top_left_margin = 15;
+    var PDF_Width = HTML_Width + (top_left_margin * 2);
+    var PDF_Height = (PDF_Width * 1.5) + (top_left_margin * 2);
+    var canvas_image_width = HTML_Width;
+    var canvas_image_height = HTML_Height;
+
+    var totalPDFPages = Math.ceil(HTML_Height / PDF_Height) - 1;
+
+    html2canvas($("#map")[0]).then(function (canvas) {
+        var imgDatajpg = canvas.toDataURL("image/jpeg", 1.0);
+        var pdf = new jsPDF('p', 'pt', [PDF_Width, PDF_Height]);
+        pdf.addImage(imgDatajpg, 'JPG', top_left_margin, top_left_margin, canvas_image_width, canvas_image_height);
+        for (var i = 1; i <= totalPDFPages; i++) { 
+            pdf.addPage(PDF_Width, PDF_Height);
+            pdf.addImage(imgData, 'JPG', top_left_margin, -(PDF_Height*i)+(top_left_margin*4),canvas_image_width,canvas_image_height);
+        }
+        pdf.save("Your_PDF_Name.pdf");
+        //$("#container").hide();
+    });
+}
+
+function map2Pdf()
+{
+    var dims = {
+        A0: [1189, 841],
+        A1: [841, 594],
+        A2: [594, 420],
+        A3: [420, 297],
+        A4: [297, 210],
+        A5: [210, 148],
+    };
+
+    var format = "A4";
+    var resolution = 300 //dpi;
+    var dim = dims[format];
+    var width = Math.round((dim[0] * resolution) / 25.4);
+    var height = Math.round((dim[1] * resolution) / 25.4);
+    var size = MM.map.getSize();
+    var viewResolution = MM.map.getView().getResolution();
+    var scaleResolution =
+      scale /
+      getPointResolution(
+        MM.map.getView().getProjection(),
+        resolution / 25.4,
+        MM.map.getView().getCenter()
+      );
+
+    /*MM.map.once('rendercomplete', function () {
+        console.log('rendercomplete');
+        var mapCanvas = document.createElement('canvas');
+        mapCanvas.width = width;
+        mapCanvas.height = height;
+        var mapContext = mapCanvas.getContext('2d');
+        Array.prototype.forEach.call(
+            document.querySelectorAll('.ol-layer canvas'),
+            function (canvas) {
+                if (canvas.width > 0) {
+                    var opacity = canvas.parentNode.style.opacity;
+                    mapContext.globalAlpha = opacity === '' ? 1 : Number(opacity);
+                    var transform = canvas.style.transform;
+                    // Get the transform parameters from the style's transform matrix
+                    var matrix = transform
+                    .match(/^matrix\(([^\(]*)\)$/)[1]
+                    .split(',')
+                    .map(Number);
+                    // Apply the transform to the export map context
+                    CanvasRenderingContext2D.prototype.setTransform.apply(
+                        mapContext,
+                        matrix
+                    );
+                    mapContext.drawImage(canvas, 0, 0);
+                }
+            }
+        );
+        var pdf = new jsPDF('landscape', undefined, format);
+        pdf.addImage(
+            mapCanvas.toDataURL(),//('image/jpeg'),
+            'JPEG',
+            0,
+            0,
+            dim[0],
+            dim[1]
+        );
+        pdf.save('map.pdf');
+        // Reset original map size
+        MM.map.setSize(size);
+        MM.map.getView().setResolution(viewResolution);
+    });
+
+    var printSize = [width, height];
+    //MM.map.setSize(printSize);
+    var scaling = Math.min(width / size[0], height / size[1]);
+    MM.map.getView().setResolution(viewResolution / scaling);*/
+
+    map.once('rendercomplete', function () {
+        exportOptions.width = width;
+        exportOptions.height = height;
+        domtoimage
+          .toJpeg(map.getViewport(), exportOptions)
+          .then(function (dataUrl) {
+            var pdf = new jsPDF('landscape', undefined, format);
+            pdf.addImage(dataUrl, 'JPEG', 0, 0, dim[0], dim[1]);
+            pdf.save('map.pdf');
+            // Reset original map size
+            scaleLine.setDpi();
+            map.getTargetElement().style.width = '';
+            map.getTargetElement().style.height = '';
+            map.updateSize();
+            map.getView().setResolution(viewResolution);
+            exportButton.disabled = false;
+            document.body.style.cursor = 'auto';
+          });
+      });
+  
+      // Set print size
+      scaleLine.setDpi(resolution);
+      MM.map.getTargetElement().style.width = width + 'px';
+      MM.map.getTargetElement().style.height = height + 'px';
+      MM.map.updateSize();
+      MM.map.getView().setResolution(scaleResolution);
+
 }

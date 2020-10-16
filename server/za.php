@@ -15,8 +15,10 @@
 session_start();
 
 require_once('../etc/dbconfig.php');
+require_once('find_layer.php');
 require_once('gdal.php');
 require_once('debug.php');
+
 
 
 /*
@@ -167,15 +169,9 @@ $zatable = "zaresults";
 		echo "FEATV: " ;var_dump($featv);echo "<br>";
 	}
 
-	for($i=0;$i<count($datasets);$i++) {							// trova il riferimento al raster/time_serie
-		foreach($datasets[$i]['items'] as $ds) {							
-			if ($ds['name']==$layer) {
-				if ($dbg)
-					echo "MATCH RASTER $layer - $ds[name]<br>";
-				$dslayer = $ds;
-			}
-		}
-	}
+	//$rc = naive_find($datasets,$layer);
+	$rc = recursive_find($datasets,$layer);
+	$dslayer = $rc[1];
 
 	if ($geom!='') {
 		$i = time();
@@ -186,16 +182,12 @@ $zatable = "zaresults";
 		fwrite($f,$geom);
 		fclose($f);
 	}
+	if ($dbg)
+		echo "<b>SHP</b> $shp<br>";
 	if ($shp!='') {
-		for($i=0;$i<count($datasets);$i++) {							// trova il riferimento allo shape
-			foreach($datasets[$i]['items'] as $ds) {
-				if ($ds['name']==$shp) {
-					if ($dbg)
-						echo "MATCH SHAPE $layer - $ds[name]<br>";
-					$dsshp = $ds;
-				}
-			}
-		}
+		//$rc = naive_find($datasets,$shp);
+		$rc = recursive_find($datasets,$shp);
+		$dsshp= $rc[1];
 		// se i risultati dello za sono precalcolati !!!
 		$zaontbl =  ( isset($dsshp['references']['precalculated']) ? $dsshp['references']['precalculated'] : false );
 		$zatbl = ( $zaontbl ? 'true' : 'false' );
@@ -203,6 +195,8 @@ $zatable = "zaresults";
 	else {
 		$zaontbl = false;
 	}
+	if ($dbg)
+		echo "<b>DSSHP</b> $dsshp<br>";
 	if ($dslayer['type']=='tsraster') {
 		if ($datein=='') {
 			foreach($dslayer['date'] as $dt) {

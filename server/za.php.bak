@@ -38,12 +38,11 @@ if ( ($old['PIXELSZX']!=$new['PIXELSZX']) || ($old['PIXELSZY']!=$new['PIXELSZY']
 //
 function txlsrcfld($srcfld) {
 global $txlat_objectid;
-	$txl = ( isset($txlat_objectid) ? $txlat_objectid : true ); 
+	$txl = ( isset($txlat_objectid) ? $txlatobjectid : true ); 
 	if ($txl && $srcfld=='id')
 		$xsrcfld = "objectid";
 	else
 		$xsrcfld = $srcfld;	
-	//echo "<b>SRCFLD $srcfld $xsrcfld</b><br>";
 	return $xsrcfld;		
 }
 
@@ -88,9 +87,6 @@ function match_srcinfo($old,$new) {
 	return true;	
 }
 
-
-$dbg = ( isset($_REQUEST['debug']) ? $_REQUEST['debug'] : false );
-
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
@@ -109,9 +105,6 @@ else {
 		$datasets="datasets.json";
 	}
 	$dataset_f = "../etc/$datasets";
-	if ($dbg) {
-		echo "DATASET_F $dataset_f<br>";
-	}
 	$dataset_s = file_get_contents($dataset_f);
 }
 
@@ -124,12 +117,11 @@ $at = '-at';		// enable all-touched mode
 $zatable = "zaresults";
 
 	$act = ( isset($_REQUEST['act']) ? $_REQUEST['act'] : '' );
+	$dbg = ( isset($_REQUEST['debug']) ? $_REQUEST['debug'] : false );
 	$stop = ( isset($_REQUEST['stop']) ? $_REQUEST['stop'] : false );
 
-	if ($dbg) {
-		echo "DEBUG zatbl " . ($zatbl ? 'true' : 'false' ) . "<br>";
-		echo "DATASETS_S LEN " . strlen($dataset_s) . "<br>";
-	}
+	if ($dbg)
+		echo "DEBUG $zatbl<br>";
 
 	if (isset($_REQUEST['start'])) {			// supporto per data iniziale/data finale
 		if ($_REQUEST['start']=='') {
@@ -173,7 +165,6 @@ $zatable = "zaresults";
 	if ($dbg) {
 		echo "FEAT: " ; var_dump($feat);echo "<br>";
 		echo "FEATV: " ;var_dump($featv);echo "<br>";
-		echo "DATASETS SZ " . count($datasets) . "<br>";
 	}
 
 	for($i=0;$i<count($datasets);$i++) {							// trova il riferimento al raster/time_serie

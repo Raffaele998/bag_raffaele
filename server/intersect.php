@@ -9,6 +9,7 @@
 
 session_start();
 require_once('../etc/dbconfig.php');
+require_once('find_layer.php');
 require_once('debug.php');
 
 function get_srid_num($s) {
@@ -96,15 +97,8 @@ if ($dbg) {
 		}
 	}
 	else {
-		for($i=0;$i<count($datasets);$i++) {
-			foreach($datasets[$i]['items'] as $ds) {
-				if ($ds['name']==$master) {
-					if ($dbg)
-						echo "master match<br>";
-					$masterds = $ds;
-				}
-			}
-		}
+		$rc = recursive_find($datasets,$master);
+		$masterds = $rc[1];
 		$mastertable = $masterds['references']['datum'];
 		$masterid = $masterds['references']['idfield'];
 		$psql = "SELECT * FROM geometry_columns WHERE f_table_catalog='$dbname' AND f_table_name='$mastertable'";
@@ -173,15 +167,8 @@ if ($dbg) {
 
 	}
 	else {
-		for($i=0;$i<count($datasets);$i++) {
-			foreach($datasets[$i]['items'] as $ds) {
-				if ($ds['name']==$slave) {
-					if ($dbg)
-						echo "slave match<br>";
-					$slaveds = $ds;
-				}
-			}
-		}
+		$rc = recursive_find($datasets,$slave);
+		$slaveds = $rc[1];
 		$slavetable = $slaveds['references']['datum'];
 		$slaveid = $slaveds['references']['idfield'];
 		$psql = "SELECT * FROM geometry_columns WHERE f_table_catalog='$dbname' AND f_table_name='$slavetable'";

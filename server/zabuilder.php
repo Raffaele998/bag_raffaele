@@ -5,6 +5,7 @@
 
 require_once('../etc/dbconfig.php');
 require_once('gdal.php');
+require_once('find_layer.php');
 
 function nannize($v) {
 	if ($v=='nan' || $v=='-nan')
@@ -87,24 +88,13 @@ function generateone($datasets,$shp,$layer) {
 	$store = true;
 
 	$feat = '';											// il/i poligoni su cui calcolare lo ZA, se vuoto per tutti i poligoni
-	$foundlayer = 0;
-	foreach($datasets as $dsx) {
-		foreach($dsx['items'] as $ds) {							// trova il riferimento al raster/time_serie
-			if ($ds['name']==$layer) {
-				$dslayer = $ds;
-				$foundlayer = 1;
-			}
-		}
-	}
-	$foundshp = 0;
-	foreach($datasets as $dsx) {
-		foreach($dsx['items'] as $ds) {			// trova il riferimento allo shape
-			if ($ds['name']==$shp) {
-				$dsshp = $ds;
-				$foundshp = 1;
-			}
-		}
-	}
+	$rc = recursive_find($datasets,$layer); 
+	$foundlayer = ($rc[0]?1:0);
+	$dslayer = $rc[1];
+
+	$rc = recursive_find($datasets,$shjp); 
+	$foundshp = ($rc[0]?1:0);
+	$dsshp = $rc[1];
 
 	if($dslayer['type']=='tsraster') {
 		$datex = $dslayer['date'];					// tutte le date di una time serie

@@ -163,6 +163,7 @@ function submitForm(form)
 			form.submit({
 				success: function(form, action) {
 					setCookie('logged',true,10000);
+					Ext.getBody().mask('Starting ....');
 					window.location.assign("template.html");
 				},
 				failure: function(form, action) {

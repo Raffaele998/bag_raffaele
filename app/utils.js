@@ -145,10 +145,15 @@ function dateToISOString(date)
 
 function dateToRas(datestring)
 {
-    var year=datestring.slice(0,4);
-    var month=datestring.slice(4,6);
-    var day=datestring.slice(6,8);
-    return year+'-'+month+'-'+day;
+    if(typeof datestring!='undefined'){
+        var year=datestring.slice(0,4);
+        var month=datestring.slice(4,6);
+        var day=datestring.slice(6,8);
+        return year+'-'+month+'-'+day;
+    }
+    else{
+        console.log('undefined date');
+    }
 }
 /*****************************/
 

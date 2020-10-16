@@ -39,6 +39,7 @@ http://192.168.0.20/bag2/server/graph.php?layer=combo&x=-529555.731959701&y=5151
 
 session_start();
 require_once('../etc/dbconfig.php');
+require_once('find_layer.php');
 require_once('debug.php');
 
 if(file_exists('../etc/blddatasets.php')){
@@ -174,16 +175,8 @@ $def_highspeed = true;
 	break;
 	}
 
-	for($i=0;$i<count($datasets);$i++) {
-		foreach($datasets[$i]['items'] as $ds) {
-			if ($ds['name']==$layer) {
-				if ($dbg)
-					echo "match<br>";
-				$dataset = $ds;
-			}
-		}
-	}
-
+	$rc = recursive_find($datasets,$layer);
+	$dataset = $rc[1]; 
 	if ($dbg) {
 		echo "<b>DATASET</b> ";var_dump($dataset);echo "<br>";
 	}
@@ -200,15 +193,8 @@ $def_highspeed = true;
 					echo "<b>-" . $dataset['graphParams']['charts'][$i]['layer'] . "-</b><br>";
 				}
 				$ll = $dataset['graphParams']['charts'][$i]['layer'];
-				for($j=0;$j<count($datasets);$j++) {
-					foreach($datasets[$j]['items'] as $ds) {
-						if ($ds['name']==$ll) {
-							if ($dbg)
-								echo "match<br>";
-							$subds = $ds;
-						}
-					}
-				}
+				$rc = recursive_find($datasets,$ll);
+				$subds = $rc[1];
 				$bn = $subds['references']['datum'];
 				if ($dbg)
 					echo "<b>--" . $bn . "--</b><br>";
