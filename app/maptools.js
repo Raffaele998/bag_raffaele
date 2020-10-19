@@ -8043,6 +8043,18 @@ function exportPDF()
 
 function map2Pdf()
 {
+    var exportOptions = {
+        filter: function (element) {
+          var className = element.className || '';
+          return (
+            className.indexOf('ol-control') === -1 ||
+            className.indexOf('ol-scale') > -1 ||
+            (className.indexOf('ol-attribution') > -1 &&
+              className.indexOf('ol-uncollapsible'))
+          );
+        },
+      };
+
     var dims = {
         A0: [1189, 841],
         A1: [841, 594],
@@ -8052,67 +8064,22 @@ function map2Pdf()
         A5: [210, 148],
     };
 
+    var scaleLine = scaleLineControl;
+
     var format = "A4";
     var resolution = 300 //dpi;
     var dim = dims[format];
     var width = Math.round((dim[0] * resolution) / 25.4);
     var height = Math.round((dim[1] * resolution) / 25.4);
-    var size = MM.map.getSize();
     var viewResolution = MM.map.getView().getResolution();
+    var scale = 500;
     var scaleResolution =
       scale /
-      getPointResolution(
+      ol.proj.getPointResolution(
         MM.map.getView().getProjection(),
         resolution / 25.4,
         MM.map.getView().getCenter()
       );
-
-    /*MM.map.once('rendercomplete', function () {
-        console.log('rendercomplete');
-        var mapCanvas = document.createElement('canvas');
-        mapCanvas.width = width;
-        mapCanvas.height = height;
-        var mapContext = mapCanvas.getContext('2d');
-        Array.prototype.forEach.call(
-            document.querySelectorAll('.ol-layer canvas'),
-            function (canvas) {
-                if (canvas.width > 0) {
-                    var opacity = canvas.parentNode.style.opacity;
-                    mapContext.globalAlpha = opacity === '' ? 1 : Number(opacity);
-                    var transform = canvas.style.transform;
-                    // Get the transform parameters from the style's transform matrix
-                    var matrix = transform
-                    .match(/^matrix\(([^\(]*)\)$/)[1]
-                    .split(',')
-                    .map(Number);
-                    // Apply the transform to the export map context
-                    CanvasRenderingContext2D.prototype.setTransform.apply(
-                        mapContext,
-                        matrix
-                    );
-                    mapContext.drawImage(canvas, 0, 0);
-                }
-            }
-        );
-        var pdf = new jsPDF('landscape', undefined, format);
-        pdf.addImage(
-            mapCanvas.toDataURL(),//('image/jpeg'),
-            'JPEG',
-            0,
-            0,
-            dim[0],
-            dim[1]
-        );
-        pdf.save('map.pdf');
-        // Reset original map size
-        MM.map.setSize(size);
-        MM.map.getView().setResolution(viewResolution);
-    });
-
-    var printSize = [width, height];
-    //MM.map.setSize(printSize);
-    var scaling = Math.min(width / size[0], height / size[1]);
-    MM.map.getView().setResolution(viewResolution / scaling);*/
 
     map.once('rendercomplete', function () {
         exportOptions.width = width;
@@ -8125,12 +8092,10 @@ function map2Pdf()
             pdf.save('map.pdf');
             // Reset original map size
             scaleLine.setDpi();
-            map.getTargetElement().style.width = '';
-            map.getTargetElement().style.height = '';
-            map.updateSize();
-            map.getView().setResolution(viewResolution);
-            exportButton.disabled = false;
-            document.body.style.cursor = 'auto';
+            MM.map.getTargetElement().style.width = '';
+            MM.map.getTargetElement().style.height = '';
+            MM.map.updateSize();
+            MM.map.getView().setResolution(viewResolution);
           });
       });
   
