@@ -2338,8 +2338,8 @@ function MapManager()
             length = Math.round(line.getLength() * 100) / 100;
         }
         var output;
-        if (length > 10000) {
-            output = (Math.round(length / 1000 * 10) / 10) + ' ' + 'km';
+        if (length > 1000) {
+            output = (Math.round((length / 1000) * 1000) / 1000) + ' ' + 'km';
         } else {
             output = (Math.round(length * 10) / 10) + ' ' + 'm';
         }
@@ -2363,8 +2363,10 @@ function MapManager()
             area = polygon.getArea();
         }
         var output;
-        if (area > 100000) {
-            output = (Math.round(area / 1000000 * 10) / 10) + ' ' + 'Km<sup>2</sup>';
+        if ((area > 10000)&&(area < 1000000)) {
+            output = (Math.round(area / 10000 * 100) / 100) + ' ' + 'hectares';
+        } else if(area >= 1000000){
+            output = (Math.round(area / 1000000 * 100) / 100) + ' ' + 'km<sup>2</sup>';
         } else {
             output = (Math.round(area * 10) / 10) + ' ' + 'm<sup>2</sup>';
         }
@@ -2738,7 +2740,7 @@ function MapManager()
     {
         var wmsServers = new Array;
         this.layerStore.each(function(record){
-            var tmp, nameSpace, uri, present;
+            var tmp, nameSpace, uri=null, present;
             if(record.get('leaf') && (record.get('group') != 'baselayer')){
                 var urlsrv=(record.get('layer').getProperties().MTConfig.geoserverurlsrv==undefined)?record.get('layer').getSource().getUrls()[0]: record.get('layer').getProperties().MTConfig.geoserverurlsrv;
                 var references=record.get('layer').getProperties().MTConfig.references;
@@ -2746,20 +2748,21 @@ function MapManager()
                     nameSpace = record.get('layer').getSource().getParams().LAYERS.split(':')[0];
                     uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
                 }
-                else{
+                else if(references.type!="xyz"){
                     uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
                 }
+                if(uri!=null){
+                    present=false;
 
-                present=false;
+                    for(var i = 0;i < wmsServers.length; i++){
 
-                for(var i = 0;i < wmsServers.length; i++){
+                        present = (wmsServers[i] == uri) ? true : false;
 
-                    present = (wmsServers[i] == uri) ? true : false;
+                    }
 
-                }
-
-                if(!present){
-                    wmsServers.push(uri);
+                    if(!present){
+                        wmsServers.push(uri);
+                    }
                 }
             }
         }, this, {filtered:true, collapsed:true});

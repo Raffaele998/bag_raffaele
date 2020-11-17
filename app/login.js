@@ -170,7 +170,7 @@ function submitForm(form)
 					setCookie('logged',false,0);
 					setCookie('logid',-1,0);
 					//form.reset();
-					Ext.Msg.alert('Failed', "User Name or password wrong!<br/> Please contact <a href=\"mailto:info@ariespace.com\">info@ariespace.com</a>");
+					Ext.Msg.alert('Failed', "User Name or password wrong!<br/> Please contact <a href=\"mailto:support@ariespace.com\">support@ariespace.com</a>");
 				}
 			});
 		}

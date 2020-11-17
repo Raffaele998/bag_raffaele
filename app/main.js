@@ -1,5 +1,6 @@
 /**
- * Created by Luigi Marotta @ariespace s.r.l <luigi.marotta@ariespace.com> on 27/03/15.
+ * Created by Luigi Marotta and Marco Colandrea @ariespace s.r.l 
+ * <luigi.marotta@ariespace.com,  marco.colandrea@ariespace.com>.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

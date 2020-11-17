@@ -20,7 +20,7 @@
 	}
 	else {
 //		echo "b";
-		if ($user_id==null) {
+		if (is_null($user_id)) {
 //			echo "c"; 
 			$plugins="plugins.json";
 		}

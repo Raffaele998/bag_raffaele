@@ -17,7 +17,7 @@
 		return buildcustom($user_id);
 	}
 	else {
-		if ($user_id==null) {
+		if (is_null($user_id)) {
 			$custom="custom.json";
 		}
 		else if(file_exists('../etc/users.json')){
