@@ -272,3 +272,26 @@ function isJson(string,opts){
     }
     return toReturn;
 }
+
+
+/*function test(){
+    var mapwin = Ext.create('Ext.Window', {
+        layout: 'fit',
+        title: 'GMap Window',
+        width: 450,
+        height: 250,
+        items: {
+            xtype: 'gmappanel',
+            gmapType: 'map',
+            center: {
+                geoCodeAddr: "221B Baker Street",
+                marker: {
+                    title: 'Holmes Home'
+                }
+            },
+            mapOptions : {
+                mapTypeId: google.maps.MapTypeId.ROADMAP
+            }
+        }
+    }).show();
+}*/

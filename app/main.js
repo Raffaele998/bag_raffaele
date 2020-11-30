@@ -27,7 +27,8 @@ var themesData=[
     {"uri":"lib/ext/build/classic/theme-triton/resources/theme-triton-all.css", "name":"Triton"},
     {"uri":"lib/ext/build/classic/theme-triton-touch/resources/theme-triton-touch-all.css", "name":"Triton Touch"},
     {"uri":"lib/ext/build/classic/theme-neptune/resources/theme-neptune-all.css", "name":"Neptune"},
-    {"uri":"lib/ext/build/classic/theme-neptune-touch/resources/theme-neptune-touch-all.css", "name":"Neptune Touch"}
+    {"uri":"lib/ext/build/classic/theme-neptune-touch/resources/theme-neptune-touch-all.css", "name":"Neptune Touch"},
+    {"uri":"lib/ext/build/classic/theme-material/resources/theme-material-all.css","name":"Material"}
 ];
 
 var languagesPath="etc/i18n/";

@@ -157,6 +157,9 @@ function MapManager()
             versione 2.4.7
         20201009
             Supporto per la proiezione definita nel dataset.
+        20201130
+            Aumentato lo zIndex dei layers disegnati
+            versione 2.4.8
     */
     this._graphServer='server/graph.php';
 
@@ -1735,6 +1738,7 @@ function MapManager()
             Ext.getCmp('suspend').setText(locale.modify);
         }
         var fields,buttons,form;
+        console.log(drawOnUserLayer);
         if(drawOnUserLayer){
             fields=[{
                 fieldLabel: locale.layerName,
@@ -1909,9 +1913,11 @@ function MapManager()
                                 source:new ol.source.TileWMS(({
                                     url: geoserverurl,
                                     params: params,
+                                    zIndex:MM.HzIndex-1,
                                     serverType: 'geoserver'
                                 })),
                                 MTConfig: {
+                                    zIndex:MM.HzIndex-1,
                                     group: action.result.group,
                                     groupTitle: action.result.grouptitle,
                                     groupExpanded: true,
@@ -2026,7 +2032,9 @@ function MapManager()
         var uConfig={
             source: uSource,
             style: uStyle,
+            zIndex:MM.HzIndex-1,
             MTConfig:{
+                zIndex:MM.HzIndex-1,
                 group: "user",
                 groupTitle: locale.userLayers,
                 type: 'GeoJSON',
@@ -2114,6 +2122,7 @@ function MapManager()
 
         var mVector = new ol.layer.Vector({
             source: MM.source,
+            zIndex:MM.HzIndex-1,
             style: new ol.style.Style({
                 fill: new ol.style.Fill({
                     color: 'rgba(255, 255, 255, 0.2)'
@@ -2135,7 +2144,8 @@ function MapManager()
                 idx: idx,
                 name: "maasure",
                 title: locale.measure,
-                type:'measure'
+                type:'measure',
+                zIndex:MM.HzIndex-1
             }
         });
 
@@ -3257,6 +3267,7 @@ function MapManager()
                     Ext.util.CSS.swapStyleSheet('theme', href);
                     setTimeout("updateLayout()", 500);
                     setCookie('themes',href);
+                    location.reload();
                 },
                 render:function( combo, eOpts ){
                     var store=combo.getStore();
