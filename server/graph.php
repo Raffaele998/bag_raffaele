@@ -295,6 +295,7 @@ $def_highspeed = true;
 					echo "--- datelimit $sf, $ef<br>";
 				}
 				if(true) {
+					$resfld = 'mean';
 					foreach($dates as $dt) {
 						$dtx = new DateTime($dt);
 						$ok = true;
@@ -327,10 +328,25 @@ $def_highspeed = true;
 						echo "<b>BS</b> $bs<br>";
 					$times = substr($xdates[0],0,4) . '-' . substr($xdates[0],4,2) . '-' . substr($xdates[0],6,2);
 					$timee = substr($xdates[count($xdates)-1],0,4) . '-' . substr($xdates[count($xdates)-1],4,2) . '-' . substr($xdates[count($xdates)-1],6,2);
-					$url = "$bs?date=$timee&dateFrom=$times&srcSrid=$crs&srid=$crs&geometry=$gg";
+					$url = "$bs?dateTo=$timee&dateFrom=$times&srcSrid=$crs&srid=$crs&geometry=$gg";
 					if ($dbg)
 						echo "<b>$url</b><br>";
-					$rs = @file_get_contents($url);						
+					$urlx = str_replace([ '{','}','[',']' ],['%7b','%7d','%5b','%5d'], $url);
+					if(true) {
+						$cmd = "curl -X GET '$urlx'";
+						if ($dbg)
+							echo "<b>$cmd</b><br>";
+						$resc = [];
+						$rc = exec($cmd,$resc,$rv);
+						if ($dbg) 
+							echo "RC $rc RV $rv<br>";
+						$rs = '';
+						for($i=0;$i<count(resc);$i++)
+							$rs .= $resc[$i];
+					}
+					else {
+						$rs = @file_get_contents($urlx);						
+					}
 					$rsx = json_decode($rs,TRUE);
 					if ($dbg) {
 						echo "<b>RS</b> '$rs'</br>";
@@ -340,7 +356,7 @@ $def_highspeed = true;
 						$dd = str_replace('-','',$rsx[$i]['date']);
 						if($dbg)
 							echo $rsx[$i]['date'] . ' ' . $dd . "<br>";
- 						$xres[$dd] = $rsx[$i]['value'];
+ 						$xres[$dd] = $rsx[$i][$resfld];
 					}
 					for($i=0;$i<count($xdates);$i++) {
 						$res[] = [ 'date'=>$xdates[$i],'value'=>$xres[$xdates[$i]] ];
