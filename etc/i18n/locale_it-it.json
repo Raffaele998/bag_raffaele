@@ -25,6 +25,7 @@
     "deselect": "Deseleziona",
     "destroyConfirm": "Confermare l&apos;eliminazione dell&apos;elemento selezionato?",
     "draw": "Disegna",
+    "drawWorning":"Per favore, Disegna un altro poligono/punto o salva il layer.",
 
     "exportData": "Esporta",
 
@@ -64,6 +65,7 @@
     "metadata": "Metadata",
     "modify": "Modifica",
 
+    "name":"nome",
     "noGeometry": "Non &egrave; presente alcuna geometria",
     "noLayerSelected": "Nessun layer selezionato",
     "noValueForPoint": "Nessun valore per questo punto",
@@ -131,6 +133,7 @@
     "vectorForSubLayer": "Vettoriali per l&apos;intersezione",
     "vectorsToIntersects": "Interseca",
 
+    "warning":"Attenzione",
     "workspace": "Workspace",
 
     "zonalStatistics": "Zonal statistics",

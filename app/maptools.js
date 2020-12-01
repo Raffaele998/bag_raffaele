@@ -747,6 +747,8 @@ function MapManager()
                         fieldLabel: locale.attributeName,
                         locales:['attributeName'],
                         name: 'attrName',
+                        value: locale.name,
+                        readOnly:true,
                         validator:function (val) {
                             errMsg = "\"gid\" :" + locale.notValid;
                             return (val.toLowerCase() != 'gid') ? true : errMsg;
@@ -789,10 +791,10 @@ function MapManager()
                         }
                     }
 
-                    var fields=[gidField,firstField,
+                    var fields=[gidField,//firstField,
                         {
-                            fieldLabel: locale.attributeValue,
-                            locales:['attributeValue'],
+                            fieldLabel: locale.name,//locale.attributeValue,
+                            locales:['name'],//['attributeValue'],
                             name: 'attrValue',
                             allowBlank: false
                         }
@@ -820,8 +822,10 @@ function MapManager()
                                 var properties = {};
                                 properties.attributes= {};
                                 properties.attributes['gid']= form.getValues().gid;
-                                properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
+                                //properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
+                                properties.attributes[locale.name]=form.getValues().attrValue;
                                 form.owner.myAttr.feature.setProperties(properties);
+                                Ext.Msg.alert(locale.warning,locale.drawWorning);
                             }
                             Ext.getCmp('AttrInfo').close();
                         }
@@ -1015,8 +1019,8 @@ function MapManager()
                     title: locale.attribute,
                     locales:['attribute'],
                     id: 'AttrInfo',
-                    height: 200,
-                    width: 400,
+                    height: 150,
+                    width: 300,
                     layout: 'fit',
                     closable: false,
                     items: form
@@ -1756,7 +1760,7 @@ function MapManager()
                         Ext.getCmp('userLayerName').close();
                     }
                 },
-                { text: locale.submit,
+                {   text: locale.submit,
                     locales:['submit'],
                     formBind: true, //only enabled once the form is valid
                     disabled: true,

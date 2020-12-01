@@ -25,6 +25,7 @@
     "deselect": "Deselect",
     "destroyConfirm": "Confirm to delete element",
     "draw": "Draw",
+    "drawWorning":"Please, draw another polygon/point or save the layer",
 
     "exportData": "Export data",
 
@@ -64,6 +65,7 @@
     "metadata": "Metadata",
     "modify": "Modify",
 
+    "name":"name",
     "noGeometry": "No Geometry",
     "noLayerSelected": "No layer selected",
     "noValueForPoint": "No value for this position",
@@ -130,6 +132,7 @@
     "vectorForSubLayer": "Vectors for selection",
     "vectorsToIntersects": "Vectors intersects",
 
+    "warning":"warning",
     "workspace": "Workspace",
 
     "zonalStatistics": "Zonal statistics",
