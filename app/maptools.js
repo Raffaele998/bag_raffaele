@@ -4266,7 +4266,12 @@ function MapManager()
                 disabled: false,
                 hidden: false,
                 handler: function(btn,eOpts){
-                    window.open('docs/MTE_essential_guide.pdf','_blank');
+                    if(getCookie('langId')=='it'){
+                        window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                    }
+                    else{
+                        window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                    }
                 }
             },
             "-",
