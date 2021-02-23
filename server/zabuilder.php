@@ -266,6 +266,31 @@ function generateall($datasets) {
 	return $recno;
 }
 
+function home() {
+global $connection;
+global $datasets;
+		echo "<b>Gestione dei dati per lo zonal-attribute</b><br>";
+		echo "<b>CONNECTION</b> $connection<br>";
+		echo "<a href=\"zabuilder.php?act=list\">Manage</a><br>";
+		echo "<a href=\"zabuilder.php?act=create\">Create zaresults</a><br>";
+		echo "<a href=\"zabuilder.php?act=truncate\">Truncate zaresults</a><br>";
+		echo "<a href=\"zabuilder.php?act=drop\">Drop zaresults</a><br>";
+
+		echo "<table border=1>";
+		echo "<tr><th>Name</th><th>Type</th><th>Size</th><th></th></tr>";
+		foreach($datasets as $dsx) {
+			foreach($dsx['items'] as $ds) {
+				echo "<tr><td>$ds[name]</td><td>$ds[type]</td><td>";
+				if ($ds['type']=='tsraster')
+					echo count($ds['date']); 
+				else
+					echo "N/A";
+				echo "</td><td><a href=\"zabuilder.php?act=detail&item=$ds[name]\">Details</td></td></tr>";
+			}
+		}
+		echo "<table>";
+}
+
 
 // main entry
 	session_start();
@@ -302,22 +327,7 @@ if (!isset($user_id))
 
 	switch($act) {
 	case '':
-		echo "<b>Gestione dei dati per lo zonal-attribute</b><br>";
-		echo "<a href=\"zabuilder.php?act=list\">Manage</a><br>";
-		echo "<table border=1>";
-		echo "<tr><th>Name</th><th>Type</th><th>Size</th><th></th></tr>";
-		foreach($datasets as $dsx) {
-			foreach($dsx['items'] as $ds) {
-				echo "<tr><td>$ds[name]</td><td>$ds[type]</td><td>";
-				if ($ds['type']=='tsraster')
-					echo count($ds['date']); 
-				else
-					echo "N/A";
-				echo "</td><td><a href=\"zabuilder.php?act=detail&item=$ds[name]\">Details</td></td></tr>";
-			}
-		}
-		echo "<table>";
-		echo "CONNECTION $connection<br>";
+		home();
 	break;
 	case 'detail':
 		$item = $_REQUEST['item'];
@@ -347,13 +357,16 @@ if (!isset($user_id))
 		$sql .= "CONSTRAINT \"zaresults_PK\" PRIMARY KEY (id)) WITH (OIDS=FALSE);";
 		$sql .= "ALTER TABLE zaresults OWNER TO postgres;";
 		$sql .= "CREATE INDEX \"zaresults_IDX1\" ON zaresults USING btree(vector COLLATE pg_catalog.\"default\", raster COLLATE pg_catalog.\"default\", gid, data);";
-		pg_query($sql);
+		@pg_query($sql);
+		home();
 	break;
 	case 'truncate':
-		pg_query("TRUNCATE zaresults;");
+		@pg_query("TRUNCATE zaresults;");
+		home();
 	break;
 	case 'drop':
-		pg_query("DROP TABLE IF EXISTS zaresults;");
+		@pg_query("DROP TABLE IF EXISTS zaresults;");
+		home();
 	break;
 	case 'generate':
 		$n = generateall($datasets);

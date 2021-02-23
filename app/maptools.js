@@ -360,7 +360,7 @@ function MapManager()
         //first zoom on map extent;   
         map.once('postcompose',function(evnt){
             MM.map.getView().fit(MM.extent, {size: MM.map.getSize()});    
-        })
+        });
 
         // MapManager
         //set map
