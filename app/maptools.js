@@ -2632,6 +2632,36 @@ function MapManager()
             checkPropagation:'both',
             store: store,
             animate: true,
+            tbar:[
+                {   text:'Spegni tutto',
+                    xtype:'button',
+                    handler:function(btn, eOpts){
+                        var checkedNode=btn.up('panel').getChecked();
+                        if(checkedNode.length>0){
+                            for(var i in checkedNode){
+                                var record=checkedNode[i];
+                                console.log(record.isLeaf());
+                                if(record.isLeaf()){
+                                    var layer=record.get('layer');
+                                    var currentIdx = layer.getProperties().MTConfig.idx;
+                                    if(record.get('group')!='baselayer'){
+                                        checkedNode[i].set('checked',false);
+                                        layer.setVisible(false);
+                                        if(layer.getProperties().MTConfig.type != 'GeoJSON'){
+                                            MM._legendRemove(layer)
+                                        }
+                                    } else {
+                                        
+                                    }
+                                } else {
+                                    checkedNode[i].set('checked',false);
+                                }
+                            }
+                        }
+                        console.log(btn);
+                    }
+                }
+            ],
             viewConfig: {
                 plugins: {
                     ptype: 'treeviewdragdrop',
