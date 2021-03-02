@@ -12,6 +12,7 @@
     "baseLayers": "Base Layers",
 
     "cancel": "Annuler",
+    "collapseAll": "Collapse all",
     "continueLineMsg": "Cliquez pour continuer \u00E0 dessiner la ligne",
     "continuePolygonMsg": "Cliquez pour continuer \u00E0 dessiner le polygone",
     "controlPanel": "Control Panel",
@@ -27,6 +28,7 @@
     "draw": "Dessiner",
     "drawWorning":"Please, draw another polygon/point or save the layer",
 
+    "expandAll": "Expand all",
     "exportData": "Export",
 
     "from": "From **",
@@ -123,6 +125,7 @@
     "toManyRecords": "Cette op\u00E9ration est interdite pendant plus de 10 records",
     "tracking": "Tracking",
 
+    "uncheckAll":"Uncheck all",
     "undeletableGeometry": "Selected element is undelatable because it is linked to existing data",
     "userLayers": "User layers",
     "userName": "User name",

@@ -2633,19 +2633,38 @@ function MapManager()
             store: store,
             animate: true,
             tbar:[
-                {   text:'Spegni tutto',
+                {   text: locale.expandAll,
+                    locales: ["expandAll"],
+                    iconCls: 'fas fa-chevron-down layerTreeBlue',
+                    xtype:'button',
+                    handler:function(btn,eOpts){
+                        btn.up('panel').expandAll();
+                    }
+                },
+                {   text: locale.collapseAll,
+                    locales: ["collapseAll"],
+                    iconCls: 'fas fa-chevron-right layerTreeBlue',
+                    xtype:'button',
+                    handler:function(btn,eOpts){
+                        btn.up('panel').collapseAll();
+                    }
+                },
+                "-",
+                {   text: locale.uncheckAll,
+                    locales: ["uncheckAll"],
+                    iconCls: 'fas fa-tasks layerTreeBlue',
                     xtype:'button',
                     handler:function(btn, eOpts){
                         var checkedNode=btn.up('panel').getChecked();
+                        var noneFound=true;
                         if(checkedNode.length>0){
                             for(var i in checkedNode){
                                 var record=checkedNode[i];
-                                console.log(record.isLeaf());
                                 if(record.isLeaf()){
                                     var layer=record.get('layer');
-                                    var currentIdx = layer.getProperties().MTConfig.idx;
                                     if(record.get('group')!='baselayer'){
                                         checkedNode[i].set('checked',false);
+                                        noneFound=false;
                                         layer.setVisible(false);
                                         if(layer.getProperties().MTConfig.type != 'GeoJSON'){
                                             MM._legendRemove(layer)
@@ -2655,10 +2674,13 @@ function MapManager()
                                     }
                                 } else {
                                     checkedNode[i].set('checked',false);
+                                    noneFound=false;
                                 }
                             }
                         }
-                        console.log(btn);
+                        if(noneFound){
+                            Ext.Msg.alert(locale.alert,locale.noLayerSelected);
+                        }
                     }
                 }
             ],
