@@ -25,6 +25,7 @@ Ext.application({
 				if(config.footer.right[0]!=undefined){
 					document.getElementById('right').innerHTML=config.footer.right[0];
 				}
+				config.user.resetPassword=(config.user==undefined)?false:config.user.resetPassword;
 			},
 			failure: function(response, opts) {
 				console.error('server-side failure with status code ' + response.status);
@@ -95,24 +96,23 @@ Ext.application({
 		    },
 		    style: "margin: 200px auto 0px auto;",
 
-		    items: [{
-		        allowBlank: false,
-		        fieldLabel: locale.userName,
-		        locales:['userName'],
-		        name: 'un',
-		        //emptyText: 'Type demo for demo version',
-		        listeners: {
-	                specialkey: function(field, e){
-	                    if (e.getKey() == e.ENTER) {
-	                        var form = field.up('form').getForm();
-	                        submitForm(form);
-	                    }
-	                }
-	            }
-				},
-				{
+		    items: [
+				{	fieldLabel: locale.userName,
 					allowBlank: false,
-					fieldLabel: locale.password,
+					locales:['userName'],
+					name: 'un',
+					//emptyText: 'Type demo for demo version',
+					listeners: {
+						specialkey: function(field, e){
+							if (e.getKey() == e.ENTER) {
+								var form = field.up('form').getForm();
+								submitForm(form);
+							}
+						}
+					}
+				},
+				{	fieldLabel: locale.password,
+					allowBlank: false,
 					locales:['password'],
 					name: 'pswd',
 					//emptyText: 'Type demo for demo version',
@@ -128,17 +128,14 @@ Ext.application({
 						}
 					}
 				},
-				{
-					fieldLabel: locale.license2,
-					
+				{	fieldLabel: locale.license2,
 					xtype:'checkbox',
 					locales:['license2'],
 					id:'licenseagreement',
 					labelWidth:loginWidth/1.15
 				},
-				{
+				{	fieldLabel: locale.privacy,
 					xtype:'checkbox',
-					fieldLabel: locale.privacy,
 					locales:['privacy'],
 					id:'privacypolicy',
 					labelWidth:loginWidth/1.15
@@ -147,8 +144,14 @@ Ext.application({
 			],
 
 		    buttons: [
-		        {
-		        	text:locale.login,
+				{	text:locale.resetPassword,
+					locales:['resetPassword'],
+					hidden: !config.user.resetPassword,
+					handler: function(btn,eopt){
+						console.log(window.location.href);
+					}
+				},
+		        {	text:locale.login,
 		        	locales:['login'],
 		        	formBind: true, //only enabled once the form is valid
 			        disabled: true,

@@ -129,12 +129,14 @@ function request_parser($res)
 function fields_parser($res)
 {
 	$fields = array();
-	$enabled_types = array("int","number","string","boolean","date");
+	$enabled_types = array("int","number","string","boolean","date","date-time");
+	$txlated_types = array("int","number","string","boolean","date","date");		// TENERE IN SYNC!!!
 	if(count($res['featureTypes'][0]['properties']) > 0){
 		for($i = 0; $i < count($res['featureTypes'][0]['properties']); $i++){
 			$type = $res['featureTypes'][0]['properties'][$i]['localType'];
-			if(in_array($type, $enabled_types)){
-				array_push($fields, array("name"=> $res['featureTypes'][0]['properties'][$i]['name'], "type"=> $type));
+			$cippa = array_search($type, $enabled_types);
+			if($cippa!==false){
+				array_push($fields, array("name"=> $res['featureTypes'][0]['properties'][$i]['name'], "type"=> $txlated_types[$cippa]));
 			}
 			else if(($res['featureTypes'][0]['properties'][$i]['name']!='geom')&&($res['featureTypes'][0]['properties'][$i]['name']!="the_geom")){
 				array_push($fields,array("name"=> $res['featureTypes'][0]['properties'][$i]['name']));
@@ -245,8 +247,13 @@ function build_url($base,$params,$limit,$start,$sort,$filter,$nolimit=false) {
 		echo "<b>build_url</b><br>";
 		echo "base:$base<br>";
 		echo "params:";var_dump($params);echo "<br>";
-		echo "limit:$limit,start $start<br>"; //,$sort,$filter,$nolimit
+		echo "service:" . $params['service'] . "<br>";
+		echo "limit:$limit,start $start<br>"; 
+		echo "sort:";var_dump($sort);echo "<br>";
+		echo "filter:";var_dump($filter);echo "<br>";
+		echo "nolimit:",var_dump($nolimit);echo "<br>";
 	}
+	$filter = str_replace(['<','>'],['%3c','%3e'],$filter);
 	switch($params['service']) {
 	case 'WFS':
 		switch($params['version']) {

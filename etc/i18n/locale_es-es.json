@@ -12,6 +12,7 @@
     "baseLayers": "Capas base",
 
     "cancel": "Cancelar",
+    "collapseAll": "Collapse all",
     "continueLineMsg": "Click para continuar dibujando la linea",
     "continuePolygonMsg": "Click para continuar dibujando el poligono",
     "controlPanel": "Control Panel",
@@ -27,6 +28,7 @@
     "draw": "Dibujar",
     "drawWorning":"Please, draw another polygon/point or save the layer",
 
+    "expandAll": "Expand all",
     "exportData": "Exportacion de datos",
 
     "from": "From **",
@@ -96,6 +98,7 @@
     "raster": "Raster",
     "rasterForZonalStatistics": "Raster para la estadistica zonal",
     "reset": "Reset",
+    "resetPassword":"Reset Password",
 
     "save": "Salvar",
     "selectAll": "Seleccionar todo",
@@ -122,6 +125,7 @@
     "toManyRecords": "Esta operacion no es disponible para mas de 10 registros",
     "tracking": "Tracking",
 
+    "uncheckAll":"Uncheck all",
     "undeletableGeometry": "Selected element is undelatable because it is linked to existing data",
     "userLayers": "Capas del Usuario",
     "userName": "Nombre del Usuario",

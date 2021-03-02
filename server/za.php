@@ -323,8 +323,9 @@ $zatable = "zaresults";
 				$SRID = $srcinfo['AUTHCODE'];
 				$pxsz = abs($srcinfo['PIXELSZX']) . ' ' . abs($srcinfo['PIXELSZY']);
 				if ($dbg) {
-					echo "SRCRASTER '$srcraster' OGRSRC '$OGRsrc'<br>";
-					echo "--$SRID $pxsz<br>";
+					echo "SRCRASTER '$srcraster'<br>";
+					echo "SRCMETA srid: $SRID pixelsize $pxsz<br>";
+					echo "OGRSRC '$OGRsrc'<br>";
 				}
 				if ($zaontbl) {
 					$sql = "SELECT gid as idx,min,max,avg,stddev,count,area FROM $zatable WHERE vector='$shp' AND raster='$layer' AND $featsql AND data='$date' ORDER BY gid";
@@ -369,7 +370,7 @@ $zatable = "zaresults";
 						// riproietta lo shape nell proiezione del raster
 						$cmd = "ogr2ogr -a_srs EPSG:$SRID -t_srs EPSG:$SRID $ssrs $tmpshp $OGRsrc $srclayerx";
 						if ($dbg)
-							echo "$cmd<br>";
+							echo "OGR2OGR CMD: $cmd<br>";
 						$rrx = array();
 						exec($cmd,$rrx);
 						if ($dbg) {
@@ -379,7 +380,7 @@ $zatable = "zaresults";
 						$xsrcfld = txlsrcfld($srcfld);
 						$cmd = "gdal_rasterize $at -a $xsrcfld $where -l $tmplayer -a_srs EPSG:$SRID -a_nodata -99999 -init -99999 -tr $pxsz -ot $OType $tmpshp $tmpdst";	
 						if ($dbg)
-							echo "$cmd<br>";
+							echo "GDAL_RASTERIZE CMD: $cmd<br>";
 						$rrx = array();
 						exec($cmd,$rrx);
 						if ($dbg) {
@@ -394,7 +395,7 @@ $zatable = "zaresults";
 					// esegue lo zonal statistics
 					$cmd = "$codepath/gdal_za -jj -s -z $tmpdst $srcraster";
 					if ($dbg)
-						echo "$cmd<br>";
+						echo "GDAL_ZA CMD: $cmd<br>";
 					$res = array();
 					$rc = exec($cmd,$res);
 					$sx = '';				// raccoglie l'output lo concatena e lo decodifica
@@ -402,8 +403,7 @@ $zatable = "zaresults";
 						$sx .= $v;
 					$sj = json_decode($sx,true);
 					if ($dbg) {
-						echo "GDAL_ZA : ";
-						echo json_encode($sj) . "<br>";
+						echo "GDAL_ZA OUT: " . json_encode($sj) . "<br>";
 					}
 					if ($sj['success']==true) {
 						if ($dbg) 
@@ -444,8 +444,11 @@ $zatable = "zaresults";
 			$SRID = $srcinfo['AUTHCODE'];
 			$pxsz = abs($srcinfo['PIXELSZX']) . ' ' . abs($srcinfo['PIXELSZY']);
 
-			if ($dbg)
-				echo "SRCRASTER '$srcraster' OGRSRC '$OGRsrc'<br>";
+			if ($dbg) {
+				echo "SRCRASTER '$srcraster'<br>";
+				echo "SRCMETA srid: $SRID pixelsize $pxsz<br>";
+				echo "OGRSRC '$OGRsrc'<br>";
+			}
 			if ($zaontbl) {
 				$sql = "SELECT gid as idx,min,max,avg,stddev,count,area FROM $zatable WHERE vector='$shp' AND raster='$layer' AND $featsql AND data='$date' ORDER BY gid";
 				if ($dbg)
@@ -475,18 +478,18 @@ $zatable = "zaresults";
 				// riproietta lo shape nell proiezione del raster
 				$cmd = "ogr2ogr -a_srs EPSG:$SRID -t_srs EPSG:$SRID $ssrs $tmpshp $OGRsrc $srclayerx";
 				if ($dbg)
-					echo "$cmd<br>";
+					echo "OGR2OGR CMD: $cmd<br>";
 				exec($cmd);
 				// rasterizza lo shape 
 				$cmd = "gdal_rasterize $at -a $srcfld $where -l $tmplayer -a_srs EPSG:$SRID -a_nodata -99999 -init -99999 -tr $pxsz -ot $OType $tmpshp $tmpdst";	
 				if ($dbg)
-					echo "$cmd<br>";
+					echo "GDAL_RASTERIZE CMD: $cmd<br>";
 				exec($cmd);
 
 				// esegue lo zonal statistics
 				$cmd = "$codepath/gdal_za -jj -s -z $tmpdst $srcraster";
 				if ($dbg)
-					echo "$cmd<br>";
+					echo "GDAL_ZA CMD: $cmd<br>";
 				$res = array();
 				$rc = exec($cmd,$res);
 				$sx = '';				// raccoglie l'output lo concatena e lo decodifica

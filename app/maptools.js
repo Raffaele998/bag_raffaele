@@ -360,7 +360,7 @@ function MapManager()
         //first zoom on map extent;   
         map.once('postcompose',function(evnt){
             MM.map.getView().fit(MM.extent, {size: MM.map.getSize()});    
-        })
+        });
 
         // MapManager
         //set map
@@ -2632,6 +2632,58 @@ function MapManager()
             checkPropagation:'both',
             store: store,
             animate: true,
+            tbar:[
+                {   text: locale.expandAll,
+                    locales: ["expandAll"],
+                    iconCls: 'fas fa-chevron-down layerTreeBlue',
+                    xtype:'button',
+                    handler:function(btn,eOpts){
+                        btn.up('panel').expandAll();
+                    }
+                },
+                {   text: locale.collapseAll,
+                    locales: ["collapseAll"],
+                    iconCls: 'fas fa-chevron-right layerTreeBlue',
+                    xtype:'button',
+                    handler:function(btn,eOpts){
+                        btn.up('panel').collapseAll();
+                    }
+                },
+                "-",
+                {   text: locale.uncheckAll,
+                    locales: ["uncheckAll"],
+                    iconCls: 'fas fa-tasks layerTreeBlue',
+                    xtype:'button',
+                    handler:function(btn, eOpts){
+                        var checkedNode=btn.up('panel').getChecked();
+                        var noneFound=true;
+                        if(checkedNode.length>0){
+                            for(var i in checkedNode){
+                                var record=checkedNode[i];
+                                if(record.isLeaf()){
+                                    var layer=record.get('layer');
+                                    if(record.get('group')!='baselayer'){
+                                        checkedNode[i].set('checked',false);
+                                        noneFound=false;
+                                        layer.setVisible(false);
+                                        if(layer.getProperties().MTConfig.type != 'GeoJSON'){
+                                            MM._legendRemove(layer)
+                                        }
+                                    } else {
+                                        
+                                    }
+                                } else {
+                                    checkedNode[i].set('checked',false);
+                                    noneFound=false;
+                                }
+                            }
+                        }
+                        if(noneFound){
+                            Ext.Msg.alert(locale.alert,locale.noLayerSelected);
+                        }
+                    }
+                }
+            ],
             viewConfig: {
                 plugins: {
                     ptype: 'treeviewdragdrop',
