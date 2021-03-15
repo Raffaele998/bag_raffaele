@@ -321,7 +321,7 @@ function appInit() {
                     var provider = myProvider({ url: 'plugins/geocoding/geoprov.php' });
                     //Instantiate with some options and add the Control
                     var geocoder = new Geocoder('nominatim', {
-                        provider: provider, //'osm',
+                        provider: 'osm',
                         lang: 'en',
                         placeholder: 'Search for ...',
                         limit: 5,

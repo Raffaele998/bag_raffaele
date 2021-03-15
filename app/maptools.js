@@ -1253,7 +1253,9 @@ function MapManager()
                             source=new ol.source.XYZ(({
                                 url: geoserverurl,
                                 crossOrigin:'anonymous',
-                                serverType: 'xyz'
+                                serverType: 'xyz', 
+                                maxZoom: (items.references.maxZoom!=undefined)? items.references.maxZoom: 42,
+                                minZoom: (items.references.minZoom!=undefined)? items.references.minZoom: 0
                             }));
                         }
                         else if(rasCheck(geoserverurl)){
@@ -1315,7 +1317,9 @@ function MapManager()
                                 crossOrigin:'anonymous',
                                 //params: params,
                                 //projection: 'EPSG:3035',
-                                serverType: 'xyz'
+                                serverType: 'xyz',
+                                maxZoom: (items.references.maxZoom!=undefined)? items.references.maxZoom: 42,
+                                minZoom: (items.references.minZoom!=undefined)? items.references.minZoom: 0
                             }));
                         }
                         else if(rasCheck(geoserverurl)){
