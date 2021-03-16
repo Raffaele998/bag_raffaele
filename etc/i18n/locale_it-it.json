@@ -84,6 +84,8 @@
     "path": "Path",
     "pixelsInSampling": "Pixels usati nel raster sampling",
     "plugins": "Plugins",
+    "pointLeft": "punto rimanente",
+    "pointsLeft": "punti rimanenti",
     "pointLocator": "Cerca Punto",
     "preferences": "Preferenze",
     "prefix": "Prefisso",

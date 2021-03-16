@@ -160,6 +160,10 @@ function MapManager()
         20201130
             Aumentato lo zIndex dei layers disegnati
             versione 2.4.8
+        20200315
+            Aggiunto il supporto per massimo e minimo zoom per layer xyz
+        20200316
+            Migliorata l'ux per il timeseries
     */
     this._graphServer='server/graph.php';
 
@@ -4992,6 +4996,7 @@ function MapManager()
         return page;
     }
 
+    this.totalPoint=0;
     this._graphRequestParse = function(url,lay,coor,srs)
     {
         if(typeof url=="object"){
@@ -5022,10 +5027,21 @@ function MapManager()
                 console.info('no time group found '+ timeGroup);
             }
         }
-        Ext.getBody().mask(locale.loading + '....');
+
+        MM.totalPoint++;
+        var idcontainer='graphContainer'+lay.getProperties().MTConfig.idx;
+        var maskMessage=MM.totalPoint>1 ? locale.pointsLeft : locale.pointLeft;
+        if(Ext.getCmp(idcontainer)!=null){
+            Ext.getCmp(idcontainer).mask(locale.loading + '( '+MM.totalPoint+' '+maskMessage+')....');
+        }
+        else{
+            Ext.getBody().mask(locale.loading + ' ('+MM.totalPoint+' '+maskMessage+')....');
+        }
+
         Ext.Ajax.request({
             url : url,
             timeout : timeout,
+            idContainer:idcontainer,
             params : {
                 layer : lay.getProperties().MTConfig.name,
                 x : coor[0],
@@ -5035,8 +5051,27 @@ function MapManager()
                 start: start,
                 end: end
             },
-            callback: function(){
-                Ext.getBody().unmask();
+            callback: function(option,success,faillure){
+                var idC=option.idContainer;
+                console.log(idC);
+                if( MM.totalPoint > 0){
+                    MM.totalPoint--;
+                    var maskMessage=MM.totalPoint>1 ? locale.pointsLeft : locale.pointLeft;
+                    if(MM.totalPoint==0){
+                        if(Ext.getCmp(idC)!=null){
+                            Ext.getCmp(idC).unmask();
+                        }
+                        Ext.getBody().unmask();
+                    } else {
+                        Ext.getBody().unmask();
+                        if(Ext.getCmp(idC)!=null){
+                            Ext.getCmp(idC).unmask();
+                            Ext.getCmp(idC).mask(locale.loading + ' ('+MM.totalPoint+' '+maskMessage+')....');
+                        }else{
+                            Ext.getBody().mask(locale.loading + ' ('+MM.totalPoint+' '+maskMessage+')....');
+                        }
+                    }
+                }
             },
             success : function(response,opts){
                 var res = Ext.decode(response.responseText);
