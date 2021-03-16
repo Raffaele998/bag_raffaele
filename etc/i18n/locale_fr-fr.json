@@ -83,6 +83,8 @@
     "password": "Mot de passe",
     "path": "Path**",
     "plugins": "Plugins",
+    "pointLeft": "point left",
+    "pointsLeft": "points left",
     "pointLocator": "Point Locator",
     "pixelsInSampling": "nombre de pixels utilis\u00E9s dans le raster sampling",
     "preferences": "Pr\u00E9f\u00E9rences",

@@ -83,6 +83,8 @@
     "password": "Contrase\xF1a",
     "path": "Path***",
     "plugins": "Plugins",
+    "pointLeft": "point left",
+    "pointsLeft": "points left",
     "pointLocator": "Point Locator",
     "pixelsInSampling": "Pixels a usar en el resamplado raster",
     "preferences": "Preferencias",
