@@ -298,6 +298,9 @@ function appInit() {
                                     remote: false
                                 };
                             }
+                            if (config.infoInWindow==undefined){
+                                config.infoInWindow=false;
+                            }
                             //if(config.dirictOrderLayer==undefined){
                             config.dirictOrderLayer = true
                             //}

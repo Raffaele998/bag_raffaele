@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.7";
+    this.Version = "2.4.9";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -164,6 +164,9 @@ function MapManager()
             Aggiunto il supporto per massimo e minimo zoom per layer xyz
         20200316
             Migliorata l'ux per il timeseries
+        20210313
+            Aggiunta la possibilità di avere l'info di un layer in una finestra (aggiungere al custom.json il parametro: infoInWindow:true)
+            versione 2.4.9
     */
     this._graphServer='server/graph.php';
 
@@ -5802,6 +5805,7 @@ function MapManager()
             console.error('Nessun punto, metodo "reusePoint"');
         }
     }
+
     this.zoomToPoints=function(btn,eOpts)
     {
         var panelId=btn.up('panel').getId();
@@ -6603,227 +6607,369 @@ function MapManager()
             break;
         }
 
-        if(this.dataContainer!=null) {
-            if(typeof Ext.getCmp(baseIdContainer+layerID) == 'undefined'){
-                this._createGridContainer(baseIdContainer, layerID, title, removeMarker);
+        if(type=='info' && config.infoInWindow){
+            var infoConfig={
+                store:store,
+                title:title,
+                lay:lay,
+                layerID:layerID,
+                pixelCoor:pixelCoor
             }
-            var container = Ext.getCmp(baseIdContainer+layerID);
-
-            (container.items.items.length > 0) ? container.removeAll() : null;
-
-            //var columns = new Array();
-            var fields = store.model.fields;
-            var gridOptions=lay.getProperties().MTConfig.grid;
-            var columns=this._columnParse(gridOptions,fields,type);
-
-            if(type=='infoGrid'){
-                if(lay.getProperties().MTConfig.actioncolumn!=undefined){
-                  var actioncolumn=lay.getProperties().MTConfig.actioncolumn;
-                  var items=[];
-                  for(var k=0;k<actioncolumn.length;k++){
-                    items.push({
-                        iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
-                        tooltip: locale._TR([actioncolumn[k].title]),
-                        actionInfo:actioncolumn[k].action,
-                        layerName:lay.getProperties().MTConfig.name,
-                        handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
-                            //var rec = grid.getStore().getAt(rowIndex);
-                            var custom={refreshStore:grid.store};
-                            plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
-                        }
-                    });
-                  }
-                  var ac={
-                      text:'Azioni',
-                      xtype:'actioncolumn',
-                      width:50,
-                      items: items,
-                  };
-                  columns.push(ac);
-
-                }
-                if(lay.getProperties().MTConfig.toolbar!=undefined){
-                  var layTb=lay.getProperties().MTConfig.toolbar;
-                  for (var k=0;k<layTb.length;k++){
-                    var layTbButton=
-                      {   text: layTb[k].title,
-                          iconCls: (layTb[k].icon=='') ? 'default_icon' : layTb[k].icon+'_icon',
-                          textAlign: config.button.textAlign,
-                          iconAlign: config.button.iconAlign,
-                          tooltip: layTb[k].title,
-                          xtype: "button",
-                          actionInfo: layTb[k].action,
-                          layerName:lay.getProperties().MTConfig.name,
-                          handler: function(b,e){
-                            var store=b.up('grid').getStore();
-                            var meta=store.getProxy().getReader().metaData;
-                            var custom={refreshStore:store};
-                            plugins_dispatcher(b.actionInfo,b.layerName,meta,custom);
-                          }
-                      }
-                   tBar.push(layTbButton);
-                  }
-                }
-            }
-            else if(type=='tsvector0'){
-              if(lay.getProperties().MTConfig.tsactioncolumn!=undefined){
-                var actioncolumn=lay.getProperties().MTConfig.tsactioncolumn;
-                var items=[];
-                for(var k=0;k<actioncolumn.length;k++){
-                  items.push({
-                      iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
-                      tooltip: locale._TR(actioncolumn[k].title),
-                      actionInfo:actioncolumn[k].action,
-                      layerName:lay.getProperties().MTConfig.name,
-                      handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
-                          //var rec = grid.getStore().getAt(rowIndex);
-                          var custom={refreshStore:grid.store};
-                          plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
-                      }
-                  });
-                }
-                var ac={
-                    text:'Azioni',
-                    xtype:'actioncolumn',
-                    width:50,
-                    items: items,
-                };
-                columns.push(ac);
-              }
-              if(lay.getProperties().MTConfig.tstoolbar!=undefined){
-                var layTb=lay.getProperties().MTConfig.tstoolbar;
-                for (var k=0;k<layTb.length;k++){
-                  var layTbButton=
-                    {   text: layTb[k].title,
-                        iconCls: (layTb[k].icon=='') ? 'default_icon' : layTb[k].icon+'_icon',
-                        textAlign: config.button.textAlign,
-                        iconAlign: config.button.iconAlign,
-                        tooltip: layTb[k].title,
-                        xtype: "button",
-                        actionInfo: layTb[k].action,
-                        layerName:lay.getProperties().MTConfig.name,
-                        handler: function(b,e){
-                          var store=b.up('grid').getStore();
-                          var meta=store.getProxy().getReader().metaData;
-                          var custom={refreshStore:store};
-                          plugins_dispatcher(b.actionInfo,b.layerName,meta,custom);
-                        }
+            store.on('load',function(thisStore, records, successful, operation, eOpts ){
+                if(successful){
+                    MM._infoWindow(infoConfig)
+                }else{
+                    if(Ext.getCmp('infoWindow'+infoConfig.layerID)!=undefined){
+                        Ext.getCmp('infoWindow'+infoConfig.layerID).destroy();
                     }
-                 tBar.push(layTbButton);
-                }
-              }
-            }
 
-            var bbar={};
-
-            if(config.usepaging){
-                bbar={
-                    xtype: 'pagingtoolbar',
-                    store:store,
-                    displayInfo: true,
-                    displayMsg: 'Displaying topics {0} - {1} of {2}',
-                    emptyMsg: "No topics to display"
-                }
-            }
-
-            var grid = Ext.create('Ext.grid.Panel', {
-                id : type+lay.getProperties().MTConfig.idx,
-                layerID : layerID,
-                pixelCoor: pixelCoor,
-                plugins: 'gridfilters',
-                autoDestroy : true,
-                //store : store,
-                columns : columns,
-                forceFit : true,
-                flex: 1,
-                layout : 'fit',
-                scrollable:true,
-                selModel:{
-                    mode: "MULTI",
-                    pruneRemoved: false
-                },
-                tbar:tBar,
-
-                bbar: bbar,
-
-                listeners:{
-                    select: function(rowModel, record, index, eOpts ){
-                        var geometryExist=true;
-                        var srs = MM.map.getView().getProjection().getCode();
-                        if (typeof record.get('geometry') != 'undefined') {
-                            var coor = record.get('geometry').coordinates;
-                            var geometryType = record.get('geometry').type;
-                            var srs = record.get('srs');
-                        }
-                        else {
-                            if(pixelCoor!=null){
-                                var coor = pixelCoor;
-                                var geometryType = 'Point';
-                                var srs = MM.map.getView().getProjection().getCode();
-                            }
-                            else{
-                                geometryExist=false;
-                            } //possibili record senza geometrie
-                        }
-                        if(rowModel.getCount() == 1){
-                            MM.markerRemoveFeaturesBy('layerId', 'gridPoint'+lay.getProperties().MTConfig.idx);
-                        }
-
-                        var featLength = MM.markerLayer.getSource().getFeatures().length;
-                        var colorLength = config.graph.colors.length;
-                        var color;
-
-                        if((config.selectedFeatureColor!=undefined) || (config.selectedFeatureColor!=null)){
-                            color=config.selectedFeatureColor;
-                        }
-                        else{
-                            color = config.graph.colors[featLength % colorLength];
-                        }
-
-                        if(geometryExist){
-                            MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid');
-                        }
-                        else{
-                            Ext.Msg.alert(locale.alert, locale.noGeometry);
-                        }
-                    },
-                    rowdblclick: function( table, record, tr, rowIndex, e, eOpts ){
-                        var records=[record];
-                        MM._zoomToSelectedRow(records);
-                    }
+                    Ext.Msg.alert(locale.info,locale.noValueForPoint);
                 }
             });
-
-            if(type == 'info'){
-                store.on('load',function(thisStore, records, successful, operation, eOpts ){
-                    if(successful){
-                        grid.getSelectionModel().select(0);
-                        grid.getView().focusRow(grid.getStore().getAt(0));
-                    }else{
-                        Ext.Msg.alert(locale.info,locale.noValueForPoint);
+        } else {
+            if(this.dataContainer!=null) {
+                if(typeof Ext.getCmp(baseIdContainer+layerID) == 'undefined'){
+                    this._createGridContainer(baseIdContainer, layerID, title, removeMarker);
+                }
+                var container = Ext.getCmp(baseIdContainer+layerID);
+    
+                (container.items.items.length > 0) ? container.removeAll() : null;
+    
+                //var columns = new Array();
+                var fields = store.model.fields;
+                var gridOptions=lay.getProperties().MTConfig.grid;
+                var columns=this._columnParse(gridOptions,fields,type);
+    
+                if(type=='infoGrid'){
+                    if(lay.getProperties().MTConfig.actioncolumn!=undefined){
+                      var actioncolumn=lay.getProperties().MTConfig.actioncolumn;
+                      var items=[];
+                      for(var k=0;k<actioncolumn.length;k++){
+                        items.push({
+                            iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
+                            tooltip: locale._TR([actioncolumn[k].title]),
+                            actionInfo:actioncolumn[k].action,
+                            layerName:lay.getProperties().MTConfig.name,
+                            handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                                //var rec = grid.getStore().getAt(rowIndex);
+                                var custom={refreshStore:grid.store};
+                                plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
+                            }
+                        });
+                      }
+                      var ac={
+                          text:'Azioni',
+                          xtype:'actioncolumn',
+                          width:50,
+                          items: items,
+                      };
+                      columns.push(ac);
+    
                     }
+                    if(lay.getProperties().MTConfig.toolbar!=undefined){
+                      var layTb=lay.getProperties().MTConfig.toolbar;
+                      for (var k=0;k<layTb.length;k++){
+                        var layTbButton=
+                          {   text: layTb[k].title,
+                              iconCls: (layTb[k].icon=='') ? 'default_icon' : layTb[k].icon+'_icon',
+                              textAlign: config.button.textAlign,
+                              iconAlign: config.button.iconAlign,
+                              tooltip: layTb[k].title,
+                              xtype: "button",
+                              actionInfo: layTb[k].action,
+                              layerName:lay.getProperties().MTConfig.name,
+                              handler: function(b,e){
+                                var store=b.up('grid').getStore();
+                                var meta=store.getProxy().getReader().metaData;
+                                var custom={refreshStore:store};
+                                plugins_dispatcher(b.actionInfo,b.layerName,meta,custom);
+                              }
+                          }
+                       tBar.push(layTbButton);
+                      }
+                    }
+                }
+                else if(type=='tsvector0'){
+                  if(lay.getProperties().MTConfig.tsactioncolumn!=undefined){
+                    var actioncolumn=lay.getProperties().MTConfig.tsactioncolumn;
+                    var items=[];
+                    for(var k=0;k<actioncolumn.length;k++){
+                      items.push({
+                          iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
+                          tooltip: locale._TR(actioncolumn[k].title),
+                          actionInfo:actioncolumn[k].action,
+                          layerName:lay.getProperties().MTConfig.name,
+                          handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                              //var rec = grid.getStore().getAt(rowIndex);
+                              var custom={refreshStore:grid.store};
+                              plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
+                          }
+                      });
+                    }
+                    var ac={
+                        text:'Azioni',
+                        xtype:'actioncolumn',
+                        width:50,
+                        items: items,
+                    };
+                    columns.push(ac);
+                  }
+                  if(lay.getProperties().MTConfig.tstoolbar!=undefined){
+                    var layTb=lay.getProperties().MTConfig.tstoolbar;
+                    for (var k=0;k<layTb.length;k++){
+                      var layTbButton=
+                        {   text: layTb[k].title,
+                            iconCls: (layTb[k].icon=='') ? 'default_icon' : layTb[k].icon+'_icon',
+                            textAlign: config.button.textAlign,
+                            iconAlign: config.button.iconAlign,
+                            tooltip: layTb[k].title,
+                            xtype: "button",
+                            actionInfo: layTb[k].action,
+                            layerName:lay.getProperties().MTConfig.name,
+                            handler: function(b,e){
+                              var store=b.up('grid').getStore();
+                              var meta=store.getProxy().getReader().metaData;
+                              var custom={refreshStore:store};
+                              plugins_dispatcher(b.actionInfo,b.layerName,meta,custom);
+                            }
+                        }
+                     tBar.push(layTbButton);
+                    }
+                  }
+                }
+    
+                var bbar={};
+    
+                if(config.usepaging){
+                    bbar={
+                        xtype: 'pagingtoolbar',
+                        store:store,
+                        displayInfo: true,
+                        displayMsg: 'Displaying topics {0} - {1} of {2}',
+                        emptyMsg: "No topics to display"
+                    }
+                }
+    
+                var grid = Ext.create('Ext.grid.Panel', {
+                    id : type+lay.getProperties().MTConfig.idx,
+                    layerID : layerID,
+                    pixelCoor: pixelCoor,
+                    plugins: 'gridfilters',
+                    autoDestroy : true,
+                    //store : store,
+                    columns : columns,
+                    forceFit : true,
+                    flex: 1,
+                    layout : 'fit',
+                    scrollable:true,
+                    selModel:{
+                        mode: "MULTI",
+                        pruneRemoved: false
+                    },
+                    tbar:tBar,
+    
+                    bbar: bbar,
+    
+                    listeners:{
+                        select: function(rowModel, record, index, eOpts ){
+                            /*var geometryExist=true;
+                            var srs = MM.map.getView().getProjection().getCode();
+                            if (typeof record.get('geometry') != 'undefined') {
+                                var coor = record.get('geometry').coordinates;
+                                var geometryType = record.get('geometry').type;
+                                var srs = record.get('srs');
+                            }
+                            else {
+                                if(pixelCoor!=null){
+                                    var coor = pixelCoor;
+                                    var geometryType = 'Point';
+                                    var srs = MM.map.getView().getProjection().getCode();
+                                }
+                                else{
+                                    geometryExist=false;
+                                } //possibili record senza geometrie
+                            }
+                            if(rowModel.getCount() == 1){
+                                MM.markerRemoveFeaturesBy('layerId', 'gridPoint'+lay.getProperties().MTConfig.idx);
+                            }
+    
+                            var featLength = MM.markerLayer.getSource().getFeatures().length;
+                            var colorLength = config.graph.colors.length;
+                            var color;
+    
+                            if((config.selectedFeatureColor!=undefined) || (config.selectedFeatureColor!=null)){
+                                color=config.selectedFeatureColor;
+                            }
+                            else{
+                                color = config.graph.colors[featLength % colorLength];
+                            }
+    
+                            if(geometryExist){
+                                MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid');
+                            }
+                            else{
+                                Ext.Msg.alert(locale.alert, locale.noGeometry);
+                            }*/
+                            console.log(rowModel);
+                            MM._gridInfoShowMarker(rowModel.getCount(), record, lay, pixelCoor)
+                        },
+                        rowdblclick: function( table, record, tr, rowIndex, e, eOpts ){
+                            var records=[record];
+                            console.log(records);
+                            MM._zoomToSelectedRow(records);
+                        }
+                    }
+                });
+    
+                if(type == 'info'){
+                    store.on('load',function(thisStore, records, successful, operation, eOpts ){
+                        if(successful){
+                            grid.getSelectionModel().select(0);
+                            grid.getView().focusRow(grid.getStore().getAt(0));
+                        }else{
+                            Ext.Msg.alert(locale.info,locale.noValueForPoint);
+                        }
+                    })
+                }
+    
+                grid.on('beforerender',function(grid){
+                    grid.setStore(store);
                 })
+    
+                container.setTitle(title);
+                container.add(grid);
+                if((type == 'zSResult')&&((lay.getProperties().MTConfig.type=='tsraster')||(toShowGraph))) {
+                    container.add(showGraph);
+                }
+    
+                container.setTitle(title);
+                container.setIconCls(iconCls);
+                MM.dataContainer.up('panel').collapsed ? MM.dataContainer.up('panel').expand() : null;
+                MM.dataContainer.setActiveTab(container);
             }
-
-            grid.on('beforerender',function(grid){
-                grid.setStore(store);
-            })
-
-            container.setTitle(title);
-            container.add(grid);
-            if((type == 'zSResult')&&((lay.getProperties().MTConfig.type=='tsraster')||(toShowGraph))) {
-                container.add(showGraph);
+            else{
+                console.info('Define grid container');
             }
-
-            container.setTitle(title);
-            container.setIconCls(iconCls);
-            MM.dataContainer.up('panel').collapsed ? MM.dataContainer.up('panel').expand() : null;
-            MM.dataContainer.setActiveTab(container);
-        }
-        else{
-            console.info('Define grid container');
         }
     };
+
+    this._gridInfoShowMarker=function(rowModel, record, lay, pixelCoor)
+    {
+        var geometryExist=true;
+        var srs = MM.map.getView().getProjection().getCode();
+        if (typeof record.get('geometry') != 'undefined') {
+            var coor = record.get('geometry').coordinates;
+            var geometryType = record.get('geometry').type;
+            var srs = record.get('srs');
+        }
+        else {
+            if(pixelCoor!=null){
+                var coor = pixelCoor;
+                var geometryType = 'Point';
+                var srs = MM.map.getView().getProjection().getCode();
+            }
+            else{
+                geometryExist=false;
+            } //possibili record senza geometrie
+        }
+        if(/*rowModel.getCount()*/ rowModel == 1){
+            MM.markerRemoveFeaturesBy('layerId', 'gridPoint'+lay.getProperties().MTConfig.idx);
+        }
+
+        var featLength = MM.markerLayer.getSource().getFeatures().length;
+        var colorLength = config.graph.colors.length;
+        var color;
+
+        if((config.selectedFeatureColor!=undefined) || (config.selectedFeatureColor!=null)){
+            color=config.selectedFeatureColor;
+        }
+        else{
+            color = config.graph.colors[featLength % colorLength];
+        }
+
+        if(geometryExist){
+            MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid');
+        }
+        else{
+            Ext.Msg.alert(locale.alert, locale.noGeometry);
+        }
+    }
+
+    this._infoWindow=function(config)
+    {
+        var id='infoWindow'+config.layerID;
+        var store=config.store;
+        console.log(store.getCount());
+        if(Ext.getCmp(id)!=undefined){
+            Ext.getCmp(id).destroy();
+        }
+
+        var fields = store.model.fields;
+        var gridOptions=config.lay.getProperties().MTConfig.grid;
+        var columns=this._columnParse(gridOptions,fields,'info');
+
+        var html='<div class="infonumberlist"><ol>';
+        for(var i=0; i<store.getCount(); i++){
+            var record=store.getAt(i).data;
+            for(var j in record){
+                for (var k in columns){
+                    if(j==columns[k].dataIndex){
+                        var value=record[j];
+                        switch(columns[k].xtype){
+                            case 'numbercolumn':
+                                value=Ext.util.Format.number(value,columns[k].format);
+                            break;
+                            /*case 'booleancolumn':
+                                xtype='booleancolumn';
+                                align='start';
+                            break;*/
+                            case 'datecolumn':
+                                value=Ext.util.Format.date(value,columns[k].format)
+                            break;
+                            default:
+                                value=value;
+                            break;
+                        }
+                        var txt=(columns[k].text=='GRAY_INDEX')?'PIXEL VALUE':columns[k].text;
+                        html+='<li><a>'+txt+': '+value+'</a></li>';
+                    }
+                }
+            }
+        }
+        html+='</ol></div>';
+
+        this._gridInfoShowMarker(1, store.getAt(0), config.lay, config.pixelCoor);
+
+        Ext.create('Ext.window.Window', {
+            tbar:[
+                "->",
+                {   text:locale.zoomToSelection,
+                    locales:['zoomToSelection'],
+                    iconCls:'fas fa-search-location',
+                    records:[store.getAt(0)],
+                    handler:function(btn,eOpts){
+                        MM._zoomToSelectedRow(btn.records);
+                    }
+                }
+            ],
+            title: config.title,
+            id:id,
+            height: 200,
+            width: 400,
+            layout: 'fit',
+            items: {  // Let's put an empty grid in just to illustrate fit layout
+                xtype: 'panel',
+                scrollable:true,
+                border: false,
+                html:html
+            },
+            listeners:{
+                close: function(panel,eOpts){
+                    MM.markerRemoveFeaturesBy('layerId','gridPoint'+config.layerID);
+                }
+            }
+        }).show();
+    }
 
     this._filter=function(fieldType)
     {
