@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.9";
+    this.Version = "2.4.10";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -139,7 +139,7 @@ function MapManager()
             mapInit e startTrack è stato spostato in MM;
             è stato migliorato la creazione dei record nel layerTree a partire dail dataset.json
         20191220
-            Aggiunta la possibilità di avere due o più grafici combinati di serie temporali diversi in un'unico grafico;
+            Aggiunta la possibilità di avere due o più grafici combinaCercati di serie temporali diversi in un'unico grafico;
         20200212
             Aggiunta l'indicazione della versione nella GUI (tab layer);
 	    20200529
@@ -167,6 +167,9 @@ function MapManager()
         20210313
             Aggiunta la possibilità di avere l'info di un layer in una finestra (aggiungere al custom.json il parametro: infoInWindow:true)
             versione 2.4.9
+        20210313
+            Aggiunta la ricerca nel layer tree
+            versione 2.4.10
     */
     this._graphServer='server/graph.php';
 
@@ -2692,6 +2695,69 @@ function MapManager()
                         if(noneFound){
                             Ext.Msg.alert(locale.alert,locale.noLayerSelected);
                         }
+                    }
+                }
+            ],
+            bbar:[
+                {
+                    labelWidth: 50,
+                    disabled:false,
+                    xtype: 'triggerfield',
+                    fieldLabel: 'Search',
+                    id:'search',
+                    triggerCls: 'x-form-clear-trigger',
+                    onTriggerClick: function() {
+                        // Will trigger the change listener
+                        this.reset();
+                        this.up('treepanel'),store.clearFilter();
+                    },
+                    flex:1,
+                    listeners: {
+                        change: function() {
+                            var tree = this.up('treepanel'),
+                                v,
+                                matches = 0;
+                            //console.log(tree);
+                            console.log(this.getValue().length);
+                            if(this.getValue().length==0){
+                                tree.store.clearFilter();
+                            }
+                            else{
+                                try {
+                                    v = new RegExp(this.getValue(), 'i');
+                                    Ext.suspendLayouts();
+                                    tree.store.filter({
+                                        filterFn: function(node) {
+                                            var children = node.childNodes,
+                                                len = children && children.length,
+                
+                                                // Visibility of leaf nodes is whether they pass the test.
+                                                // Visibility of branch nodes depends on them having visible children.
+                                                //visible = node.isLeaf() ? v.test(node.get('title')) : false,
+                                                visible=v.test(node.get('text')),
+                                                i;
+                
+                                            // We're visible if one of our child nodes is visible.
+                                            // No loop body here. We are looping only while the visible flag remains false.
+                                            // Child nodes are filtered before parents, so we can check them here.
+                                            // As soon as we find a visible child, this branch node must be visible.
+                                            for (i = 0; i < len && !(visible = children[i].get('visible')); i++);
+                
+                                            if (visible){//} && node.isLeaf()) {
+                                                matches++;
+                                            }
+                                            return visible;
+                                        },
+                                        id: 'titleFilter'
+                                    });
+                                    //tree.down('#matches').setValue(matches);
+                                    Ext.resumeLayouts(true);
+                                } catch (e) {
+                                    this.markInvalid('Invalid regular expression');
+                                }
+                            }
+                        },
+                        buffer: 250
                     }
                 }
             ],
