@@ -6959,13 +6959,14 @@ function MapManager()
         else{
             Ext.Msg.alert(locale.alert, locale.noGeometry);
         }
+
+        return {color:color,number:featLength, coor, srs, geometryType};
     }
 
     this._infoWindow=function(config)
     {
         var id='infoWindow'+config.layerID;
         var store=config.store;
-        console.log(store.getCount());
         if(Ext.getCmp(id)!=undefined){
             Ext.getCmp(id).destroy();
         }
@@ -6974,9 +6975,15 @@ function MapManager()
         var gridOptions=config.lay.getProperties().MTConfig.grid;
         var columns=this._columnParse(gridOptions,fields,'info');
 
-        var html='<div class="infonumberlist"><ol>';
+        var infoMarker=this._gridInfoShowMarker(1, store.getAt(0), config.lay, config.pixelCoor);
+
+        var infoWinHeight=125;
+        var html='<table class="info-table">';
         for(var i=0; i<store.getCount(); i++){
             var record=store.getAt(i).data;
+            html+="<thead><tr style='background-color:"+infoMarker.color+" !important;'><th colspan='2'>"+infoMarker.number+" - "+config.lay.getProperties().MTConfig.title+"</th></tr></thead>";
+            html+="<tbody>";
+            var nRow=0;
             for(var j in record){
                 for (var k in columns){
                     if(j==columns[k].dataIndex){
@@ -6985,10 +6992,6 @@ function MapManager()
                             case 'numbercolumn':
                                 value=Ext.util.Format.number(value,columns[k].format);
                             break;
-                            /*case 'booleancolumn':
-                                xtype='booleancolumn';
-                                align='start';
-                            break;*/
                             case 'datecolumn':
                                 value=Ext.util.Format.date(value,columns[k].format)
                             break;
@@ -6997,30 +7000,39 @@ function MapManager()
                             break;
                         }
                         var txt=(columns[k].text=='GRAY_INDEX')?'PIXEL VALUE':columns[k].text;
-                        html+='<li><a>'+txt+': '+value+'</a></li>';
+                        html+=((k+1)%2)==0?'<tr class="active-row>':"<tr>";
+                        html+='<td>'+txt+'</td><td>'+value+'</td></tr>';
+                        nRow++;
                     }
                 }
             }
         }
-        html+='</ol></div>';
+        infoWinHeight=infoWinHeight+(42*nRow);
+        html+='</tbody></table>';
 
-        this._gridInfoShowMarker(1, store.getAt(0), config.lay, config.pixelCoor);
-
-        Ext.create('Ext.window.Window', {
-            tbar:[
+        var infoWinConfig={
+            bbar:[
                 "->",
                 {   text:locale.zoomToSelection,
                     locales:['zoomToSelection'],
                     iconCls:'fas fa-search-location',
                     records:[store.getAt(0)],
+                    infoMarker:infoMarker,
                     handler:function(btn,eOpts){
-                        MM._zoomToSelectedRow(btn.records);
+                        if(btn.infoMarker.geometryType=='Point'){
+                            MM.map.getView().setCenter(btn.infoMarker.coor);
+                            MM.map.getView().setZoom(16);
+                        }
+                        else{
+                            MM._zoomToSelectedRow(btn.records);
+                        }
                     }
                 }
             ],
-            title: config.title,
+            title: locale.info,
+            iconCls:'info',
             id:id,
-            height: 200,
+            height: (infoWinHeight>335)?335:infoWinHeight,
             width: 400,
             layout: 'fit',
             items: {  // Let's put an empty grid in just to illustrate fit layout
@@ -7034,7 +7046,15 @@ function MapManager()
                     MM.markerRemoveFeaturesBy('layerId','gridPoint'+config.layerID);
                 }
             }
-        }).show();
+        }
+
+        if(Ext.WindowManager.getActive()!=undefined){
+            var activeWin=Ext.WindowManager.getActive();
+            infoWinConfig.x=activeWin.getX()+20;
+            infoWinConfig.y=activeWin.getY()+20;
+        }
+
+        Ext.create('Ext.window.Window', infoWinConfig).show();
     }
 
     this._filter=function(fieldType)
