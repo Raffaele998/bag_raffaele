@@ -71,10 +71,10 @@
 }
 
 /* css list with numeber circle background -------------- */
-.infonumberlist{
-	/*width:450px;*/
+/*.infonumberlist {
+	width:450px;
 
-}
+}*/
 .infonumberlist ol{
 	      counter-reset: li;
 				list-style: none;
@@ -127,3 +127,46 @@
 			}
 
 /* End css list with numeber circle background -------------- */
+
+/* css INFO TABLE*/
+
+.info-table {
+    border-collapse: collapse;
+    margin: 5px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    min-width: 398px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.info-table thead tr {
+    background-color: #3892d4;
+    color: #ffffff;
+    text-align: center;
+	/*font-weight: bold;*/
+	font-size: 1.3em;
+}
+
+.info-table th,
+.info-table td {
+    padding: 12px 15px;
+}
+
+.info-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.info-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.info-table tbody tr:last-of-type {
+    border-bottom: 2px solid #3892d4;
+}
+
+.info-table tbody tr.active-row {
+    font-weight: bold;
+    color: #3892d4;
+}
+
+/* END css INFO TABLE*/
