@@ -173,6 +173,9 @@ function MapManager()
         20210420
             Aggiunta il "Time Navigator" (aggiungere il parametro "timeNavigator" valorizzato a true nel custom.json)
             varsione 2.4.11
+        20210420
+            Aggiunta la possibilità di avere le legende nello stesso tab dei layer in basso (volorizzare "tabLegend": false nel custom.json)
+            versione 2.4.12
     */
     this._graphServer='server/graph.php';
 
@@ -483,9 +486,29 @@ function MapManager()
         MM.addMeasuresLayer();
 
         //add layer panel to layout
-        Ext.getCmp('west').add(MM.layerPanel());
         //add legend panel to layout
-        Ext.getCmp('west').add(MM.legendPanel());
+        if(config.tabLegend){
+            Ext.getCmp('west').add(MM.layerPanel({title:true}));
+            Ext.getCmp('west').add(MM.legendPanel());
+        } else {
+            var lp=MM.layerPanel({title:false});
+            lp.setFlex(2);
+            lp.setIconCls(null);
+            var lgp=MM.legendPanel();
+            lgp.setFlex(1);
+            var layerLegend=Ext.create('Ext.panel.Panel',{
+                title: locale.layers,
+                locales: ['layers'],
+                iconCls:'layerPanel',
+                layout:{
+                    type: 'vbox',
+                    pack: 'start',
+                    align: 'stretch'
+                },
+                items:[lp,lgp]
+            });
+            Ext.getCmp('west').add(layerLegend);
+        }
         //add preferences panel to layout
         Ext.getCmp('west').add(MM.prefPanel());
         //add plugins panel to layer
@@ -2631,21 +2654,19 @@ function MapManager()
         }
     };
 
-    this.layerPanel = function()
+    this.layerPanel = function(lconfig)
     {
         var store=this.layerStore;
 
-        var panel=Ext.create('Ext.tree.Panel', {
+        var layersConfig={
             layout:'fit',
-            title: locale.layers,
-            locales: ['layers'],
             id: 'layerpanel',
             //icon: "resources/icone/icone_attive/16X16_layer.png",
-            iconCls:'layerPanel',
-            collapsible: true,
+            //collapsible: true,
             useArrows: true,
             rootVisible: false,
             scrollable: true,
+            split:true,
             checkPropagation:'both',
             store: store,
             animate: true,
@@ -2881,7 +2902,15 @@ function MapManager()
                     MM.setLayerWidth(width);
                 }
             }
-        });
+        }
+
+        if(lconfig==undefined || lconfig.title==true){
+            layersConfig.title=locale.layers;
+            layersConfig.locales=['layers'];
+            layersConfig.iconCls='layerPanel'
+        }
+
+        var panel=Ext.create('Ext.tree.Panel', layersConfig);
 
         return panel;
     };
@@ -2978,6 +3007,7 @@ function MapManager()
         var lP=Ext.create('Ext.panel.Panel',{
             id:'legendPanel',
             title: locale.legend,
+            split:true,
             layout:'fit',
             locales:['legend'],
             iconCls: 'legendPanel',
@@ -4466,10 +4496,15 @@ function MapManager()
         if(Ext.getCmp('timeNavigator')!=undefined){
             x=Ext.getCmp('timeNavigator').getX();
             y=Ext.getCmp('timeNavigator').getY();
+            localStore.setItem('timeNavigatorX',x);
+            localStore.setItem('timeNavigatorY',y)
             Ext.getCmp('timeNavigator').destroy();
+        } else if(localStore.getItem('timeNavigatorX')!=null){
+            x=Number(localStore.getItem('timeNavigatorX'));
+            y=Number(localStore.getItem('timeNavigatorY'));
         }
+
         var lay= this.selectedLayer;
-        console.log(lay);
 
         if(lay!=null){
             if(lay.getProperties().MTConfig.tools.includes('timetools')){
@@ -4578,7 +4613,15 @@ function MapManager()
                     layoout: 'fit',
                     scrollable:true,
                     constrain:true,
-                    items:[tnForm]
+                    items:[tnForm],
+                    listeners:{
+                        beforeclose:function(win, eOpts){
+                            x=win.getX();
+                            y=win.getY();
+                            localStore.setItem('timeNavigatorX',x);
+                            localStore.setItem('timeNavigatorY',y)
+                        }
+                    }
                 }
                 if(x!=undefined){
                     winConfig.x=x;
