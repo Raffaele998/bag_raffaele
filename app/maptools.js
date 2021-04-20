@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.10";
+    this.Version = "2.4.11";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -170,6 +170,9 @@ function MapManager()
         20210313
             Aggiunta la ricerca nel layer tree
             versione 2.4.10
+        20210420
+            Aggiunta il "Time Navigator" (aggiungere il parametro "timeNavigator" valorizzato a true nel custom.json)
+            varsione 2.4.11
     */
     this._graphServer='server/graph.php';
 
@@ -2808,7 +2811,8 @@ function MapManager()
                                         Ext.getCmp('aT').setDisabled(false);
                                     break;
                                     case 'timetools':
-                                        Ext.getCmp('timetools').setDisabled(false);
+                                        if(!config.timeNavigator)
+                                            Ext.getCmp('timetools').setDisabled(false);
                                     break;
                                     case 'downloadlayer':
                                         Ext.getCmp('downloadlayer').setDisabled(false);
@@ -2836,6 +2840,9 @@ function MapManager()
                     else{
                         MM.selectedLayer = null;
                         Ext.getCmp('mapToolBar').getComponent('ZoomToLayerExtent').setDisabled(true);
+                    }
+                    if(config.timeNavigator){
+                        MM.timeNavigator();
                     }
                 },
                 checkchange: function( record, checked, eOpts ){
@@ -3718,6 +3725,15 @@ function MapManager()
             }
         }
 
+        /*Ext.create('Ext.window.Window', {
+            title: 'Hello',
+            id:'TimeToolsWindow',
+            height: 200,
+            width: 400,
+            layout: 'fit',
+            items: [dateFld,pl,rew,pause,ff,geometryReturn]
+        });*/
+
         var mapToolBarItems=[
             {   text: (config.button.text) ? locale.zoomToExtent : '',
                 iconCls:(config.button.icon) ? "zoomToExtentIcon" : '',
@@ -4248,8 +4264,11 @@ function MapManager()
                         }
                     }
                 }
-            },
-            {   text: (config.button.text) ? locale.timeTools : '',
+            }
+        ];
+
+        if(!config.timeNavigator){
+            mapToolBarItems.push({   text: (config.button.text) ? locale.timeTools : '',
                 iconCls: (config.button.icon) ? 'timeTools' : '',
                 textAlign:config.button.textAlign,
                 iconAlign:config.button.iconAlign,
@@ -4261,8 +4280,6 @@ function MapManager()
                 //iconCls: 'drawTools',
                 locales:['timeTools','timeTools'],
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.timeTools.hidden: false,
-                handler: function(b,e) {
-                },
                 menu: new Ext.menu.Menu({
                     id:'timetoolsMenu',
                     items: [
@@ -4289,10 +4306,10 @@ function MapManager()
                                     var dd= new Date(dateFromString(allDate[newValue]));
                                     Ext.getCmp('datefield').setValue(dd);
                                     if(lay.getProperties().MTConfig.type=="tsvector"){
-                                      MM._vectorPreCng(lay, allDate[newValue]);
+                                    MM._vectorPreCng(lay, allDate[newValue]);
                                     }
                                     else{
-                                      MM._rasterPreCng(lay, allDate[newValue]);
+                                    MM._rasterPreCng(lay, allDate[newValue]);
                                     }
                                 }
                             }
@@ -4307,18 +4324,18 @@ function MapManager()
                             var lay= MM.selectedLayer;
                             var slider=Ext.getCmp('slider');
                             if(lay.getProperties().MTConfig.type=="tsvector"){
-                              if(lay.getProperties().MTConfig.date==null){
+                            if(lay.getProperties().MTConfig.date==null){
                                 allDate=MM._getAllDate(lay.getProperties().MTConfig.name);
                                 lay.getProperties().MTConfig.allDate=allDate;
                                 lay.getProperties().MTConfig.date=allDate[0];
                                 MM._vectorPreCng(lay, allDate[0]);
                                 Ext.getCmp("geometryReturn").setHidden(false);
-                              }
-                              //MM._rasterPreCng(lay, allDate[newValue]);
+                            }
+                            //MM._rasterPreCng(lay, allDate[newValue]);
                             }
                             else{
-                              allDate = lay.getProperties().MTConfig.allDate;
-                              Ext.getCmp("geometryReturn").setHidden(true);
+                            allDate = lay.getProperties().MTConfig.allDate;
+                            Ext.getCmp("geometryReturn").setHidden(true);
                             }
                             var date = lay.getProperties().MTConfig.date;
                             var actualDate = allDate.indexOf(date);
@@ -4337,7 +4354,10 @@ function MapManager()
                         }
                     }
                 })
-            },
+            });
+        }
+
+        mapToolBarItems=mapToolBarItems.concat([
             "-",
             {   text: (config.button.text) ? locale.download: '',
                 iconCls: (config.button.icon) ? 'save': '',
@@ -4417,7 +4437,7 @@ function MapManager()
                     window.location.assign("index.html");
                 }
             }
-        ];
+        ]);
 
         var tb=Ext.create('Ext.toolbar.Toolbar', {
             id:'mapToolBar',
@@ -4437,6 +4457,165 @@ function MapManager()
         });
         return tb;
     };
+
+    this.timeNavigator= function()
+    {
+        var winWidth=400;
+        var winHeight=110;
+        var x=250 ,y=Ext.getBody().getHeight() - winHeight - 200;
+        if(Ext.getCmp('timeNavigator')!=undefined){
+            x=Ext.getCmp('timeNavigator').getX();
+            y=Ext.getCmp('timeNavigator').getY();
+            Ext.getCmp('timeNavigator').destroy();
+        }
+        var lay= this.selectedLayer;
+        console.log(lay);
+
+        if(lay!=null){
+            if(lay.getProperties().MTConfig.tools.includes('timetools')){
+                var layName=lay.getProperties().MTConfig.title;
+
+                var tnForm={
+                    xtype: 'form',
+                    bodyPadding: "5 5 5 5",
+                    fieldDefaults: {
+                        labelAlign: 'top',
+                        msgTarget: 'bottom'
+                    },
+                    defaults:{
+                        border: false,
+                        xtype: 'panel',
+                        flex:1,
+                        layout:'anchor'
+                    },
+                    layout: 'hbox',
+                    items:[
+                        {   text: '<<',
+                            id: 'tnPrev',
+                            xtype:'button',
+                            enableToggle: false,
+                            margin:'27 4 0 0',
+                            handler: function(btn, eOpts){
+                                var lay=MM.selectedLayer;
+                                var allDate = lay.getProperties().MTConfig.allDate;
+                                var date = lay.getProperties().MTConfig.date;
+                                var idDate = allDate.indexOf(date);
+                                if(idDate>0){
+                                    Ext.getCmp('tnDatefield').setValue(dateFromString(allDate[idDate-1]));
+                                }
+                                MM._tnMenage();
+                            },
+                            listeners:{
+                                render: function(btn,eOpts){
+                                    MM._tnMenage();
+                                }
+                            }
+                        },
+                        {  fieldLabel: locale.date,
+                            locales:['date'],
+                            labelWidth: 50,
+                            xtype: 'datefield',
+                            id: 'tnDatefield',
+                            editable: false,
+                            flex:2,
+                            format: 'd/m/Y',
+                            listeners:{
+                                render:function(dateFld,eOpts){
+                                    var lay=MM.selectedLayer;
+                                    allDate = lay.getProperties().MTConfig.allDate;
+                                    var date = lay.getProperties().MTConfig.date;
+                                    var actualDate = allDate.indexOf(date);
+                                    var Mdd= new Date(dateFromString(allDate[allDate.length-1]));
+                                    var mdd= new Date(dateFromString(allDate[0]));
+                                    dateFld.setMaxValue(Mdd);
+                                    dateFld.setMinValue(mdd);
+                                    dateFld.setValue(new Date(dateFromString(allDate[actualDate])));
+                                    var disabledDD= MM._disabledDates(allDate);
+                                    if(disabledDD.length>0){
+                                        dateFld.setDisabledDates(disabledDD);
+                                    };
+                                },
+                                change: function(dateFld,newValue,oldValue,eOpts){
+                                    var lay=MM.selectedLayer;
+                                    var allDate = lay.getProperties().MTConfig.allDate;
+                                    if(lay.getProperties().MTConfig.date!=dateToString(newValue)){
+                                        MM._rasterPreCng(lay, dateToString(newValue));
+                                        dateFld.up('window').setTitle('Time Navigator - '+MM.selectedLayer.getProperties().MTConfig.titlePrefix+' ('+dateToString(newValue)+')');  
+                                    };
+                                    MM._tnMenage();              
+                                }
+                            }
+                        },
+                        {  text: '>>',
+                            id: 'tnNext',
+                            xtype:'button',
+                            margin:'27 0 0 4',
+                            enableToggle: false,
+                            handler: function(btn, eOpts){
+                                var lay=MM.selectedLayer;
+                                var allDate = lay.getProperties().MTConfig.allDate;
+                                var date = lay.getProperties().MTConfig.date;
+                                var idDate = allDate.indexOf(date);
+                                if(idDate+1<allDate.length){
+                                    Ext.getCmp('tnDatefield').setValue(dateFromString(allDate[idDate+1]));
+                                }
+                                MM._tnMenage();
+                            },
+                            listeners:{
+                                render: function(btn,eOpts){
+                                    MM._tnMenage();
+                                }
+                            }
+                        }
+                    ]
+                };
+
+                var winConfig={
+                    title: 'Time Navigator - '+layName,
+                    id:'timeNavigator',
+                    height: winHeight,
+                    width: winWidth,
+                    layoout: 'fit',
+                    scrollable:true,
+                    constrain:true,
+                    items:[tnForm]
+                }
+                if(x!=undefined){
+                    winConfig.x=x;
+                    winConfig.y=y;
+                }
+
+                Ext.create('Ext.window.Window',winConfig).show();
+            }
+            else{
+                //Ext.Msg.alert(locale.warning, 'Sorry but "Time Navigation" is not available for this layer')
+                console.info('Warning: "Time Navigation" is not available for this layer')
+            }
+        }
+        else{
+            //Ext.Msg.alert(locale.warning, locale.selectLayer);
+            console.info('Warning: Select a layer')
+        }
+    }
+
+    this._tnMenage=function(){
+        var lay=MM.selectedLayer;
+        var allDate = lay.getProperties().MTConfig.allDate;
+        var date = lay.getProperties().MTConfig.date;
+        var idDate = allDate.indexOf(date);
+        if(idDate==allDate.length-1){
+            Ext.getCmp('tnNext').setDisabled(true);
+        }
+        else{
+            Ext.getCmp('tnNext').setDisabled(false);
+        }
+        if(idDate==0){
+            Ext.getCmp('tnPrev').setDisabled(true);
+        }
+        else{
+            Ext.getCmp('tnPrev').setDisabled(false);
+        }
+    }
 
     /*this._mapToolBarAddFromPlugin(mtbItems){
         for(var i in plugins.plugins){
@@ -4529,8 +4708,10 @@ function MapManager()
     this._resetToolBar = function()
     {
         for(var i = 0; i < this.toolBarSpecialEl.length; i++){
-            Ext.getCmp(this.toolBarSpecialEl[i]).setPressed(false);
-            Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(true);
+            if( Ext.getCmp(this.toolBarSpecialEl[i])!=undefined){
+                Ext.getCmp(this.toolBarSpecialEl[i]).setPressed(false);
+                Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(true);
+            }
         }
     };
 
@@ -7050,8 +7231,10 @@ function MapManager()
 
         if(Ext.WindowManager.getActive()!=undefined){
             var activeWin=Ext.WindowManager.getActive();
-            infoWinConfig.x=activeWin.getX()+20;
-            infoWinConfig.y=activeWin.getY()+20;
+            if(activeWin.getId()!="timeNavigator"){
+                infoWinConfig.x=activeWin.getX()+20;
+                infoWinConfig.y=activeWin.getY()+20;
+            }
         }
 
         Ext.create('Ext.window.Window', infoWinConfig).show();
@@ -7567,15 +7750,23 @@ function MapManager()
     this._hchart_click_hc = function(e,lay)
     {
         var date = dateToString(new Date(e.point.x));
-        var chart = e.point.series.chart;
-        this._rasterPreCng(lay,date);
+        if(Ext.getCmp('tnDatefield')!=undefined){
+            Ext.getCmp('tnDatefield').setValue(new Date(e.point.x));
+        } else {
+            var chart = e.point.series.chart;
+            this._rasterPreCng(lay,date);
+        }
     };
 
     this._hchart_click_hs = function(e,lay)
     {
         var date = Ext.Date.format(new Date(e.point.x),'Ymd');
-        var chart = e.point.series.chart;
-        this._rasterPreCng(lay,date);
+        if(Ext.getCmp('tnDatefield')!=undefined){
+            Ext.getCmp('tnDatefield').setValue(new Date(e.point.x));
+        } else {
+            var chart = e.point.series.chart;
+            this._rasterPreCng(lay,date);
+        }
     };
 
     this._rasterPreCng = function(layer,newDate)
