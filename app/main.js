@@ -304,6 +304,9 @@ function appInit() {
                             if(config.timeNavigator==undefined){
                                 config.timeNavigator=false;
                             }
+                            if(config.tabLegend==undefined){
+                                config.tabLegend=true;
+                            }
                             //if(config.dirictOrderLayer==undefined){
                             config.dirictOrderLayer = true
                             //}
