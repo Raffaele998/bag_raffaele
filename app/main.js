@@ -301,6 +301,9 @@ function appInit() {
                             if (config.infoInWindow==undefined){
                                 config.infoInWindow=false;
                             }
+                            if(config.timeNavigator==undefined){
+                                config.timeNavigator=false;
+                            }
                             //if(config.dirictOrderLayer==undefined){
                             config.dirictOrderLayer = true
                             //}
