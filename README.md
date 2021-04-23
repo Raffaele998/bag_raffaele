@@ -878,6 +878,33 @@ Per le altre caratteristiche del grafico consultare il file *datasets.json*.
 
 <button type="button">[Torna su ↑](#table-of-contents)</button>
 
+<div id='more-params'/>
+ 
+ ## `ulteriori parametri`
+
+ Ulteriori parametri non obbligatori sono:
+
+ * ### `infoInWindow`: boolean
+
+    Se settato *true* mostra l&apos;info dell&apos;interrogazione di un layer in una finestra anzicch&egrave; nell&apos;area in basso.
+    Valore di default: ***false***.
+
+* ### `timeNavigator`: boolean
+
+    Se settato *true* per la navigazione temporale delle mappe vine utilizzato il **time navigator** in una finestra e non sulla *toolbar* della mappa.
+    Valore di default: ***false***.
+
+* ### `tabLegend`: boolean
+
+    Se settato *false* le leggende non vengono visualizzate nel *tab* delle leggende ma in un pannello al disotto dell&apos;albero dei *layers*.
+    Valore di default: ***true***.
+
+----
+
+<br>
+
+<button type="button">[Torna su ↑](#table-of-contents)</button>
+
 ----------------------
 
 # **Documentation**: ***datasets.json***
