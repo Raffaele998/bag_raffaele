@@ -49,7 +49,11 @@
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
+<<<<<<< HEAD
     * [`decimalPrcision`: integer](#decimalPrcision-integer1)
+=======
+    * [`decimalPrecision`: integer](#decimalPrecision-integer1)
+>>>>>>> dev
     * [`graphParams`: object](#graphparams-object)
 
         * [`yaxis`: array](#yaxis-array)
@@ -488,7 +492,6 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 
   Numero di cifre decimali da usare per l&apos;<i>info</i> ed i grafici.
   Valore di default: 2.
-
 
 <div id='graphparams-object' />
 
