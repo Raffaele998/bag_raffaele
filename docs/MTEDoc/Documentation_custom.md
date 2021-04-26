@@ -16,7 +16,7 @@
     * [`visible`: boolean](#visible-boolean)
     * [`disabled`: boolean](#disabled-boolean1)
 
-</details>
+</details>infoInWindow
 
 <details><summary><b>bbextent</b></summary>
 
@@ -1009,7 +1009,7 @@ Per le altre caratteristiche del grafico consultare il file *datasets.json*.
 
 <div id='more-params'/>
  
- ## `ulteriori parametri`
+ ## `Ulteriori parametri`
 
  Ulteriori parametri non obbligatori sono:
 
