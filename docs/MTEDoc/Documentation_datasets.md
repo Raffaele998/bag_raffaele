@@ -49,6 +49,7 @@
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
+    * [`decimalPrecision`: integer](#decimalPrecision-integer1)
     * [`graphParams`: object](#graphparams-object)
 
         * [`yaxis`: array](#yaxis-array)
@@ -480,6 +481,12 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 * ### `bounds`: array.<*number*>
 
   Limiti dell'asse y del grafico delle serie temporali, mostrato nel Table/Chart Viewer, per lo specifico layer, se non è definito l'oggetto `graphParams`.
+
+ <div id='decimalPrecision-integer1' />
+
+* ### `decimalPrecision`: integer
+
+  Numero di cifre decimali nell&apos;<i>info</i> e nel grafico. Default: 2.
 
 <div id='graphparams-object' />
 

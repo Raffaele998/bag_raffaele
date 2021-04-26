@@ -107,7 +107,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.12";
+    this.Version = "2.4.13";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -176,6 +176,11 @@ function MapManager()
         20210420
             Aggiunta la possibilità di avere le legende nello stesso tab dei layer in basso (volorizzare "tabLegend": false nel custom.json)
             versione 2.4.12
+        20210426
+            Aggiunta la possibilità di definire il numero di cifre decimale nel datasets.json ('decimalPrcision'), 2 valore di default.
+            versione 2.4.13
+
+
     */
     this._graphServer='server/graph.php';
 
@@ -1330,7 +1335,8 @@ function MapManager()
                                 grid:items.grid,
                                 default: def,
                                 timeGroup: timeGroup,
-                                geoserverurlsrv:geoserverurlsrv
+                                geoserverurlsrv:geoserverurlsrv,
+                                decimalPrecision:items.decimalPrecision==undefined?2:items.decimalPrecision
                             }
                         };
                     break;
@@ -1399,7 +1405,8 @@ function MapManager()
                                 grid:items.grid,
                                 default: def,
                                 timeGroup:timeGroup,
-                                geoserverurlsrv:geoserverurlsrv
+                                geoserverurlsrv:geoserverurlsrv,
+                                decimalPrecision:items.decimalPrecision==undefined?2:items.decimalPrecision
                             }
                         };
                     break;
@@ -5381,8 +5388,8 @@ function MapManager()
                 else{
                     MM.setMarker(geometryType, coor, srs, featLength, color, 'graphPoint'+lay.getProperties().MTConfig.idx,'graph', title);
                 }
-
-                MM._graph({data:res, title:title, precision:2, index:featLength, layer:lay, color:color});
+                var precision=lay.getProperties().MTConfig.decimalPrecision==undefined?2:lay.getProperties().MTConfig.decimalPrecision;
+                MM._graph({data:res, title:title, precision:precision, index:featLength, layer:lay, color:color});
             },
             failure: function (response, opts) {
                 console.error('Server-side failure with status code ' + response.status);

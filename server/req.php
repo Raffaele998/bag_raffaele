@@ -586,6 +586,7 @@ switch($mode){
 		else {
 			$layer_name = $params['layer_name'];
 			$datas = find('datasets','layer_name',$layer_name);
+			$dp = (isset($datas['decimalPrecision']) ? $datas['decimalPrecision'] : 2); 
 			if ($dbg)
 				debugging('<b>datas</b>',$datas);
 			if ( ($datas['type']=='raster' || $datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='rasdaman') {
@@ -595,7 +596,8 @@ switch($mode){
 				if ($dbg)
 					debugging('<b>RS</b>',$rs);	
 				$rs1 = str_replace('{','',str_replace('}','',$rs));
-				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rs1)));
+				$rsx = round($rs1,$dp);
+				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rsx)));
 				$response['mymode'] = 'raster1';
 			}
 			else if ( ($datas['type']=='raster') && isset($datas['references']['type']) && $datas['references']['type']=='xyz') {
@@ -661,7 +663,7 @@ switch($mode){
 					if ($rsx[0]['value']==null)
 						$rr = null;
 					else
-						$rr = $rsx[0]['value'] /* *$scalef */ ;
+						$rr = round($rsx[0]['value'],dp) /* *$scalef */ ;
 				else 	
 					$rr = null;
 				
@@ -675,6 +677,9 @@ switch($mode){
 				if($dbg) debugging('<b>url</b>', $url);
 				$res = json_decode(file_get_contents($url),true);
 				$response = request_parser($res);
+				for($i=0;$i<count($response['data']);$i++)
+					foreach($response['data'][$i] as$idx=>$v)
+						$response['data'][$i][$idx] = round($v,$dp);
 				$response['mymode'] = "raster2 $layer_type";
 			}
 //			$response['wmsurl'] = $url;
