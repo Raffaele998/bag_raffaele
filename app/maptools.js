@@ -15,6 +15,8 @@ function MapManager()
     this.maxIdx=0; //numero di layer caricati
     this.layerZIndex=900000;
     this.HzIndex=this.layerZIndex + 100000;
+    this.lpFlex=2;
+    this.lgpFlex=1;
     /**Data models 
      * @type Ext.data.Model
     */
@@ -51,7 +53,7 @@ function MapManager()
         extend: 'Ext.data.Model',
         fields: [
             {name: 'title', type: 'string'},
-            {name: 'name', type: 'string'},
+            {name: 'namelgpFlex', type: 'string'},
             {name: 'group', type: 'string'},
             {name: 'onTree', type: 'boolean'},
             {name: 'opacity', type: 'number'},
@@ -152,10 +154,7 @@ function MapManager()
             Aggiunto il supporto per avere un grafico a partire dai punti usati per un altro.
         20200717
             Aggiunto marker per punti
-        20200831
-            Aggiunto il support per il server xyz boku
-            versione 2.4.7
-        20201009
+        20200831lgpFlex
             Supporto per la proiezione definita nel dataset.
         20201130
             Aumentato lo zIndex dei layers disegnati
@@ -499,10 +498,10 @@ function MapManager()
             Ext.getCmp('west').add(MM.legendPanel());
         } else {
             var lp=MM.layerPanel({title:false});
-            lp.setFlex(2);
+            lp.setFlex(MM.lpFlex);
             lp.setIconCls(null);
             var lgp=MM.legendPanel();
-            lgp.setFlex(1);
+            lgp.setFlex(MM.lgpFlex);
             var layerLegend=Ext.create('Ext.panel.Panel',{
                 title: locale.layers,
                 locales: ['layers'],
@@ -2735,66 +2734,100 @@ function MapManager()
                     }
                 }
             ],
+            dockedItems:[
+                {   xtype:'toolbar',
+                    dock: 'bottom',
+                    items:[
+                        {   fieldLabel: locale.search,
+                            labelWidth: 50,
+                            disabled:false,
+                            xtype: 'triggerfield',
+                            locales:["search"],
+                            id:'search',
+                            triggerCls: 'x-form-clear-trigger',
+                            onTriggerClick: function() {
+                                // Will trigger the change listener
+                                this.reset();
+                                this.up('treepanel'),store.clearFilter();
+                            },
+                            flex:1,
+                            listeners: {
+                                change: function() {
+                                    var tree = this.up('treepanel'),
+                                        v,
+                                        matches = 0;
+                                    //console.log(tree);
+                                    console.log(this.getValue().length);
+                                    if(this.getValue().length==0){
+                                        tree.store.clearFilter();
+                                    }
+                                    else{
+                                        try {
+                                            v = new RegExp(this.getValue(), 'i');
+                                            Ext.suspendLayouts();
+                                            tree.store.filter({
+                                                filterFn: function(node) {
+                                                    var children = node.childNodes,
+                                                        len = children && children.length,
+                        
+                                                        // Visibility of leaf nodes is whether they pass the test.
+                                                        // Visibility of branch nodes depends on them having visible children.
+                                                        //visible = node.isLeaf() ? v.test(node.get('title')) : false,
+                                                        visible=v.test(node.get('text')),
+                                                        i;
+                        
+                                                    // We're visible if one of our child nodes is visible.
+                                                    // No loop body here. We are looping only while the visible flag remains false.
+                                                    // Child nodes are filtered before parents, so we can check them here.
+                                                    // As soon as we find a visible child, this branch node must be visible.
+                                                    for (i = 0; i < len && !(visible = children[i].get('visible')); i++);
+                        
+                                                    if (visible){//} && node.isLeaf()) {
+                                                        matches++;
+                                                    }
+                                                    return visible;
+                                                },
+                                                id: 'titleFilter'
+                                            });
+                                            //tree.down('#matches').setValue(matches);
+                                            Ext.resumeLayouts(true);
+                                        } catch (e) {
+                                            this.markInvalid('Invalid regular expression');
+                                        }
+                                    }
+                                },
+                                buffer: 250
+                            }
+                        }
+                    ]
+                }
+            ],
             bbar:[
-                {
+                {   fieldLabel:locale.opacity,
+                    locales:['opacity'],
+                    xtype: 'slider',
                     labelWidth: 50,
-                    disabled:false,
-                    xtype: 'triggerfield',
-                    fieldLabel: 'Search',
-                    id:'search',
-                    triggerCls: 'x-form-clear-trigger',
-                    onTriggerClick: function() {
-                        // Will trigger the change listener
-                        this.reset();
-                        this.up('treepanel'),store.clearFilter();
-                    },
+                    minValue: 0,
+                    maxValue: 1,
+                    increment:0.01,
+                    decimalPrecision: 2,
+                    value: 0.25,
                     flex:1,
                     listeners: {
-                        change: function() {
-                            var tree = this.up('treepanel'),
-                                v,
-                                matches = 0;
-                            //console.log(tree);
-                            console.log(this.getValue().length);
-                            if(this.getValue().length==0){
-                                tree.store.clearFilter();
-                            }
-                            else{
-                                try {
-                                    v = new RegExp(this.getValue(), 'i');
-                                    Ext.suspendLayouts();
-                                    tree.store.filter({
-                                        filterFn: function(node) {
-                                            var children = node.childNodes,
-                                                len = children && children.length,
-                
-                                                // Visibility of leaf nodes is whether they pass the test.
-                                                // Visibility of branch nodes depends on them having visible children.
-                                                //visible = node.isLeaf() ? v.test(node.get('title')) : false,
-                                                visible=v.test(node.get('text')),
-                                                i;
-                
-                                            // We're visible if one of our child nodes is visible.
-                                            // No loop body here. We are looping only while the visible flag remains false.
-                                            // Child nodes are filtered before parents, so we can check them here.
-                                            // As soon as we find a visible child, this branch node must be visible.
-                                            for (i = 0; i < len && !(visible = children[i].get('visible')); i++);
-                
-                                            if (visible){//} && node.isLeaf()) {
-                                                matches++;
-                                            }
-                                            return visible;
-                                        },
-                                        id: 'titleFilter'
-                                    });
-                                    //tree.down('#matches').setValue(matches);
-                                    Ext.resumeLayouts(true);
-                                } catch (e) {
-                                    this.markInvalid('Invalid regular expression');
+                        change: function(slider, value) {
+                            /*if (slider.getWidgetRecord) {
+                                var rec = slider.getWidgetRecord();
+                                if (rec) {
+                                    rec.set('opacity', value);
+                                    var name=rec.get('name');
+                                    var pos= MM.layerStore.findExact('name',name);
+                                    if(pos>-1){
+                                        var lay = MM.layerStore.getAt(pos).get('layer');
+                                        lay.setOpacity(value);
+                                    }
                                 }
-                            }
-                        },
-                        buffer: 250
+                            }*/
+                        }
                     }
                 }
             ],
