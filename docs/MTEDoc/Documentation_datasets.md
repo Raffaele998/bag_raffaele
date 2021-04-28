@@ -33,6 +33,7 @@
     * [`hidden`: boolean (?)](#hidden-boolean)
     * [`um`: string (?)](#um-string1)
     * [`chartMode`: string (?)](#chartmode)
+    * [`chartNavigator`: string (?)](#chartNavigator)
     * [`references`: object](#references-object)
 
         * [`geoserver`: string](#geoserver-string)
@@ -351,6 +352,16 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='chartmode-string' />
 
 * ### `chartMode`: string
+  Indica il tipo di grafico da usare per le serie temporali.
+  Possibili valori: "highchart", "highstock".
+  Default: "highchart".
+
+<div id='chartNavigator-string' />
+
+* ### `chartNavigator`: boolean
+  Se `chartMode` &egrave; settato come "highstock" abilita o disabilita la preview sotto il grafico.
+  Default: false.
+
 
 <div id='references-object' />
 

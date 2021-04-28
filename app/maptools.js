@@ -179,6 +179,8 @@ function MapManager()
         20210426
             Aggiunta la possibilità di definire il numero di cifre decimale nel datasets.json ('decimalPrcision'), 2 valore di default.
             versione 2.4.13
+        20210428
+            Miglioramento dei grifici highstock e possibilità di averli senza "navigation bar".
 
 
     */
@@ -1507,6 +1509,9 @@ function MapManager()
                     if (typeof items.chartMode != 'undefined') {
                         myConfig.MTConfig.chartMode =items.chartMode;
                     }
+                    if (typeof items.chartNavigator != 'undefined'){
+                        myConfig.MTConfig.chartNavigator=items.chartNavigator;
+                    }
                 }
                 if(items.icon != undefined){
                     myConfig.MTConfig.icon = items.icon;
@@ -1549,6 +1554,7 @@ function MapManager()
                 myConfig.MTConfig.um = (typeof myConfig.MTConfig.um != 'undefined') ? myConfig.MTConfig.um : null;
                 myConfig.MTConfig.chart = (typeof myConfig.MTConfig.chart != 'undefined') ? myConfig.MTConfig.chart : null;
                 myConfig.MTConfig.chartMode = (typeof myConfig.MTConfig.chartMode != 'undefined') ? myConfig.MTConfig.chartMode : null;
+                myConfig.MTConfig.chartNavigator= (typeof myConfig.MTConfig.chartNavigator != 'undefined') ? myConfig.MTConfig.chartNavigator : false;
             }else{
                 myConfig.MTConfig.graphParams=myConfig.MTConfig.graphParams;
             }
@@ -5498,18 +5504,23 @@ function MapManager()
                     }
 
                     var tbar=[
-                        "->",
-                        {   text: locale.useSelectedPoint,
+                        //"->",
+                        {   tooltip: locale.useSelectedPoint,
                             locales:['useSelectedPoint'],
-                            iconCls: 'fas fa-recycle',
+                            iconCls: 'fas fa-map-marked-alt',
                             handler: MM.reusePoint
                         },
-                        {   text: locale.zoomToPoints,
+                        {   tooltip: locale.zoomToPoints,
                             locales: ['zoomToPoints'],
                             iconCls:'fas fa-search-location',
                             handler: MM.zoomToPoints
                         }
                     ];
+
+                    var scrollbar={enabled:true};
+                    if(lay.getProperties().MTConfig.chartNavigator){
+                        scrollbar.enabled=false;
+                    }
                     
                     var container = new Ext.create('Ext.panel.Panel', {
                         title: title + ' - ' + locale.graph,
@@ -5519,7 +5530,12 @@ function MapManager()
                         timeLen:timeLen, 
                         tickInterval:tickInterval,
                         idChart:'graph' + layerID,
-                        tbar:tbar,
+                        //tbar:tbar,
+                        dockedItems:[{
+                            xtype:'toolbar',
+                            dock:'right',
+                            items:tbar
+                        }],
                         items: [{
                             xtype: 'highstock',
                             id:'graph' + layerID,
@@ -5548,6 +5564,12 @@ function MapManager()
                                     y: 25,
                                     layout: 'vertical'
                                 },
+                                navigator: {
+                                    enabled: lay.getProperties().MTConfig.chartNavigator,
+                                    margin: 2,
+                                    height: 20
+                                },
+                                scrollbar:scrollbar,
                                 chart: {
                                     type: chartType,
                                     //zoomType: 'xy'
@@ -5718,13 +5740,15 @@ function MapManager()
                     }
 
                     var tbar=[
-                        "->",
-                        {   text: locale.useSelectedPoint,
+                        //"->",
+                        {   tooltip: locale.useSelectedPoint,
                             locales:['useSelectedPoint'],
+                            iconCls: 'fas fa-map-marked-alt',
                             handler: MM.reusePoint
                         },
-                        {   text: locale.zoomToPoints,
+                        {   tooltip: locale.zoomToPoints,
                             locales: ['zoomToPoints'],
+                            iconCls:'fas fa-search-location',
                             handler: MM.zoomToPoints
                         }
                     ];
@@ -5737,7 +5761,12 @@ function MapManager()
                         timeLen:timeLen, 
                         tickInterval:tickInterval,
                         idChart:'graph' + layerID,
-                        tbar:tbar,
+                         //tbar:tbar,
+                         dockedItems:[{
+                            xtype:'toolbar',
+                            dock:'right',
+                            items:tbar
+                        }],
                         items: [{
                             xtype: 'highchart',
                             id:'graph' + layerID,
