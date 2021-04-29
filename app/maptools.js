@@ -180,8 +180,8 @@ function MapManager()
             versione 2.4.13
         20210428
             Miglioramento dei grifici highstock e possibilità di averli senza "navigation bar".
-
-
+        20210420
+            Aggiunto lo slider per il controllo dell'opacità dei layer sotto il layerTree.
     */
     this._graphServer='server/graph.php';
 
@@ -2806,27 +2806,23 @@ function MapManager()
                 {   fieldLabel:locale.opacity,
                     locales:['opacity'],
                     xtype: 'slider',
+                    id:'MTEMainSliderOpacity',
                     labelWidth: 50,
                     minValue: 0,
                     maxValue: 1,
                     increment:0.01,
+                    disabled:true,
+                    animate:false,
                     decimalPrecision: 2,
-                    value: 0.25,
+                    //value: 1,
                     flex:1,
                     listeners: {
                         change: function(slider, value) {
-                            /*if (slider.getWidgetRecord) {
-                                var rec = slider.getWidgetRecord();
-                                if (rec) {
-                                    rec.set('opacity', value);
-                                    var name=rec.get('name');
-                                    var pos= MM.layerStore.findExact('name',name);
-                                    if(pos>-1){
-                                        var lay = MM.layerStore.getAt(pos).get('layer');
-                                        lay.setOpacity(value);
-                                    }
-                                }
-                            }*/
+                            var lay=MM.selectedLayer;
+                            //if(lay.getProperties().MTConfig.group!='baselayer'){}
+                            if(lay != null){
+                                lay.setOpacity(value);
+                            }
                         }
                     }
                 }
@@ -2849,6 +2845,8 @@ function MapManager()
                         var layer=record.get('layer');
                         MM.selectedLayer = layer;
                         //var tb = Ext.getCmp('mapToolBar');
+                        Ext.getCmp('MTEMainSliderOpacity').setDisabled(false);
+                        Ext.getCmp('MTEMainSliderOpacity').setValue(layer.getOpacity());
                         if(record.get('group')!='baselayer'){
                             var type = layer.getProperties().MTConfig.type;
                             var layerNAME;
@@ -2905,6 +2903,7 @@ function MapManager()
                         }
                     }
                     else{
+                        Ext.getCmp('MTEMainSliderOpacity').setDisabled(true);
                         MM.selectedLayer = null;
                         Ext.getCmp('mapToolBar').getComponent('ZoomToLayerExtent').setDisabled(true);
                     }
@@ -3207,7 +3206,7 @@ function MapManager()
                 }
 
             },
-            {
+            /*{
                 text: locale.opacity,
                 tooltip: locale.opacity,
                 locales:['opacity'],
@@ -3236,7 +3235,7 @@ function MapManager()
                         }
                     }
                 }
-            },
+            },*/
             {
                 text: locale.metadata,
                 tooltip: locale.metadata,
