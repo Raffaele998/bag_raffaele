@@ -1630,8 +1630,8 @@ function MapManager()
                 map.addLayer(layer);
 
                 var node=this.layerStore.getNodeById(datasetsName);
-                var allowDrop=false;
-                var allowDrag=false;
+                var allowDrop=true;//false;
+                var allowDrag=true;//false;
                 var ccConfig={
                     name : myConfig.MTConfig.name,
                     text : myConfig.MTConfig.title,
@@ -1667,6 +1667,14 @@ function MapManager()
             this._timeGroupDate(myConfig.MTConfig);
         }
     };
+
+    this.setZIndexeis=function()
+    {
+        max=this.layerZIndex;
+        this.layerStore.each(function(record){
+            console.log(record.data.text);
+        });
+    }
 
     this.addLayerContainer= function(Config, parent)
     {
@@ -2829,10 +2837,19 @@ function MapManager()
             ],
             viewConfig: {
                 plugins: {
+                    treeviewdragdrop: {
+                        containerScroll: true
+                    }
+                }
+            },
+            /*
+            viewConfig: {
+                plugins: {
                     ptype: 'treeviewdragdrop',
                     ddGroup: 'ddgroup'
                 }
             },
+            */
             listeners: {
                 activate: function(panel, eOpts ){
                     if(panel.ownerCt.getWidth() < MM.layerWidth){
@@ -2945,6 +2962,55 @@ function MapManager()
                 },
                 resize: function(panel, width, height, oldWidth, oldHeight, eOpts ){
                     MM.setLayerWidth(width);
+                },
+                beforedrop :function(node, data, overModel, dropPosition, dropHndlers, eOpts){
+                    //console.log(dropPosition);
+                },
+                drop: function(node, data, overModel, dropPosition, eOpts) {
+                    var layerS=data.records[0].get('layer');
+                    var start=layerS.getZIndex();
+                    var layerD=overModel.get('layer');
+                    var end=layerD.getZIndex();
+                    console.log('----------------')
+                    console.log('Mosso layer: '+ layerS.getProperties().MTConfig.title +' zIndex:'+start);
+                    console.log('Verso layer: '+ layerD.getProperties().MTConfig.title +' zIndex:'+end);
+                    console.log('  ');
+                    if(start>end){
+                        layerS.setZIndex(end);
+                        console.log(layerS.getProperties().MTConfig.title + ' con zindex:' + end);
+                        layerD.setZIndex(end+1);
+                        console.log(layerD.getProperties().MTConfig.title + ' con zindex:' + (end+1));
+                        var le;
+                        var node=overModel;
+                        var position=end+2;
+                        while(position<=start){
+                            node=node.previousSibling;
+                            le=node.get('layer');
+
+                            console.log(le.getProperties().MTConfig.title + ' con zindex:' + position);
+                            le.setZIndex(position);
+                            
+                            position++;
+                        }
+                    }
+                    else if(start<end){
+                        layerS.setZIndex(end);
+                        console.log(layerS.getProperties().MTConfig.title + ' con zindex:' + end);
+                        layerD.setZIndex(end-1);
+                        console.log(layerD.getProperties().MTConfig.title + ' con zindex:' + (end-1));
+                        var le;
+                        var node=overModel;
+                        var position=end-2;
+                        while(position>=start){
+                            node=node.nextSibling;
+                            le=node.get('layer');
+
+                            console.log(le.getProperties().MTConfig.title + ' con zindex:' + position);
+                            le.setZIndex(position);
+                            
+                            position--;
+                        }
+                    }
                 }
             }
         }
@@ -4591,12 +4657,14 @@ function MapManager()
                                 }
                             }
                         },
-                        {  fieldLabel: locale.date,
+                        {   fieldLabel: locale.date,
                             locales:['date'],
+                            hideTrigger:true,
                             labelWidth: 50,
                             xtype: 'datefield',
                             id: 'tnDatefield',
                             editable: false,
+                            readOnly:true,
                             flex:2,
                             format: 'd/m/Y',
                             listeners:{
@@ -4605,15 +4673,19 @@ function MapManager()
                                     allDate = lay.getProperties().MTConfig.allDate;
                                     var date = lay.getProperties().MTConfig.date;
                                     var actualDate = allDate.indexOf(date);
+                                    /*
                                     var Mdd= new Date(dateFromString(allDate[allDate.length-1]));
                                     var mdd= new Date(dateFromString(allDate[0]));
                                     dateFld.setMaxValue(Mdd);
                                     dateFld.setMinValue(mdd);
+                                    */
                                     dateFld.setValue(new Date(dateFromString(allDate[actualDate])));
+                                    /*
                                     var disabledDD= MM._disabledDates(allDate);
                                     if(disabledDD.length>0){
                                         dateFld.setDisabledDates(disabledDD);
                                     };
+                                    */
                                 },
                                 change: function(dateFld,newValue,oldValue,eOpts){
                                     var lay=MM.selectedLayer;
