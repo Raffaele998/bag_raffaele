@@ -182,6 +182,8 @@ function MapManager()
             Miglioramento dei grifici highstock e possibilità di averli senza "navigation bar".
         20210420
             Aggiunto lo slider per il controllo dell'opacità dei layer sotto il layerTree.
+        20210503
+            Riorganizzato lo zIndex dei layer per il drag and drop
     */
     this._graphServer='server/graph.php';
 
@@ -336,8 +338,7 @@ function MapManager()
     * Initialize ol.view object and main layers.
     */
     this.mapInit= function()
-    {
-        
+    {        
         var bbox=config.bbextent;
         var extent = ol.proj.transformExtent([bbox.left, bbox.bottom, bbox.right, bbox.top], 'EPSG:900913', 'EPSG:3857');
 
@@ -1452,7 +1453,7 @@ function MapManager()
                 }
                 MM.bboxes.push({name:items.references.geoserver});
                 MM.bboxesMissed++;
-                myConfig.zIndex=this.layerZIndex--;
+                //myConfig.zIndex=this.layerZIndex--;
                 if(typeof items.titleSuffix!='undefined'){
                     myConfig.MTConfig.titleSuffix=items.titleSuffix;
                 }
@@ -1614,6 +1615,8 @@ function MapManager()
 
             /********************************Costruzione dei children dell'albero**********************************/
             if(myConfig.MTConfig.default){
+                console.log(myConfig.MTConfig.title);
+                console.log(myConfig.MTConfig.default);
                 var layer;
                 switch(myConfig.MTConfig.type){
                     case 'geoJSON':
@@ -1646,7 +1649,8 @@ function MapManager()
                     checked: layer.getVisible(),
                     allowDrop : allowDrop,
                     allowDrag : allowDrag,
-                    visible:!myConfig.MTConfig.MMHidden
+                    visible:!myConfig.MTConfig.MMHidden,
+                    hidden: !myConfig.MTConfig.default
                 };
 
                 if (config.dirictOrderLayer){
@@ -1665,15 +1669,26 @@ function MapManager()
             }
 
             this._timeGroupDate(myConfig.MTConfig);
+
+            MM.setZIndexies();
         }
     };
 
-    this.setZIndexeis=function()
+    this.setZIndexies=function()
     {
-        max=this.layerZIndex;
+        var position=0;
         this.layerStore.each(function(record){
-            console.log(record.data.text);
-        });
+            console.log(record.get('name'));
+            if(record.get('layer')!=undefined){
+                var lay=record.get('layer');
+                if((lay.getProperties().MTConfig.group!='baselayer')&&(lay.getProperties().MTConfig.group!='user')){
+                    //MM.layerZIndex-=position
+                    lay.setZIndex(MM.layerZIndex-position);
+                    console.log(lay.getZIndex());
+                }
+            }
+            position++;
+        }, this, {filtered:true ,collapsed: true});
     }
 
     this.addLayerContainer= function(Config, parent)
@@ -2967,50 +2982,7 @@ function MapManager()
                     //console.log(dropPosition);
                 },
                 drop: function(node, data, overModel, dropPosition, eOpts) {
-                    var layerS=data.records[0].get('layer');
-                    var start=layerS.getZIndex();
-                    var layerD=overModel.get('layer');
-                    var end=layerD.getZIndex();
-                    console.log('----------------')
-                    console.log('Mosso layer: '+ layerS.getProperties().MTConfig.title +' zIndex:'+start);
-                    console.log('Verso layer: '+ layerD.getProperties().MTConfig.title +' zIndex:'+end);
-                    console.log('  ');
-                    if(start>end){
-                        layerS.setZIndex(end);
-                        console.log(layerS.getProperties().MTConfig.title + ' con zindex:' + end);
-                        layerD.setZIndex(end+1);
-                        console.log(layerD.getProperties().MTConfig.title + ' con zindex:' + (end+1));
-                        var le;
-                        var node=overModel;
-                        var position=end+2;
-                        while(position<=start){
-                            node=node.previousSibling;
-                            le=node.get('layer');
-
-                            console.log(le.getProperties().MTConfig.title + ' con zindex:' + position);
-                            le.setZIndex(position);
-                            
-                            position++;
-                        }
-                    }
-                    else if(start<end){
-                        layerS.setZIndex(end);
-                        console.log(layerS.getProperties().MTConfig.title + ' con zindex:' + end);
-                        layerD.setZIndex(end-1);
-                        console.log(layerD.getProperties().MTConfig.title + ' con zindex:' + (end-1));
-                        var le;
-                        var node=overModel;
-                        var position=end-2;
-                        while(position>=start){
-                            node=node.nextSibling;
-                            le=node.get('layer');
-
-                            console.log(le.getProperties().MTConfig.title + ' con zindex:' + position);
-                            le.setZIndex(position);
-                            
-                            position--;
-                        }
-                    }
+                   MM.setZIndexies();
                 }
             }
         }
