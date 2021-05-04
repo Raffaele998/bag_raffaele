@@ -3487,10 +3487,10 @@ function MapManager()
             layout: 'fit',
             flex:1,
             items:[
-                {
+                {   fieldLabel: locale.selectLayer,
+                    locales: ['selectLayer'],
                     xtype: 'tagfield',
                     id:'allLayerTag',
-                    fieldLabel: 'Select a layer',
                     store: store,
                     displayField: 'title',
                     //valueField: 'abbr',
