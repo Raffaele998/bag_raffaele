@@ -184,6 +184,8 @@ function MapManager()
             Aggiunto lo slider per il controllo dell'opacità dei layer sotto il layerTree.
         20210503
             Riorganizzato lo zIndex dei layer per il drag and drop
+        20210504
+            Aggiunta la possibilita di aggiungere e rimuovere i layer dalla toolbar dell'albero dei layers (rimossa la griglia del "layer manager")
     */
     this._graphServer='server/graph.php';
 
@@ -1615,8 +1617,8 @@ function MapManager()
 
             /********************************Costruzione dei children dell'albero**********************************/
             if(myConfig.MTConfig.default){
-                console.log(myConfig.MTConfig.title);
-                console.log(myConfig.MTConfig.default);
+                /*console.log(myConfig.MTConfig.title);
+                console.log(myConfig.MTConfig.default);*/
                 var layer;
                 switch(myConfig.MTConfig.type){
                     case 'geoJSON':
@@ -1678,13 +1680,13 @@ function MapManager()
     {
         var position=0;
         this.layerStore.each(function(record){
-            console.log(record.get('name'));
+            //console.log(record.get('name'));
             if(record.get('layer')!=undefined){
                 var lay=record.get('layer');
                 if((lay.getProperties().MTConfig.group!='baselayer')&&(lay.getProperties().MTConfig.group!='user')){
                     //MM.layerZIndex-=position
                     lay.setZIndex(MM.layerZIndex-position);
-                    console.log(lay.getZIndex());
+                    //console.log(lay.getZIndex());
                 }
             }
             position++;
@@ -2705,61 +2707,76 @@ function MapManager()
             checkPropagation:'both',
             store: store,
             animate: true,
-            tbar:[
-                {   text: locale.expandAll,
-                    locales: ["expandAll"],
-                    iconCls: 'fas fa-chevron-down layerTreeBlue',
-                    xtype:'button',
-                    handler:function(btn,eOpts){
-                        btn.up('panel').expandAll();
-                    }
-                },
-                {   text: locale.collapseAll,
-                    locales: ["collapseAll"],
-                    iconCls: 'fas fa-chevron-right layerTreeBlue',
-                    xtype:'button',
-                    handler:function(btn,eOpts){
-                        btn.up('panel').collapseAll();
-                    }
-                },
-                "-",
-                {   text: locale.uncheckAll,
-                    locales: ["uncheckAll"],
-                    iconCls: 'fas fa-tasks layerTreeBlue',
-                    xtype:'button',
-                    handler:function(btn, eOpts){
-                        var checkedNode=btn.up('panel').getChecked();
-                        var noneFound=true;
-                        if(checkedNode.length>0){
-                            for(var i in checkedNode){
-                                var record=checkedNode[i];
-                                if(record.isLeaf()){
-                                    var layer=record.get('layer');
-                                    if(record.get('group')!='baselayer'){
-                                        checkedNode[i].set('checked',false);
-                                        noneFound=false;
-                                        layer.setVisible(false);
-                                        if(layer.getProperties().MTConfig.type != 'GeoJSON'){
-                                            MM._legendRemove(layer)
+            dockedItems:[
+                {   xtype:'toolbar',
+                    dock: 'top',
+                    scrollable:true,
+                    items:[
+                        {   tooltip:locale.addLayer,
+                            iconCls:'fas fa-layer-plus layerTreeBlue',
+                            handler:function(btn,eOpts){
+                                MM._layerSelector(true);
+                            }
+                        },
+                        {   tooltip:locale.removeLayer,
+                            iconCls:'fas fa-layer-minus layerTreeBlue',
+                            handler:function(btn,eOpts){
+                                MM._layerSelector(false);
+                            }
+                        },
+                        "->",
+                        {   text: locale.expandAll,
+                            locales: ["expandAll"],
+                            iconCls: 'fas fa-chevron-down layerTreeBlue',
+                            handler:function(btn,eOpts){
+                                btn.up('panel').expandAll();
+                            }
+                        },
+                        {   text: locale.collapseAll,
+                            locales: ["collapseAll"],
+                            iconCls: 'fas fa-chevron-right layerTreeBlue',
+                            handler:function(btn,eOpts){
+                                btn.up('panel').collapseAll();
+                            }
+                        },
+                        "-",
+                        {   text: locale.uncheckAll,
+                            locales: ["uncheckAll"],
+                            iconCls: 'fas fa-tasks layerTreeBlue',
+                            handler:function(btn, eOpts){
+                                var checkedNode=btn.up('panel').getChecked();
+                                var noneFound=true;
+                                if(checkedNode.length>0){
+                                    for(var i in checkedNode){
+                                        var record=checkedNode[i];
+                                        if(record.isLeaf()){
+                                            var layer=record.get('layer');
+                                            if(record.get('group')!='baselayer'){
+                                                checkedNode[i].set('checked',false);
+                                                noneFound=false;
+                                                layer.setVisible(false);
+                                                if(layer.getProperties().MTConfig.type != 'GeoJSON'){
+                                                    MM._legendRemove(layer)
+                                                }
+                                            } else {
+                                                
+                                            }
+                                        } else {
+                                            checkedNode[i].set('checked',false);
+                                            noneFound=false;
                                         }
-                                    } else {
-                                        
                                     }
-                                } else {
-                                    checkedNode[i].set('checked',false);
-                                    noneFound=false;
+                                }
+                                if(noneFound){
+                                    Ext.Msg.alert(locale.alert,locale.noLayerSelected);
                                 }
                             }
                         }
-                        if(noneFound){
-                            Ext.Msg.alert(locale.alert,locale.noLayerSelected);
-                        }
-                    }
-                }
-            ],
-            dockedItems:[
+                    ]
+                },
                 {   xtype:'toolbar',
                     dock: 'bottom',
+                    scrollable:true,
                     items:[
                         {   fieldLabel: locale.search,
                             labelWidth: 50,
@@ -3111,7 +3128,7 @@ function MapManager()
     this.prefPanel = function()
     {
         var generalPanel = this._generlPrefereces();
-        var layersGrid = this._layersManagerGrid();
+        var layersGrid = this._layersManagerGrid(); //griglia gestione layer superata con i pulsanti aggiungi e rimuovi layer sulla toolbar dell'albero dei layer
         var timeGroupGrid= this._timeGroupManager();
 
         var pP= Ext.create("Ext.form.Panel", {
@@ -3125,7 +3142,7 @@ function MapManager()
                 align: 'stretch'
             },
             bodyPadding: 10,
-            items: [generalPanel,timeGroupGrid,layersGrid],
+            items: [generalPanel,timeGroupGrid,/*layersGrid*/],
             listeners: {
                 activate: function(panel, eOpts ){
                     if(panel.ownerCt.getWidth() < MM.prefWidth){
@@ -3244,7 +3261,8 @@ function MapManager()
                 }
 
             },
-            /*{
+            /*
+            {
                 text: locale.opacity,
                 tooltip: locale.opacity,
                 locales:['opacity'],
@@ -3273,7 +3291,8 @@ function MapManager()
                         }
                     }
                 }
-            },*/
+            },
+            */
             {
                 text: locale.metadata,
                 tooltip: locale.metadata,
@@ -3330,7 +3349,7 @@ function MapManager()
                             MM.addLayer(0,record.get('config'),record.get('config').MTConfig.group);
                         }
                         else {
-                            MM.removeLayer(record.get('config'));
+                            MM.removeLayer(record.get('config').MTConfig);
                         }
                         store.commitChanges();
                     }
@@ -3382,6 +3401,133 @@ function MapManager()
         });
 
         return grid;
+    }
+
+    this._layerSelector=function(enable)
+    {
+        var store = this.allLayersStore;
+        enable=(enable==undefined)?true:enable;
+        var title,locales,iconCls,btnDo;
+        var winWidth=400;
+        var winHeight=135;
+
+        if(enable){
+            title=locale.addLayer;
+            locales=["addLayer"];
+            iconCls='fas fa-layer-plus';
+            store.filterBy(function(record){
+                //console.log(record);
+                if(!record.get('config').MTConfig.default){
+                    return record;
+                }
+            });
+            btnDo={
+                text: title,
+                disabled: true,
+                iconCls:iconCls,
+                formBind: true,
+                handler:function(btn, eOpts){
+                    var tag=Ext.getCmp('allLayerTag');
+                    var records=tag.getValueRecords();
+                    for(var i in records){
+                        if(!records[i].get('config').MTConfig.default){
+                            records[i].get('config').MTConfig.default=true;
+                        }
+                        MM.addLayerContainer({
+                            name:records[i].get('config').MTConfig.group,
+                            title:records[i].get('config').MTConfig.groupTitle,
+                            expanded:true
+                        });
+                        MM.addLayer(0,records[i].get('config'),records[i].get('config').MTConfig.group);
+                    }
+                    btn.up('window').close();
+                }
+            }
+        }
+        else{
+            title=locale.removeLayer;
+            locales=["removeLayer"];
+            iconCls='fas fa-layer-minus';
+            store.filterBy(function(record){
+                if(record.get('config').MTConfig.default){
+                    return record;
+                }
+            });
+            ;
+            btnDo={
+                text: title,
+                iconCls:iconCls,
+                disabled: true,
+                formBind: true,
+                handler:function(btn, eOpts){
+                    var tag=Ext.getCmp('allLayerTag');
+                    var records=tag.getValueRecords();
+                    for(var i in records){
+                        records[i].get('config').MTConfig.default=false;
+                        MM.removeLayer(records[i].get('config').MTConfig);
+                    }
+                    btn.up('window').close();
+                }
+            }
+        }
+
+        var layForm={
+            xtype: 'form',
+            bodyPadding: "5 5 5 0",
+            fieldDefaults: {
+                labelAlign: 'top',
+                msgTarget: 'bottom'
+            },
+            defaults:{
+                border: false,
+                xtype: 'panel',
+                flex:1,
+                layout:'anchor'
+            },
+            layout: 'fit',
+            flex:1,
+            items:[
+                {
+                    xtype: 'tagfield',
+                    id:'allLayerTag',
+                    fieldLabel: 'Select a layer',
+                    store: store,
+                    displayField: 'title',
+                    //valueField: 'abbr',
+                    listConfig: {
+                        xtype: 'boundlist',
+                        itemSelector: 'div',
+                        itemTpl: [
+                            '<span><i>{group}</i> - <b>{title}</b></span>'
+                        ],
+                        displayTpl: '{id}'
+                    },
+                    filterPickList: true,
+                    queryMode: 'local',
+                    allowBlank: false,
+                    //publishes: 'value'
+                }
+            ],
+            buttons:[btnDo]
+        }
+
+        var winConfig={
+            title: title,
+            localse:locales,
+            iconCls:iconCls,
+            height: winHeight,
+            width: winWidth,
+            layoout: 'fit',
+            scrollable:true,
+            constrain:true,
+            items:[layForm],
+            listeners:{
+                beforeclose:function(win, eOpts){
+                    MM.allLayersStore.clearFilter();
+                }
+            }
+        }
+        Ext.create('Ext.window.Window',winConfig).show()
     }
 
     this._timeGroupManager= function()

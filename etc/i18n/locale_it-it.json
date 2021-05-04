@@ -1,6 +1,7 @@
 {
     "abstract":"abstract",
     "acceptLicenceAndPrivacy": "Accettare la licenza e la privacy policy",
+    "addLayer": "Aggiungi Layer",
     "alert": "Attenzione",
     "allTimeSeries": "Tutta la serie temporale",
     "area": "Area",
@@ -97,6 +98,7 @@
     "publicationPanel": "Pannello di pubblicazione",
     "publish": "Pubblica",
 
+    "removeLayer":"Rimuovi layer",
     "raster": "Raster",
     "rasterForZonalStatistics": "Raster per lo zonal statistics",
     "reset": "Reset",
