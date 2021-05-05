@@ -50,6 +50,7 @@
     "layer": "Layer",
     "layers": "Layers",
     "layersManager": "Gestione layers",
+    "layersUnavailableFeature":"Operazione non disponibile per quest layer",
     "legend": "Legenda",
     "length": "Lunghezza",
     "license":"Accordo di licenza",

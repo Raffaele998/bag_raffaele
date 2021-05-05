@@ -50,6 +50,7 @@
     "layer": "Layer",
     "layers": "Layers",
     "layersManager": "Layer manager",
+    "layersUnavailableFeature":"Feature not available for the layer",
     "legend": "Legend",
     "length": "Length",
     "license":"License agreement",
@@ -97,7 +98,7 @@
     "publicationPanel": "Publication Panel",
     "publish": "Publish",
 
-    "removeLayer":"Remove layer/s",
+    "removeLayer":"Remove layer",
     "raster": "Raster",
     "rasterForZonalStatistics": "Raster for zonal statistics",
     "reset": "Reset",

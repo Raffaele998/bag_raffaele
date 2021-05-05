@@ -2721,7 +2721,32 @@ function MapManager()
                         {   tooltip:locale.removeLayer,
                             iconCls:'fas fa-layer-minus layerTreeBlue',
                             handler:function(btn,eOpts){
-                                MM._layerSelector(false);
+                                //MM._layerSelector(false);
+                                if(MM.selectedLayer!=null){
+                                    var config=MM.selectedLayer.getProperties().MTConfig;
+                                    if((config.group!='baselayer')&&(config.group!='user')){
+                                        Ext.Msg.show({
+                                            title:locale.info,
+                                            locales:['info'],
+                                            message: locale.removeLayer+' '+config.title,
+                                            buttons: Ext.Msg.YESNO,
+                                            icon: Ext.Msg.QUESTION,
+                                            fn: function(btn) {
+                                                if (btn === 'yes') {
+                                                    MM.selectedLayer.getProperties().MTConfig.default=false;
+                                                    MM.removeLayer(config);
+                                                } else {
+                                                    
+                                                }
+                                            }
+                                        });
+                                    } else {
+                                        Ext.Msg.alert(locale.info,locale.layersUnavailableFeature);
+                                    }
+                                }
+                                else{
+                                    Ext.Msg.alert(locale.info,locale.selectLayer);
+                                }
                             }
                         },
                         "->",

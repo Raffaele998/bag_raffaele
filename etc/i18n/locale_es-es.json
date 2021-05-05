@@ -50,6 +50,7 @@
     "layer": "Capa",
     "layers": "Capas",
     "layersManager": "Gestor de capas",
+    "layersUnavailableFeature":"Feature not available for the layer",
     "legend": "Leyenda",
     "length": "Longitud",
     "license":"License agreement",
@@ -98,7 +99,7 @@
     "publicationPanel": "Publication panel",
     "publish": "Publish",
 
-    "removeLayer":"Remove layer/s",
+    "removeLayer":"Remove layer",
     "raster": "Raster",
     "rasterForZonalStatistics": "Raster para la estadistica zonal",
     "reset": "Reset",
