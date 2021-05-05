@@ -663,11 +663,7 @@ switch($mode){
 					if ($rsx[0]['value']==null)
 						$rr = null;
 					else
-<<<<<<< HEAD
 						$rr = round($rsx[0]['value'],$dp); /* *$scalef */
-=======
-						$rr = round($rsx[0]['value'],dp) /* *$scalef */ ;
->>>>>>> dev
 				else 	
 					$rr = null;
 				
@@ -681,18 +677,6 @@ switch($mode){
 				if($dbg) debugging('<b>url</b>', $url);
 				$res = json_decode(file_get_contents($url),true);
 				$response = request_parser($res);
-<<<<<<< HEAD
-				for ($i=0;$i<count($response['data']);$i++) {
-					foreach($response['data'][$i] as $idx=>$v) {
-						$response['data'][$i][$idx] = round($v,$dp);
-					}
-				}
-
-=======
-				for($i=0;$i<count($response['data']);$i++)
-					foreach($response['data'][$i] as$idx=>$v)
-						$response['data'][$i][$idx] = round($v,$dp);
->>>>>>> dev
 				$response['mymode'] = "raster2 $layer_type";
 			}
 //			$response['wmsurl'] = $url;
