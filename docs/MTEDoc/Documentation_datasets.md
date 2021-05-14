@@ -34,6 +34,7 @@
     * [`um`: string (?)](#um-string1)
     * [`chartMode`: string (?)](#chartmode)
     * [`chartNavigator`: string (?)](#chartNavigator)
+    * [`rangeSelected`: integer (?)](#rangeSelected)
     * [`references`: object](#references-object)
 
         * [`geoserver`: string](#geoserver-string)
@@ -366,6 +367,17 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
   Se `chartMode` &egrave; settato come "highstock" abilita o disabilita la preview sotto il grafico.
   Default: false.
 
+<div id='rangeSelected-integerr' />
+
+* ### `rangeSelected`: integer
+  Se `chartMode` &egrave; settato come "highstock" definisci il periodo di visualizzazione iniziale.
+  Possibili valori:
+  * 0 - un mese;
+  * 1 - tre mesi;
+  * 2 - sei mesi;
+  * 3 - un anno dall'ultima data presente;
+  * 4 - un anno;
+  * 5 - tutto il periodo disponibile.
 
 <div id='references-object' />
 

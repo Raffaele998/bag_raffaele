@@ -582,6 +582,7 @@ $def_highspeed = true;
 				}
 				$srcfile1 = tempnam("/tmp", "DAT");
 				$f1 = fopen($srcfile1,"w");
+				$n = 1;
 				foreach($dates as $dt) {
 					$dtx = new DateTime($dt);
 					$ok = true;
@@ -594,13 +595,14 @@ $def_highspeed = true;
 							$ok = false;
 					}
 					if ($ok) {
-						if ($dbg) { echo "--- adding ../$datapath/$basename$dt.tif <br>";}
+						if ($dbg) { echo "--- adding $n ../$datapath/$basename$dt.tif <br>";}
 						fwrite($f1,"../$datapath/$basename$dt.tif\n");
 						$xdates[] = $dt;
 					}
 					else {
 						if ($dbg) { echo "--- skipping ../$datapath/$basename$dt.tif by date <br>";}
 					}
+					$n++;
 				}
 				fclose($f1);
 				chmod($srcfile1,0644);
@@ -612,7 +614,7 @@ $def_highspeed = true;
 				$cmd = "/opt/gdalx/gdallocationinfoex -valonly $pixels $extraparm -f $srcfile1 $x $y";
 				//$cmd = "cat $srcfile1";
 				$cmdreply = exec($cmd,$res,$cmdrc);
-				if ($dbg) { echo "--- CMD '$cmd'<br>";echo "--- CMDRC '$cmdrc'<br>--- CMDREPLY '$cmdreply'<br>";echo "--- RESDUMP<br>";var_dump($res);echo "<br>";}
+				if ($dbg) { echo "--- CMD '$cmd'<br>";echo "--- CMDRC '$cmdrc'<br>--- CMDREPLY '$cmdreply'<br>";echo "--- RESDUMP " . count($res) . "<br>";var_dump($res);echo "<br>";}
 				$result = '[';
 				$comma = '';
 				for($i=0;$i<count($xdates);$i++) {

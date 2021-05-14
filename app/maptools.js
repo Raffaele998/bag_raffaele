@@ -109,7 +109,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.13";
+    this.Version = "2.4.14";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -185,7 +185,10 @@ function MapManager()
         20210503
             Riorganizzato lo zIndex dei layer per il drag and drop
         20210504
-            Aggiunta la possibilita di aggiungere e rimuovere i layer dalla toolbar dell'albero dei layers (rimossa la griglia del "layer manager")
+            Aggiunta la possibilità di aggiungere e rimuovere i layer dalla toolbar dell'albero dei layers (rimossa la griglia del "layer manager")
+        20210514
+            Aggiunta la possibilità di settatre il periodo di visualizzazione dell'highstock nel datasets.json "rangeSelected"
+            versione 2.4.14
     */
     this._graphServer='server/graph.php';
 
@@ -1514,6 +1517,9 @@ function MapManager()
                     if (typeof items.chartNavigator != 'undefined'){
                         myConfig.MTConfig.chartNavigator=items.chartNavigator;
                     }
+                    if (typeof items.rangeSelected != 'undefined'){
+                        myConfig.MTConfig.rangeSelected=items.rangeSelected;
+                    }
                 }
                 if(items.icon != undefined){
                     myConfig.MTConfig.icon = items.icon;
@@ -1557,6 +1563,7 @@ function MapManager()
                 myConfig.MTConfig.chart = (typeof myConfig.MTConfig.chart != 'undefined') ? myConfig.MTConfig.chart : null;
                 myConfig.MTConfig.chartMode = (typeof myConfig.MTConfig.chartMode != 'undefined') ? myConfig.MTConfig.chartMode : null;
                 myConfig.MTConfig.chartNavigator= (typeof myConfig.MTConfig.chartNavigator != 'undefined') ? myConfig.MTConfig.chartNavigator : false;
+                myConfig.MTConfig.rangeSelected= (typeof myConfig.MTConfig.rangeSelected != 'undefined') ? myConfig.MTConfig.rangeSelected : 3;
             }else{
                 myConfig.MTConfig.graphParams=myConfig.MTConfig.graphParams;
             }
@@ -1754,7 +1761,7 @@ function MapManager()
         var lay=this.selectedLayer;
         var layerGeometry= drawOnUserLayer ? layerUserGeometry: lay.getProperties().MTConfig.edit.drawGeometry;
         if(layerGeometry.length>1){
-          console.warn('Caso non ancora implementato (multieometria).');
+          console.warn('Caso non ancora implementato (multigeometria).');
         }
         else{
           this.setDrawGeometry(layerGeometry[0]);
@@ -2546,16 +2553,26 @@ function MapManager()
             this.markerRemoveFeatures();
         }
 
+        var label = null;
         switch(infoType){
             case 'info':
                 labelTxt = locale.info;
+                break;
+            case 'custom':
+                labelTxt = (title==undefined) ? String(id) : title+'\n'+String(id);
+                label = new ol.style.Text({
+                    text: labelTxt,
+                    font : 'bold 18px sans',
+                    fill: new ol.style.Fill({color:  colorH}),
+                    stroke: new ol.style.Stroke({color: '#ffffff', width: 3}),
+                    textAlign: 'center'
+                });
                 break;
             default:
                 labelTxt = (title==undefined) ? String(id) : title+'\n'+String(id);
                 break;
         }
         var geometry;
-        var label = null;
         switch(geometryType) {
             case 'Point':
             default:
@@ -5768,6 +5785,7 @@ function MapManager()
                     if(lay.getProperties().MTConfig.chartNavigator){
                         scrollbar.enabled=false;
                     }
+                    var rangeSelected=lay.getProperties().MTConfig.rangeSelected==undefined?3:lay.getProperties().MTConfig.rangeSelected;
                     
                     var container = new Ext.create('Ext.panel.Panel', {
                         title: title + ' - ' + locale.graph,
@@ -5837,7 +5855,7 @@ function MapManager()
                                     footerFormat: '</table>'
                                 },
                                 rangeSelector : {
-                                    selected : 1,
+                                    selected : rangeSelected,
                                     inputDateFormat: "%d-%m-%Y"
                                     //inputEditDateFormat: "%d-%m-%Y"
                                 },
@@ -5883,7 +5901,7 @@ function MapManager()
                 }
                 else {
                     var h = Ext.getCmp('graph' + layerID);
-
+                    var rS=h.chart.rangeSelector.selected;
                     h.stores.push(hsStore);                    
                     h.addSeries([{
                         name: title + ' ' + index,
@@ -5898,7 +5916,7 @@ function MapManager()
                             return [ record.data.time, record.data.value];
                         }
                     }],true);
-
+                    h.chart.update({rangeSelector:{selected:rS}});
                     var container = h.ownerCt;
                     MM.dataContainer.setActiveTab(container);
                 }

@@ -469,7 +469,7 @@ function isMobile() {
 function sessionKeepAlive(async) {
     async = (async == undefined) ? true : async;
     Ext.Ajax.request({
-        asinc: async,
+        async: async,
         url: 'server/util.php',
         params: {
             act: 'check'
