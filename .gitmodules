@@ -1,3 +1,6 @@
 [submodule "plugins/irrisat2"]
 	path = plugins/irrisat2
 	url = https://luigimarotta@bitbucket.org/ariespace/irrisat2.git
+[submodule "plugins/aziendeirrigue"]
+	path = plugins/aziendeirrigue
+	url = https://luigimarotta@bitbucket.org/ariespace/aziendeirrigue.git

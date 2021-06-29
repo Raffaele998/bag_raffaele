@@ -109,7 +109,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.14";
+    this.Version = "2.4.15";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -189,6 +189,9 @@ function MapManager()
         20210514
             Aggiunta la possibilità di settatre il periodo di visualizzazione dell'highstock nel datasets.json "rangeSelected"
             versione 2.4.14
+        20210629
+            ExtJS aggiornato alla version 7.4.0
+            versione 2.4.15
     */
     this._graphServer='server/graph.php';
 
