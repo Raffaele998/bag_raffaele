@@ -253,7 +253,7 @@ function build_url($base,$params,$limit,$start,$sort,$filter,$nolimit=false) {
 		echo "filter:";var_dump($filter);echo "<br>";
 		echo "nolimit:",var_dump($nolimit);echo "<br>";
 	}
-	$filter = str_replace(['<','>'],['%3c','%3e'],$filter);
+	$filter = str_replace(['<','>',' '],['%3c','%3e','%20'],$filter);
 	switch($params['service']) {
 	case 'WFS':
 		switch($params['version']) {
@@ -675,6 +675,7 @@ switch($mode){
 				if (isset($gfi_buffer))
 					$url .= $gfi_buffer;
 				if($dbg) debugging('<b>url</b>', $url);
+				//$url=str_replace(' ','%20',$url);
 				$res = json_decode(file_get_contents($url),true);
 				$response = request_parser($res);
 				$response['mymode'] = "raster2 $layer_type";

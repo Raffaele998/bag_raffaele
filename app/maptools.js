@@ -192,6 +192,9 @@ function MapManager()
         20210629
             ExtJS aggiornato alla version 7.4.0
             versione 2.4.15
+        20210702
+            filtertoolbar alla tabella degli attributi
+            versione 2.4.16
     */
     this._graphServer='server/graph.php';
 
@@ -7347,7 +7350,7 @@ function MapManager()
                     id : type+lay.getProperties().MTConfig.idx,
                     layerID : layerID,
                     pixelCoor: pixelCoor,
-                    plugins: 'gridfilters',
+                    //plugins: 'gridfilters',
                     autoDestroy : true,
                     //store : store,
                     columns : columns,
@@ -7355,6 +7358,9 @@ function MapManager()
                     flex: 1,
                     layout : 'fit',
                     scrollable:true,
+                    plugins: {
+                        gridfilterbar:true
+                    },
                     selModel:{
                         mode: "MULTI",
                         pruneRemoved: false
@@ -7445,6 +7451,14 @@ function MapManager()
             }
         }
     };
+
+    this._serializer= function(config){
+        console.log(config.property);
+        console.log(this.getOperator());
+        console.log(config.value);
+        console.log(config.operator);
+        return {value:config.value,property:config.property,operator:this.getOperator()}
+    }
 
     this._gridInfoShowMarker=function(rowModel, record, lay, pixelCoor)
     {
@@ -7593,17 +7607,31 @@ function MapManager()
             case 'int':
             case 'float':
             case 'number':
-                filter = 'number';
+                filter = {
+                    type: 'number', 
+                    serializer: serializer,
+                    operators:["<","<=","=",">=",">"]
+                };
             break;
             case 'date':
-                filter={type:'date',dateFormat:'Ymd'};
+                filter={
+                    type:'date',
+                    dateFormat:'Ymd',
+                    serializer: serializer,
+                    operators:["<","<=","=",">=",">"]
+                };
             break;
             case 'object':
-                filter='string';
-            break;
             default:
-                filter = fieldType
+                filter={
+                    type: 'string',
+                    serializer: serializer,
+                    operators:["=",'like']
+                };
             break;
+            /*default:
+                filter = fieldType
+            break;*/
         }
         return filter;
     }
