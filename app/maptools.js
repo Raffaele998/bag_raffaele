@@ -109,7 +109,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.15";
+    this.Version = "2.4.16";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
