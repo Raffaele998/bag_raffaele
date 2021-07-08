@@ -3457,7 +3457,7 @@ function MapManager()
         enable=(enable==undefined)?true:enable;
         var title,locales,iconCls,btnDo;
         var winWidth=400;
-        var winHeight=135;
+        var winHeight=200;
 
         if(enable){
             title=locale.addLayer;
@@ -3521,7 +3521,7 @@ function MapManager()
 
         var layForm={
             xtype: 'form',
-            bodyPadding: "5 5 5 0",
+            bodyPadding: "5 5 5 5",
             fieldDefaults: {
                 labelAlign: 'top',
                 msgTarget: 'bottom'
@@ -3532,14 +3532,17 @@ function MapManager()
                 flex:1,
                 layout:'anchor'
             },
-            layout: 'fit',
-            flex:1,
+            layout: 'anchor',
+            //flex:1,
+            minHeight:160,
+            height:'100%',
             items:[
                 {   fieldLabel: locale.selectLayer,
                     locales: ['selectLayer'],
                     xtype: 'tagfield',
                     id:'allLayerTag',
                     store: store,
+                    width:'100%',
                     displayField: 'title',
                     //valueField: 'abbr',
                     listConfig: {
