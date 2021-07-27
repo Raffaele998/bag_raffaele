@@ -86,6 +86,7 @@ Ext.application({
             var keepAlive = setInterval(sessionKeepAlive, 1000 * 60 * 5);
         }
         else {
+            removeAllCookie();
             window.location.assign('index.html');
         }
 

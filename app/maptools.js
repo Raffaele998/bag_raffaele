@@ -5242,6 +5242,8 @@ function MapManager()
 
     this._urlMapServicesParser = function(url,geoserverurlsrv)
     {
+        console.log(url);
+        console.log(geoserverurlsrv);
         var splittedElement;
         var result = {};
         url = decodeURI(url);
@@ -5911,6 +5913,7 @@ function MapManager()
                 else {
                     var h = Ext.getCmp('graph' + layerID);
                     var rS=h.chart.rangeSelector.selected;
+                    var extremes=h.chart.xAxis[0].getExtremes();
                     h.stores.push(hsStore);                    
                     h.addSeries([{
                         name: title + ' ' + index,
@@ -5926,6 +5929,7 @@ function MapManager()
                         }
                     }],true);
                     h.chart.update({rangeSelector:{selected:rS}});
+                    h.chart.xAxis[0].setExtremes(extremes.min,extremes.max);
                     var container = h.ownerCt;
                     MM.dataContainer.setActiveTab(container);
                 }
