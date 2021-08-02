@@ -109,7 +109,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.16";
+    this.Version = "2.4.16.01";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -1832,7 +1832,7 @@ function MapManager()
             Ext.getCmp('suspend').setText(locale.modify);
         }
         var fields,buttons,form;
-        console.log(drawOnUserLayer);
+        //console.log(drawOnUserLayer);
         if(drawOnUserLayer){
             fields=[{
                 fieldLabel: locale.layerName,
@@ -2845,7 +2845,7 @@ function MapManager()
                                         v,
                                         matches = 0;
                                     //console.log(tree);
-                                    console.log(this.getValue().length);
+                                    //console.log(this.getValue().length);
                                     if(this.getValue().length==0){
                                         tree.store.clearFilter();
                                     }
@@ -5242,8 +5242,6 @@ function MapManager()
 
     this._urlMapServicesParser = function(url,geoserverurlsrv)
     {
-        console.log(url);
-        console.log(geoserverurlsrv);
         var splittedElement;
         var result = {};
         url = decodeURI(url);
@@ -5634,7 +5632,7 @@ function MapManager()
             },
             callback: function(option,success,faillure){
                 var idC=option.idContainer;
-                console.log(idC);
+                //console.log(idC);
                 if( MM.totalPoint > 0){
                     MM.totalPoint--;
                     var maskMessage=MM.totalPoint>1 ? locale.pointsLeft : locale.pointLeft;
@@ -6415,7 +6413,7 @@ function MapManager()
         var panelId=btn.up('panel').getId();
         var btns=MM.markerGetFeatureById(panelId.replace('Container','Point'));
         //var layerIdx=panelId.replace('graphContainer','');
-        console.log(btns);
+        //console.log(btns);
         if(btns.length>0){
             var coors=[];
             var newGeom=new ol.source.Vector({
@@ -7416,12 +7414,12 @@ function MapManager()
                             else{
                                 Ext.Msg.alert(locale.alert, locale.noGeometry);
                             }*/
-                            console.log(rowModel);
+                            //console.log(rowModel);
                             MM._gridInfoShowMarker(rowModel.getCount(), record, lay, pixelCoor)
                         },
                         rowdblclick: function( table, record, tr, rowIndex, e, eOpts ){
                             var records=[record];
-                            console.log(records);
+                            //console.log(records);
                             MM._zoomToSelectedRow(records);
                         }
                     }
@@ -7460,10 +7458,10 @@ function MapManager()
     };
 
     this._serializer= function(config){
-        console.log(config.property);
+        /*console.log(config.property);
         console.log(this.getOperator());
         console.log(config.value);
-        console.log(config.operator);
+        console.log(config.operator);*/
         return {value:config.value,property:config.property,operator:this.getOperator()}
     }
 
