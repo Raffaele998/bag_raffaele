@@ -109,7 +109,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.16.01";
+    this.Version = "2.4.17.00";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -195,6 +195,9 @@ function MapManager()
         20210702
             filtertoolbar alla tabella degli attributi
             versione 2.4.16
+        20210804
+            Aggiunta la possibilità di modificare i campi della tabella degli attributi (vedere sezione grid nella documentazione del datasets.json)
+            versione 2.4.17
     */
     this._graphServer='server/graph.php';
 
@@ -720,8 +723,10 @@ function MapManager()
             }
             else{
                 for(var i in plugins.plugins){
-                    if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
-                        plugins_data[plugins.plugins[i].id].execute(evt);
+                    if(plugins_data[plugins.plugins[i].id]!=undefined){
+                        if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
+                            plugins_data[plugins.plugins[i].id].execute(evt);
+                        }
                     }
                 }
             }
@@ -7240,24 +7245,36 @@ function MapManager()
                 var fields = store.model.fields;
                 var gridOptions=lay.getProperties().MTConfig.grid;
                 var columns=this._columnParse(gridOptions,fields,type);
+                var editor=this._checkColumnEditable(gridOptions,fields,type,lay);
     
-                if(type=='infoGrid'){
-                    if(lay.getProperties().MTConfig.actioncolumn!=undefined){
+                if((type=='infoGrid')||(type=='infoGrid2zs')){
+                    if(lay.getProperties().MTConfig.actioncolumn!=undefined || editor.length>0){
                       var actioncolumn=lay.getProperties().MTConfig.actioncolumn;
                       var items=[];
-                      for(var k=0;k<actioncolumn.length;k++){
-                        items.push({
-                            iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
-                            tooltip: locale._TR([actioncolumn[k].title]),
-                            actionInfo:actioncolumn[k].action,
-                            layerName:lay.getProperties().MTConfig.name,
-                            handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
-                                //var rec = grid.getStore().getAt(rowIndex);
-                                var custom={refreshStore:grid.store};
-                                plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
-                            }
-                        });
+                      if(editor.length>0){
+                          items.push({
+                              iconCls: 'drawTools',
+                              tooltip: locale.modify,
+                              handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                                    MM._columnEditableForm(editor,record,lay,grid);
+                              }
+                          })
                       }
+                      if(lay.getProperties().MTConfig.actioncolumn!=undefined){
+                        for(var k=0;k<actioncolumn.length;k++){
+                            items.push({
+                                iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
+                                tooltip: locale._TR([actioncolumn[k].title]),
+                                actionInfo:actioncolumn[k].action,
+                                layerName:lay.getProperties().MTConfig.name,
+                                handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                                    //var rec = grid.getStore().getAt(rowIndex);
+                                    var custom={refreshStore:grid.store};
+                                    plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
+                                }
+                            });
+                        }
+                    }
                       var ac={
                           text:'Azioni',
                           xtype:'actioncolumn',
@@ -7456,6 +7473,129 @@ function MapManager()
             }
         }
     };
+
+    this._checkColumnEditable=function(gridOptions,fields,type,lay){
+        var data=[];
+        for(var i in gridOptions.fields){
+            if(gridOptions.fields[i].editable){
+                for(var j in fields){
+                    if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
+                        if(gridOptions.fields[i].dataIndex==fields[j].name){
+                            data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+                        }
+                    }
+                }
+            }
+        }
+
+        return data;
+    }
+
+    this._columnEditableForm=function(config,record,lay,grid){
+        if(Ext.getCmp('MTEModifyWin')!=undefined){
+            Ext.getCmp('MTEModifyWin').close();
+        }
+        var formItems=[];
+
+        for (var i in config){
+            var fi={
+                allowBlank:false,
+                fieldLabel:config[i].text,
+                name:config[i].dataIndex,
+                value:record.get(config[i].dataIndex)
+            }
+
+            switch(config[i].type){
+                case 'number':
+                    fi.format='000.00';
+                    fi.xtype='numberfield';;
+                break;
+                case 'int':
+                case 'integer':
+                    fi.xtype='numberfield';
+                    fi.format='0';
+                break;
+                case 'boolean':
+                    fi.xtype='checkbox';
+                    fi.inputValue=true;
+                    fi.uncheckedValue=false;
+                break;
+                case 'date':
+                    fi.format='Y-m-d';
+                    fi.xtype='datefield';
+                break;
+                default:
+                    fi.xtype='textfield';
+                break;
+            }
+
+            formItems.push(fi);
+        }
+
+        var form={
+            xtype:'form',
+            bodyPaddig:10,
+            url:"server/reqx.php",
+            baseParams:{
+                mode:'update',
+                layer_name:lay.getProperties().MTConfig.name,
+                fidfield:record.get(lay.getProperties().MTConfig.references.fidfield)
+            },
+            scrollable:true,
+            frame:true,
+            defaults: {
+                anchor: '100%',
+                labelWidth: 120
+            },
+            items:formItems,
+            buttons: [
+                {   text: 'Salva',
+                    handler:function(btn,eOpt){
+                        var form=btn.up('form');
+                        if(form.isValid()){
+                            console.log(form.getValues());
+                            form.submit({
+                                success: function(form, action) {
+                                    var resp=action.result;
+                                    if(resp.success){
+                                        grid.getStore().reload();
+                                        var now=new Date;
+                                        lay.getSource().updateParams({"time":now.toISOString()});
+                                        MM.markerRemoveFeaturesBy('layerId','gridPoint'+lay.getProperties().MTConfig.idx);
+                                        Ext.getCmp('MTEModifyWin').close();
+                                        Ext.Msg.alert('Info','Modifica Avvenuta con successo');
+                                        console.log(lay);
+                                    }                       
+                                },
+                                failure: function(form, action) {
+                                    switch (action.failureType) {
+                                        case Ext.form.action.Action.CLIENT_INVALID:
+                                            Ext.Msg.alert('Failure', 'Form fields may not be submitted with invalid values');
+                                            break;
+                                        case Ext.form.action.Action.CONNECT_FAILURE:
+                                            Ext.Msg.alert('Failure', 'Ajax communication failed');
+                                            break;
+                                        case Ext.form.action.Action.SERVER_INVALID:
+                                           Ext.Msg.alert('Failure', action.result.msg);
+                                   }
+                                }
+                            });
+                        }
+                    }
+                },
+                { text: 'Cancella',handler:function(btn,eOpt){btn.up('window').close();} }
+            ]
+        }
+        
+        Ext.create('Ext.window.Window',{
+            id:'MTEModifyWin',
+            title: locale.modify+' '+locale.attributeTable+' ('+lay.getProperties().MTConfig.title+')',
+            width:400,
+            height:50*(config.length+1),
+            layout:'fit',
+            items:form
+        }).show();
+    }
 
     this._serializer= function(config){
         /*console.log(config.property);

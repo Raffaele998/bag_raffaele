@@ -23,7 +23,7 @@
     * [`tsactioncolumn`: array (?)](#tsactioncolumn)
     * [`toolbar`: array (?)](#toolbar)
     * [`tstoolbar`: array (?)](#tstoolbar)
-    * [`grid` (?)](#grid)
+    * [`grid`: object](#grid)
     * [`edit` (?)](#edit)
     * [`allDate`: array (?)](#alldate)
     * [`titlePrefix`: string (?)](#titleprefix)
@@ -320,7 +320,32 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 
 <div id='grid' />
 
-* ### `grid`
+* ### `grid` : object
+  &Egrave; un oggetto nel quale vengono descritte alcune caratteristiche della tabella degli attributi. Ovviamente il layer deve essere di tipo vettoriale e deve essere possibile mostrare la tabella degli attributi.
+  L&apos;oggetto &egrave; del tipo:
+  ```json
+  "grid": {
+    "fields": [
+      {"dataIndex":"gid","text":"GID","hidden":false, "editable":false},
+      {"dataIndex":"comune","text":"Codice Comune","hidden":false, "editable":false},
+      {"dataIndex":"foglio","text":"Foglio","hidden":false, "editable":false},
+      {"dataIndex":"mappale","text":"Particella","hidden":false, "editable":false},
+      {"dataIndex":"livello","text":"Livello","hidden":false, "editable":true},
+      {"dataIndex":"cancellato","text":"Cancellato","hidden":false, "editable":true}
+    ]
+  }
+  ```
+  * ### `fields`: array of objects
+    * ### dataIndex: string
+      Il campo restituito del servizio VFS;
+    * ### text: string
+      Il testo del campo da mostrare nella tabella degli attributi;
+    * ### hidden: boolean
+      Se valorizzato con *true* il campo risulter&agrave; nascosto (potr&agrave; essere mostrato da interfaccia);
+    * ### editable: boolean
+      Se valorizzato con *true* compari&agrave; nella colonna delle azioni un pulsante tramite il quale si aprir&agrave; un form per la modifica dello stesso.
+      **ATTENZIONE**
+      I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 
 <div id='edit' />
 
