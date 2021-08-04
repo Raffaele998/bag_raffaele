@@ -10,6 +10,14 @@ var __pendingTiles=0;
 var __maxPendigTiles=0;
 var geolocation,accuracyFeature,trackPositionFeature,trackVector,lastTrack=null;
 
+function serializer(config){
+    console.log(config.property);
+    console.log(this.getOperator());
+    console.log(config.value);
+    console.log(config.operator);
+    return {value:config.value,property:config.property,operator:this.getOperator()}
+}
+
 function MapManager()
 {
     this.maxIdx=0; //numero di layer caricati

@@ -18,6 +18,14 @@
  * MA 02110-1301, USA.
  */
 
+ function serializer(config){
+    console.log(config.property);
+    console.log(this.getOperator());
+    console.log(config.value);
+    console.log(config.operator);
+    return {value:config.value,property:config.property,operator:this.getOperator()}
+}
+
 localStore = new Ext.util.LocalStorage({ id: 'MTE' });
 localStore.setItem('extrasdataset', '{}');
 var timeout = 10 * 60 * 1000; //timeout in milliseconds for request
