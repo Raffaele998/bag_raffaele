@@ -7476,12 +7476,14 @@ function MapManager()
 
     this._checkColumnEditable=function(gridOptions,fields,type,lay){
         var data=[];
-        for(var i in gridOptions.fields){
-            if(gridOptions.fields[i].editable){
-                for(var j in fields){
-                    if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
-                        if(gridOptions.fields[i].dataIndex==fields[j].name){
-                            data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+        if(gridOptions!=null){
+            for(var i in gridOptions.fields){
+                if(gridOptions.fields[i].editable){
+                    for(var j in fields){
+                        if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
+                            if(gridOptions.fields[i].dataIndex==fields[j].name){
+                                data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+                            }
                         }
                     }
                 }
