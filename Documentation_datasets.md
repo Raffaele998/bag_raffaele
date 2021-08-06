@@ -23,7 +23,7 @@
     * [`tsactioncolumn`: array (?)](#tsactioncolumn)
     * [`toolbar`: array (?)](#toolbar)
     * [`tstoolbar`: array (?)](#tstoolbar)
-    * [`grid` (?)](#grid)
+    * [`grid`: object](#grid)
     * [`edit` (?)](#edit)
     * [`allDate`: array (?)](#alldate)
     * [`titlePrefix`: string (?)](#titleprefix)
@@ -33,6 +33,8 @@
     * [`hidden`: boolean (?)](#hidden-boolean)
     * [`um`: string (?)](#um-string1)
     * [`chartMode`: string (?)](#chartmode)
+    * [`chartNavigator`: string (?)](#chartNavigator)
+    * [`rangeSelected`: integer (?)](#rangeSelected)
     * [`references`: object](#references-object)
 
         * [`geoserver`: string](#geoserver-string)
@@ -49,6 +51,11 @@
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
+<<<<<<< HEAD
+    * [`decimalPrcision`: integer](#decimalPrcision-integer1)
+=======
+    * [`decimalPrecision`: integer](#decimalPrecision-integer1)
+>>>>>>> dev
     * [`graphParams`: object](#graphparams-object)
 
         * [`yaxis`: array](#yaxis-array)
@@ -313,7 +320,32 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 
 <div id='grid' />
 
-* ### `grid`
+* ### `grid` : object
+  &Egrave; un oggetto nel quale vengono descritte alcune caratteristiche della tabella degli attributi. Ovviamente il layer deve essere di tipo vettoriale e deve essere possibile mostrare la tabella degli attributi.
+  L&apos;oggetto &egrave; del tipo:
+  ```json
+  "grid": {
+    "fields": [
+      {"dataIndex":"gid","text":"GID","hidden":false, "editable":false},
+      {"dataIndex":"comune","text":"Codice Comune","hidden":false, "editable":false},
+      {"dataIndex":"foglio","text":"Foglio","hidden":false, "editable":false},
+      {"dataIndex":"mappale","text":"Particella","hidden":false, "editable":false},
+      {"dataIndex":"livello","text":"Livello","hidden":false, "editable":true},
+      {"dataIndex":"cancellato","text":"Cancellato","hidden":false, "editable":true}
+    ]
+  }
+  ```
+  * ### `fields`: array of objects
+    * ### dataIndex: string
+      Il campo restituito del servizio VFS;
+    * ### text: string
+      Il testo del campo da mostrare nella tabella degli attributi;
+    * ### hidden: boolean
+      Se valorizzato con *true* il campo risulter&agrave; nascosto (potr&agrave; essere mostrato da interfaccia);
+    * ### editable: boolean
+      Se valorizzato con *true* compari&agrave; nella colonna delle azioni un pulsante tramite il quale si aprir&agrave; un form per la modifica dello stesso.
+      **ATTENZIONE**
+      I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 
 <div id='edit' />
 
@@ -350,6 +382,27 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='chartmode-string' />
 
 * ### `chartMode`: string
+  Indica il tipo di grafico da usare per le serie temporali.
+  Possibili valori: "highchart", "highstock".
+  Default: "highchart".
+
+<div id='chartNavigator-string' />
+
+* ### `chartNavigator`: boolean
+  Se `chartMode` &egrave; settato come "highstock" abilita o disabilita la preview sotto il grafico.
+  Default: false.
+
+<div id='rangeSelected-integerr' />
+
+* ### `rangeSelected`: integer
+  Se `chartMode` &egrave; settato come "highstock" definisci il periodo di visualizzazione iniziale.
+  Possibili valori:
+  * 0 - un mese;
+  * 1 - tre mesi;
+  * 2 - sei mesi;
+  * 3 - un anno dall'ultima data presente;
+  * 4 - un anno;
+  * 5 - tutto il periodo disponibile.
 
 <div id='references-object' />
 
@@ -480,6 +533,13 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 * ### `bounds`: array.<*number*>
 
   Limiti dell'asse y del grafico delle serie temporali, mostrato nel Table/Chart Viewer, per lo specifico layer, se non è definito l'oggetto `graphParams`.
+
+<div id='decilmalPrecision-integer1' />
+
+* ### `decimalPrecision`: ingeger
+
+  Numero di cifre decimali da usare per l&apos;<i>info</i> ed i grafici.
+  Valore di default: 2.
 
 <div id='graphparams-object' />
 
