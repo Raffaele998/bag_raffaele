@@ -117,7 +117,7 @@ function MapManager()
     });
     /**End interal stores */
 
-    this.Version = "2.4.17.00";
+    this.Version = "2.4.17.01";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -206,6 +206,8 @@ function MapManager()
         20210804
             Aggiunta la possibilità di modificare i campi della tabella degli attributi (vedere sezione grid nella documentazione del datasets.json)
             versione 2.4.17
+        20210809
+            Ripristinato il minZoom level ed impostato a 16 lo zoom di poligoni piccoli o punti nella tabella degli attributi
     */
     this._graphServer='server/graph.php';
 
@@ -383,9 +385,9 @@ function MapManager()
         //view
         var view = new ol.View({
             projection: 'EPSG:3857',
-            /*zoom: config.view.zoom,
+            zoom: config.view.zoom,
             minZoom: config.view.minZoom,
-            maxZoom: config.view.maxZoom*/
+            maxZoom: config.view.maxZoom
         });
 
         //map
@@ -7971,6 +7973,9 @@ function MapManager()
         );
         var extent = geometry.getExtent();
         MM.map.getView().fit(extent, {size: MM.map.getSize()});
+        if((geometryType=='Point')||(geometryType=='MultiPoint')){
+            MM.map.getView().setZoom(16);
+        }
     }
 
     this._getDataForExport = function(store,title)
