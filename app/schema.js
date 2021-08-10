@@ -71,7 +71,8 @@ var datasetsSchema={
                                     "timetools", 
                                     "ZSVector",
                                     "SBMaster",
-                                    "SBSlave"
+                                    "SBSlave",
+                                    "downloadlayer"
                                 ]
                             }
                         }, 
