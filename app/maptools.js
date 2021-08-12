@@ -61,7 +61,7 @@ function MapManager()
         extend: 'Ext.data.Model',
         fields: [
             {name: 'title', type: 'string'},
-            {name: 'namelgpFlex', type: 'string'},
+            {name: 'name', type: 'string'},
             {name: 'group', type: 'string'},
             {name: 'onTree', type: 'boolean'},
             {name: 'opacity', type: 'number'},
@@ -162,7 +162,10 @@ function MapManager()
             Aggiunto il supporto per avere un grafico a partire dai punti usati per un altro.
         20200717
             Aggiunto marker per punti
-        20200831lgpFlex
+        20200831
+            Aggiunto il support per il server xyz boku
+            versione 2.4.7
+        20201009
             Supporto per la proiezione definita nel dataset.
         20201130
             Aumentato lo zIndex dei layers disegnati
@@ -362,7 +365,8 @@ function MapManager()
     * Initialize ol.view object and main layers.
     */
     this.mapInit= function()
-    {        
+    {
+        
         var bbox=config.bbextent;
         var extent = ol.proj.transformExtent([bbox.left, bbox.bottom, bbox.right, bbox.top], 'EPSG:900913', 'EPSG:3857');
 
@@ -1381,7 +1385,7 @@ function MapManager()
                         var source={};
                         if((items.references.type!=undefined)&&(items.references.type=='xyz')){
                             var xyzdate=dateToRas(date);
-                            var xyzurl=geoserverurl.replace("{date}",xyzdate);
+                            var xyzurl=geoserverurl.replaceAll("{date}",xyzdate);
                             source=new ol.source.XYZ(({
                                 url: xyzurl,
                                 crossOrigin:'anonymous',
@@ -8330,7 +8334,7 @@ function MapManager()
             case 'xyz':
                 layer.getSource().clear();
                 var xyzdate=dateToRas(newDate);
-                var newXyzUrl=layer.getProperties().MTConfig.references.geoserverurl.replace("{date}",xyzdate);
+                var newXyzUrl=layer.getProperties().MTConfig.references.geoserverurl.replaceAll("{date}",xyzdate);
                 layer.getSource().setUrl(newXyzUrl);
             break;
             default:
