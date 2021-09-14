@@ -1954,7 +1954,7 @@ function MapManager()
                             Ext.getCmp('userLayerName').close();
                         }
                     },
-                    { text: locale.submit,
+                    {   text: locale.submit,
                         locales:['submit'],
                         formBind: true, //only enabled once the form is valid
                         disabled: true,
@@ -5072,9 +5072,10 @@ function MapManager()
         console.time(layers.length+' layers in ');
         console.groupCollapsed('Seting Bounding Boxes Set');
         for (var i = 0; i < layers.length; i++) {
-            s0 = layers[i].Name;
+            s0 = layers[i].Name; //WMS layer name
             attr = layers[i].BoundingBox;
             var bboxId=MM._bboxToSet(s0);
+            //console.log('layername:'+s0+'- id: '+bboxId+' - responseId: '+i+' bboxesMissed: '+MM.bboxesMissed);
             if((bboxId!=null)&&(MM.bboxesMissed!=0)){
                 if(Array.isArray(attr)){
                     for (var j = 0; j < attr.length; j++) {
@@ -5147,6 +5148,11 @@ function MapManager()
         for(var i = 0; i < this.bboxes.length; i++){
             if(this.bboxes[i].name == layerName){
                 bbox = {epsg: this.bboxes[i].epsg, bbox: this.bboxes[i].bbox};
+                return bbox;
+            }
+            else if(this.bboxes[i].name==layerName.substring(0,this.bboxes[i].name.length)){
+                bbox = {epsg: this.bboxes[i].epsg, bbox: this.bboxes[i].bbox};
+                return bbox;
             }
         };
 
