@@ -51,11 +51,7 @@
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
-<<<<<<< HEAD
-    * [`decimalPrcision`: integer](#decimalPrcision-integer1)
-=======
     * [`decimalPrecision`: integer](#decimalPrecision-integer1)
->>>>>>> dev
     * [`graphParams`: object](#graphparams-object)
 
         * [`yaxis`: array](#yaxis-array)
@@ -331,7 +327,7 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       {"dataIndex":"foglio","text":"Foglio","hidden":false, "editable":false},
       {"dataIndex":"mappale","text":"Particella","hidden":false, "editable":false},
       {"dataIndex":"livello","text":"Livello","hidden":false, "editable":true},
-      {"dataIndex":"cancellato","text":"Cancellato","hidden":false, "editable":true}
+      {"dataIndex":"cancellato","text":"Cancellato","hidden":false, "editable":false,"delfield":true}
     ]
   }
   ```
@@ -344,6 +340,8 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       Se valorizzato con *true* il campo risulter&agrave; nascosto (potr&agrave; essere mostrato da interfaccia);
     * ### editable: boolean
       Se valorizzato con *true* compari&agrave; nella colonna delle azioni un pulsante tramite il quale si aprir&agrave; un form per la modifica dello stesso.
+    * ### delfield: boolean
+      Il campo che, eventualmente, deve essere usato per "cancellare" virutalmente il record. Il campo deve essere un buleano, valorizzato con *true* per cancellare il record e deve essere correttamente pubblicato il dato in modo che non visualizzi i record con questo campo settato a true. Se più di un campo viene ad avere delfield:true solo il primo sar&agrave; usato.
       **ATTENZIONE**
       I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 
