@@ -4,3 +4,6 @@
 [submodule "plugins/aziendeirrigue"]
 	path = plugins/aziendeirrigue
 	url = https://luigimarotta@bitbucket.org/ariespace/aziendeirrigue.git
+[submodule "plugins/plugin_news"]
+	path = plugins/plugin_news
+	url = https://luigimarotta@bitbucket.org/ariespace/plugin_news.git

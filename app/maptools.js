@@ -211,6 +211,8 @@ function MapManager()
             versione 2.4.17
         20210809
             Ripristinato il minZoom level ed impostato a 16 lo zoom di poligoni piccoli o punti nella tabella degli attributi
+        20210929
+            Aggiunto tasto per eliminazione layer
     */
     this._graphServer='server/graph.php';
 
@@ -7266,7 +7268,7 @@ function MapManager()
                 var gridOptions=lay.getProperties().MTConfig.grid;
                 var columns=this._columnParse(gridOptions,fields,type);
                 var editor=this._checkColumnEditable(gridOptions,fields,type,lay);
-    
+                var deleteField=this._checkColumnDelete(gridOptions,fields,type,lay);
                 if((type=='infoGrid')||(type=='infoGrid2zs')){
                     if(lay.getProperties().MTConfig.actioncolumn!=undefined || editor.length>0){
                       var actioncolumn=lay.getProperties().MTConfig.actioncolumn;
@@ -7278,7 +7280,56 @@ function MapManager()
                               handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
                                     MM._columnEditableForm(editor,record,lay,grid);
                               }
-                          })
+                          });
+                      }
+                      if(deleteField.length>0){
+                          items.push({
+                              iconCls: 'delete',
+                              tooltip: locale.delete,
+                              handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                                Ext.Msg.show({
+                                    title:locale.info,
+                                    locales:['info'],
+                                    message: locale.removeRecord,
+                                    buttons: Ext.Msg.YESNO,
+                                    icon: Ext.Msg.QUESTION,
+                                    fn: function(btn) {
+                                        if (btn === 'yes') {
+                                            var params={
+                                                mode:'update',
+                                                layer_name:lay.getProperties().MTConfig.name,
+                                                fidfield:record.get(lay.getProperties().MTConfig.references.fidfield)
+                                            };
+                                            params[deleteField[0]["dataIndex"]]=true;
+                                            Ext.Ajax.request({
+                                                url: "server/reqx.php",
+                                                timeout : timeout,
+                                                params: params,
+                                                callback: function(){
+                                                    Ext.getBody().unmask();
+                                                },
+                                                success: function (res, opts) {
+                                                    var response=Ext.JSON.decode(res.responseText);
+                                                    if(response.success){
+                                                        grid.getStore().reload();
+                                                        var now=new Date;
+                                                        lay.getSource().updateParams({"time":now.toISOString()});
+                                                        MM.markerRemoveFeaturesBy('layerId','gridPoint'+lay.getProperties().MTConfig.idx);
+                                                        //Ext.getCmp('MTEModifyWin').close();
+                                                        Ext.Msg.alert('Info','Eliminazione Avvenuta con successo');
+                                                    }     
+                                                },
+                                                failure: function (response, opts) {
+                                                    console.error('Server-side failure with status code ' + response.status);
+                                                }
+                                            });
+                                        } else {
+                                            
+                                        }
+                                    }
+                                });
+                            }
+                          });
                       }
                       if(lay.getProperties().MTConfig.actioncolumn!=undefined){
                         for(var k=0;k<actioncolumn.length;k++){
@@ -7498,11 +7549,34 @@ function MapManager()
         var data=[];
         if(gridOptions!=null){
             for(var i in gridOptions.fields){
-                if(gridOptions.fields[i].editable){
-                    for(var j in fields){
-                        if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
-                            if(gridOptions.fields[i].dataIndex==fields[j].name){
-                                data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+                if(gridOptions.fields[i].editable!=undefined){
+                    if(gridOptions.fields[i].editable){
+                        for(var j in fields){
+                            if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
+                                if(gridOptions.fields[i].dataIndex==fields[j].name){
+                                    data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return data;
+    }
+
+    this._checkColumnDelete=function(gridOptions,fields,type,lay){
+        var data=[];
+        if(gridOptions!=null){
+            for(var i in gridOptions.fields){
+                if(gridOptions.fields[i].delfield!=undefined){
+                    if(gridOptions.fields[i].delfield){
+                        for(var j in fields){
+                            if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
+                                if(gridOptions.fields[i].dataIndex==fields[j].name){
+                                    data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+                                }
                             }
                         }
                     }

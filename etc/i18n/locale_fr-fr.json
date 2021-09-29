@@ -100,6 +100,7 @@
     "publish": "Publish",
 
     "removeLayer":"Remove layer",
+    "removeRecord":"Remove record",
     "raster": "Raster",
     "rasterForZonalStatistics": "Raster pour les zonal statistics",
     "reset": "Reset",
