@@ -79,6 +79,15 @@ function MapManager()
             {name: 'maxGroupDate', type:'date'}
         ]
     });
+
+    Ext.define('extraStyelsModel', {
+        extend: 'Ext.data.Model',
+        fields: [
+            {name: 'name',   type:'string'},
+            {name: 'id',     type: 'auto'}
+        ]
+    });
+
     /** end data models */
 
     /**Internal stores 
@@ -115,6 +124,12 @@ function MapManager()
         model: 'allLayers',
         data: {}
     });
+
+    this.extraStylesStore=  Ext.create('Ext.data.Store', {
+        model: 'extraStyelsModel',
+        data : [{name:'default',id:'noname'}]
+    });
+
     /**End interal stores */
 
     this.Version = "2.4.17.01";
@@ -1583,6 +1598,7 @@ function MapManager()
             myConfig.MTConfig.grid=(typeof myConfig.MTConfig.grid != 'undefined') ? myConfig.MTConfig.grid: null;
             myConfig.MTConfig.MMHidden=(typeof myConfig.MTConfig.MMHidden != 'undefined') ? myConfig.MTConfig.MMHidden: false;
             myConfig.MTConfig.geoserverurlsrv=myConfig.MTConfig.geoserverurlsrv;
+            
 
             if(myConfig.MTConfig.graphParams==undefined){
                 myConfig.MTConfig.bounds = (typeof myConfig.MTConfig.bounds != 'undefined') ? myConfig.MTConfig.bounds : null;
@@ -2756,90 +2772,143 @@ function MapManager()
                     dock: 'top',
                     scrollable:true,
                     items:[
-                        {   tooltip:locale.addLayer,
-                            iconCls:'fas fa-layer-plus layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                MM._layerSelector(true);
-                            }
-                        },
-                        {   tooltip:locale.removeLayer,
-                            iconCls:'fas fa-layer-minus layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                //MM._layerSelector(false);
-                                if(MM.selectedLayer!=null){
-                                    var config=MM.selectedLayer.getProperties().MTConfig;
-                                    if((config.group!='baselayer')&&(config.group!='user')){
-                                        Ext.Msg.show({
-                                            title:locale.info,
-                                            locales:['info'],
-                                            message: locale.removeLayer+' '+config.title,
-                                            buttons: Ext.Msg.YESNO,
-                                            icon: Ext.Msg.QUESTION,
-                                            fn: function(btn) {
-                                                if (btn === 'yes') {
-                                                    MM.selectedLayer.getProperties().MTConfig.default=false;
-                                                    MM.removeLayer(config);
-                                                } else {
-                                                    
-                                                }
+                        {   tooltip:locale.layers,
+                            //text:locale.layers,
+                            //locales:['layers'],
+                            iconCls:'fas fa-layer-group layerTreeBlue',
+                            menu:[
+                                {   text:locale.addLayer,
+                                    tooltip:locale.addLayer,
+                                    locales:['addLayer'],
+                                    iconCls:'fas fa-layer-plus layerTreeBlue',
+                                    handler:function(btn,eOpts){
+                                        MM._layerSelector(true);
+                                    }
+                                },
+                                {   text:locale.removeLayer,
+                                    tooltip:locale.removeLayer,
+                                    locales:['removeLayer'],
+                                    iconCls:'fas fa-layer-minus layerTreeBlue',
+                                    handler:function(btn,eOpts){
+                                        //MM._layerSelector(false);
+                                        if(MM.selectedLayer!=null){
+                                            var config=MM.selectedLayer.getProperties().MTConfig;
+                                            if((config.group!='baselayer')&&(config.group!='user')){
+                                                Ext.Msg.show({
+                                                    title:locale.info,
+                                                    locales:['info'],
+                                                    message: locale.removeLayer+' '+config.title,
+                                                    buttons: Ext.Msg.YESNO,
+                                                    icon: Ext.Msg.QUESTION,
+                                                    fn: function(btn) {
+                                                        if (btn === 'yes') {
+                                                            MM.selectedLayer.getProperties().MTConfig.default=false;
+                                                            MM.removeLayer(config);
+                                                        } else {
+                                                            
+                                                        }
+                                                    }
+                                                });
+                                            } else {
+                                                Ext.Msg.alert(locale.info,locale.layersUnavailableFeature);
                                             }
-                                        });
-                                    } else {
-                                        Ext.Msg.alert(locale.info,locale.layersUnavailableFeature);
+                                        }
+                                        else{
+                                            Ext.Msg.alert(locale.info,locale.selectLayer);
+                                        }
                                     }
                                 }
-                                else{
-                                    Ext.Msg.alert(locale.info,locale.selectLayer);
+
+                            ]
+                        },
+                        {   fieldLabel: locale.extraStyles,
+                            locales:['extraStyles'],
+                            store: MM.extraStylesStore,
+                            //labelAlign:'right',
+                            labelWidth:60,
+                            width:150,
+                            listConfig:{
+                                minWidth: 200,
+                                resizable:true
+                            },
+                            queryMode: 'local',
+                            displayField: 'name',
+                            valueField: 'id',
+                            value:'noname',
+                            xtype:'combo',
+                            disabled:true,
+                            id: 'extraStylesCombo',
+                            listeners: {
+                                change: function(combo, newValue, oldValue, eOpts){
+                                    if(!combo.isDisabled()){
+                                        var layer=MM.selectedLayer;
+                                        if(newValue=='noname'){
+                                            MM._legendRemove(layer);
+                                            layer.getSource().updateParams({'STYLES':''});
+                                            MM._legendAdd(layer);
+                                        }
+                                        else{
+                                            MM._legendRemove(layer);
+                                            layer.getSource().updateParams({'STYLES':newValue});
+                                            MM._legendAdd(layer);
+                                        }
+                                    }
                                 }
                             }
                         },
                         "->",
-                        {   text: locale.expandAll,
-                            locales: ["expandAll"],
-                            iconCls: 'fas fa-chevron-down layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                btn.up('panel').expandAll();
-                            }
-                        },
-                        {   text: locale.collapseAll,
-                            locales: ["collapseAll"],
-                            iconCls: 'fas fa-chevron-right layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                btn.up('panel').collapseAll();
-                            }
-                        },
-                        "-",
-                        {   text: locale.uncheckAll,
-                            locales: ["uncheckAll"],
-                            iconCls: 'fas fa-tasks layerTreeBlue',
-                            handler:function(btn, eOpts){
-                                var checkedNode=btn.up('panel').getChecked();
-                                var noneFound=true;
-                                if(checkedNode.length>0){
-                                    for(var i in checkedNode){
-                                        var record=checkedNode[i];
-                                        if(record.isLeaf()){
-                                            var layer=record.get('layer');
-                                            if(record.get('group')!='baselayer'){
-                                                checkedNode[i].set('checked',false);
-                                                noneFound=false;
-                                                layer.setVisible(false);
-                                                if(layer.getProperties().MTConfig.type != 'GeoJSON'){
-                                                    MM._legendRemove(layer)
+                        {   tooltip:locale.layersManager,
+                            //locales:['layersManager'],
+                            iconCls: "fas fa-folder-tree layerTreeBlue",
+                            menu:[
+                                {   text: locale.expandAll,
+                                    locales: ["expandAll"],
+                                    iconCls: 'fas fa-chevron-down layerTreeBlue',
+                                    handler:function(btn,eOpts){
+                                        btn.up('treepanel').expandAll();
+                                    }
+                                },
+                                {   text: locale.collapseAll,
+                                    locales: ["collapseAll"],
+                                    iconCls: 'fas fa-chevron-right layerTreeBlue',
+                                    handler:function(btn,eOpts){
+                                        btn.up('treepanel').collapseAll();
+                                    }
+                                },
+                                "-",
+                                {   text: locale.uncheckAll,
+                                    locales: ["uncheckAll"],
+                                    iconCls: 'fas fa-tasks layerTreeBlue',
+                                    handler:function(btn, eOpts){
+                                        var checkedNode=btn.up('treepanel').getChecked();
+                                        var noneFound=true;
+                                        if(checkedNode.length>0){
+                                            for(var i in checkedNode){
+                                                var record=checkedNode[i];
+                                                if(record.isLeaf()){
+                                                    var layer=record.get('layer');
+                                                    if(record.get('group')!='baselayer'){
+                                                        checkedNode[i].set('checked',false);
+                                                        noneFound=false;
+                                                        layer.setVisible(false);
+                                                        if(layer.getProperties().MTConfig.type != 'GeoJSON'){
+                                                            MM._legendRemove(layer)
+                                                        }
+                                                    } else {
+                                                        
+                                                    }
+                                                } else {
+                                                    checkedNode[i].set('checked',false);
+                                                    noneFound=false;
                                                 }
-                                            } else {
-                                                
                                             }
-                                        } else {
-                                            checkedNode[i].set('checked',false);
-                                            noneFound=false;
+                                        }
+                                        if(noneFound){
+                                            Ext.Msg.alert(locale.alert,locale.noLayerSelected);
                                         }
                                     }
                                 }
-                                if(noneFound){
-                                    Ext.Msg.alert(locale.alert,locale.noLayerSelected);
-                                }
-                            }
+                            ]
                         }
                     ]
                 },
@@ -2959,8 +3028,9 @@ function MapManager()
                 },
                 //itemclick:function(treePanel, record, item, index, e, eOpts){
                 select:function(treePanel, record, index, eOpts){
+                    var layer=null;
                     if(record.isLeaf()){
-                        var layer=record.get('layer');
+                        layer=record.get('layer');
                         MM.selectedLayer = layer;
                         //var tb = Ext.getCmp('mapToolBar');
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(false);
@@ -3028,6 +3098,7 @@ function MapManager()
                     if(config.timeNavigator){
                         MM.timeNavigator();
                     }
+                    MM.manageExtraStyles(layer);
                 },
                 checkchange: function( record, checked, eOpts ){
                     if(record.isLeaf()){
@@ -3083,6 +3154,47 @@ function MapManager()
 
         return panel;
     };
+
+    this.manageExtraStyles=function(layer)
+    {
+        //check if there are extraStyles
+        var params, defaultStyle, usedStyle, allStyles=[];
+        var details=(layer==null) ? null : layer.getProperties().MTConfig;
+        if(details!=null && details.references!=null){
+            if(details.references.extraStyles!=undefined){
+                //look for default style
+                params=layer.getSource().getParams();
+                if(layer.getProperties().MTConfig.references.defaultStyle == undefined){
+                    defaultStyle=((params.STYLES==undefined)||(params.STYLES==""))?'noname':params.STYLES;
+                    usedStyle=defaultStyle;
+                    layer.getProperties().MTConfig.references.defaultStyle=defaultStyle;
+                }
+                else{
+                    usedStyle=((params.STYLES==undefined)||(params.STYLES==""))?'noname':params.STYLES;
+                    defaultStyle=layer.getProperties().MTConfig.references.defaultStyle;
+                }
+                //and create datastore
+                allStyles.push({"name":"default",'id':defaultStyle});
+                for(var i in details.references.extraStyles){
+                    allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i]})
+                }
+                //MM.extraStylesStore
+                MM.extraStylesStore.setData(allStyles);
+                Ext.getCmp('extraStylesCombo').setDisabled(false);
+                Ext.getCmp('extraStylesCombo').select(usedStyle);
+            }
+            else{
+                MM.extraStylesStore.setData([{name:'default',id:'noname'}]);
+                Ext.getCmp('extraStylesCombo').setValue('noname');
+                Ext.getCmp('extraStylesCombo').setDisabled(true);
+            }
+        }
+        else{
+            MM.extraStylesStore.setData([{name:'default',id:'noname'}]);
+            Ext.getCmp('extraStylesCombo').setValue('noname');
+            Ext.getCmp('extraStylesCombo').setDisabled(true);
+        }
+    }
 
     this.getCapabilities= function()
     {
@@ -5232,6 +5344,7 @@ function MapManager()
                     }
                     legendURL+="?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
                     "&WIDTH="+WIDTH+"&HEIGHT="+HEIGHT+LEGEND_OPTIONS+"&LAYER="+layers+"&STYLE="+style;
+                    console.log(legendURL);
                 }else{
                     legendURL=MTConfig.references.styleUrl;
                 }
