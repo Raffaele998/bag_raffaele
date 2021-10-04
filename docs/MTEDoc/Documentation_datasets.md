@@ -48,6 +48,7 @@
         * [`projection`: string](#projection-string)
         * [`geoserverurlsrv`: string (?)](#geoserverurlsrv-string)
         * [`extraParams` (?)](#extraparams)
+        * [`extraStyles`: vector of string (?)](#extrastyles-vector-string)
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
@@ -500,6 +501,12 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
   <div id='extraparams' />
 
   * #### `extraParams`
+
+  <div id='extrastyles-vector-string' />
+
+  * ### `extraStyles`: vector of string
+
+    Vettore contenenti i nomi di eventuali stili alternativi eccetto quello di default. <b>Non inserire se non ce ne sono</b>.
 
 ------
 
