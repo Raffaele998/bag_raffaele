@@ -84,7 +84,8 @@ function MapManager()
         extend: 'Ext.data.Model',
         fields: [
             {name: 'name',   type:'string'},
-            {name: 'id',     type: 'auto'}
+            {name: 'id',     type: 'auto'},
+            {name:'legendaurl', tyep:'string'}
         ]
     });
 
@@ -127,7 +128,7 @@ function MapManager()
 
     this.extraStylesStore=  Ext.create('Ext.data.Store', {
         model: 'extraStyelsModel',
-        data : [{name:'default',id:'noname'}]
+        data : [{name:'default',id:'noname',legendaurl:null}]
     });
 
     /**End interal stores */
@@ -228,6 +229,8 @@ function MapManager()
             Ripristinato il minZoom level ed impostato a 16 lo zoom di poligoni piccoli o punti nella tabella degli attributi
         20210929
             Aggiunto tasto per eliminazione layer
+        20211004
+            Aggiunta la selezione degli stili alternativi
     */
     this._graphServer='server/graph.php';
 
@@ -2861,59 +2864,6 @@ function MapManager()
                                 }
                             }
                         }
-                        /*{   tooltip:locale.layersManager,
-                            //locales:['layersManager'],
-                            iconCls: "fas fa-folder-tree layerTreeBlue",
-                            menu:[
-                                {   text: locale.expandAll,
-                                    locales: ["expandAll"],
-                                    iconCls: 'fas fa-chevron-down layerTreeBlue',
-                                    handler:function(btn,eOpts){
-                                        btn.up('treepanel').expandAll();
-                                    }
-                                },
-                                {   text: locale.collapseAll,
-                                    locales: ["collapseAll"],
-                                    iconCls: 'fas fa-chevron-right layerTreeBlue',
-                                    handler:function(btn,eOpts){
-                                        btn.up('treepanel').collapseAll();
-                                    }
-                                },
-                                "-",
-                                {   text: locale.uncheckAll,
-                                    locales: ["uncheckAll"],
-                                    iconCls: 'fas fa-tasks layerTreeBlue',
-                                    handler:function(btn, eOpts){
-                                        var checkedNode=btn.up('treepanel').getChecked();
-                                        var noneFound=true;
-                                        if(checkedNode.length>0){
-                                            for(var i in checkedNode){
-                                                var record=checkedNode[i];
-                                                if(record.isLeaf()){
-                                                    var layer=record.get('layer');
-                                                    if(record.get('group')!='baselayer'){
-                                                        checkedNode[i].set('checked',false);
-                                                        noneFound=false;
-                                                        layer.setVisible(false);
-                                                        if(layer.getProperties().MTConfig.type != 'GeoJSON'){
-                                                            MM._legendRemove(layer)
-                                                        }
-                                                    } else {
-                                                        
-                                                    }
-                                                } else {
-                                                    checkedNode[i].set('checked',false);
-                                                    noneFound=false;
-                                                }
-                                            }
-                                        }
-                                        if(noneFound){
-                                            Ext.Msg.alert(locale.alert,locale.noLayerSelected);
-                                        }
-                                    }
-                                }
-                            ]
-                        }*/
                     ]
                 },
                 {   xtype:'toolbar',
@@ -2992,8 +2942,11 @@ function MapManager()
                     labelWidth:60,
                     //width:150,
                     listConfig:{
-                        minWidth: 200,
-                        resizable:true
+                        minWidth: 150,
+                        resizable:true,
+                        itemTpl:[
+                            '<div><p>{name} &nbsp;&nbsp;&nbsp; <img src="{legendaurl}" alt="legend not found"/></p></div>'
+                        ]
                     },
                     queryMode: 'local',
                     displayField: 'name',
@@ -3198,8 +3151,13 @@ function MapManager()
     this.manageExtraStyles=function(layer)
     {
         //check if there are extraStyles
-        var params, defaultStyle, usedStyle, allStyles=[];
+        //debugger;
+        var params, defaultStyle, usedStyle, allStyles=[],legendaurl;
         var details=(layer==null) ? null : layer.getProperties().MTConfig;
+        var legendabaseurl=this._legendURL(layer);
+        if(legendabaseurl.split('STYLE=')[1]!=""){
+            legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
+        }
         if(details!=null && details.references!=null){
             if(details.references.extraStyles!=undefined){
                 //look for default style
@@ -3214,9 +3172,11 @@ function MapManager()
                     defaultStyle=layer.getProperties().MTConfig.references.defaultStyle;
                 }
                 //and create datastore
-                allStyles.push({"name":"default",'id':defaultStyle});
+                legendaurl=(defaultStyle=='noname') ? legendabaseurl : legendabaseurl+defaultStyle;
+                allStyles.push({"name":"default",'id':defaultStyle,'legendaurl':legendaurl});
                 for(var i in details.references.extraStyles){
-                    allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i]})
+                    legendaurl=legendabaseurl+details.references.extraStyles[i];
+                    allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i],'legendaurl':legendaurl})
                 }
                 //MM.extraStylesStore
                 MM.extraStylesStore.setData(allStyles);
@@ -3224,13 +3184,15 @@ function MapManager()
                 Ext.getCmp('extraStylesCombo').select(usedStyle);
             }
             else{
-                MM.extraStylesStore.setData([{name:'default',id:'noname'}]);
+                legendaurl=legendabaseurl;
+                MM.extraStylesStore.setData([{name:'default',id:'noname','legendaurl':legendaurl}]);
                 Ext.getCmp('extraStylesCombo').setValue('noname');
                 Ext.getCmp('extraStylesCombo').setDisabled(true);
             }
         }
         else{
-            MM.extraStylesStore.setData([{name:'default',id:'noname'}]);
+            legendaurl=legendabaseurl;
+            MM.extraStylesStore.setData([{name:'default',id:'noname','legendaurl':legendaurl}]);
             Ext.getCmp('extraStylesCombo').setValue('noname');
             Ext.getCmp('extraStylesCombo').setDisabled(true);
         }
