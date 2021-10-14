@@ -133,7 +133,7 @@ function MapManager()
 
     /**End interal stores */
 
-    this.Version = "2.4.17.01";
+    this.Version = "2.4.17.02";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -231,6 +231,8 @@ function MapManager()
             Aggiunto tasto per eliminazione layer
         20211004
             Aggiunta la selezione degli stili alternativi
+        20211014
+            versione 2.4.17.02
     */
     this._graphServer='server/graph.php';
 
