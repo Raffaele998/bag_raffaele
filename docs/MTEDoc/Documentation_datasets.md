@@ -48,7 +48,7 @@
         * [`projection`: string](#projection-string)
         * [`geoserverurlsrv`: string (?)](#geoserverurlsrv-string)
         * [`extraParams` (?)](#extraparams)
-        * [`extraStyles`: vector of string (?)](#extrastyles-vector-string)
+        * [`extraStyles`: vector of string or object](#extrastyles-vector-string)
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
@@ -504,9 +504,16 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 
   <div id='extrastyles-vector-string' />
 
-  * ### `extraStyles`: vector of string
+  * ### `extraStyles`: vector of strings or objects
 
-    Vettore contenenti i nomi di eventuali stili alternativi eccetto quello di default. <b>Non inserire se non ce ne sono</b>.
+    Vettore contenenti i nomi di eventuali stili alternativi eccetto quello di default. <b>Non inserire se non ce ne sono</b>; oppure degli oggetti con due propriet&agrave;:
+    * "name" il nome che viene mostrato nell&epos;interfaccia;
+    * "style" il nome dello stile.
+    ```json
+    extraStyels:[
+      { "name":"stile 1", "style":"polygon"},
+      { "name":"stile 2", "style":"polygon_with_label"}
+    ]
 
 ------
 
