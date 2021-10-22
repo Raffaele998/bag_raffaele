@@ -133,7 +133,7 @@ function MapManager()
 
     /**End interal stores */
 
-    this.Version = "2.4.17.02";
+    this.Version = "2.4.18";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -233,6 +233,9 @@ function MapManager()
             Aggiunta la selezione degli stili alternativi
         20211014
             versione 2.4.17.02
+        20211022
+            Aggiunta la possibilità di avere un alias per gli stili
+            versione 2.4.18
     */
     this._graphServer='server/graph.php';
 
@@ -3177,8 +3180,14 @@ function MapManager()
                 legendaurl=(defaultStyle=='noname') ? legendabaseurl : legendabaseurl+defaultStyle;
                 allStyles.push({"name":"default",'id':defaultStyle,'legendaurl':legendaurl});
                 for(var i in details.references.extraStyles){
-                    legendaurl=legendabaseurl+details.references.extraStyles[i];
-                    allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i],'legendaurl':legendaurl})
+                    if(typeof details.references.extraStyles[i] == "string"){
+                        legendaurl=legendabaseurl+details.references.extraStyles[i];
+                        allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i],'legendaurl':legendaurl})
+                    }
+                    else{
+                        legendaurl=legendabaseurl+details.references.extraStyles[i].style;
+                        allStyles.push({"name":details.references.extraStyles[i].name,"id":details.references.extraStyles[i].style,'legendaurl':legendaurl});
+                    }
                 }
                 //MM.extraStylesStore
                 MM.extraStylesStore.setData(allStyles);
