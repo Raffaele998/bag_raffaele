@@ -133,7 +133,7 @@ function MapManager()
 
     /**End interal stores */
 
-    this.Version = "2.4.18";
+    this.Version = "2.5.0";
     /* changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
@@ -236,6 +236,9 @@ function MapManager()
         20211022
             Aggiunta la possibilità di avere un alias per gli stili
             versione 2.4.18
+        20211110
+            Aggiunto il download per i dati BOKU
+            versione 2.5.0
     */
     this._graphServer='server/graph.php';
 
