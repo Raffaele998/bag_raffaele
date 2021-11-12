@@ -133,8 +133,10 @@ function MapManager()
 
     /**End interal stores */
 
-    this.Version = "2.5.0";
-    /* changeLOG:
+    this.Version = "2.5.1";
+
+    /** 
+        changeLOG:
         20180416
             plugin posizionabile nella region o nella toolbar dei layer
             server script to timeseries data extraction 
@@ -239,7 +241,11 @@ function MapManager()
         20211110
             Aggiunto il download per i dati BOKU
             versione 2.5.0
+        20201111
+            Corretto baco sullo zonastatistics con i dati BOKU
+            Versione 2.5.1
     */
+   
     this._graphServer='server/graph.php';
 
     /** ol.map object */
