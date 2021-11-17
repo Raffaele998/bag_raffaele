@@ -133,7 +133,7 @@ function MapManager()
 
     /**End interal stores */
 
-    this.Version = "2.5.1";
+    this.Version = "2.5.2";
 
     /** 
         changeLOG:
@@ -244,6 +244,9 @@ function MapManager()
         20201111
             Corretto baco sullo zonastatistics con i dati BOKU
             Versione 2.5.1
+        20201117
+            Inserito il supporto per il cors e risolto errore quando il getCapabilities risponde male
+            Versione 2.5.2
     */
    
     this._graphServer='server/graph.php';
@@ -1359,7 +1362,7 @@ function MapManager()
                         if((items.references.type!=undefined)&&(items.references.type=='xyz')){
                             source=new ol.source.XYZ(({
                                 url: geoserverurl,
-                                crossOrigin:'anonymous',
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 serverType: 'xyz', 
                                 maxZoom: (items.references.maxZoom!=undefined)? items.references.maxZoom: 42,
                                 minZoom: (items.references.minZoom!=undefined)? items.references.minZoom: 0
@@ -1368,6 +1371,7 @@ function MapManager()
                         else if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 params: params,
                                 //projection: 'EPSG:3035',
                                 projection: items.references.projection,
@@ -1375,8 +1379,10 @@ function MapManager()
                             }))
                         }
                         else{
+                            console.log(items.references.cors);
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 params: params,
                                 serverType: 'geoserver',
                                 projection: items.references.projection
@@ -1394,6 +1400,7 @@ function MapManager()
                                 title: items.title,
                                 titlePrefix: items.title,
                                 tools: items.tools,
+                                cors: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 actioncolumn: items.actioncolumn,
                                 toolbar:items.toolbar,
                                 idfield: items.references.idfield,
@@ -1422,7 +1429,7 @@ function MapManager()
                             var xyzurl=geoserverurl.replaceAll("{date}",xyzdate);
                             source=new ol.source.XYZ(({
                                 url: xyzurl,
-                                crossOrigin:'anonymous',
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 //params: params,
                                 //projection: 'EPSG:3035',
                                 serverType: 'xyz',
@@ -1433,6 +1440,7 @@ function MapManager()
                         else if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 params: params,
                                 //projection: 'EPSG:3035',
                                 serverType: 'geoserver',
@@ -1443,6 +1451,7 @@ function MapManager()
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 serverType: 'geoserver',
                                 projection: items.references.projection
                             }))
@@ -1465,6 +1474,7 @@ function MapManager()
                                 title: items.title + ' (' + date + ')',
                                 titlePrefix: items.title,
                                 date: date,
+                                cors: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 tools: items.tools,
                                 allDate: items.date,
                                 references: items.references,
@@ -1489,6 +1499,7 @@ function MapManager()
                             source: new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 serverType: 'geoserver',
                                 projection: items.references.projection
                             })),
@@ -1504,6 +1515,7 @@ function MapManager()
                                 actioncolumn: items.actioncolumn,
                                 tsactioncolumn: items.tsactioncolumn,
                                 toolbar:items.toolbar,
+                                cors: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                 tstoolbar:items.tstoolbar,
                                 idfield: items.references.idfield,
                                 references: items.references,
@@ -2061,6 +2073,7 @@ function MapManager()
                                 source:new ol.source.TileWMS(({
                                     url: geoserverurl,
                                     params: params,
+                                    crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                     zIndex:MM.HzIndex-1,
                                     serverType: 'geoserver'
                                 })),
@@ -2074,6 +2087,7 @@ function MapManager()
                                     title: item.title,
                                     titlePrefix: item.title,
                                     tools: item.tools,
+                                    cors: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
                                     actioncolumn: item.actioncolumn,
                                     toolbar:item.toolbar,
                                     idfield: item.references.idfield,
@@ -5203,34 +5217,66 @@ function MapManager()
     {
         Ext.getBody().mask('Loading data ...');
         var s0,s1,s2, data = new Array(),attr;
-        var xmlJSON = $.xml2json(response); //REQUIRE jquery.xml2json.js
-        var layers = xmlJSON.Capability.Layer.Layer;
-        console.time(layers.length+' layers in ');
-        console.groupCollapsed('Seting Bounding Boxes Set');
-        for (var i = 0; i < layers.length; i++) {
-            s0 = layers[i].Name; //WMS layer name
-            attr = layers[i].BoundingBox;
-            var bboxId=MM._bboxToSet(s0);
-            //console.log('layername:'+s0+'- id: '+bboxId+' - responseId: '+i+' bboxesMissed: '+MM.bboxesMissed);
-            if((bboxId!=null)&&(MM.bboxesMissed!=0)){
-                if(Array.isArray(attr)){
-                    for (var j = 0; j < attr.length; j++) {
-                        if(attr[j].CRS.split(':')[0] == 'EPSG'){
-                            s1 = attr[j].CRS;
-                            if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+        var xmlJSON=null;
+        try{
+            xmlJSON = $.xml2json(response); //REQUIRE jquery.xml2json.js
+        }
+        catch(err){
+            console.info(err);
+        }
+        if(xmlJSON!=null){
+            var layers = xmlJSON.Capability.Layer.Layer;
+            for (var i = 0; i < layers.length; i++) {
+                s0 = layers[i].Name; //WMS layer name
+                attr = layers[i].BoundingBox;
+                var bboxId=MM._bboxToSet(s0);
+                //console.log('layername:'+s0+'- id: '+bboxId+' - responseId: '+i+' bboxesMissed: '+MM.bboxesMissed);
+                if((bboxId!=null)&&(MM.bboxesMissed!=0)){
+                    if(Array.isArray(attr)){
+                        for (var j = 0; j < attr.length; j++) {
+                            if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                                s1 = attr[j].CRS;
+                                if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+                                    s2 = [
+                                        Number(attr[j].miny),
+                                        Number(attr[j].minx),
+                                        Number(attr[j].maxy),
+                                        Number(attr[j].maxx)
+                                    ];
+                                }
+                                else{
+                                    s2 = [
+                                        Number(attr[j].minx),
+                                        Number(attr[j].miny),
+                                        Number(attr[j].maxx),
+                                        Number(attr[j].maxy)
+                                    ];
+                                }
+                                //data.push({name: s0, epsg: s1, bbox: s2});
+                                console.groupCollapsed('layerName: '+s0+' set!');
+                                console.table(s2);
+                                console.info('epsg: '+s1);
+                                console.groupEnd('layerName: '+s0+' set!');
+                            }
+                        }
+                    }
+                    else{
+                        if(attr.CRS.split(':')[0] == 'EPSG'){
+                            s1 = attr.CRS;
+                            if(attr.CRS.split(':')[1] == '4326'){
                                 s2 = [
-                                    Number(attr[j].miny),
-                                    Number(attr[j].minx),
-                                    Number(attr[j].maxy),
-                                    Number(attr[j].maxx)
+                                    Number(attr.miny),
+                                    Number(attr.minx),
+                                    Number(attr.maxy),
+                                    Number(attr.maxx)
                                 ];
                             }
                             else{
                                 s2 = [
-                                    Number(attr[j].minx),
-                                    Number(attr[j].miny),
-                                    Number(attr[j].maxx),
-                                    Number(attr[j].maxy)
+                                    Number(attr.minx),
+                                    Number(attr.miny),
+                                    Number(attr.maxx),
+                                    Number(attr.maxy)
                                 ];
                             }
                             //data.push({name: s0, epsg: s1, bbox: s2});
@@ -5240,39 +5286,14 @@ function MapManager()
                             console.groupEnd('layerName: '+s0+' set!');
                         }
                     }
+                    MM.bboxes[bboxId].epsg=s1;
+                    MM.bboxes[bboxId].bbox=s2;
+                    MM.bboxesMissed--;
                 }
-                else{
-                    if(attr.CRS.split(':')[0] == 'EPSG'){
-                        s1 = attr.CRS;
-                        if(attr.CRS.split(':')[1] == '4326'){
-                            s2 = [
-                                Number(attr.miny),
-                                Number(attr.minx),
-                                Number(attr.maxy),
-                                Number(attr.maxx)
-                            ];
-                        }
-                        else{
-                            s2 = [
-                                Number(attr.minx),
-                                Number(attr.miny),
-                                Number(attr.maxx),
-                                Number(attr.maxy)
-                            ];
-                        }
-                        //data.push({name: s0, epsg: s1, bbox: s2});
-                        console.groupCollapsed('layerName: '+s0+' set!');
-                        console.table(s2);
-                        console.info('epsg: '+s1);
-                        console.groupEnd('layerName: '+s0+' set!');
-                    }
-                }
-                MM.bboxes[bboxId].epsg=s1;
-                MM.bboxes[bboxId].bbox=s2;
-                MM.bboxesMissed--;
             }
+            console.time(layers.length+' layers in ');
         }
-
+        console.groupCollapsed('Seting Bounding Boxes Set');
         //this.bboxes = this.bboxes.concat(data);
         console.groupEnd('Seting Bounding Boxes Set');
         Ext.getBody().unmask();

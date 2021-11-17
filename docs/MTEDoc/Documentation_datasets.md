@@ -49,6 +49,7 @@
         * [`geoserverurlsrv`: string (?)](#geoserverurlsrv-string)
         * [`extraParams` (?)](#extraparams)
         * [`extraStyles`: vector of string or object](#extrastyles-vector-string)
+        * [`cors`: string|null|undefined](#cors)
 
     * [`chart`: string](#chart-string1)
     * [`bounds`: array](#bounds-array1)
@@ -514,6 +515,13 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       { "name":"stile 1", "style":"polygon"},
       { "name":"stile 2", "style":"polygon_with_label"}
     ]
+
+  <div id='cors' />
+
+  * ### `cors`: string or null or undefined
+
+    Stringa o null o non definitio. Se non definito assume il valore di default "Anonymous".
+    *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate, va valorizzato come null (senza virgolette).
 
 ------
 
