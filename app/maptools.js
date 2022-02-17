@@ -1368,7 +1368,7 @@ function MapManager()
                         if((items.references.type!=undefined)&&(items.references.type=='xyz')){
                             source=new ol.source.XYZ(({
                                 url: geoserverurl,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 serverType: 'xyz', 
                                 maxZoom: (items.references.maxZoom!=undefined)? items.references.maxZoom: 42,
                                 minZoom: (items.references.minZoom!=undefined)? items.references.minZoom: 0
@@ -1377,7 +1377,7 @@ function MapManager()
                         else if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 params: params,
                                 //projection: 'EPSG:3035',
                                 projection: items.references.projection,
@@ -1387,7 +1387,7 @@ function MapManager()
                         else{
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 params: params,
                                 serverType: 'geoserver',
                                 projection: items.references.projection
@@ -1453,7 +1453,7 @@ function MapManager()
                             var xyzurl=geoserverurl.replaceAll("{date}",xyzdate);
                             source=new ol.source.XYZ(({
                                 url: xyzurl,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 //params: params,
                                 //projection: 'EPSG:3035',
                                 serverType: 'xyz',
@@ -1464,7 +1464,7 @@ function MapManager()
                         else if(rasCheck(geoserverurl)){
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 params: params,
                                 //projection: 'EPSG:3035',
                                 serverType: 'geoserver',
@@ -1475,7 +1475,7 @@ function MapManager()
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 serverType: 'geoserver',
                                 projection: items.references.projection
                             }))
@@ -1523,7 +1523,7 @@ function MapManager()
                             source: new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 params: params,
-                                crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 serverType: 'geoserver',
                                 projection: items.references.projection
                             })),
@@ -1539,7 +1539,7 @@ function MapManager()
                                 actioncolumn: items.actioncolumn,
                                 tsactioncolumn: items.tsactioncolumn,
                                 toolbar:items.toolbar,
-                                cors: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                cors: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                 tstoolbar:items.tstoolbar,
                                 idfield: items.references.idfield,
                                 references: items.references,
@@ -2099,7 +2099,7 @@ function MapManager()
                                 source:new ol.source.TileWMS(({
                                     url: geoserverurl,
                                     params: params,
-                                    crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                    crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                     zIndex:MM.HzIndex-1,
                                     serverType: 'geoserver'
                                 })),
@@ -2113,7 +2113,7 @@ function MapManager()
                                     title: item.title,
                                     titlePrefix: item.title,
                                     tools: item.tools,
-                                    cors: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
+                                    cors: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
                                     actioncolumn: item.actioncolumn,
                                     toolbar:item.toolbar,
                                     idfield: item.references.idfield,
