@@ -1,7 +1,9 @@
 /**
  * Created by Luigi Marotta on 15/06/15.
  */
- 
+
+/*Plugins agganciati ai layer
+*/
 var BaseProj='EPSG:3857';//'EPSG:3035';//3857
 
 var MM;
@@ -131,9 +133,9 @@ function MapManager()
         data : [{name:'default',id:'noname',legendaurl:null}]
     });
 
-    /**End interal stores */
+    /**End internal stores */
 
-    this.Version = "2.5.2";
+    this.Version = "2.5.3";
 
     /** 
         changeLOG:
@@ -247,6 +249,10 @@ function MapManager()
         20201117
             Inserito il supporto per il cors e risolto errore quando il getCapabilities risponde male
             Versione 2.5.2
+        20220215
+            corretto baco che mostrava nell'header delle info di una serie temporale la data sbagliate
+            Aggiunto il supporto per la gestione da plugin dell'info
+            Verision 2.5.3
     */
    
     this._graphServer='server/graph.php';
@@ -1379,7 +1385,6 @@ function MapManager()
                             }))
                         }
                         else{
-                            console.log(items.references.cors);
                             source=new ol.source.TileWMS(({
                                 url: geoserverurl,
                                 crossOrigin: (typeof items.references.cors == 'undefined') ? 'Anonymous' : items.references.cors,
@@ -1416,13 +1421,32 @@ function MapManager()
                     case 'tsraster':
                         var xdatex;
                         date = items.date[items.date.length - 1];
-                        if((items.references.type!=undefined)&&(items.references.type=='rasdaman')){
-                            xdatex='"'+dateToRas(date)+'"';
-                        }
+                        if(items.references.type!=undefined) {
+							if (items.references.type=='rasdaman'){
+                            	xdatex = '"'+dateToRas(date)+'"';
+                        	}
+                        	else if(items.references.type=='postgis'){
+                            	xdatex = date; // dateToRas(date);
+                        	}
+                        	else if(items.references.type=='imagemosaic'){
+                            	xdatex = dateToRas(date);
+							}
+							else {
+	                            xdatex = date;
+							}	
+						}
                         else{
-                            xdatex=date;
+                            xdatex = date;
                         }
-                        params= {'LAYERS': items.references.geoserver + xdatex, 'TILED': true};
+                        if((items.references.type!=undefined)&&(items.references.type=='imagemosaic')){
+	                        params = {'LAYERS': items.references.geoserver, 'TIME': xdatex, 'TILED': true};
+						}
+						else if((items.references.type!=undefined)&&(items.references.type=='postgis')){
+	                        params = {'LAYERS': items.references.geoserver, 'viewparams': "date:" + xdatex, 'TILED': true};
+						}
+						else {
+    	                    params = {'LAYERS': items.references.geoserver + xdatex, 'TILED': true};
+						}
                         var source={};
                         if((items.references.type!=undefined)&&(items.references.type=='xyz')){
                             var xyzdate=dateToRas(date);
@@ -1527,6 +1551,9 @@ function MapManager()
                         };
                     break;
                 }
+                if(typeof items.toolActions != 'undefined'){
+                    myConfig.MTConfig.toolActions=items.toolActions;
+                }
                 MM.bboxes.push({name:items.references.geoserver});
                 MM.bboxesMissed++;
                 //myConfig.zIndex=this.layerZIndex--;
@@ -1611,6 +1638,7 @@ function MapManager()
             myConfig.MTConfig.title = ((typeof myConfig.MTConfig.title != 'undefined') && (myConfig.MTConfig.title!=null)) ? myConfig.MTConfig.title : myConfig.MTConfig.group + myConfig.MTConfig.id;
             myConfig.MTConfig.date = (typeof myConfig.MTConfig.date != 'undefined') ? myConfig.MTConfig.date : null;
             myConfig.MTConfig.tools = (typeof myConfig.MTConfig.tools != 'undefined') ? myConfig.MTConfig.tools : [];
+            myConfig.MTConfig.toolActions = (typeof myConfig.MTConfig.toolActions != 'undefined') ? myConfig.MTConfig.toolActions: {};
             myConfig.MTConfig.actioncolumn = (typeof myConfig.MTConfig.actioncolumn != 'undefined') ? myConfig.MTConfig.actioncolumn : [];
             myConfig.MTConfig.tsactioncolumn = (typeof myConfig.MTConfig.tsactioncolumn != 'undefined') ? myConfig.MTConfig.tsactioncolumn : [];
             myConfig.MTConfig.toolbar = (typeof myConfig.MTConfig.toolbar != 'undefined') ? myConfig.MTConfig.toolbar : [];
@@ -1628,7 +1656,6 @@ function MapManager()
             myConfig.MTConfig.MMHidden=(typeof myConfig.MTConfig.MMHidden != 'undefined') ? myConfig.MTConfig.MMHidden: false;
             myConfig.MTConfig.geoserverurlsrv=myConfig.MTConfig.geoserverurlsrv;
             
-
             if(myConfig.MTConfig.graphParams==undefined){
                 myConfig.MTConfig.bounds = (typeof myConfig.MTConfig.bounds != 'undefined') ? myConfig.MTConfig.bounds : null;
                 myConfig.MTConfig.um = (typeof myConfig.MTConfig.um != 'undefined') ? myConfig.MTConfig.um : null;
@@ -1692,7 +1719,6 @@ function MapManager()
                     icon= this.defaultMapIcons.tsraster.replace("layerTreeBlue", "layerTreeRed");
                 }
             }
-
 
             /********************************Costruzione dei children dell'albero**********************************/
             if(myConfig.MTConfig.default){
@@ -7400,16 +7426,30 @@ function MapManager()
                 layerID:layerID,
                 pixelCoor:pixelCoor
             }
-            store.on('load',function(thisStore, records, successful, operation, eOpts ){
-                if(successful){
-                    MM._infoWindow(infoConfig)
-                }else{
-                    if(Ext.getCmp('infoWindow'+infoConfig.layerID)!=undefined){
-                        Ext.getCmp('infoWindow'+infoConfig.layerID).destroy();
+            if(lay.getProperties().MTConfig.toolActions != undefined && lay.getProperties().MTConfig.toolActions.info!=undefined){
+                store.on('load',function(thisStore, records, successful, operation, eOpts ){
+                    if(successful){
+                        plugins_dispatcher(lay.getProperties().MTConfig.toolActions.info, lay.getProperties().MTConfig.name, records[0], infoConfig);
+                    }else{
+                        if(Ext.getCmp('infoWindow'+infoConfig.layerID)!=undefined){
+                            Ext.getCmp('infoWindow'+infoConfig.layerID).destroy();
+                        }
+                        Ext.Msg.alert(locale.info,locale.noValueForPoint);
                     }
-                    Ext.Msg.alert(locale.info,locale.noValueForPoint);
-                }
-            });
+                });
+            }
+            else{
+                store.on('load',function(thisStore, records, successful, operation, eOpts ){
+                    if(successful){
+                        MM._infoWindow(infoConfig)
+                    }else{
+                        if(Ext.getCmp('infoWindow'+infoConfig.layerID)!=undefined){
+                            Ext.getCmp('infoWindow'+infoConfig.layerID).destroy();
+                        }
+                        Ext.Msg.alert(locale.info,locale.noValueForPoint);
+                    }
+                });
+            }
         } else {
             if(this.dataContainer!=null) {
                 if(typeof Ext.getCmp(baseIdContainer+layerID) == 'undefined'){
@@ -7903,6 +7943,7 @@ function MapManager()
 
     this._infoWindow=function(config)
     {
+		var tmplay = config.lay;
         var id='infoWindow'+config.layerID;
         var store=config.store;
         if(Ext.getCmp(id)!=undefined){
@@ -7919,28 +7960,35 @@ function MapManager()
         var html='<table class="info-table">';
         for(var i=0; i<store.getCount(); i++){
             var record=store.getAt(i).data;
-            html+="<thead><tr style='background-color:"+infoMarker.color+" !important;'><th colspan='2'>"+infoMarker.number+" - "+config.lay.getProperties().MTConfig.title+"</th></tr></thead>";
+            var newTitle=config.lay.getProperties().MTConfig.title;
+            if(config.lay.getProperties().MTConfig.type=='tsraster'){
+                newTitle=config.lay.getProperties().MTConfig.titlePrefix+' ('+config.lay.getProperties().MTConfig.date+')';
+            }
+            html+="<thead><tr style='background-color:"+infoMarker.color+" !important;'><th colspan='2'>"+infoMarker.number+" - "+newTitle+"</th></tr></thead>";
             html+="<tbody>";
             var nRow=0;
             for(var j in record){
                 for (var k in columns){
                     if(j==columns[k].dataIndex){
                         var value=record[j];
-                        switch(columns[k].xtype){
-                            case 'numbercolumn':
-                                value=Ext.util.Format.number(value,columns[k].format);
-                            break;
-                            case 'datecolumn':
-                                value=Ext.util.Format.date(value,columns[k].format)
-                            break;
-                            default:
-                                value=value;
-                            break;
-                        }
-                        var txt=(columns[k].text=='GRAY_INDEX')?'PIXEL VALUE':columns[k].text;
-                        html+=((k+1)%2)==0?'<tr class="active-row>':"<tr>";
-                        html+='<td>'+txt+'</td><td>'+value+'</td></tr>';
-                        nRow++;
+                        if(columns[k].hidden){}
+						else{
+							switch(columns[k].xtype){
+								case 'numbercolumn':
+									value=Ext.util.Format.number(value,columns[k].format);
+								break;
+								case 'datecolumn':
+									value=Ext.util.Format.date(value,columns[k].format)
+								break;
+								default:
+									value=value;
+								break;
+							}
+							var txt=(columns[k].text=='GRAY_INDEX')?'PIXEL VALUE':columns[k].text;
+							html+=((k+1)%2)==0?'<tr class="active-row>':"<tr>";
+							html+='<td>'+txt+'</td><td>'+value+'</td></tr>';
+							nRow++;
+						}
                     }
                 }
             }
@@ -8577,11 +8625,15 @@ function MapManager()
                 var workspace = layer.getSource().getParams().LAYERS.split(':')[0];
                 var newRef;
                 if((layer.getProperties().MTConfig.references.type!=undefined)&&(layer.getProperties().MTConfig.references.type=='rasdaman')){
-
                     newRef = layer.getProperties().MTConfig.references.geoserver + '"'+dateToRas(newDate)+'"';
                 }
+				else if((layer.getProperties().MTConfig.references.type!=undefined)&&(layer.getProperties().MTConfig.references.type=='postgis')){
+                    newRef = layer.getProperties().MTConfig.references.geoserver;
+					var vp = "date:" + newDate;
+					layer.getSource().updateParams({viewparams: vp});
+				}
                 else{
-                    newRef = layer.getProperties().MTConfig.references.geoserver + newDate
+                    newRef = layer.getProperties().MTConfig.references.geoserver + newDate;
                 }
                 layer.getSource().updateParams({LAYERS: newRef});
             break;
@@ -8752,99 +8804,127 @@ function MapManager()
 
     this.print = function()
     {
-        if(getCookie('printDpi')==null){
-            setCookie('printDpi',config.print.dpi);
-        }
-        if(getCookie('printProfile')==null){
-            setCookie('printProfile',config.print.printProfile);
-        }
-        var baseExtent = [-20037508.34,-20037508.34,20037508.34,20037508.34];
-        var epsg = MM.map.getView().getProjection().getCode();
-        var layout = getCookie('printProfile'); //config.geoserver.printProfile;
-        var printurl = config.geoserver.printUrl;
-        var mapscale = 2000000;
-        var mapcenter = MM.map.getView().getCenter();
-        var mapextent = MM.map.getView().calculateExtent(MM.map.getSize());
-        var maptitle = config.layout.title;
-        var showfooter = false;
-        var notes = 'Queste sono le note stampate in prima pagina';
+		var printdirect = true;
+		if (printdirect) {
+        	var epsg = MM.map.getView().getProjection().getCode();
+        	var mapcenter = MM.map.getView().getCenter();
+			var mapextent = MM.map.getView().calculateExtent();
+        	var printurl = config.geoserver.printUrl;
+			console.log(printurl);
+			console.log(epsg);
+			console.log(mapcenter);
+			console.log(mapextent);
+			var urlx = printurl;
+			urlx += '';
+	        var layers = MM.map.getLayers().getArray();
+			console.log('layers.length '+ layers.length);
+    	    for (var i = 0; i < layers.length; i++) {
+				if (layers[i].getVisible()) {
+					var laymtc = layers[i].getProperties().MTConfig;        	    
+					if ((typeof laymtc != "undefined") && (laymtc.group != 'baselayer')
+                	    && (laymtc.group != 'special')) {
+                    	if (typeof layers[i].getSource() != "undefined") {
+							console.log('layers.i ' + i + ' ' + laymtc.name + ' ' + laymtc.type + ' ' + (laymtc.type=='tsraster' ? laymtc.date : "NODATE" ) );
+						}
+					}
+				}
+			}
+		}
+		else {
+	        if(getCookie('printDpi')==null){
+    	        setCookie('printDpi',config.print.dpi);
+        	}
+        	if(getCookie('printProfile')==null){
+            	setCookie('printProfile',config.print.printProfile);
+        	}
+        	var baseExtent = [-20037508.34,-20037508.34,20037508.34,20037508.34];
+        	var epsg = MM.map.getView().getProjection().getCode();
+        	var layout = getCookie('printProfile'); //config.geoserver.printProfile;
+        	var printurl = config.geoserver.printUrl;
+        	var mapscale = 2000000;
+        	var mapcenter = MM.map.getView().getCenter();
+        	var mapextent = MM.map.getView().calculateExtent(MM.map.getSize());
+        	var maptitle = config.layout.title;
+        	var showfooter = false;
+        	var notes = 'Queste sono le note stampate in prima pagina';
 
-        var postdata = {
-            layout: layout,
-            outputFilename: 'bag1-print',
-            dpi: getCookie('printDpi'),
-            units: 'm',
-            srs: epsg,
-            note: notes,
-            showFooter: showfooter,
-            layers: [
-                {
-                    type: 'OSM',
-                    singleTile: false,
-                    baseURL: 'http://a.tile.openstreetmap.org',
-                    maxExtent: baseExtent,
-                    tileSize: [256,256],
-                    extension: 'png',
-                    resolutions: [156543.0339, 78271.51695, 39135.758475, 19567.8792375, 9783.93961875, 4891.969809375, 2445.9849046875, 1222.99245234375, 611.496226171875, 305.7481130859375, 152.87405654296876, 76.43702827148438, 38.21851413574219, 19.109257067871095, 9.554628533935547, 4.777314266967774, 2.388657133483887, 1.1943285667419434, 0.5971642833709717]
-                }
-            ],
-            pages: [
-                {
-                    maptitle: maptitle,
-                    //center: mapcenter,
-                    //scale: mapscale,
-                    rotation: 0,
-                    bbox: mapextent,
-                }
-            ],
-            legends: [ ]
-        };
+        	var postdata = {
+	            layout: layout,
+    	        outputFilename: 'bag1-print',
+        	    dpi: getCookie('printDpi'),
+            	units: 'm',
+	            srs: epsg,
+    	        note: notes,
+        	    showFooter: showfooter,
+            	layers: [
+	                {
+    	                type: 'OSM',
+        	            singleTile: false,
+            	        baseURL: 'http://a.tile.openstreetmap.org',
+                	    maxExtent: baseExtent,
+                    	tileSize: [256,256],
+	                    extension: 'png',
+    	                resolutions: [156543.0339, 78271.51695, 39135.758475, 19567.8792375, 9783.93961875, 4891.969809375, 2445.9849046875, 1222.99245234375, 611.496226171875, 305.7481130859375, 152.87405654296876, 76.43702827148438, 38.21851413574219, 19.109257067871095, 9.554628533935547, 4.777314266967774, 2.388657133483887, 1.1943285667419434, 0.5971642833709717]
+        	        }
+            	],
+            	pages: [
+                	{
+	                    maptitle: maptitle,
+    	                //center: mapcenter,
+        	            //scale: mapscale,
+            	        rotation: 0,
+                	    bbox: mapextent,
+                	}
+            	],
+            	legends: [ ]
+        	};
 
-        var layers = MM.map.getLayers().getArray();
-        for (var i = 0; i < layers.length; i++) {
-            if (layers[i].getVisible()) {
-                if ((typeof layers[i].getProperties().MTConfig != "undefined") && (layers[i].getProperties().MTConfig.group != 'baselayer')
-                    && (layers[i].getProperties().MTConfig.group != 'special')) {
-                    if (typeof layers[i].getSource() != "undefined") {
-                        var zz = layers[i].getSource();
-                        var geoserverUrl=zz.getUrls()[0]
-                        var xx = zz.getParams();
-                        var yy =  {
-                            type: 'WMS',
-                            singleTile: true,
-                            layers: [xx.LAYERS],
-                            baseURL: geoserverUrl,
-                            format: 'image/png'
-                        };
-                        var uu = {
-                            name:  layers[i].getProperties().MTConfig.title,
-                            classes: [{
-                                icon: geoserverUrl+'?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=' + xx.LAYERS,
-                                name: '',
-                            }]
-                        };
-                        postdata.layers.push(yy);
-                        postdata.legends.push(uu);
-                    }
-                }
-            }
-        }
+	        var layers = MM.map.getLayers().getArray();
+    	    for (var i = 0; i < layers.length; i++) {
+        	    if (layers[i].getVisible()) {
+            	    if ((typeof layers[i].getProperties().MTConfig != "undefined") && (layers[i].getProperties().MTConfig.group != 'baselayer')
+                	    && (layers[i].getProperties().MTConfig.group != 'special')) {
+                    	if (typeof layers[i].getSource() != "undefined") {
+	                        var zz = layers[i].getSource();
+    	                    var geoserverUrl=zz.getUrls()[0]
+        	                var xx = zz.getParams();
+            	            var yy =  {
+                	            type: 'WMS',
+                    	        singleTile: true,
+                        	    layers: [xx.LAYERS],
+                            	baseURL: geoserverUrl,
+	                            format: 'image/png'
+    	                    };
+        	                var uu = {
+            	                name:  layers[i].getProperties().MTConfig.title,
+                	            classes: [{
+                    	            icon: geoserverUrl+'?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=' + xx.LAYERS,
+                        	        name: '',
+                            	}]
+                        	};
+                        	postdata.layers.push(yy);
+                        	postdata.legends.push(uu);
+                    	}
+                	}
+            	}
+        	}
 
-        var aaa = JSON.stringify(postdata);
-        var xurl = "server/proxypost.php?url=" + printurl;
-        Ext.Ajax.request({
-            url: xurl,
-            params: JSON.stringify(postdata),
-            success: function(response, opts) {
-                var obj = Ext.decode(response.responseText);
-                //console.dir(obj);
-                window.open(obj.getURL,"_blank");
-            },
-            failure: function(response, opts) {
-                console.error('Server-side failure with status code ' + response.status);
-            }
-        });
-    }
+	        var aaa = JSON.stringify(postdata);
+    	    var xurl = "server/proxypost.php?url=" + printurl;
+        	Ext.Ajax.request({
+            	url: xurl,
+            	params: JSON.stringify(postdata),
+	            success: function(response, opts) {
+    	            var obj = Ext.decode(response.responseText);
+        	        //console.dir(obj);
+            	    window.open(obj.getURL,"_blank");
+            	},
+            	failure: function(response, opts) {
+	                console.error('Server-side failure with status code ' + response.status);
+    	        }
+        	});
+    	}
+	}
 
     this.layersHook = function(dateString,layer)
     {
@@ -9177,34 +9257,57 @@ function MapManager()
 
     this._downloadLayer=function(lay)
     {
+        var url;
         switch (lay.getProperties().MTConfig.type){
             case "vector":
-                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
-                var typeName = lay.getSource().getParams().LAYERS;
-                var url= baseUrl + '?service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName;
-                if(lay.getSource().getParams().viewparams!=null){
-                    url+= '&viewParams='+encodeURIComponent(lay.getSource().getParams().viewparams);
-                }
-                url+='&outputFormat=shape-zip';
+                url=this._downloadLayerUrl('wfs',lay);
                 window.open(url,"_blank");
                 break;
             case "tsraster":
-                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
-                var typeName = lay.getSource().getParams().LAYERS;
-                //var date=lay.getSource().getParams().date;
-                var url= baseUrl + '?service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName;
+                var subtype=lay.getProperties().MTConfig.references.type;
+                if(subtype=='postgis'){
+                    url=this._downloadLayerUrl('wfs',lay);
+                }
+                else if(subtype=='xyz'){
+                    Ext.Msg.alert(locale.info,"Not implemented yet!");
+                    return;
+                }
+                else {
+                    url=this._downloadLayerUrl('wcs',lay);
+                }
+
                 window.open(url,"_blank");
                 break;
             case "raster":
-                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
-                var typeName = lay.getSource().getParams().LAYERS;
-                var url= baseUrl + '?service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName;
+                url=this._downloadLayerUrl('wcs',lay);
                 window.open(url,"_blank");
                 break;
             default:
                 Ext.Msg.alert(locale.info,"Not implemented yet!");
                 break;
         }
+    }
+
+    this._downloadLayerUrl=function(type,lay)
+    {
+        var url=null;
+        switch(type){
+            case 'wfs':
+                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
+                var typeName = lay.getSource().getParams().LAYERS;
+                url= baseUrl + '?service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
+                if(lay.getSource().getParams().viewparams!=null){
+                    url+= '&viewParams='+encodeURIComponent(lay.getSource().getParams().viewparams);
+                }
+                url+='&outputFormat=shape-zip';
+            break;
+            case 'wcs':
+                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
+                var typeName = lay.getSource().getParams().LAYERS;
+                url= baseUrl + '?service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName;
+            break;
+        }
+        return url;
     }
 
     this._showFeatureFromLayerId=function(layerName, featureId, groupFeatureId)

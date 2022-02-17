@@ -365,7 +365,6 @@ require_once('xlslib.php');
 
 global $connection;
 
-
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
@@ -669,6 +668,48 @@ switch($mode){
 				
 				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
 				$response['mymode'] = 'raster1ab';
+			}
+			else if ( ($datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='postgis') {
+				$rr = 42.0;
+				$bbx = explode(',',$params['bbox']);
+				$vp = explode(':',$params['viewparams']);
+				$date = $vp[1];
+				$i = $params['i'];
+				$j = $params['j'];
+				$w = $params['width'];
+				$h = $params['height'];
+				$x = $bbx[0]+($bbx[2]-$bbx[0])*$i/$w;
+				$y = $bbx[1]+($bbx[3]-$bbx[1])*$j/$h;
+				$srid = explode(':',$params['crs'])[1];
+				$pp = "st_makepoint($x,$y),$srid)";
+				$sql = str_replace('%pp%',$pp,$datas['references']['datum']);
+				$sql .= " AND basedate='$date'"; 
+				if ($dbg) {
+					echo "<b>PARMS</b> $params[i] $params[j] $params[width] $params[height] '$params[bbox]'<br>";
+					echo "<b>VPARMS</b> $params[viewparams]<br>";
+					echo "<b>BBOX</b> $bbx[0] $bbx[1] $bbx[2] $bbx[3]<br>";
+					echo "<b>X/Y</b> $x $y<br>";
+					echo "<b>SQL</b> $sql<br>";
+				}
+				if (isset($datas['references']['datumdb'])) {
+					$dbname = $datas['references']['datumdb'];
+					$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+				}
+				else {
+					$ccx = $connection;
+				}
+				if ($dbg) {
+					echo "$ccx<br>";
+				}
+				$conn = pg_connect($ccx);
+				$res = pg_query($conn,$sql);
+				$r = pg_fetch_assoc($res);
+				if ($dbg) {
+					var_dump($r);
+				}
+				$rr = $r['v'];
+				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
+				$response['mymode'] = 'raster1ac';
 			}
 			else {
 				$url = build_url($base,$params,$limit,$start,$sort,$filter);

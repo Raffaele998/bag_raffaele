@@ -35,17 +35,70 @@
 
 http://192.168.0.20/bag2/server/graph.php?layer=combo&x=-529555.731959701&y=5151244.210194598&srs=EPSG%3A3857&pixels=0&start=&end=&debug=true
 
+http://192.168.0.20/bag2/server/graph.php?layer=meteo_tsr_r_t2&x=1750166.6666666667&y=4897500&srs=EPSG:3857&pixels=0&start&end
+http://meteo:meteo1@192.168.0.20/bag2/server/graph.php?layer=meteo_tsr_r_t2&x=1750166.6666666667&y=4897500&srs=EPSG:3857&pixels=0&start&end
 */
 
 session_start();
 require_once('../etc/dbconfig.php');
+include_once('../etc/builduser.php');
 require_once('find_layer.php');
 require_once('debug.php');
+
+global $connection;
 
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
-$user_id=$_SESSION['id'];
+
+if (isset($_SESSION['id'])) {
+	$user_id=$_SESSION['id'];
+//	echo "USER_ID $user_id<br>\n";
+//	exit(0);
+}
+else {
+	echo "NO USER_ID<br>\n";
+	echo "AUTH U/P $_SERVER[PHP_AUTH_USER] $_SERVER[PHP_AUTH_PW]<br>\n";
+	$un = (isset($_SERVER['PHP_AUTH_USER']) ? $_SERVER['PHP_AUTH_USER'] : null);
+	$pswd = (isset($_SERVER['PHP_AUTH_PW']) ? $_SERVER['PHP_AUTH_PW'] : null);
+
+	if($users_from_db){
+		$id = check_user($un,$pswd);
+		if($id<0){
+			$result=false;
+		}
+		else {
+			$result=true;
+            if (is_array($id)) {
+                $uid = $id['id'];
+            }
+            else {
+                $uid = $id;
+            }
+			$_SESSION['id']=$uid;
+		}
+	}
+	else if (file_exists('../etc/users.json')) {
+		$users_s = file_get_contents('../etc/users.json',true);
+		$users = json_decode ($users_s,true);
+		$result = false;
+		for($i=0;$i<count($users);$i++) {
+			if ($users[$i]['name']==$un) {
+				$result = ($users[$i]['password']==$pswd);
+				if($result){
+					$_SESSION['id']=$i;
+				}
+			}
+		}
+	}
+	else {
+		$result = (( $un == $login) && ($pswd == $password)) ? true : false;
+	}
+	$user_id=$_SESSION['id'];
+	echo "USER_ID $user_id<br>\n";
+//	exit(0);
+}
+
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
 	$dataset_s= blddatasets($user_id);
@@ -270,7 +323,6 @@ $def_highspeed = true;
 	"chart":"column",
 	"bounds":[0,1]
 }
-
 
 */
 
@@ -497,6 +549,55 @@ $def_highspeed = true;
 			}
 // $url = "$bs?&service=WCS&version=2.0.1&request=GetCoverage&coverageId=$covx[0]&subset=ansi(%22$time%22)&subset=Lon($x,$x)&subset=Lat($y,$y)&subsettingCrs=http://www.opengis.net/def/crs/EPSG/0/$crs&format=text/csv";
 // http://143.225.214.167:9282/landsupport/server/graph.php?layer=EU_IMP&x=923318.6945136525&y=5798864.098312154&srs=EPSG%3A3857&pixels=0&start=&end=
+		}
+		else if (isset($dataset['references']['type']) && $dataset['references']['type']=='postgis') {
+			$x = $_REQUEST['x'];
+			$y = $_REQUEST['y'];
+			$srid = explode(':',$_REQUEST['srs'])[1];
+			if ($dbg) {
+				echo "<b>POSTGIS MODE</b><br>";
+			}
+
+			$pp = "st_makepoint($x,$y),$srid)";
+			$sql = str_replace('%pp%',$pp,$dataset['references']['datum']);
+			$sql .= " ORDER BY date";
+			if ($dbg) {
+				echo "<b>SQL</b> $sql<br>";
+			}
+			if (isset($dataset['references']['datumdb'])) {
+				$dbname = $dataset['references']['datumdb'];
+				$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+			}
+			else {
+				$ccx = $connection;
+			}
+			$conn = pg_connect($ccx);
+			$res = pg_query($conn,$sql);
+			if ($dbg) {
+				ECHO "<b>SQL_NO</b> " . pg_num_rows($res) . "<br>";
+			}
+			$result = '[';
+			$comma = '';
+			if(pg_num_rows($res)>0) {
+				while($r = pg_fetch_assoc($res)) {
+					$dt = $r['date'];
+					$rr = $r['v'];
+					$result .= $comma . '{"date":' . "\"$dt\"" . ',"value":' . $rr . '}'; 
+					$comma = ',';
+				}
+			}
+			else {
+				foreach($dates as $dt) {
+					if ($dbg) {
+						echo "$dt<br>";
+					}
+					$rr = 'null';
+					$result .= $comma . '{"date":' . "\"$dt\"" . ',"value":' . $rr . '}'; 
+					$comma = ',';
+				}
+			}
+			$result .= ']';
+
 		}
 		else {
 			if ($dbg) {

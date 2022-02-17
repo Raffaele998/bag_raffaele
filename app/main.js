@@ -18,7 +18,7 @@
  * MA 02110-1301, USA.
  */
 
- function serializer(config){
+function serializer(config){
     console.log(config.property);
     console.log(this.getOperator());
     console.log(config.value);
@@ -372,7 +372,6 @@ function appInit() {
             console.error('server-side failure with status code ' + response.status);
         }
     });
-
 }
 
 function myProvider(options) {

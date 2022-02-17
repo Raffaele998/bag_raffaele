@@ -303,18 +303,55 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='actioncolumn-boolean' />
 
 * ### `actioncolumn`: array
+  Action column da utilizzare nella tabella degli attributi dello specifico vettoriale.
+  Ogni elemento del vettore deve essere del tipo:
+  * name: 'identificativo dell&apos;azione';
+  * title: 'tooltip dell&apos;icona';
+  * icon: 'css class per l&apos;icona':
+  * action: plugins.(nome del plugin da usare).(nome del metodo del plugin da usare).
+  Al plugin verranno passati i parametri:
+  * lay: nome del layer (string);
+  * record: il record della riga della tabella;
+  * custom: {refreshStore:grid.store}
 
 <div id='tsactioncolumn-array' />
 
 * ### `tsactioncolumn`: array
+  Action column da mettere nella tabella degli attributi dei tsvector vedi ANAS
+  Ogni elemento del vettore deve essere del tipo:
+  * name: 'identificativo dell&apos;azione';
+  * title: 'tooltip dell&apos;icona';
+  * icon: 'css class per l&apos;icona':
+  * action: plugins.(nome del plugin da usare).(nome del metodo del plugin da usare).
+  Al plugin verranno passati i parametri:
+  * lay: nome del layer (string);
+  * record: il record della riga della tabella;
+  * custom: {refreshStore:grid.store}
+
 
 <div id='toolbar-array' />
 
 * ### `toolbar`: array
+  Array di "button" extjs da mettere nella toolbar della tabella degli attributi di un layer vettoriale.
+  * name: 'identificativo dell&apos;azione';
+  * title: 'testo del bottone';
+  * icon: 'css class per l&apos;icona':
+  * action: plugins.(nome del plugin da usare).(nome del metodo del plugin)
+  Al plugin verranno passati i parametri:
+  * lay: nome del layer (string);
+  * record: il record della riga della tabella;
 
 <div id='tstoolbar-array' />
 
 * ### `tstoolbar`: array
+  Array di "button" extjs da mettere nella toolbar della tabella degli attributi di un layer vettoriale.
+  * name: 'identificativo dell&apos;azione';
+  * title: 'testo del bottone';
+  * icon: 'css class per l&apos;icona':
+  * action: plugins.(nome del plugin da usare).(nome del metodo del plugin)
+  Al plugin verranno passati i parametri:
+  * lay: nome del layer (string);
+  * record: il record della riga della tabella;
 
 <div id='grid' />
 
@@ -521,7 +558,7 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
   * ### `cors`: string or null or undefined
 
     Stringa o null o non definitio. Se non definito assume il valore di default "Anonymous".
-    *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate, va valorizzato come null (senza virgolette).
+    *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate (<b>comunque quando il nome dell&apos;host del server OGC &egrave; diverso da quello dell&apos;MTE</b>), va valorizzato come null (senza virgolette).
 
 ------
 
