@@ -1,0 +1,117 @@
+changeLOG:
+    20180416
+        plugin posizionabile nella region o nella toolbar dei layer
+        server script to timeseries data extraction 
+    20180918
+        modifica toolbar mappa in previsione dell'aggiunta di tasti da plugins (50%)
+        personalizzazione dei campi nella tabella degli attributi
+    20180920
+        modifica toolbar mappa in previsione dell'aggiunta di tasti da plugins (100%)
+    20180926
+        Aggiunto metodo _showFeatureFromLayerId che consente di visualizzare una feature di un layer pubblicato tramite richiesta wfs;
+        Aggiunto supporto per geoservers multipli da indicare nel dataset
+    20181001
+        Aggiunta possibilità di utilizzare gli HighStock come grafici.
+        Rilascio 2.2.3
+    20181002
+        Aggiunta la possibilità di configurare titolo ed icona dei tab dei layers e della mappa
+    20181024
+        Aggiunto il supporto per nascondere i pulsatni della toolbar della mappa
+    20181025
+        Aggiunta gestione per Geoserver SQL view parametriche
+    20190107
+        Aggiunta i metodi reloadLayer(MTConfig) e reloadLayerByName(layername) per refreshare un layer
+    20190627
+        Aggiunta della possibilità di selezionare un elemento del layer e di accendere un pulsante
+    20190809
+        Aggiornata ad OpenLayers 5.3.0;
+        mapInit e startTrack è stato spostato in MM;
+        è stato migliorato la creazione dei record nel layerTree a partire dail dataset.json
+    20191220
+        Aggiunta la possibilità di avere due o più grafici combinaCercati di serie temporali diversi in un'unico grafico;
+    20200212
+        Aggiunta l'indicazione della versione nella GUI (tab layer);
+    20200529
+        Aggiunto l'ordinamento zIndex dei layer
+    20200630
+        Ottimizata l'acquisizione dei boundign box dei layer e Corretti alcuni bugs
+    20200713
+        Openlayer aggiornata alla 6.3.1
+    20200716
+        Aggiunto il supporto per avere un grafico a partire dai punti usati per un altro.
+    20200717
+        Aggiunto marker per punti
+    20200831
+        Aggiunto il support per il server xyz boku
+        versione 2.4.7
+    20201009
+        Supporto per la proiezione definita nel dataset.
+    20201130
+        Aumentato lo zIndex dei layers disegnati
+        versione 2.4.8
+    20200315
+        Aggiunto il supporto per massimo e minimo zoom per layer xyz
+    20200316
+        Migliorata l'ux per il timeseries
+    20210313
+        Aggiunta la possibilità di avere l'info di un layer in una finestra (aggiungere al custom.json il parametro: infoInWindow:true)
+        versione 2.4.9
+    20210313
+        Aggiunta la ricerca nel layer tree
+        versione 2.4.10
+    20210420
+        Aggiunta il "Time Navigator" (aggiungere il parametro "timeNavigator" valorizzato a true nel custom.json)
+        varsione 2.4.11
+    20210420
+        Aggiunta la possibilità di avere le legende nello stesso tab dei layer in basso (volorizzare "tabLegend": false nel custom.json)
+        versione 2.4.12
+    20210420
+        Aggiunta la possibilità di definire il numero di cifre decimale nel datasets.json ('decimalPrcision'), 2 valore di default.
+        versione 2.4.13
+    20210428
+        Miglioramento dei grifici highstock e possibilità di averli senza "navigation bar".
+    20210420
+        Aggiunto lo slider per il controllo dell'opacità dei layer sotto il layerTree.
+    20210503
+        Riorganizzato lo zIndex dei layer per il drag and drop
+    20210504
+        Aggiunta la possibilità di aggiungere e rimuovere i layer dalla toolbar dell'albero dei layers (rimossa la griglia del "layer manager")
+    20210514
+        Aggiunta la possibilità di settatre il periodo di visualizzazione dell'highstock nel datasets.json "rangeSelected"
+        versione 2.4.14
+    20210629
+        ExtJS aggiornato alla version 7.4.0
+        versione 2.4.15
+    20210702
+        filtertoolbar alla tabella degli attributi
+        versione 2.4.16
+    20210804
+        Aggiunta la possibilità di modificare i campi della tabella degli attributi (vedere sezione grid nella documentazione del datasets.json)
+        versione 2.4.17
+    20210809
+        Ripristinato il minZoom level ed impostato a 16 lo zoom di poligoni piccoli o punti nella tabella degli attributi
+    20210929
+        Aggiunto tasto per eliminazione layer
+    20211004
+        Aggiunta la selezione degli stili alternativi
+    20211014
+        versione 2.4.17.02
+    20211022
+        Aggiunta la possibilità di avere un alias per gli stili
+        versione 2.4.18
+    20211110
+        Aggiunto il download per i dati BOKU
+        versione 2.5.0
+    20201111
+        Corretto baco sullo zonastatistics con i dati BOKU
+        Versione 2.5.1
+    20201117
+        Inserito il supporto per il cors e risolto errore quando il getCapabilities risponde male
+        Versione 2.5.2
+    20220215
+        corretto baco che mostrava nell'header delle info di una serie temporale la data sbagliate
+        Aggiunto il supporto per la gestione da plugin dell'info
+        Verision 2.5.3
+    20220301
+        Corretto baco relativo all'accensione espegnimento delle legende
+        Aggiunto il download dei file disegnati dall'utente

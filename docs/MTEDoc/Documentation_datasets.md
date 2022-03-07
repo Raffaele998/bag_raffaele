@@ -24,7 +24,7 @@
     * [`toolbar`: array (?)](#toolbar)
     * [`tstoolbar`: array (?)](#tstoolbar)
     * [`grid`: object](#grid)
-    * [`edit` (?)](#edit)
+    * [`edit`: object](#edit)
     * [`allDate`: array (?)](#alldate)
     * [`titlePrefix`: string (?)](#titleprefix)
     * [`titleSuffix`: string (?)](#titlesuffix)
@@ -384,9 +384,21 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       **ATTENZIONE**
       I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 
-<div id='edit' />
+<div id='edit'/>
 
-* ### `edit`
+* ### `edit` : object
+  Abilita la possibilità di aggiungere ad un vettoriale un record con una geometria disegnata su mappa (con lo strumento disegna?). L'oggetto ha i seguenti parametri:
+  * editable: boolean (true o false);
+  * drawGeometry:["geometry type"];
+  * add plugin.method usato per aggiungere la geometria (standard.vector.add, metodo del plugin standard vector).
+  Es.
+  ```json
+  "edit": {
+    "editable":true,
+    "drawGeometry":["Point"],
+    "add": "standard.vector.add"
+  }
+  ```
 
 <div id='alldate-array' />
 

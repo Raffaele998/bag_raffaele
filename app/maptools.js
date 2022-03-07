@@ -136,123 +136,8 @@ function MapManager()
     /**End internal stores */
 
     this.Version = "2.5.3";
-
     /** 
-        changeLOG:
-        20180416
-            plugin posizionabile nella region o nella toolbar dei layer
-            server script to timeseries data extraction 
-        20180918
-            modifica toolbar mappa in previsione dell'aggiunta di tasti da plugins (50%)
-            personalizzazione dei campi nella tabella degli attributi
-        20180920
-            modifica toolbar mappa in previsione dell'aggiunta di tasti da plugins (100%)
-        20180926
-            Aggiunto metodo _showFeatureFromLayerId che consente di visualizzare una feature di un layer pubblicato tramite richiesta wfs;
-            Aggiunto supporto per geoservers multipli da indicare nel dataset
-        20181001
-            Aggiunta possibilità di utilizzare gli HighStock come grafici.
-            Rilascio 2.2.3
-        -------------------
-        20181002
-            Aggiunta la possibilità di configurare titolo ed icona dei tab dei layers e della mappa
-        20181024
-            Aggiunto il supporto per nascondere i pulsatni della toolbar della mappa
-        20181025
-            Aggiunta gestione per Geoserver SQL view parametriche
-        20190107
-            Aggiunta i metodi reloadLayer(MTConfig) e reloadLayerByName(layername) per refreshare un layer
-        20190627
-            Aggiunta della possibilità di selezionare un elemento del layer e di accendere un pulsante
-        20190809
-            Aggiornata ad OpenLayers 5.3.0;
-            mapInit e startTrack è stato spostato in MM;
-            è stato migliorato la creazione dei record nel layerTree a partire dail dataset.json
-        20191220
-            Aggiunta la possibilità di avere due o più grafici combinaCercati di serie temporali diversi in un'unico grafico;
-        20200212
-            Aggiunta l'indicazione della versione nella GUI (tab layer);
-	    20200529
-            Aggiunto l'ordinamento zIndex dei layer
-        20200630
-            Ottimizata l'acquisizione dei boundign box dei layer e Corretti alcuni bugs
-        20200713
-            Openlayer aggiornata alla 6.3.1
-        20200716
-            Aggiunto il supporto per avere un grafico a partire dai punti usati per un altro.
-        20200717
-            Aggiunto marker per punti
-        20200831
-            Aggiunto il support per il server xyz boku
-            versione 2.4.7
-        20201009
-            Supporto per la proiezione definita nel dataset.
-        20201130
-            Aumentato lo zIndex dei layers disegnati
-            versione 2.4.8
-        20200315
-            Aggiunto il supporto per massimo e minimo zoom per layer xyz
-        20200316
-            Migliorata l'ux per il timeseries
-        20210313
-            Aggiunta la possibilità di avere l'info di un layer in una finestra (aggiungere al custom.json il parametro: infoInWindow:true)
-            versione 2.4.9
-        20210313
-            Aggiunta la ricerca nel layer tree
-            versione 2.4.10
-        20210420
-            Aggiunta il "Time Navigator" (aggiungere il parametro "timeNavigator" valorizzato a true nel custom.json)
-            varsione 2.4.11
-        20210420
-            Aggiunta la possibilità di avere le legende nello stesso tab dei layer in basso (volorizzare "tabLegend": false nel custom.json)
-            versione 2.4.12
-        20210420
-            Aggiunta la possibilità di definire il numero di cifre decimale nel datasets.json ('decimalPrcision'), 2 valore di default.
-            versione 2.4.13
-        20210428
-            Miglioramento dei grifici highstock e possibilità di averli senza "navigation bar".
-        20210420
-            Aggiunto lo slider per il controllo dell'opacità dei layer sotto il layerTree.
-        20210503
-            Riorganizzato lo zIndex dei layer per il drag and drop
-        20210504
-            Aggiunta la possibilità di aggiungere e rimuovere i layer dalla toolbar dell'albero dei layers (rimossa la griglia del "layer manager")
-        20210514
-            Aggiunta la possibilità di settatre il periodo di visualizzazione dell'highstock nel datasets.json "rangeSelected"
-            versione 2.4.14
-        20210629
-            ExtJS aggiornato alla version 7.4.0
-            versione 2.4.15
-        20210702
-            filtertoolbar alla tabella degli attributi
-            versione 2.4.16
-        20210804
-            Aggiunta la possibilità di modificare i campi della tabella degli attributi (vedere sezione grid nella documentazione del datasets.json)
-            versione 2.4.17
-        20210809
-            Ripristinato il minZoom level ed impostato a 16 lo zoom di poligoni piccoli o punti nella tabella degli attributi
-        20210929
-            Aggiunto tasto per eliminazione layer
-        20211004
-            Aggiunta la selezione degli stili alternativi
-        20211014
-            versione 2.4.17.02
-        20211022
-            Aggiunta la possibilità di avere un alias per gli stili
-            versione 2.4.18
-        20211110
-            Aggiunto il download per i dati BOKU
-            versione 2.5.0
-        20201111
-            Corretto baco sullo zonastatistics con i dati BOKU
-            Versione 2.5.1
-        20201117
-            Inserito il supporto per il cors e risolto errore quando il getCapabilities risponde male
-            Versione 2.5.2
-        20220215
-            corretto baco che mostrava nell'header delle info di una serie temporale la data sbagliate
-            Aggiunto il supporto per la gestione da plugin dell'info
-            Verision 2.5.3
+      For more detail see change.log file  
     */
    
     this._graphServer='server/graph.php';
@@ -356,7 +241,7 @@ function MapManager()
         raster: "fad fa-map layerTreeBlue", //"resources/icone/icone_attive/16x16_mappa.png",
         tsraster: "fad fa-layer-group layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_tempo.png",
         praster: "fas fa-file layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_generica.png",
-	    tsvector: "fas fa-bazer-curve layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_tempo.png"
+	    tsvector: "fas fa-bezier-curve layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_tempo.png"
     }
 
     /**Set state of info group button in map toolbar
@@ -2228,7 +2113,7 @@ function MapManager()
                 type: 'GeoJSON',
                 name: name,
                 title: name,
-                tools: ["info","attributesT","ZSVector"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
+                tools: ["info","attributesT","ZSVector","downloadlayer"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
                 idfield: 'gid'
             }
         };
@@ -5392,30 +5277,32 @@ function MapManager()
         var LEGEND_OPTIONS=(config.legend==undefined)?"":"&LEGEND_OPTIONS="+config.legend.legend_options;
         var legendURL="";
         var layers,style;
-        var MTConfig = layer.getProperties().MTConfig;
-        if(MTConfig.type!='geoJson' && MTConfig!='GeoJSON'){
-            var urls = layer.getSource().getUrls();
-            if((MTConfig.group!='baselayer')&&(typeof urls[0]!='undefined')){
-                if(MTConfig.references.styleUrl==undefined){
-                    if(MTConfig.references.type=='rasdaman'){
-                        legendURL=config.geoserver.url;
-                        layers=config.geoserver.defaultWorkspace+':fake';//&STYLE='+layer.getSource().getParams().LAYERS;
-                        style=layer.getSource().getParams().LAYERS;
-                        style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
+        if(layer!=null){
+            var MTConfig = layer.getProperties().MTConfig;
+            if(MTConfig.type!='GeoJSON' && MTConfig!='GeoJSON'){
+                var urls = layer.getSource().getUrls();
+                if((MTConfig.group!='baselayer')&&(typeof urls[0]!='undefined')){
+                    if(MTConfig.references.styleUrl==undefined){
+                        if(MTConfig.references.type=='rasdaman'){
+                            legendURL=config.geoserver.url;
+                            layers=config.geoserver.defaultWorkspace+':fake';//&STYLE='+layer.getSource().getParams().LAYERS;
+                            style=layer.getSource().getParams().LAYERS;
+                            style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
+                        }
+                        else if(MTConfig.references.type=="xyz"){
+                            //TODO legend per xyz
+                        }
+                        else{
+                            legendURL=urls[0];
+                            layers=layer.getSource().getParams().LAYERS;
+                            style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
+                        }
+                        legendURL+="?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
+                        "&WIDTH="+WIDTH+"&HEIGHT="+HEIGHT+LEGEND_OPTIONS+"&LAYER="+layers+"&STYLE="+style;
+                        console.log(legendURL);
+                    }else{
+                        legendURL=MTConfig.references.styleUrl;
                     }
-                    else if(MTConfig.references.type=="xyz"){
-                        //TODO legend per xyz
-                    }
-                    else{
-                        legendURL=urls[0];
-                        layers=layer.getSource().getParams().LAYERS;
-                        style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
-                    }
-                    legendURL+="?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
-                    "&WIDTH="+WIDTH+"&HEIGHT="+HEIGHT+LEGEND_OPTIONS+"&LAYER="+layers+"&STYLE="+style;
-                    console.log(legendURL);
-                }else{
-                    legendURL=MTConfig.references.styleUrl;
                 }
             }
         }
@@ -8806,29 +8693,29 @@ function MapManager()
     {
 		var printdirect = true;
 		if (printdirect) {
-        	var epsg = MM.map.getView().getProjection().getCode();
-        	var mapcenter = MM.map.getView().getCenter();
-			var mapextent = MM.map.getView().calculateExtent();
+            var parameters={};
+        	parameters.epsg = MM.map.getView().getProjection().getCode();
+        	parameters.mapcenter = MM.map.getView().getCenter();
+			parameters.mapextent = MM.map.getView().calculateExtent(MM.map.getSize());
         	var printurl = config.geoserver.printUrl;
-			console.log(printurl);
-			console.log(epsg);
-			console.log(mapcenter);
-			console.log(mapextent);
 			var urlx = printurl;
 			urlx += '';
 	        var layers = MM.map.getLayers().getArray();
 			console.log('layers.length '+ layers.length);
+            var lays=[];
     	    for (var i = 0; i < layers.length; i++) {
-				if (layers[i].getVisible()) {
-					var laymtc = layers[i].getProperties().MTConfig;        	    
-					if ((typeof laymtc != "undefined") && (laymtc.group != 'baselayer')
-                	    && (laymtc.group != 'special')) {
-                    	if (typeof layers[i].getSource() != "undefined") {
-							console.log('layers.i ' + i + ' ' + laymtc.name + ' ' + laymtc.type + ' ' + (laymtc.type=='tsraster' ? laymtc.date : "NODATE" ) );
-						}
-					}
-				}
+                if (layers[i].getVisible()) {
+                    var laymtc = layers[i].getProperties().MTConfig;        	    
+                    if ((typeof laymtc != "undefined") && (laymtc.group != 'baselayer')
+                        && (laymtc.group != 'special')) {
+                        if (typeof layers[i].getSource() != "undefined") {
+                            lays.push({name:laymtc.name,date:laymtc.date,style:layers[i].getSource().getParams().STYLE,zindex:layers[i].getZIndex()});
+                        }
+                    }
+                }
 			}
+            parameters.layers=lays;
+            window.open('server/print.php?params='+Ext.JSON.encode(parameters),'_blank');
 		}
 		else {
 	        if(getCookie('printDpi')==null){
@@ -9281,6 +9168,17 @@ function MapManager()
             case "raster":
                 url=this._downloadLayerUrl('wcs',lay);
                 window.open(url,"_blank");
+                break;
+            case "GeoJSON":
+                var geom=[];
+                var vectorSource=lay.getSource();
+                vectorSource.forEachFeature( function(feature) { geom.push(new ol.Feature(feature.getGeometry().clone().transform('EPSG:3857', 'EPSG:4326'))); } );
+                var writer = new ol.format.GeoJSON();
+                var geoJsonStr = writer.writeFeatures(geom);
+
+                var blob= new Blob([geoJsonStr],{type:"text/plain:charset=utif-8"});
+                saveAs(blob, 'user.geoJson');
+
                 break;
             default:
                 Ext.Msg.alert(locale.info,"Not implemented yet!");

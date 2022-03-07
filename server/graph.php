@@ -95,7 +95,7 @@ else {
 		$result = (( $un == $login) && ($pswd == $password)) ? true : false;
 	}
 	$user_id=$_SESSION['id'];
-	echo "USER_ID $user_id<br>\n";
+//	echo "USER_ID $user_id<br>\n";
 //	exit(0);
 }
 
