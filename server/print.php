@@ -81,8 +81,8 @@ $datasets_err = json_last_error();
 
 $debug = ( isset($_REQUEST['debug']) ? true : false );
 $dopng = ( isset($_REQUEST['dopng']) && $_REQUEST['dopng']=='true' ? true : false );
-$transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] : 10 );
-
+$transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] : 60 );
+$scale = ( isset($_REQUEST['scale']) ? $_REQUEST['dopng'] : 1 );
 	$paramss = $_REQUEST['params'];
 	$params = json_decode($paramss,true);
 	if ($debug) {
@@ -97,8 +97,8 @@ $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] :
 		'xmax' => $params['mapextent'][2],
 		'ymax' => $params['mapextent'][3]
 	];
-	$w = 600;
-	$h = 400;
+	$w = 600*$scale;
+	$h = 400*$scale;
 	$bbox = bbbox($r,$w,$h);
 
 	$pdf = new PDF_MemImage();	
@@ -114,6 +114,9 @@ $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] :
 // fetch image in GD
 
 	$bg = imagecreatefrompng($osmurl);
+	$trbg = imagecolortransparent($bg);
+	$xrbg = $trbg & 0x7fffffff;
+	imagealphablending($bg,true);
 	$size = imagesx($bg)*imagesy($bg);
 
 	$bg_x = imagesx($bg);
@@ -123,6 +126,7 @@ $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] :
 //	$size = strlen($ff);
 	if ($debug) {
 		echo "<b>B SIZE</b> " . $size . "<br>";
+		echo "<b>B </b> " . sprintf("%016x %016x",$trbg,$xrbg) . "<br>";
 	}
 
 	$lays = $params['layers'];
@@ -165,15 +169,26 @@ $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] :
 		}
 // fetch image in GD and overlay to bg
 		$fgn = imagecreatefrompng($wmsurl);
+		imagealphablending($fgn,true);
+		$trfg = imagecolortransparent($fgn);
+		$xrfg = $trfg & 0x7fffffff;
+ 		imagecolortransparent($fgn,$xrfg);
+
 		$size = imagesx($bg)*imagesy($bg);
 
 //		$ffn = file_get_contents($wmsurl);
 //		$size = strlen($ffn);
 		if ($debug) {
 			echo "<b>$i SIZE</b> " . $size . "<br>";
+			echo "<b>B </b> " . sprintf("%016x %016x",$trfg,$xrfg) . "<br>";
 		}
 
 		imagecopymerge($bg,$fgn,0,0,0,0,$bg_x,$bg_y,$transparency);
+
+		$legurl = legurl($gshost,$userlayer,$userlayervp);
+		$legn = imagecreatefrompng($legurl);
+		$legimgs[] = $legn;
+		$legurls[] = $legurl;
 
 	}
 	if (!$debug) {
@@ -191,6 +206,13 @@ $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] :
 			for($i=0;$i<count($wmsurls);$i++) {
 				$pdf->Write(5,$i . ' ' . $layers[$i] . ' ' . $wmsurls[$i]);
 				$pdf->ln();
+				$pdf->Write(5,$legurls[$i]);
+				$pdf->ln();
+				$pdf->Write(5,imagesx($legimgs[$i]) . ' ' . imagesy($legimgs[$i]));
+				$pdf->ln();
+				$y = $pdf->GetY();
+				$pdf->GDImage($legimgs[$i], 10, $y, imagesx($legimgs[$i])/10);
+				$pdf->SetY($y+10);
 			}
 			$pdf->Output();
 		}

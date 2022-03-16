@@ -2,7 +2,7 @@
 	session_start();
 
 function get_userid($un) {
-global $users_from_db;
+	global $users_from_db;
 	if($users_from_db){
 		$id = get_user($un);
 		if($id<0){
@@ -33,42 +33,45 @@ global $users_from_db;
 	return $uid;
 }
 
-	require_once('../etc/dbconfig.php');
-	if(file_exists('../etc/blddatasets.php')){
-    	include('../etc/blddatasets.php');
-	}
-	if(file_exists('../etc/builduser.php')){
-		include('../etc/builduser.php');
-	}
+require_once('../etc/dbconfig.php');
+if(file_exists('../etc/blddatasets.php')){
+	include('../etc/blddatasets.php');
+}
+if(file_exists('../etc/builduser.php')){
+	include('../etc/builduser.php');
+}
 
 
-	if(isset($_SESSION['id'])){
-		$user_id=$_SESSION['id'];
-	}
-	else{
-		$user_id=null;
-	}
-	if (isset($_REQUEST['EXTUID'])) {
-		$user_id = $_REQUEST['EXTUID'];
-	}
-	else if (isset($_REQUEST['NAME'])) {	// tenta accesso diretto per nome utente
-		$un = $_REQUEST['NAME'];
-		$user_id = get_userid($un);
-	}
-	$extras = (isset($_REQUEST['extras']) ? $_REQUEST['extras'] : ''); 
-	$mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
-	if ($mode) {
-		echo blddatasets($user_id);
+if(isset($_SESSION['id'])){
+	$user_id=$_SESSION['id'];
+}
+else{
+	$user_id=null;
+}
+
+if (isset($_REQUEST['EXTUID'])) {
+	$user_id = $_REQUEST['EXTUID'];
+}
+else if (isset($_REQUEST['NAME'])) {	// tenta accesso diretto per nome utente
+	$un = $_REQUEST['NAME'];
+	$user_id = get_userid($un);
+}
+
+$extras = (isset($_REQUEST['extras']) ? $_REQUEST['extras'] : ''); 
+$mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
+
+if ($mode) {
+	echo blddatasets($user_id);
+}
+else {
+	if(file_exists('../etc/users.json')){
+		$users_s = file_get_contents('../etc/users.json');
+		$users=json_decode($users_s,true);
+		$datasets=$users[$user_id]["datasets"];
 	}
 	else {
-		if(file_exists('../etc/users.json')){
-			$users_s = file_get_contents('../etc/users.json');
-			$users=json_decode($users_s,true);
-			$datasets=$users[$user_id]["datasets"];
-		}
-		else {
-			$datasets="datasets.json";
-		}
-		readfile("../etc/$datasets");
+		$datasets="datasets.json";
 	}
+	readfile("../etc/$datasets");
+}
 ?>
