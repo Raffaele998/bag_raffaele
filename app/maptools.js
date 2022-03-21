@@ -91,6 +91,14 @@ function MapManager()
         ]
     });
 
+    Ext.define('comboModel', {
+        extend: 'Ext.data.Model',
+        fields: [
+            {name: 'name',   type:'string'},
+            {name: 'id',     type: 'int'}
+        ]
+    });
+
     /** end data models */
 
     /**Internal stores 
@@ -135,7 +143,7 @@ function MapManager()
 
     /**End internal stores */
 
-    this.Version = "2.5.3";
+    this.Version = "2.5.4";
     /** 
       For more detail see change.log file  
     */
@@ -7637,7 +7645,13 @@ function MapManager()
                         for(var j in fields){
                             if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
                                 if(gridOptions.fields[i].dataIndex==fields[j].name){
-                                    data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
+                                    var editMode = (gridOptions.fields[i].editMode!=undefined)? editMode=gridOptions.fields[i].editMode : null;
+                                    data.push({
+                                        text:gridOptions.fields[i].text,
+                                        dataIndex:gridOptions.fields[i].dataIndex,
+                                        type:fields[j].type,
+                                        editMode:editMode
+                                    });
                                 }
                             }
                         }
@@ -7683,29 +7697,64 @@ function MapManager()
                 name:config[i].dataIndex,
                 value:record.get(config[i].dataIndex)
             }
+            if(config[i].editMode==null){
+                switch(config[i].type){
+                    case 'number':
+                        //fi.format='000.00';
+                        fi.decimalSeparator='.';
+                        fi.decimalPrecision=2;
+                        fi.submitLocaleSeparator=false,
+                        fi.xtype='numberfield';
+                    break;
+                    case 'int':
+                    case 'integer':
+                        fi.xtype='numberfield';
+                        //fi.format='0';
+                        fi.decimalPrecision=0;
+                    break;
+                    case 'boolean':
+                        fi.xtype='checkbox';
+                        fi.inputValue=true;
+                        fi.uncheckedValue=false;
+                    break;
+                    case 'date':
+                        fi.format='Y-m-d';
+                        fi.xtype='datefield';
+                    break;
+                    default:
+                        fi.xtype='textfield';
+                    break;
+                }
+            }
+            else{
+                
+                fi.store=new Ext.data.Store({
+                    //storeId: idStore,
+                    autoDestroy: true,
+                    autoLoad: true,
+                    model: "comboModel",
+                    proxy: {
+                        type: 'ajax',
+                        url: 'server/req.php',
+                        extraParams: {
+                            mode:'vectorcombo',
+                            dataindex: config[i].dataIndex
+                        },
+                        reader: {
+                            rootProperty: 'data',
+                            totalProperty: 'totaldata'
+                        }
+                    }
+                });
 
-            switch(config[i].type){
-                case 'number':
-                    fi.format='000.00';
-                    fi.xtype='numberfield';;
-                break;
-                case 'int':
-                case 'integer':
-                    fi.xtype='numberfield';
-                    fi.format='0';
-                break;
-                case 'boolean':
-                    fi.xtype='checkbox';
-                    fi.inputValue=true;
-                    fi.uncheckedValue=false;
-                break;
-                case 'date':
-                    fi.format='Y-m-d';
-                    fi.xtype='datefield';
-                break;
-                default:
-                    fi.xtype='textfield';
-                break;
+                fi.xtype=config[i].editMode;
+                fi.displayField= 'name';
+                fi.valueField= 'id';
+                //fi.value=record.get(config[i].dataIndex.split("_")[0]+"_id");
+                fi.name=config[i].dataIndex.substring(0,config[i].dataIndex.lastIndexOf('_'))+'_id';
+                fi.value=record.get(fi.name);
+                //fi.name=config[i].dataIndex.split("_")[0]+"_id",
+                console.log(fi.value);
             }
 
             formItems.push(fi);

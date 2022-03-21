@@ -115,3 +115,7 @@ changeLOG:
     20220301
         Corretto baco relativo all'accensione espegnimento delle legende
         Aggiunto il download dei file disegnati dall'utente
+        Aggiunta la possibilità di usare combobox nei layer con attributi editabili
+    20220318
+        Version 2.5.4
+        Aggiunto la possibilità di inserire combobox nei layer editabili.

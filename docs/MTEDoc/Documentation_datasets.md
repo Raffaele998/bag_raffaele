@@ -365,6 +365,8 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       {"dataIndex":"comune","text":"Codice Comune","hidden":false, "editable":false},
       {"dataIndex":"foglio","text":"Foglio","hidden":false, "editable":false},
       {"dataIndex":"mappale","text":"Particella","hidden":false, "editable":false},
+      {"dataIndex":"livello_name","text":"Livello","hidden":false, "editable":true,"editMode":"combo"},
+      {"dataIndex":"livello_id","text":"Livello","hidden":true, "editable":false,"editMode":"combo"},
       {"dataIndex":"livello","text":"Livello","hidden":false, "editable":true},
       {"dataIndex":"cancellato","text":"Cancellato","hidden":false, "editable":false,"delfield":true}
     ]
@@ -381,6 +383,9 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       Se valorizzato con *true* compari&agrave; nella colonna delle azioni un pulsante tramite il quale si aprir&agrave; un form per la modifica dello stesso.
     * ### delfield: boolean
       Il campo che, eventualmente, deve essere usato per "cancellare" virutalmente il record. Il campo deve essere un buleano, valorizzato con *true* per cancellare il record e deve essere correttamente pubblicato il dato in modo che non visualizzi i record con questo campo settato a true. Se più di un campo viene ad avere delfield:true solo il primo sar&agrave; usato.
+    * ### editMode: string
+      Valori possibili "combo". Il dataIndex **deve essere nella forma**: nomecampo**_name** e **deve essere presente un ulteriore campo con dataIndex nella forma**: nomecampo**_id**. Il secondo campo **non deve essere editabile** ed eventualmente pu&ograve; essere hidden (nascosto).
+
       **ATTENZIONE**
       I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 

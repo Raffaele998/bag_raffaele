@@ -1104,6 +1104,26 @@ switch($mode){
 			'cc'=>$cc
 		);		
 	break;
+	case 'vectorcombo':
+		//$layer_name = $params['layer_name'];
+		//$datas = find('datasets','layer_name',$layer_name);
+
+		$di = $_REQUEST['dataindex'];
+		$dix = explode('_',$di);
+		$sql = "SELECT id,name FROM $dix[0] ORDER BY name";
+
+		$conn = pg_connect($connection);
+		$res = pg_query($conn,$sql);
+		$data = [];
+		while($r = pg_fetch_assoc($res)) {
+			$data[] = $r;
+		}		
+		$response = [
+			'success'=>true,
+			'totaldata'=> count($data),
+			'data'=>$data
+		];
+	break;
 	case 'vectorcreate':	// aggiunta di una geometria ad un layer
 		$conn = pg_connect($connection);
 		$layer_name = $params['layer_name'];
