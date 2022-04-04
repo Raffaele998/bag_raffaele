@@ -350,6 +350,10 @@ function udt2js_type($s) {
 	case 'boolean':
 	case 'logical':
 		return 'boolean';
+	case "numeric":
+	case "float4":
+	case "float8":
+		return 'real';
 	default:
 		return 'string';
 	}
@@ -1129,6 +1133,7 @@ switch($mode){
 		$layer_name = $params['layer_name'];
 		$datas = find('datasets','layer_name',$layer_name);
 		$table = $datas['references']['datum'];
+		$prj = (isset($datas['references']['datumprj']) ? $datas['references']['datumprj'] : '') ;
 		$table_data = $datas['references']['datumdata'];
 		$geom = $params['geom'];
 		$s_srs = substr($geom['crs']['properties']['name'],5);
@@ -1137,7 +1142,12 @@ switch($mode){
 		$record = $params['record'];
 
 		$fields = 'the_geom,';
-		$values = 'st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . '),';
+		if ($prj=='') {
+			$values = 'st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . '),';
+		}
+		else {
+			$values = 'st_transform(st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . '),' . $prj . '),';
+		}
 		foreach($record as $idx=>$val) {
 			$fields .= '"' . $idx . '",';
 			$values .= pg_escape_literal($val) . ',';

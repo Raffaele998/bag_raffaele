@@ -502,11 +502,12 @@ switch($mode){
 				$wh = "$ref[fidfield]=$v";
 			break;
 			default:
-				if ($v=='true')
-					$flds .= "$idx=true,";
-				else if ($v=='false')
-					$flds .= "$idx=false,";
-				else
+// i checkbox per i boolean vanno configurati per trasmettere 0 e 1 invece di false e true
+//				if ($v=='true')
+//					$flds .= "$idx=true,";
+//				else if ($v=='false')
+//					$flds .= "$idx=false,";
+//				else
 					$flds .= "$idx='" . pg_escape_string($v) . "',";
 			break;
 			}

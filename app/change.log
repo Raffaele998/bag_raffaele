@@ -119,3 +119,6 @@ changeLOG:
     20220318
         Version 2.5.4
         Aggiunto la possibilità di inserire combobox nei layer editabili.
+    20220401
+        Version 2.5.5 
+        Migliorata l'aggiunta delle nuova geometria ad un layer

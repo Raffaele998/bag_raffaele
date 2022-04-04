@@ -143,7 +143,7 @@ function MapManager()
 
     /**End internal stores */
 
-    this.Version = "2.5.4";
+    this.Version = "2.5.5";
     /** 
       For more detail see change.log file  
     */
@@ -881,6 +881,8 @@ function MapManager()
                             async: false,
                             url: 'server/req.php',
                             timeout : timeout,
+                            lay:lay,
+                            idStore: 'propertiesStore_'+lay.getProperties().MTConfig.type+'_'+lay.getProperties().MTConfig.idx,
                             params: {
                                 mode: 'geomfields',
                                 params:Ext.JSON.encode({
@@ -895,13 +897,18 @@ function MapManager()
                             }
                         });
                         fields=[];
-                        for(var i in tblFields){
-                            fields.push({
-                                fieldLabel: tblFields[i].title,
-                                name: tblFields[i].name,
-                                xtype:MM._dbTypeToXtype(tblFields[i].type),
-                                allowBlank:false
-                            })
+                        if(lay.getProperties().MTConfig.grid==undefined){
+                            for(var i in tblFields){
+                                fields.push({
+                                    fieldLabel: tblFields[i].title,
+                                    name: tblFields[i].name,
+                                    xtype:MM._dbTypeToXtype(tblFields[i].type),
+                                    allowBlank:false
+                                })
+                            }
+                        }
+                        else{
+                            fields=MM._armonizeFields(tblFields,lay.getProperties().MTConfig.grid.fields);
                         }
                         buttons = [{
                                 text: locale.cancel,
@@ -963,6 +970,7 @@ function MapManager()
                             }];
 
                         form = formCreate("",fields,buttons,"",null);
+                        form.setScrollable(true);
                     }
                     else{
                         var firstField= {
@@ -1024,12 +1032,13 @@ function MapManager()
                         form = formCreate("",fields,buttons,"",evt);
                     }
                 }
+                var height=43*fields.length;
                 Ext.create('Ext.window.Window', {
                     title: locale.attribute,
                     locales:['attribute'],
                     id: 'AttrInfo',
-                    height: 150,
-                    width: 300,
+                    height: height,
+                    width: 400,
                     layout: 'fit',
                     closable: false,
                     items: form
@@ -1042,6 +1051,83 @@ function MapManager()
         this.drawArea.setActive(false);
     }
 
+    this._armonizeFields=function(wfsFields,gridFields)
+    {
+        console.log(wfsFields);
+        console.log(gridFields);
+        var fields=[];
+        for(var i in gridFields){
+            if(!gridFields[i].hidden){
+                if(gridFields[i].editMode=='combo'){
+                    var fi={};
+                    fi.store=new Ext.data.Store({
+                        //storeId: idStore,
+                        autoDestroy: true,
+                        autoLoad: true,
+                        model: "comboModel",
+                        proxy: {
+                            type: 'ajax',
+                            url: 'server/req.php',
+                            extraParams: {
+                                mode:'vectorcombo',
+                                dataindex: gridFields[i].dataIndex
+                            },
+                            reader: {
+                                rootProperty: 'data',
+                                totalProperty: 'totaldata'
+                            }
+                        }
+                    });
+    
+                    fi.xtype=gridFields[i].editMode;
+                    fi.displayField= 'name';
+                    fi.valueField= 'id';
+                    fi.fieldLabel=gridFields[i].text;
+                    fi.name=gridFields[i].dataIndex.substring(0,gridFields[i].dataIndex.lastIndexOf('_'))+'_id';
+
+                    fields.push(fi);
+                }
+                for(var j in wfsFields){
+                    if(gridFields[i].dataIndex==wfsFields[j].name){
+                        //var xtype=MM._dbTypeToXtype(wfsFields[j].type);
+                        var fi={
+                            fieldLabel: gridFields[i].text,
+                            name: wfsFields[j].name,
+                            allowBlank:false
+                        }
+                        switch(wfsFields[j].type){
+                            case "int":
+                            case "integer":
+                                fi.decimalPrecision=0;
+                                fi.xtype='numberfield';
+                                break;
+                            case "real":
+                            case "double precision":
+                                fi.decimalSeparator='.';
+                                fi.decimalPrecision=2;
+                                fi.submitLocaleSeparator=false;
+                                fi.xtype='numberfield';
+                                break;
+                            case 'boolean':
+                                fi.inputValue=1;
+                                fi.uncheckedValue=0;
+                                fi.xtype='checkbox';
+                                break;
+                            case 'date':
+                                fi.format='Y-m-d';
+                                fi.xtype='datefield';
+                                break;
+                            default:
+                                fi.xtype='textfield';
+                                break;
+                        }
+                        fields.push(fi);
+                    }
+                }
+            }
+        }
+        return fields;
+    }
 
     /**_dbTypeToXtype
      * convert db field types in Ext.grid.column (xtype)     * 
@@ -1064,6 +1150,8 @@ function MapManager()
             break;
             case "date":
                 returning='datefield';
+            case "boolean":
+                returning='checkboxfield';
             break;
         }
         return returning;
@@ -5134,6 +5222,7 @@ function MapManager()
 
     this._setBbox = function(response)
     {
+        //TODO se c'è un solo layer va in errore poiche xmlJSON.Capability.Layer.Layer non è, in questo caso, un vettore.
         Ext.getBody().mask('Loading data ...');
         var s0,s1,s2, data = new Array(),attr;
         var xmlJSON=null;
@@ -7714,8 +7803,8 @@ function MapManager()
                     break;
                     case 'boolean':
                         fi.xtype='checkbox';
-                        fi.inputValue=true;
-                        fi.uncheckedValue=false;
+                        fi.inputValue=1;
+                        fi.uncheckedValue=0;
                     break;
                     case 'date':
                         fi.format='Y-m-d';
@@ -7754,7 +7843,7 @@ function MapManager()
                 fi.name=config[i].dataIndex.substring(0,config[i].dataIndex.lastIndexOf('_'))+'_id';
                 fi.value=record.get(fi.name);
                 //fi.name=config[i].dataIndex.split("_")[0]+"_id",
-                console.log(fi.value);
+                //console.log(fi.value);
             }
 
             formItems.push(fi);
