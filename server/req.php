@@ -566,6 +566,10 @@ switch($mode){
 				$gid = $r['gid'];
 				$distance = $r['distance'];
 			}
+                        $sql = "SELECT count(*) as cc FROM $datum_data WHERE gid=$gid AND $sqlfilter $sqlsort";
+                        $res = pg_query($conn,$sql);
+                        $r = pg_fetch_assoc($res);
+                        $nnt = $r['cc'];
 			$sql = "SELECT * FROM $datum_data WHERE $idfield=$gid AND $sqlfilter $sqlsort OFFSET $start LIMIT $limit";
 			$res = pg_query($conn,$sql);
 			$nn = 0;
@@ -574,7 +578,7 @@ switch($mode){
 				$data[] = $r;
 			}
 			$response['success'] = true;
-			$response['totaldata'] = $nn;
+			$response['totaldata'] = $nnt;
 			$response['data'] = $data;
 			$response['metaData'] = array('gid'=>$gid);
 //			$response['sqld'] = $sqld;

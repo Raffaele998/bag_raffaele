@@ -873,7 +873,7 @@ function MapManager()
                         }
                     }
 
-                    if(lay.getProperties().MTConfig.edit!=null){
+                    if(lay!=null && lay.getProperties().MTConfig.edit!=null){
                         var tblFields;
                         var button = Ext.getCmp('DrawTools');
                         button.setDisabled(true);
@@ -1838,7 +1838,10 @@ function MapManager()
     this._drawStart = function()
     {
         var lay=this.selectedLayer;
-        var layerGeometry= drawOnUserLayer ? layerUserGeometry: lay.getProperties().MTConfig.edit.drawGeometry;
+        var layerGeometry=[layerUserGeometry];
+        if(lay!=null){
+            var layerGeometry= drawOnUserLayer ? layerUserGeometry: lay.getProperties().MTConfig.edit.drawGeometry;
+        }
         if(layerGeometry.length>1){
           console.warn('Caso non ancora implementato (multigeometria).');
         }
@@ -4385,6 +4388,7 @@ function MapManager()
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.draw.hidden: false,
                 handler: function(b,e) {
                     var lay=MM.selectedLayer;
+                    console.log(lay);
                     if(MM.drawingActive){
                         if(drawOnUserLayer){
                             MM._drawStop();
@@ -4464,7 +4468,7 @@ function MapManager()
                         }
                         else{
                             var items=b.getMenu().items.items;
-                            if(lay.getProperties().MTConfig.edit!=null){
+                            if(lay!=null && lay.getProperties().MTConfig.edit!=null){
                                 if(config.button.text){
                                     b.setText(locale.stopModify);
                                 }
