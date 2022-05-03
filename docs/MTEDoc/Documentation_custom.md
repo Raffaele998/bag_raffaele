@@ -76,6 +76,7 @@
     * [`language`: string](#language-string)
     * [`width`: number, string](#width-number-string1)
     * [`title`: string](#title-string2)
+    * [`infosInSouth`: boolean](#infosInSouth)
     * [`north`, `south`: object](#north-south-object)
         
         * [`height`: number, string](#height-number-string)
@@ -638,6 +639,7 @@ Gli oggetti `north`, `south`, `east`, `west` indicano rispettivamente le proprie
     "language":"en",
     "width": 1000, 
     "title":"MTE - COALA DEMO",
+    "infosInSouth":true,
     "north": {
         "height": 0,
         "collapsible": true
@@ -681,6 +683,12 @@ Gli oggetti `north`, `south`, `east`, `west` indicano rispettivamente le proprie
 * ### `title`: string
 
     Titolo dell'applicazione mostrato sulla scheda del browser.
+
+<div id='infosInSouth' />
+
+* ### `infosInSouth`: boolean
+
+    **true** per mostrare tabella degli attributi e grafici nell&apos;area _south_ (opzione di default), **false** per mostrarla nell&apos;area _center_ sotto la mappa.
 
 <div id='north-south-object' />
 

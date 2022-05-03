@@ -29,6 +29,17 @@ function layoutInit()
     var header=build(config.header.left,'left')+build(config.header.right,'right');
     var footer=build(config.footer.left,'left')+build(config.footer.right,'right');
 
+    /**Configure infos position: south (default) or in map area. */
+    var outersouthIds=['outersouth','south','soutDetachButton',false];
+    var outersouthIds_=['outersouth_','south_','soutDetachButton_',true];
+    if(config.layout.infosInSouth!=undefined){
+        if(!config.layout.infosInSouth){
+            var outersouthIds_=['outersouth','south','soutDetachButton',false];
+            var outersouthIds=['outersouth_','south_','soutDetachButton_',true];
+        }
+    }
+
+
     Ext.create('Ext.container.Viewport', {
         layout: 'border',
         id : 'main',
@@ -61,15 +72,16 @@ function layoutInit()
                 }]
             },
             {   region: 'south',
-                id : 'outersouth',
+                id : outersouthIds[0],
                 height:(config.layout.south.height==0)?300:config.layout.south.height,
                 collapsible: true,
                 split:true,
                 layout : 'fit',
                 collapsed: true,
                 xtype: 'panel',
+                hidden:outersouthIds[3],
                 items:[{
-                    id:'south',
+                    id: outersouthIds[1],
                     xtype : 'tabpanel',
                     activeTab : 0,
                     items:[]
@@ -77,7 +89,7 @@ function layoutInit()
                 tools:[
                     {
                         iconCls: 'far fa-window-restore',
-                        id: 'soutDetachButton',
+                        id: outersouthIds[2],
                         tooltip: 'Detach',
                         detach: true,
                         handler: layoutDetach
@@ -105,20 +117,70 @@ function layoutInit()
                 }]
             },
             {   region: 'center',
-                xtype:'panel',
-                id:'mapPanel',
-                header : (config.layout.center!=undefined)?{
-                    title : (config.layout.center.title!=undefined)?config.layout.center.title: null,
-                    icon : (config.layout.center.icon!=undefined)?config.layout.center.icon: null
-                }:null,
-                html: '<div id="progressbar" class="progressbar"></div><div id="map" class="map"></div>',
-                listeners: {
-                    afterrender: MM.mapInit,
-                    resize: function () {
-                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight];
-                        MM.map.setSize(size);
+                layout: {
+                    type: 'vbox',
+                    pack: 'start',
+                    align: 'stretch'
+                },
+                defaults: {
+                    frame: true
+                },
+                items:[
+                    {
+                        xtype:'panel',
+                        layout: {
+                            type: 'vbox',
+                            pack: 'start',
+                            align: 'stretch'
+                        },
+                        height: '100%',
+                        items:[
+                            {   xtype:'panel',
+                                id:'mapPanel',
+                                height: '100%',
+                                header : (config.layout.center!=undefined)?{
+                                    title : (config.layout.center.title!=undefined)?config.layout.center.title: null,
+                                    icon : (config.layout.center.icon!=undefined)?config.layout.center.icon: null
+                                }:null,
+                                html: '<div id="progressbar" class="progressbar"></div><div id="map" class="map"></div>',
+                                listeners: {
+                                    afterrender: MM.mapInit,
+                                    resize: function () {
+                                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight];
+                                        MM.map.setSize(size);
+                                    }
+                                },
+                                flex:2
+                            },
+                            {
+                                id : outersouthIds_[0],
+                                height:(config.layout.south.height==0)?300:config.layout.south.height,
+                                collapsible: true,
+                                split:true,
+                                layout : 'fit',
+                                collapsed: true,
+                                xtype: 'panel',
+                                hidden:outersouthIds_[3],
+                                items:[{
+                                    id:outersouthIds_[1],
+                                    xtype : 'tabpanel',
+                                    activeTab : 0,
+                                    items:[]
+                                }],
+                                tools:[
+                                    {
+                                        iconCls: 'far fa-window-restore',
+                                        id: outersouthIds_[2],
+                                        tooltip: 'Detach',
+                                        detach: true,
+                                        handler: layoutDetach
+                                    }
+                                ],
+                                flex:1
+                            }
+                        ]
                     }
-                }
+                ]
             }
         ],
         listeners:{

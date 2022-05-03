@@ -122,3 +122,5 @@ changeLOG:
     20220401
         Version 2.5.5 
         Migliorata l'aggiunta delle nuova geometria ad un layer
+    20220502
+        Aggiunta la possibilità di visualizzare tabella degli attributi e grafico sotto la mappa nell'area center e non solo nell'area sud.
