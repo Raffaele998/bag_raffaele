@@ -6,7 +6,7 @@
 */
 var BaseProj='EPSG:3857';//'EPSG:3035';//3857
 
-var MM;
+var MM,LP;
 var __labelFormat=0;
 var __pendingTiles=0;
 var __maxPendigTiles=0;
@@ -121,6 +121,22 @@ function MapManager()
                     checked:null
                 }
             ]
+        },
+        listeners:{
+            nodemove(node,oldParent,newParent,index,eOpts){
+                var config={
+                    node:node.id,
+                    oldParent:oldParent.id,
+                    newParent:newParent.id,
+                    index:node.data.index,
+                    removedIndex:node.previousValues.index
+                }
+                if(registerLayerMove){
+                    LP.push(config);
+                }
+                MM.setZIndexies();
+
+            }
         }
     });
 
@@ -1537,7 +1553,6 @@ function MapManager()
                 }
                 MM.bboxes.push({name:items.references.geoserver});
                 MM.bboxesMissed++;
-                //myConfig.zIndex=this.layerZIndex--;
                 if(typeof items.titleSuffix!='undefined'){
                     myConfig.MTConfig.titleSuffix=items.titleSuffix;
                 }
@@ -1766,13 +1781,15 @@ function MapManager()
     {
         var position=0;
         this.layerStore.each(function(record){
-            //console.log(record.get('name'));
             if(record.get('layer')!=undefined){
                 var lay=record.get('layer');
                 if((lay.getProperties().MTConfig.group!='baselayer')&&(lay.getProperties().MTConfig.group!='user')){
-                    //MM.layerZIndex-=position
+                    /*var lpid=LP.findByIdx(lay.getProperties().MTConfig.idx);
+                    if(lpid!=-1){
+                        console.log(LP.get(lpid));
+                    }*/
                     lay.setZIndex(MM.layerZIndex-position);
-                    //console.log(lay.getZIndex());
+                    //LP.add(lay.getProperties().MTConfig.idx,'zIndex',MM.layerZIndex-position);
                 }
             }
             position++;
@@ -3170,7 +3187,7 @@ function MapManager()
                     //console.log(dropPosition);
                 },
                 drop: function(node, data, overModel, dropPosition, eOpts) {
-                   MM.setZIndexies();
+                   //MM.setZIndexies();
                 }
             }
         }
@@ -9436,6 +9453,42 @@ function MapManager()
                 console.error('server-side failure with status code ' + response.status);
             }
         });*/
+    }
+}
+
+function layersPosition()
+{
+    this.position=Ext.JSON.decode(localStore.getItem('layersPosition'));
+    this.save=function(){
+        localStore.setItem('layersPosition',Ext.JSON.encode(this.position));
+    }
+    this.push=function(config){
+        this.position.push(config);
+        this.save();
+    }
+    this.rearrangeLayers=function(){
+        registerLayerMove=false;
+        for(var i in this.position){
+            var node;
+            if(this.position[i].newParent=='root'){
+                node=MM.layerStore.getRoot();
+            }
+            else{
+                node=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].newParent));
+            }
+            //debugger;
+            var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+            var position=this.position[i].index;
+            //debugger;
+            if(this.position[i].oldParent==this.position[i].newParent){
+                if(this.position[i].index>=this.position[i].removedIndex){
+                    position=position+1;
+                }
+            }
+            node.insertChild(position,layer);
+            console.info('layer "'+layer.data.text+'" moved in node "'+node.data.text+'" in position '+position);
+        }
+        registerLayerMove=true;
     }
 }
 

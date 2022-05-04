@@ -28,6 +28,9 @@ function serializer(config){
 
 localStore = new Ext.util.LocalStorage({ id: 'MTE' });
 localStore.setItem('extrasdataset', '{}');
+if(localStore.getItem('layersPosition')===null){
+    localStore.setItem('layersPosition','[]');
+}
 var timeout = 10 * 60 * 1000; //timeout in milliseconds for request
 var themesData = [
     { "uri": "lib/ext/build/classic/theme-crisp/resources/theme-crisp-all.css", "name": "Crisp" },
@@ -38,6 +41,7 @@ var themesData = [
     { "uri": "lib/ext/build/classic/theme-neptune-touch/resources/theme-neptune-touch-all.css", "name": "Neptune Touch" },
     { "uri": "lib/ext/build/classic/theme-material/resources/theme-material-all.css", "name": "Material" }
 ];
+var registerLayerMove=true;
 
 var languagesPath = "etc/i18n/";
 
@@ -281,6 +285,7 @@ function appInit() {
                     Ext.getBody().unmask();
                     Ext.getBody().mask('Loading configuration ....');
                     MM = new MapManager();
+                    LP= new layersPosition();
                     sessionKeepAlive(false);
 
                     Ext.Ajax.request({
@@ -362,6 +367,7 @@ function appInit() {
 
                     Ext.getBody().unmask();
                     console.timeEnd(timeLabel);
+                    LP.rearrangeLayers();
                 }
             });
 
