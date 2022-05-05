@@ -129,12 +129,54 @@ function MapManager()
                     oldParent:oldParent.id,
                     newParent:newParent.id,
                     index:node.data.index,
-                    removedIndex:node.previousValues.index
+                    removedIndex:node.previousValues.index,
+                    action:'moved'
                 }
                 if(registerLayerMove){
                     LP.push(config);
                 }
                 MM.setZIndexies();
+            },
+            noderemove(nodeA,node,isMove,context){
+                if(node.get('layer')!=undefined){
+                    if(node.get('layer').getProperties().MTConfig.removed==undefined){
+                        node.get('layer').getProperties().MTConfig.removed=false
+                    }
+                    if(node.get('layer').getProperties().MTConfig.removed){
+                        var config={
+                            node:node.id,
+                            oldParent:context.parentNode.id,
+                            index:node.data.index,
+                            removedIndex:node.data.index,
+                            action:'removed'
+                        }
+                        if(registerLayerMove){
+                            LP.push(config);
+                        }
+                        MM.setZIndexies();
+                        node.get('layer').getProperties().MTConfig.removed=false;
+                    }
+                }
+            },
+            nodeappend(nodea,node,index,eOpts){
+                if(node.get('layer')!=undefined){
+                    if(node.get('layer').getProperties().MTConfig.fromHiddenRecords==undefined){
+                        node.get('layer').getProperties().MTConfig.fromHiddenRecords=false;
+                    }
+                    if( node.get('layer').getProperties().MTConfig.fromHiddenRecords){
+                        var config={
+                            node:node.id,
+                            oldParent:null,
+                            index:node.data.index,
+                            removedIndex:null,
+                            action:'added'
+                        }
+                        if(registerLayerMove){
+                            LP.push(config);
+                        }
+                        node.get('layer').getProperties().MTConfig.fromHiddenRecords=false;
+                    }
+                }
 
             }
         }
@@ -1622,7 +1664,7 @@ function MapManager()
                     myConfig.MTConfig.edit=items.edit;
                 }
             }
-            else{
+            else {
                 var myConfig=items;
             }
             myConfig.MTConfig.group = ((typeof myConfig.MTConfig.group != 'undefined') && (myConfig.MTConfig.group!=null)) ? myConfig.MTConfig.group : 'overlay';
@@ -1837,16 +1879,20 @@ function MapManager()
 
     this.removeLayer = function(MyConfig)
     {
+        //debugger;
         var layerName = MyConfig.name;
         //TODO remove layer from map (done?);
         var layer = this._findLayerByName(layerName);
+        layer.getProperties().MTConfig.removed=true;
         layer.setVisible(false);
         this.map.removeLayer(layer);
         MM._legendRemove(layer);
 
         //remove leaf from layer tree;
-        var groupName = MyConfig.group;
-        var group = MM.layerStore.getRootNode().findChild('group',groupName);
+        //var groupName = MyConfig.group;
+        //var group = MM.layerStore.getRootNode().findChild('group',groupName);
+        var groupName=MM.layerStore.getAt(MM.layerStore.findExact('id',layerName)).get('parentId');
+        var group=MM.layerStore.getAt(MM.layerStore.findExact('group',groupName));
         var child = group.findChild('name',layerName);
         group.removeChild(child);
     }
@@ -3206,7 +3252,6 @@ function MapManager()
     this.manageExtraStyles=function(layer)
     {
         //check if there are extraStyles
-        //debugger;
         var params, defaultStyle, usedStyle, allStyles=[],legendaurl;
         var details=(layer==null) ? null : layer.getProperties().MTConfig;
         var legendabaseurl=this._legendURL(layer);
@@ -3582,7 +3627,7 @@ function MapManager()
                         var store = chkColumn.ownerCt.ownerCt.getStore();
                         var record = store.getAt(rowIndex);
                         if(checked){
-                            if(!record.get('config').MTConfig.default){
+                            /*if(!record.get('config').MTConfig.default){
                                 record.get('config').MTConfig.default=true;
                             }
                             MM.addLayerContainer({
@@ -3590,7 +3635,8 @@ function MapManager()
                                 title:record.get('config').MTConfig.groupTitle,
                                 expanded:true
                             });
-                            MM.addLayer(0,record.get('config'),record.get('config').MTConfig.group);
+                            MM.addLayer(0,record.get('config'),record.get('config').MTConfig.group);*/
+                            MM._addHiddenLayer(record.get('name'));
                         }
                         else {
                             MM.removeLayer(record.get('config').MTConfig);
@@ -3673,16 +3719,9 @@ function MapManager()
                 handler:function(btn, eOpts){
                     var tag=Ext.getCmp('allLayerTag');
                     var records=tag.getValueRecords();
+                    store.clearFilter();
                     for(var i in records){
-                        if(!records[i].get('config').MTConfig.default){
-                            records[i].get('config').MTConfig.default=true;
-                        }
-                        MM.addLayerContainer({
-                            name:records[i].get('config').MTConfig.group,
-                            title:records[i].get('config').MTConfig.groupTitle,
-                            expanded:true
-                        });
-                        MM.addLayer(0,records[i].get('config'),records[i].get('config').MTConfig.group);
+                        MM._addHiddenLayer(records[i].get('name'));
                     }
                     btn.up('window').close();
                 }
@@ -3707,7 +3746,8 @@ function MapManager()
                     var tag=Ext.getCmp('allLayerTag');
                     var records=tag.getValueRecords();
                     for(var i in records){
-                        records[i].get('config').MTConfig.default=false;
+                        records[i].get('config').MTConfig.default=false;  
+
                         MM.removeLayer(records[i].get('config').MTConfig);
                     }
                     btn.up('window').close();
@@ -3775,6 +3815,22 @@ function MapManager()
             }
         }
         Ext.create('Ext.window.Window',winConfig).show()
+    }
+
+    this._addHiddenLayer=function(name)
+    {
+        var toAdd=this.allLayersStore.getAt(this.allLayersStore.findExact('name',name));
+        var config=toAdd.get('config');
+        if(!config.MTConfig.default){
+            config.MTConfig.default=true;
+            config.MTConfig.fromHiddenRecords=true;
+        }
+        this.addLayerContainer({
+            name:config.MTConfig.group,
+            title:config.MTConfig.groupTitle,
+            expanded:true
+        });
+        this.addLayer(0,config,config.MTConfig.group);
     }
 
     this._timeGroupManager= function()
@@ -9469,24 +9525,37 @@ function layersPosition()
     this.rearrangeLayers=function(){
         registerLayerMove=false;
         for(var i in this.position){
-            var node;
-            if(this.position[i].newParent=='root'){
-                node=MM.layerStore.getRoot();
-            }
-            else{
-                node=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].newParent));
-            }
-            //debugger;
-            var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
-            var position=this.position[i].index;
-            //debugger;
-            if(this.position[i].oldParent==this.position[i].newParent){
-                if(this.position[i].index>=this.position[i].removedIndex){
-                    position=position+1;
+
+            if(this.position[i].action=='moved'){
+                var node;
+                if(this.position[i].newParent=='root'){
+                    node=MM.layerStore.getRoot();
                 }
+                else{
+                    node=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].newParent));
+                }
+                var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                var position=this.position[i].index;
+                if(this.position[i].oldParent==this.position[i].newParent){
+                    if(this.position[i].index>=this.position[i].removedIndex){
+                        position=position+1;
+                    }
+                }
+                node.insertChild(position,layer);
+                console.info('layer "'+layer.data.text+'" moved in node "'+node.data.text+'" in position '+position);
             }
-            node.insertChild(position,layer);
-            console.info('layer "'+layer.data.text+'" moved in node "'+node.data.text+'" in position '+position);
+
+            else if(this.position[i].action=='removed'){
+                var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                layer.data.layer.getProperties().MTConfig.default=false;
+                MM.removeLayer(layer.data.layer.getProperties().MTConfig);
+                console.info('layer "'+layer.data.text+'" removed');
+            }
+
+            else if(this.position[i].action=='added'){
+                MM._addHiddenLayer(this.position[i].node);
+                console.log('layer "'+MM.allLayersStore.getAt(MM.allLayersStore.findExact('name',this.position[i].node)).get('title')+'" added');
+            }
         }
         registerLayerMove=true;
     }

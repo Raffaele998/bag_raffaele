@@ -27,7 +27,7 @@ function serializer(config){
 }
 
 localStore = new Ext.util.LocalStorage({ id: 'MTE' });
-localStore.setItem('extrasdataset', '{}');
+//localStore.setItem('extrasdataset', '{}');
 if(localStore.getItem('layersPosition')===null){
     localStore.setItem('layersPosition','[]');
 }
@@ -101,8 +101,7 @@ Ext.application({
             removeAllCookie();
             window.location.assign('index.html');
         }
-
-
+        
     }
 });
 
@@ -294,6 +293,8 @@ function appInit() {
                         url: "server/custom.php",//"etc/custom.json",
                         success: function (response, opts) {
                             config = Ext.decode(response.responseText);
+                            var lsId=config.MTEId==undefined ? config.layout.title : config.MTEId;
+                            localStore.setConfig('id',lsId);
                             if (config.skipGetCapabilities === undefined) {
                                 config.skipGetCapabilities = false;
                             }
