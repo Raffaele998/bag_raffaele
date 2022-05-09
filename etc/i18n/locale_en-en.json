@@ -114,6 +114,7 @@
     "selectRaster": "Please, select a raster",
     "selectVector": "Please, select a vector layer",
     "showGraph": "Show graph",
+    "someChangeInDataset": "Some change in actual dataset",
     "special": "Special",
     "startDrawing": "Click to start drawing",
     "stopModify": "Stop modify",

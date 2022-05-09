@@ -9524,6 +9524,7 @@ function layersPosition()
     }
     this.rearrangeLayers=function(){
         registerLayerMove=false;
+        var datasetChanged=false;
         for(var i in this.position){
 
             if(this.position[i].action=='moved'){
@@ -9534,30 +9535,66 @@ function layersPosition()
                 else{
                     node=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].newParent));
                 }
-                var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
-                var position=this.position[i].index;
-                if(this.position[i].oldParent==this.position[i].newParent){
-                    if(this.position[i].index>=this.position[i].removedIndex){
-                        position=position+1;
+                if(node!=null){
+                    if(MM.layerStore.findExact('id',this.position[i].node)!=-1){
+                        var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                        var position=this.position[i].index;
+                        if(this.position[i].oldParent == this.position[i].newParent){
+                            if(this.position[i].index>=this.position[i].removedIndex){
+                                position=position+1;
+                            }
+                        }
+                        
+                        node.insertChild(position,layer);
+                        
+                        if(MM.layerStore.getNodeById(this.position[i].oldParent)!=null){
+                            console.info('layer "'+layer.data.text+'" moved in node "'+node.data.text+'" in position '+position+', from "'+MM.layerStore.getNodeById(this.position[i].oldParent).get('text')+'" - position: '+this.position[i].removedIndex);
+                        }
+                        else{
+                            console.info('Node: '+this.position[i].oldParent+' (an old parent) not found!');
+                            datasetChanged=true;
+                        }
+                    }
+                    else {
+                        console.info('Node id: '+this.position[i].node+' not found!');
+                        datasetChanged=true;
                     }
                 }
-                node.insertChild(position,layer);
-                console.info('layer "'+layer.data.text+'" moved in node "'+node.data.text+'" in position '+position);
+                else{
+                    console.info('Node: '+this.position[i].newParent+' (new parent) not found!');
+                    datasetChanged=true;
+                }
             }
 
             else if(this.position[i].action=='removed'){
-                var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
-                layer.data.layer.getProperties().MTConfig.default=false;
-                MM.removeLayer(layer.data.layer.getProperties().MTConfig);
-                console.info('layer "'+layer.data.text+'" removed');
+                if(MM.layerStore.findExact('id',this.position[i].node!=-1)){
+                    var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                    layer.data.layer.getProperties().MTConfig.default=false;
+                    MM.removeLayer(layer.data.layer.getProperties().MTConfig);
+                    console.info('layer "'+layer.data.text+'" removed');
+                }
+                else {
+                    console.info('Node id: '+this.position[i].node+' not found!');
+                    datasetChanged=true;
+                }
             }
 
             else if(this.position[i].action=='added'){
-                MM._addHiddenLayer(this.position[i].node);
-                console.log('layer "'+MM.allLayersStore.getAt(MM.allLayersStore.findExact('name',this.position[i].node)).get('title')+'" added');
+                if(MM.allLayersStore.findExact('name',this.position[i].node)){
+                    MM._addHiddenLayer(this.position[i].node);
+                    console.log('layer "'+MM.allLayersStore.getAt(MM.allLayersStore.findExact('name',this.position[i].node)).get('title')+'" added');
+                }
+                else {
+                    console.info('Node id: '+this.position[i].node+' not found!');
+                    datasetChanged=true;
+                }
             }
+
         }
         registerLayerMove=true;
+        if(datasetChanged){
+            Ext.Msg.alert(locale.alert,locale.someChangeInDataset);
+        }
     }
 }
 

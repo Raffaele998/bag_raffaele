@@ -22,7 +22,7 @@
 *output string */
 
 /** cookie management functions */
-var prefix="bag1";
+var prefix="MTE";
 function setCookie(cname, cvalue, exdays)
 {
     cname = prefix+"_"+cname;
