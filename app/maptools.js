@@ -201,7 +201,7 @@ function MapManager()
 
     /**End internal stores */
 
-    this.Version = "2.6.0";
+    this.Version = _MTEVersion_;
     /** 
       For more detail see change.log file  
     */

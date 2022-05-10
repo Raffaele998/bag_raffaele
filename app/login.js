@@ -1,11 +1,24 @@
 
 var timeout = 10*60*1000;
 var config;
+var _MTEVersion_
 
 Ext.application({
     name   : 'MTE',
 
     launch : function() {
+		Ext.Ajax.request({
+            async: false,
+            timeout: timeout,
+            url: "app/version.json",
+            success: function (response, opts) {
+                var res=Ext.JSON.decode(response.responseText);
+                _MTEVersion_=res.version;
+            },
+            failure: function (response, opts) {
+                console.error('server-side failure with status code ' + response.status);
+            }
+        });
 		localStore= new Ext.util.LocalStorage({id:'MTE'});
 		localStore.clear();
     	setCookie('logged',false,0);
@@ -81,7 +94,7 @@ Ext.application({
 
         Ext.create('Ext.form.Panel', {
 
-			title: (config.layout.title==undefined)? 'MTE Login': config.layout.title+ ' Login',
+			title: (config.layout.title==undefined)? 'MTE Login V.'+_MTEVersion_: config.layout.title+ ' Login V.'+_MTEVersion_,
 		    url: 'server/login.php',
 		    method: 'POST',
 		    frame:true,

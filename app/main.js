@@ -52,6 +52,7 @@ var config;
 var datasets;
 var drawOnUserLayer = true;
 var layerUserGeometry = 'Point';
+var _MTEVersion_
 
 var logged = getCookie('logged') ? getCookie('logged') : false;
 
@@ -86,10 +87,24 @@ Ext.create('Ext.data.Store', {
     ]
 });
 
+
 Ext.application({
     name: 'BAG v2.0',
 
     launch: function () {
+
+        Ext.Ajax.request({
+            async: false,
+            timeout: timeout,
+            url: "app/version.json",
+            success: function (response, opts) {
+                var res=Ext.JSON.decode(response.responseText);
+                _MTEVersion_=res.version;
+            },
+            failure: function (response, opts) {
+                console.error('server-side failure with status code ' + response.status);
+            }
+        });
 
         if (logged) {
             sessionKeepAlive();
