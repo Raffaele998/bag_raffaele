@@ -201,7 +201,7 @@ function MapManager()
 
     /**End internal stores */
 
-    this.Version = "2.5.5";
+    this.Version = "2.6.0";
     /** 
       For more detail see change.log file  
     */

@@ -126,3 +126,5 @@ changeLOG:
         Aggiunta la possibilità di visualizzare tabella degli attributi e grafico sotto la mappa nell'area center e non solo nell'area sud.
     20220504
         Aggiunta la registrazione nei cookie della posizione dei layer.
+    20220510
+        Versione 2.6.0
