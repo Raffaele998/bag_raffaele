@@ -1891,8 +1891,9 @@ function MapManager()
         //remove leaf from layer tree;
         //var groupName = MyConfig.group;
         //var group = MM.layerStore.getRootNode().findChild('group',groupName);
-        var groupName=MM.layerStore.getAt(MM.layerStore.findExact('id',layerName)).get('parentId');
-        var group=MM.layerStore.getAt(MM.layerStore.findExact('group',groupName));
+        //var groupName=MM.layerStore.getAt(MM.layerStore.findExact('id',layerName)).get('parentId');
+        var groupName=MM.layerStore.findNode('id',layerName).get('parentId')
+        var group=MM.layerStore.findNode('group',groupName);
         var child = group.findChild('name',layerName);
         group.removeChild(child);
     }
@@ -9533,11 +9534,14 @@ function layersPosition()
                     node=MM.layerStore.getRoot();
                 }
                 else{
-                    node=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].newParent));
+                    node=MM.layerStore.findNode('id',this.position[i].newParent)
+                    //node=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].newParent));
                 }
                 if(node!=null){
-                    if(MM.layerStore.findExact('id',this.position[i].node)!=-1){
-                        var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                    //if(MM.layerStore.findExact('id',this.position[i].node)!=-1){
+                    if(MM.layerStore.findNode('id',this.position[i].node)!=undefined){
+                        //var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                        var layer=MM.layerStore.findNode('id',this.position[i].node);
                         var position=this.position[i].index;
                         if(this.position[i].oldParent == this.position[i].newParent){
                             if(this.position[i].index>=this.position[i].removedIndex){
@@ -9567,8 +9571,9 @@ function layersPosition()
             }
 
             else if(this.position[i].action=='removed'){
-                if(MM.layerStore.findExact('id',this.position[i].node!=-1)){
-                    var layer=MM.layerStore.getAt(MM.layerStore.findExact('id',this.position[i].node));
+                //debugger;
+                if(MM.layerStore.findNode('id',this.position[i].node)!=undefined){
+                    var layer=MM.layerStore.findNode('id',this.position[i].node);
                     layer.data.layer.getProperties().MTConfig.default=false;
                     MM.removeLayer(layer.data.layer.getProperties().MTConfig);
                     console.info('layer "'+layer.data.text+'" removed');
@@ -9580,7 +9585,7 @@ function layersPosition()
             }
 
             else if(this.position[i].action=='added'){
-                if(MM.allLayersStore.findExact('name',this.position[i].node)){
+                if(MM.allLayersStore.findExact('name',this.position[i].node)!=-1){
                     MM._addHiddenLayer(this.position[i].node);
                     console.log('layer "'+MM.allLayersStore.getAt(MM.allLayersStore.findExact('name',this.position[i].node)).get('title')+'" added');
                 }
