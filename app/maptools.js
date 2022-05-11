@@ -143,18 +143,20 @@ function MapManager()
                         node.get('layer').getProperties().MTConfig.removed=false
                     }
                     if(node.get('layer').getProperties().MTConfig.removed){
-                        var config={
-                            node:node.id,
-                            oldParent:context.parentNode.id,
-                            index:node.data.index,
-                            removedIndex:node.data.index,
-                            action:'removed'
+                        if(context.parentNode.id!='user'){
+                            var config={
+                                node:node.id,
+                                oldParent:context.parentNode.id,
+                                index:node.data.index,
+                                removedIndex:node.data.index,
+                                action:'removed'
+                            }
+                            if(registerLayerMove){
+                                LP.push(config);
+                            }
+                            MM.setZIndexies();
+                            node.get('layer').getProperties().MTConfig.removed=false;
                         }
-                        if(registerLayerMove){
-                            LP.push(config);
-                        }
-                        MM.setZIndexies();
-                        node.get('layer').getProperties().MTConfig.removed=false;
                     }
                 }
             },
@@ -1097,6 +1099,7 @@ function MapManager()
                     id: 'AttrInfo',
                     height: height,
                     width: 400,
+                    height:150,
                     layout: 'fit',
                     closable: false,
                     items: form
@@ -1879,7 +1882,6 @@ function MapManager()
 
     this.removeLayer = function(MyConfig)
     {
-        //debugger;
         var layerName = MyConfig.name;
         //TODO remove layer from map (done?);
         var layer = this._findLayerByName(layerName);
@@ -1994,14 +1996,7 @@ function MapManager()
                     locales:['submit'],
                     formBind: true, //only enabled once the form is valid
                     disabled: true,
-                    handler: MM.saveUserGeometry /*function() {
-                        var form = this.up('form').getForm();
-                        if (form.isValid()) {
-                            var uLName = Ext.getCmp('layerName').getValue();
-                            MM._updateDrawed(uLName);
-                            Ext.getCmp('userLayerName').close();
-                        }
-                    }*/
+                    handler: MM.saveUserGeometry
                 }
             ];
 
@@ -2079,14 +2074,7 @@ function MapManager()
                         locales:['submit'],
                         formBind: true, //only enabled once the form is valid
                         disabled: true,
-                        handler: MM.saveUserGeometry /*function() {
-                            var form = this.up('form').getForm();
-                            if (form.isValid()) {
-                                var uLName = Ext.getCmp('layerName').getValue();
-                                MM._updateDrawed(uLName);
-                                Ext.getCmp('userLayerName').close();
-                            }
-                        }*/
+                        handler: MM.saveUserGeometry
                     }
                 ];
 
@@ -2211,38 +2199,50 @@ function MapManager()
     this.deleteUserGeometry = function(layer)
     {
         var MTConfig=layer.getProperties().MTConfig;
-        config.userGeometryDelete.params.layername=MTConfig.name;
-        Ext.Ajax.request({
-            async: true,
-            url: config.userGeometryDelete.url,
-            timeout : timeout,
-            params: config.userGeometryDelete.params,
-            success: function (response, opts) {
-                var resp= Ext.JSON.decode(response.responseText);
-                if(resp.success){
-                    Ext.Msg.alert(locale.info,locale.success);
-                    MM.removeLayer(MTConfig);
+        if(config.userGeometryDelete.remote){
+            config.userGeometryDelete.params.layername=MTConfig.name;
+            Ext.Ajax.request({
+                async: true,
+                url: config.userGeometryDelete.url,
+                timeout : timeout,
+                params: config.userGeometryDelete.params,
+                success: function (response, opts) {
+                    var resp= Ext.JSON.decode(response.responseText);
+                    if(resp.success){
+                        Ext.Msg.alert(locale.info,locale.success);
+                        MM.removeLayer(MTConfig);
+                    }
+                    else{
+                        Ext.Msg.alert(locale.alert,resp.errors.reason);
+                    }
+                },
+                failure: function (response, opts) {
+                    console.error('server-side failure with status code ' + response.status);
                 }
-                else{
-                    Ext.Msg.alert(locale.alert,resp.errors.reason);
-                }
-            },
-            failure: function (response, opts) {
-                console.error('server-side failure with status code ' + response.status);
-            }
-        });
+            });
+        }
+        else{
+            MM.removeLayer(MTConfig);
+            LP.removeUserLayers({name:MTConfig.name});
+        }
     }
 
     this._updateDrawed = function(userLayName)
     {
         var geoJson = this._features2GeoJSON(this.measureLayer.getSource().getFeatures());
 
-        this._geoJSONAdd(userLayName,geoJson);
+        var nUserLayers=(MM.layerStore.findNode('id','user')==undefined)? 0 : MM.layerStore.findNode('id','user').childNodes.length;
+        var title=userLayName;
+        var name=userLayName+'_'+nUserLayers;
+
+        this._geoJSONAdd(name,geoJson,title);
+
+        LP.addUserLayers({name:name,geoJson:geoJson,title:title});
 
         this._clearDrawd();
     }
 
-    this._geoJSONAdd = function(name,geoJson)
+    this._geoJSONAdd = function(name,geoJson,title)
     {
 
         var uSource = new ol.source.Vector({
@@ -2275,8 +2275,8 @@ function MapManager()
                 groupTitle: locale.userLayers,
                 type: 'GeoJSON',
                 name: name,
-                title: name,
-                tools: ["info","attributesT","ZSVector","downloadlayer"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
+                title: title==undefined ? name: title,
+                tools: ["info","attributesT","ZSVector","downloadlayer","deleteUL"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
                 idfield: 'gid'
             }
         };
@@ -4462,7 +4462,6 @@ function MapManager()
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.draw.hidden: false,
                 handler: function(b,e) {
                     var lay=MM.selectedLayer;
-                    console.log(lay);
                     if(MM.drawingActive){
                         if(drawOnUserLayer){
                             MM._drawStop();
@@ -9516,12 +9515,26 @@ function MapManager()
 function layersPosition()
 {
     this.position=Ext.JSON.decode(localStore.getItem('layersPosition'));
+    this.userLayers=Ext.JSON.decode(localStore.getItem('userLayers'));
     this.save=function(){
         localStore.setItem('layersPosition',Ext.JSON.encode(this.position));
+        localStore.setItem('userLayers',Ext.JSON.encode(this.userLayers));
     }
     this.push=function(config){
         this.position.push(config);
         this.save();
+    }
+    this.addUserLayers=function(config){
+        this.userLayers.push(config);
+        this.save();
+    }
+    this.removeUserLayers=function(config){
+        for(var i in this.userLayers){
+            if(this.userLayers[i].name==config.name){
+                this.userLayers.splice(i,1);
+                this.save();
+            }
+        }
     }
     this.rearrangeLayers=function(){
         registerLayerMove=false;
@@ -9571,7 +9584,6 @@ function layersPosition()
             }
 
             else if(this.position[i].action=='removed'){
-                //debugger;
                 if(MM.layerStore.findNode('id',this.position[i].node)!=undefined){
                     var layer=MM.layerStore.findNode('id',this.position[i].node);
                     layer.data.layer.getProperties().MTConfig.default=false;
@@ -9596,9 +9608,15 @@ function layersPosition()
             }
 
         }
+        this.reloadUserLayers();
         registerLayerMove=true;
         if(datasetChanged){
             Ext.Msg.alert(locale.alert,locale.someChangeInDataset);
+        }
+    }
+    this.reloadUserLayers=function(){
+        for(var i in this.userLayers){
+            MM._geoJSONAdd(this.userLayers[i].name,this.userLayers[i].geoJson,this.userLayers[i].title);
         }
     }
 }

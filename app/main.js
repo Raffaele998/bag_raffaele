@@ -30,6 +30,11 @@ localStore = new Ext.util.LocalStorage({ id: 'MTE' });
 if(localStore.getItem('layersPosition')===null){
     localStore.setItem('layersPosition','[]');
 }
+
+if(localStore.getItem('userLayers')===null){
+    localStore.setItem('userLayers','[]');
+}
+
 var timeout = 10 * 60 * 1000; //timeout in milliseconds for request
 var themesData = [
     { "uri": "lib/ext/build/classic/theme-crisp/resources/theme-crisp-all.css", "name": "Crisp" },
@@ -320,6 +325,7 @@ function appInit() {
                                 config.button.text = false;
                             }
                             if (config.drawGeometry != undefined) {
+                                layerUserGeometry=config.drawGeometry;
                                 MM.drawGeometry = config.drawGeometry;
                             }
                             if (config.userGeometrySave == undefined) {

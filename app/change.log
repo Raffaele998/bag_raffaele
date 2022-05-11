@@ -128,3 +128,5 @@ changeLOG:
         Aggiunta la registrazione nei cookie della posizione dei layer.
     20220510
         Versione 2.6.0
+    20220510
+        Aggiunta la registrazione nei cookie dei layer utenti non permanenti (non remoti);
