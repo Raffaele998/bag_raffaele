@@ -5473,8 +5473,8 @@ function MapManager()
                         }
                         legendURL+="?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
                         "&WIDTH="+WIDTH+"&HEIGHT="+HEIGHT+LEGEND_OPTIONS+"&LAYER="+layers+"&STYLE="+style;
-                        console.log(legendURL);
-                    }else{
+                    }
+                    else{
                         legendURL=MTConfig.references.styleUrl;
                     }
                 }
