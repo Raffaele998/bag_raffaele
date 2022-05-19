@@ -132,3 +132,5 @@ changeLOG:
         Aggiunta la registrazione nei cookie dei layer utenti non permanenti (non remoti);
     20220512
         Versione 2.6.1
+    20220519
+        Aggiunta la possibilità di scaricare i vettoriali in formato shapefile, geojson e kml a scelta dell'utente

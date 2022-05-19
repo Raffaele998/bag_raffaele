@@ -1,4 +1,5 @@
 <?php
+ob_start();
 
 function debugging($type,$var)
 {
@@ -1247,6 +1248,23 @@ switch($mode){
 	case 'bbox2':
 		$layer_name = $params['layer_name'];
 		
+	break;
+	case 'download':
+		$layer_name = $_REQUEST['layer_name'];
+		$datas = find('datasets','layer_name',$layer_name);
+		$table = $datas['references']['datum'];
+		$where = $datas['references']['extraParams']['sqlparams'];
+		$geom =  $datas['references']['extraParams']['geomname'];
+		$dest = ' /vsistdout/'; 		// destination file name
+		$src = "PG:'$connection'";		// source
+		$lay = $table;			// source layer 
+		$cmd = "ogr2ogr -f KML $dest $src $lay";
+//		echo "$cmd<br>";
+		ob_clean();
+		header('Content-type: text/xml');
+		header('Content-Disposition: attachment; filename="' . "$lay.kml" .'"');
+		passthru($cmd);
+		exit(0);
 	break;
 	default:
 		$response = error("Not implemented case: $mode");

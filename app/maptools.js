@@ -9363,7 +9363,86 @@ function MapManager()
         switch (lay.getProperties().MTConfig.type){
             case "vector":
                 url=this._downloadLayerUrl('wfs',lay);
-                window.open(url,"_blank");
+                //window.open(url,"_blank");
+
+                var item={
+                    xtype:'form',
+                    items:[
+                        {   xtype:'fieldcontainer',
+                            fieldLabel: locale.format,
+                            locales: ['format'],
+                            layout: 'vbox',
+                            items:[
+                                {   xtype:'radiofield',
+                                    boxLabel: 'Shapefile',
+                                    id:'mte-downlod-shape',
+                                    name:'outformat',
+                                    inputValue:'shape-zip',
+                                    checked:true
+                                },
+                                {   xtype:'radiofield',
+                                    boxLabel: 'GeoJson',
+                                    id:'mte-downlod-json',
+                                    name:'outformat',
+                                    inputValue:'application/json'
+                                },
+                                {   xtype:'radiofield',
+                                    boxLabel: 'Kml',
+                                    id:'mte-downlod-kml',
+                                    name:'outformat',
+                                    inputValue:'kml'
+                                }
+                            ]
+                        }
+                    ],
+                    buttons:[
+                        ,
+                        {   text: locale.cancel,
+                            locales: ['cancel'],
+                            iconCls: 'fas fa-window-close',
+                            style: {
+                                backgroundColor: 'red'
+                            },
+                            handler: function(btn,eOpts){
+                                var window=btn.up('window');
+                                window.close();
+                            }
+                        },
+                        {   text: locale.download,
+                            locales: ['download'],
+                            iconCls: 'fas fa-download',
+                            lay:lay,
+                            handler:function(btn,eOpts){
+                                var form=btn.up('form');
+                                var lay=btn.lay;
+                                var layName=lay.getProperties().MTConfig.name;
+
+                                if(form.getValues().outformat=='kml'){
+                                    url='server/req.php?mode=download&layer_name='+layName;
+                                }
+                                else{
+                                    url=MM._downloadLayerUrl(form.getValues().outformat,btn.lay);
+                                }
+                                
+                                window.open(url,"_blank)");
+                                btn.up('window').close();
+                            }
+                        }
+                    ]
+                };
+
+                Ext.create('Ext.window.Window',{
+                    title: locale.download,
+                    locales: ['download'],
+                    iconCls: 'fas fa-download',
+                    modal:true,
+                    height: 200,
+                    width: 300,
+                    layout: 'fit',
+                    scrollabel:true,
+                    items:item
+                }).show();
+
                 break;
             case "tsraster":
                 var subtype=lay.getProperties().MTConfig.references.type;
@@ -9397,7 +9476,7 @@ function MapManager()
                 break;
             default:
                 Ext.Msg.alert(locale.info,"Not implemented yet!");
-                break;
+            break;
         }
     }
 
@@ -9405,6 +9484,16 @@ function MapManager()
     {
         var url=null;
         switch(type){
+            case 'shape-zip':
+            case 'application/json':
+                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
+                var typeName = lay.getSource().getParams().LAYERS;
+                url= baseUrl + '?service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
+                if(lay.getSource().getParams().viewparams!=null){
+                    url+= '&viewParams='+encodeURIComponent(lay.getSource().getParams().viewparams);
+                }
+                url+='&outputFormat='+type;
+            break;
             case 'wfs':
                 var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
                 var typeName = lay.getSource().getParams().LAYERS;

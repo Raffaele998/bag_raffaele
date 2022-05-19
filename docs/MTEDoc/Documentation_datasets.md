@@ -7,69 +7,99 @@
 * [`expanded`: boolean](#expanded-boolean)
 
 * [`items`: array](#items-array)
-
-    * [`name`: string](#name-string2)
-    * [`title`: string](#title-string2)
-    * [`type`: string](#type-string1)
-    * [`menu`: array](#menu-array)
-    * [`tools`: array](#tools-array)
-    * [`date`: array](#date-array)
-    * [`visibility`: boolean](#visibility-boolean)
-    * [`default`: boolean](#default-boolean)
-    * [`group`: string (?)](#group-string)
-    * [`groupTitle`: string (?)](#grouptitle-string)
-    * [`groupExpanded`: boolean (?)](#groupexpanded-boolean)
-    * [`actioncolumn`: array (?)](#actioncolumn)
-    * [`tsactioncolumn`: array (?)](#tsactioncolumn)
-    * [`toolbar`: array (?)](#toolbar)
-    * [`tstoolbar`: array (?)](#tstoolbar)
-    * [`grid`: object](#grid)
-    * [`edit`: object](#edit)
-    * [`allDate`: array (?)](#alldate)
-    * [`titlePrefix`: string (?)](#titleprefix)
-    * [`titleSuffix`: string (?)](#titlesuffix)
-    * [`timeGroup`: string (?)](#timegroup)
-    * [`icon`: string (?)](#icon-string)
-    * [`hidden`: boolean (?)](#hidden-boolean)
-    * [`um`: string (?)](#um-string1)
-    * [`chartMode`: string (?)](#chartmode)
-    * [`chartNavigator`: string (?)](#chartNavigator)
-    * [`rangeSelected`: integer (?)](#rangeSelected)
-    * [`references`: object](#references-object)
-
-        * [`geoserver`: string](#geoserver-string)
-        * [`geoserverurl`: string](#geoserverurl-string)
-        * [`styleUrl`: string](#styleurl-string)
-        * [`type`: string](#type-string2)
-        * [`datum`: string](#datum-string)
-        * [`fidfield`: string](#fidfield-string)
-        * [`idfield`: string](#idfield-string)
-        * [`precalculated`: boolean](#precalculated-boolean)
-        * [`projection`: string](#projection-string)
-        * [`geoserverurlsrv`: string (?)](#geoserverurlsrv-string)
-        * [`extraParams` (?)](#extraparams)
-        * [`extraStyles`: vector of string or object](#extrastyles-vector-string)
-        * [`cors`: string|null|undefined](#cors)
-
-    * [`chart`: string](#chart-string1)
-    * [`bounds`: array](#bounds-array1)
-    * [`decimalPrecision`: integer](#decimalPrecision-integer1)
-    * [`graphParams`: object](#graphparams-object)
-
-        * [`yaxis`: array](#yaxis-array)
-
-            * [`name`: string](#name-string3)
-            * [`um`: string](#um-string2)
-            * [`title`: string](#title-string3)
-            * [`position`: string](#position-string)
-            * [`bounds`: array](#bounds-array2)
-
-        * [`charts`: array](#charts-array)
-
-            * [`layer`: string](#layer-string)
-            * [`chart`: string](#chart-string2)
-            * [`yaxis`: string](#yaxis-string)
-            * [`dashStyle`: string](#dashstyle-string)
+  
+  * [`name`: string](#name-string2)
+  
+  * [`title`: string](#title-string2)
+  
+  * [`type`: string](#type-string1)
+  
+  * [`menu`: array](#menu-array)
+  
+  * [`tools`: array](#tools-array)
+  
+  * [`date`: array](#date-array)
+  
+  * [`visibility`: boolean](#visibility-boolean)
+  
+  * [`default`: boolean](#default-boolean)
+  
+  * [`group`: string (?)](#group-string)
+  
+  * [`groupTitle`: string (?)](#grouptitle-string)
+  
+  * [`groupExpanded`: boolean (?)](#groupexpanded-boolean)
+  
+  * [`actioncolumn`: array (?)](#actioncolumn)
+  
+  * [`tsactioncolumn`: array (?)](#tsactioncolumn)
+  
+  * [`toolbar`: array (?)](#toolbar)
+  
+  * [`tstoolbar`: array (?)](#tstoolbar)
+  
+  * [`grid`: object](#grid)
+  
+  * [`edit`: object](#edit)
+  
+  * [`allDate`: array (?)](#alldate)
+  
+  * [`titlePrefix`: string (?)](#titleprefix)
+  
+  * [`titleSuffix`: string (?)](#titlesuffix)
+  
+  * [`timeGroup`: string (?)](#timegroup)
+  
+  * [`icon`: string (?)](#icon-string)
+  
+  * [`hidden`: boolean (?)](#hidden-boolean)
+  
+  * [`um`: string (?)](#um-string1)
+  
+  * [`chartMode`: string (?)](#chartmode)
+  
+  * [`chartNavigator`: string (?)](#chartNavigator)
+  
+  * [`rangeSelected`: integer (?)](#rangeSelected)
+  
+  * [`references`: object](#references-object)
+    
+    * [`geoserver`: string](#geoserver-string)
+    * [`geoserverurl`: string](#geoserverurl-string)
+    * [`styleUrl`: string](#styleurl-string)
+    * [`type`: string](#type-string2)
+    * [`datum`: string](#datum-string)
+    * [`fidfield`: string](#fidfield-string)
+    * [`idfield`: string](#idfield-string)
+    * [`precalculated`: boolean](#precalculated-boolean)
+    * [`projection`: string](#projection-string)
+    * [`geoserverurlsrv`: string (?)](#geoserverurlsrv-string)
+    * [`extraParams` (?)](#extraparams)
+    * [`extraStyles`: vector of string or object](#extrastyles-vector-string)
+    * [`cors`: string|null|undefined](#cors)
+  
+  * [`chart`: string](#chart-string1)
+  
+  * [`bounds`: array](#bounds-array1)
+  
+  * [`decimalPrecision`: integer](#decimalPrecision-integer1)
+  
+  * [`graphParams`: object](#graphparams-object)
+    
+    * [`yaxis`: array](#yaxis-array)
+      
+      * [`name`: string](#name-string3)
+      * [`um`: string](#um-string2)
+      * [`title`: string](#title-string3)
+      * [`position`: string](#position-string)
+      * [`bounds`: array](#bounds-array2)
+    
+    * [`charts`: array](#charts-array)
+      
+      * [`layer`: string](#layer-string)
+      * [`chart`: string](#chart-string2)
+      * [`yaxis`: string](#yaxis-string)
+      * [`dashStyle`: string](#dashstyle-string)
 
 ------
 
@@ -144,64 +174,67 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 
 ```json
 "items": [
-	{ "name": "parcels",
-		"title": "Parcels",
-		"type": "vector",
-		"menu": [],
-		"tools" : [ "info", "attributesT", "ZSVector","downloadlayer"],
-		"visibility": true,
-		"default": true,
-		"references": {
-			"geoserver": "coala:parcels",
-			"type": "postgis",
-			"datum": "parcels",
-			"fidfield": "gid",
+    { "name": "parcels",
+        "title": "Parcels",
+        "type": "vector",
+        "menu": [],
+        "tools" : [ "info", "attributesT", "ZSVector","downloadlayer"],
+        "visibility": true,
+        "default": true,
+        "references": {
+            "geoserver": "coala:parcels",
+            "type": "postgis",
+            "datum": "parcels",
+            "fidfield": "gid",
       "idfield": "gid",
-			"precalculated": false
-		}
-	}
+            "precalculated": false
+        }
+    }
 ]
 ```
 
 <div id='name-string2' />
 
 * ### `name`: string
-
+  
     Valore univico che identifica ciascun layer (foglia dell'albero) del Left Panel.
 
 <div id='title-string2' />
 
 * ### `title`: string
-
+  
     Nome del layer mostrato nel Left Panel.
 
 <div id='type-string1' />
 
 * ### `type`: string
-
+  
     Tipo di layer.
-
+  
     Possibili valori:
-
-    * `"vector"`;
-    * `"raster"`;
-    * `"tsvector"`;
-    * `"tsraster"`.
-
+  
+  * `"vector"`;
+  
+  * `"raster"`;
+  
+  * `"tsvector"`;
+  
+  * `"tsraster"`.
+    
     Default a `"raster"`.
 
 <div id='menu-array' />
 
 * ### `menu`: array
-
+  
     Non in uso.
 
 <div id='tools-array' />
 
 * ### `tools`: array.<*string*>
-
+  
     Abilita i tasti nella Toolbar e le funzionalità per lo zonal statistics quando vengono inseriti, all'interno di tale array, uno o più dei seguenti valori:
-
+  
     `info`: abilita il tasto *"Info"* della Toolbar;  
     `infoT`: abilita il tasto *"Serie temporale"* della Toolbar;
     `attributesT`: abilita il tasto *"Tabella degli attributi"* della Toolbar;  
@@ -211,17 +244,16 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
     `ZSVector`: permette di effettuare lo zonal statistics rispetto lo specifico layer vettoriale;
     `ZSRaster`: permette di effettuare lo zonal statistics rispetto lo specifico raster. In questo modo, tale raster viene mostrato nel menù a tendina presente sopra la tabella degli attributi del layer vettoriale selezionato per lo zonal statistics.
 
-
 <div id='date-array' />
 
 * ### `date`: array.<*string*>
-
+  
   Date per cui è possibile visualizzare sul grafico, mostrato nel Table/Chart Viewer, le serie temporali dello specifico layer.
-
+  
   Questo array è presente se `items.type: "tsraster"` oppure `items.type: "tsvector"`.
-
+  
   Di seguito un caso per cui nell'array `items` è presente l'array `date`.
-
+  
   ```json
   "items": [
       { "name": "jrc_",
@@ -262,11 +294,11 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='visibility-boolean' />
 
 * ### `visibility`: boolean
-
+  
     Indica se il layer deve essere attivato, quindi visibile sulla mappa, allo stato iniziale.
-
+  
     Default a `false`.
-
+  
   ```json
   {
     "visibility": false
@@ -276,11 +308,11 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='default-boolean' />
 
 * ### `default`: boolean
-
+  
     Indica se il layer deve essere visibile nell'albero dei layers presente nel Left Panel.
-    
+  
     Se è `true`, si attiva il flag *"In Layer Tree"* nel tab *"Preferences"* del Left Panel.
-
+  
     Default a `true`.
   
   ```json
@@ -288,7 +320,8 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
     "default": true
   }
   ```
-<div id='group-string' />
+  
+  <div id='group-string' />
 
 * ### `group`: string
 
@@ -303,13 +336,14 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='actioncolumn-boolean' />
 
 * ### `actioncolumn`: array
+  
   Action column da utilizzare nella tabella degli attributi dello specifico vettoriale.
   Ogni elemento del vettore deve essere del tipo:
   * name: 'identificativo dell&apos;azione';
   * title: 'tooltip dell&apos;icona';
   * icon: 'css class per l&apos;icona':
   * action: plugins.(nome del plugin da usare).(nome del metodo del plugin da usare).
-  Al plugin verranno passati i parametri:
+    Al plugin verranno passati i parametri:
   * lay: nome del layer (string);
   * record: il record della riga della tabella;
   * custom: {refreshStore:grid.store}
@@ -317,47 +351,51 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='tsactioncolumn-array' />
 
 * ### `tsactioncolumn`: array
+  
   Action column da mettere nella tabella degli attributi dei tsvector vedi ANAS
   Ogni elemento del vettore deve essere del tipo:
   * name: 'identificativo dell&apos;azione';
   * title: 'tooltip dell&apos;icona';
   * icon: 'css class per l&apos;icona':
   * action: plugins.(nome del plugin da usare).(nome del metodo del plugin da usare).
-  Al plugin verranno passati i parametri:
+    Al plugin verranno passati i parametri:
   * lay: nome del layer (string);
   * record: il record della riga della tabella;
   * custom: {refreshStore:grid.store}
 
-
 <div id='toolbar-array' />
 
 * ### `toolbar`: array
+  
   Array di "button" extjs da mettere nella toolbar della tabella degli attributi di un layer vettoriale.
   * name: 'identificativo dell&apos;azione';
   * title: 'testo del bottone';
   * icon: 'css class per l&apos;icona':
   * action: plugins.(nome del plugin da usare).(nome del metodo del plugin)
-  Al plugin verranno passati i parametri:
+    Al plugin verranno passati i parametri:
   * lay: nome del layer (string);
   * record: il record della riga della tabella;
 
 <div id='tstoolbar-array' />
 
 * ### `tstoolbar`: array
+  
   Array di "button" extjs da mettere nella toolbar della tabella degli attributi di un layer vettoriale.
   * name: 'identificativo dell&apos;azione';
   * title: 'testo del bottone';
   * icon: 'css class per l&apos;icona':
   * action: plugins.(nome del plugin da usare).(nome del metodo del plugin)
-  Al plugin verranno passati i parametri:
+    Al plugin verranno passati i parametri:
   * lay: nome del layer (string);
   * record: il record della riga della tabella;
 
 <div id='grid' />
 
 * ### `grid` : object
+  
   &Egrave; un oggetto nel quale vengono descritte alcune caratteristiche della tabella degli attributi. Ovviamente il layer deve essere di tipo vettoriale e deve essere possibile mostrare la tabella degli attributi.
   L&apos;oggetto &egrave; del tipo:
+  
   ```json
   "grid": {
     "fields": [
@@ -372,38 +410,53 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
     ]
   }
   ```
+  
   * ### `fields`: array of objects
+    
     * ### dataIndex: string
+      
       Il campo restituito del servizio VFS;
+    
     * ### text: string
+      
       Il testo del campo da mostrare nella tabella degli attributi;
+    
     * ### hidden: boolean
+      
       Se valorizzato con *true* il campo risulter&agrave; nascosto (potr&agrave; essere mostrato da interfaccia);
+    
     * ### editable: boolean
+      
       Se valorizzato con *true* compari&agrave; nella colonna delle azioni un pulsante tramite il quale si aprir&agrave; un form per la modifica dello stesso.
+    
     * ### delfield: boolean
+      
       Il campo che, eventualmente, deve essere usato per "cancellare" virutalmente il record. Il campo deve essere un buleano, valorizzato con *true* per cancellare il record e deve essere correttamente pubblicato il dato in modo che non visualizzi i record con questo campo settato a true. Se più di un campo viene ad avere delfield:true solo il primo sar&agrave; usato.
+    
     * ### editMode: string
+      
       Valori possibili "combo". Il dataIndex **deve essere nella forma**: nomecampo**_name** e **deve essere presente un ulteriore campo con dataIndex nella forma**: nomecampo**_id**. Il secondo campo **non deve essere editabile** ed eventualmente pu&ograve; essere hidden (nascosto).
-
+      
       **ATTENZIONE**
       I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 
 <div id='edit'/>
 
 * ### `edit` : object
+  
   Abilita la possibilità di aggiungere ad un vettoriale un record con una geometria disegnata su mappa (con lo strumento disegna?). L'oggetto ha i seguenti parametri:
   * editable: boolean (true o false);
   * drawGeometry:["geometry type"];
   * add plugin.method usato per aggiungere la geometria (standard.vector.add, metodo del plugin standard vector).
-  Es.
-  ```json
-  "edit": {
+    Es.
+    
+    ```json
+    "edit": {
     "editable":true,
     "drawGeometry":["Point"],
     "add": "standard.vector.add"
-  }
-  ```
+    }
+    ```
 
 <div id='alldate-array' />
 
@@ -436,6 +489,7 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='chartmode-string' />
 
 * ### `chartMode`: string
+  
   Indica il tipo di grafico da usare per le serie temporali.
   Possibili valori: "highchart", "highstock".
   Default: "highchart".
@@ -443,18 +497,20 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='chartNavigator-string' />
 
 * ### `chartNavigator`: boolean
+  
   Se `chartMode` &egrave; settato come "highstock" abilita o disabilita la preview sotto il grafico.
   Default: false.
 
 <div id='rangeSelected-integerr' />
 
 * ### `rangeSelected`: integer
+  
   Se `chartMode` &egrave; settato come "highstock" definisci il periodo di visualizzazione iniziale.
   Possibili valori:
   * 0 - un mese;
   * 1 - tre mesi;
   * 2 - sei mesi;
-  * 3 - un anno dall'ultima data presente;
+  * 3 - un anno dall'ultima data presente (valore di default);
   * 4 - un anno;
   * 5 - tutto il periodo disponibile.
 
@@ -467,7 +523,7 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 ------
 
 * ### `references`: object
-
+  
   ```json
   "references": {
       "geoserver": "coala:parcels",
@@ -478,102 +534,105 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       "precalculated": false
   }
   ```
-
+  
   <div id='geoserver-string' />
-
+  
   * #### `geoserver`: string
-
+    
     Nome del layer su geoserver.
-
+  
   <div id='geoserverurl-string' />
   
   * #### `geoserverurl`: string
-
+    
     Url del server xyz.
-
+    
     Solo se `items.references.type: "xyz"`.
-
+  
   <div id='styleurl-string' />
-
+  
   * #### `styleUrl`: string
-
+    
     Url dell'immagine della legenda mostrata nel tab *"Legenda"* nel Left Panel.
-
+  
   <div id='type-string2' />
-
+  
   * #### `type`: string
-
+    
     Possibili valori:
-
+    
     * `"postgis"`;
     * `"GEOjson"`;
     * `"xyz"`.
-
-  <div id='datum-string' />
-
-  * #### `datum`: string
-
-    Se `items.type: "vector"`, definisce il nome della tabella del DB postgres.
-
-    Se `items.type: "raster"`, definisce il nome del file fisico del raster.
-
-    Se `items.type: "tsraster"`, definisce la prima parte del nome del file fisico del raster presente nella cartella "raster". Il formato del nome completo è il valore di `"datum"` concatenato con il valore `"date"`.
   
+  <div id='datum-string' />
+  
+  * #### `datum`: string
+    
+    Se `items.type: "vector"`, definisce il nome della tabella del DB postgres.
+    
+    Se `items.type: "raster"`, definisce il nome del file fisico del raster.
+    
+    Se `items.type: "tsraster"`, definisce la prima parte del nome del file fisico del raster presente nella cartella "raster". Il formato del nome completo è il valore di `"datum"` concatenato con il valore `"date"`.
+    
     Se `items.type: "tsraster"` e `items.references.type: "xyz"`, definisce l'endpoint del layer delle serie temporali del rispettivo raster.
-
+  
   <div id='fidfield-string' />
-
+  
   * #### `fidfield`: string
-
+    
     Campo identificativo del layer presente nel DB di geoserver.
     
     Solo se  `items.type: "vector"` e `items.references.type: "postgis"`.
-
+  
   <div id='idfield-string' />
-
+  
   * #### `idfield`: string
-
+    
     Campo identificativo del layer nel Database Postgis.
-
+    
     Solo se  `items.type: "vector"` e `items.references.type: "postgis"`.
-
+  
   <div id='precalculated-boolean' />
-
+  
   * #### `precalculated`: boolean
-
+    
     Non in uso.
-
+  
   <div id='projection-string' />
-
+  
   * #### `projection`: string
-
+    
     Sistema di riferimento per la visualizzazione del layer.
-
+  
   <div id='geoserverurlsrv-string' />
-
+  
   * #### `geoserverurlsrv`: string
-
+  
   <div id='extraparams' />
-
+  
   * #### `extraParams`
-
+  
   <div id='extrastyles-vector-string' />
-
+  
   * ### `extraStyles`: vector of strings or objects
-
+    
     Vettore contenenti i nomi di eventuali stili alternativi eccetto quello di default. <b>Non inserire se non ce ne sono</b>; oppure degli oggetti con due propriet&agrave;:
+    
     * "name" il nome che viene mostrato nell&epos;interfaccia;
     * "style" il nome dello stile.
-    ```json
-    extraStyels:[
+      
+      ```json
+      extraStyels:[
       { "name":"stile 1", "style":"polygon"},
       { "name":"stile 2", "style":"polygon_with_label"}
-    ]
-
+      ]
+      ```
+  
   <div id='cors' />
-
+  
   * ### `cors`: string or null or undefined
-
+    
     Stringa o null o non definitio. Se non definito assume il valore di default "Anonymous".
     *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate (<b>comunque quando il nome dell&apos;host del server OGC &egrave; diverso da quello dell&apos;MTE</b>), va valorizzato come null (senza virgolette).
 
@@ -586,52 +645,59 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
 <div id='chart-string1' />
 
 * ### `chart`: string
-
+  
   Definisce il tipo di grafico delle serie temporali mostrato nel Table/Chart Viewer, per lo specifico layer, se non è definito l'oggetto `graphParams`.
-
+  
     Possibili valori:
-
-    * `“line”`;
-    * `“bar”`;
-    * `“area”`;
-    * `“areaspline”`;
-    * `“column”`;
-    * `“pie”`;
-    * `“scatter”`;
-    * `“spline”`.
-
-     Riferito a Highcharts.com.
+  
+  * `“line”`;
+  
+  * `“bar”`;
+  
+  * `“area”`;
+  
+  * `“areaspline”`;
+  
+  * `“column”`;
+  
+  * `“pie”`;
+  
+  * `“scatter”`;
+  
+  * `“spline”`.
+    
+    Riferito a Highcharts.com.
 
 <div id='bounds-array1' />
 
 * ### `bounds`: array.<*number*>
-
+  
   Limiti dell'asse y del grafico delle serie temporali, mostrato nel Table/Chart Viewer, per lo specifico layer, se non è definito l'oggetto `graphParams`.
 
 <div id='decilmalPrecision-integer1' />
 
 * ### `decimalPrecision`: ingeger
-
+  
   Numero di cifre decimali da usare per l&apos;<i>info</i> ed i grafici.
   Valore di default: 2.
 
 <div id='graphparams-object' />
 
 * ### `graphParams`: object
-
+  
   Paramentri che definiscono il tipo di grafico di ciascun layer nel caso di visualizzazione contemporanea di serie temporali realtiva a due o più layers.
-
+  
   Presente solo se `items.type: "tsraster"`.
-
+  
   ```json
   "graphParams":{
       "yaxis":[
-          {	"name":"albedo_",
+          {    "name":"albedo_",
             "um":"",
             "title":"Albedo",
             "bounds":[0,1]
           },
-          {	"name":"cwr_",
+          {    "name":"cwr_",
             "title":"CRW",
             "um":"",
             "position":"right",
@@ -639,7 +705,7 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
           }
       ],
       "charts":[
-          {	"layer":"cwr_",
+          {    "layer":"cwr_",
             "chart":"line",
             "yaxis":"cwr_",
             "dashStyle":"ShortDashDot"
@@ -652,61 +718,61 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       ]
   }
   ```
-
+  
   <div id='yaxis-array' />
-
+  
   * #### `yaxis`: array.<*object*>
-
+    
     Proprietà dell'asse y del grafico.
-
+    
     <div id='name-string3' />
-
+    
     * ##### `name`: string
-
+      
       Nome identificativo dell'asse y.
-
+    
     <div id='um-string2' />
-
+    
     * ##### `um`: string
-
+      
       Unità di misura.
-
+    
     <div id='title-string3' />
-
+    
     * ##### `title`: string
-
+      
       Nome dell'asse y mostrato nell'applicazione.
-
+    
     <div id='position-string' />
-
+    
     * ##### `position`: string
-
+      
       Posizione dell'asse y sul grafico.
-
+    
     <div id='bounds-array2' />
-
+    
     * ##### `bounds`: array.<*number*>
-
+      
       Estremi dell'asse y.
-
+  
   <div id='charts-array' />
-
+  
   * #### `charts`: array.<*object*>
-
+    
     <div id='layer-string' />
-
+    
     * ##### `layer`: string
-
+      
       Nome del layer per cui devono valere le proprietà definite.
-
+    
     <div id='chart-string2' />
-
+    
     * ##### `chart`: string
-
+      
       Tipo di grafico.
-
+      
       Possibili valori:
-
+      
       * `“line”`;
       * `“bar”`;
       * `“area”`;
@@ -715,23 +781,23 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       * `“pie”`;
       * `“scatter”`;
       * `“spline”`.
-
+      
       Riferito a Highcharts.com.
-
+    
     <div id='yaxis-string' />
-
+    
     * ##### `yaxis`: string
-
+      
       Nome identificativo dell'asse y riferito a `yaxis.name`.
-
+    
     <div id='dashstyle-string' />
-
+    
     * ##### `dashStyle`: string
-
+      
       Definisce il tipo di punto che deve essere mostrato sul grafico.
-
+      
       Possibili valori:
-
+      
       * `"Dash"`;
       * `"DashDot"`;
       * `"Dot"`;
@@ -743,12 +809,11 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
       * `"ShortDashDotDot"`;
       * `"ShortDot"`;
       * `"Solid"`.
-
+      
       Riferito a Highcharts.com.
-
+      
       Default a `"Solid"`.
 
 ------
 
 <button type="button">[Torna su ↑](#table-of-contents)</button>
-
