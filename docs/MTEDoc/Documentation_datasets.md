@@ -37,6 +37,8 @@
   * [`toolbar`: array (?)](#toolbar)
   
   * [`tstoolbar`: array (?)](#tstoolbar)
+
+  * [`toolAction`: object](#toolAction)
   
   * [`grid`: object](#grid)
   
@@ -388,6 +390,19 @@ Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del L
     Al plugin verranno passati i parametri:
   * lay: nome del layer (string);
   * record: il record della riga della tabella;
+
+<div id='toolActions />
+
+* ### `goolActions` : object
+
+  &Egrave; un oggetto che consente ad un plugin di sostituire &apos;l&apos;azione dell&apos;info.
+  Esempio:
+  ```json
+  "toolActions":{
+    "info": "plugins.infoimage.info"
+  }
+  ```
+
 
 <div id='grid' />
 
