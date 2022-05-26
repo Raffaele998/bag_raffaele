@@ -5623,7 +5623,7 @@ function MapManager()
                                     type: 'ajax',
                                     url: 'server/req.php',
                                     extraParams: {
-                                        mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams)
+                                        coor:JSON.stringify(coor),mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams)
                                     },
                                     reader: {
                                         rootProperty: 'data',

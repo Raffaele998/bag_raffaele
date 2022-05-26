@@ -679,17 +679,28 @@ switch($mode){
 				$response['mymode'] = 'raster1ab';
 			}
 			else if ( ($datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='postgis') {
-				$rr = 42.0;
 				$bbx = explode(',',$params['bbox']);
 				$vp = explode(':',$params['viewparams']);
 				$date = $vp[1];
-				$i = $params['i'];
-				$j = $params['j'];
-				$w = $params['width'];
-				$h = $params['height'];
-				$x = $bbx[0]+($bbx[2]-$bbx[0])*$i/$w;
-				$y = $bbx[1]+($bbx[3]-$bbx[1])*$j/$h;
-				$srid = explode(':',$params['crs'])[1];
+				if (isset($_REQUEST['coor'])) {
+					$coor = json_decode($_REQUEST['coor']);
+					$x = $coor[0];
+					$y = $coor[1];
+					$i = -1;
+					$j = -1;
+					$w = -1;
+					$h = -1;
+					$srid = 3857;
+				}
+				else {
+					$i = $params['i'];
+					$j = $params['j'];
+					$w = $params['width'];
+					$h = $params['height'];
+					$x = $bbx[0]+(($bbx[2]-$bbx[0])*$i)/$w;
+					$y = $bbx[1]+(($bbx[3]-$bbx[1])*$j)/$h;
+					$srid = explode(':',$params['crs'])[1];
+				}
 				$pp = "st_makepoint($x,$y),$srid)";
 				$sql = str_replace('%pp%',$pp,$datas['references']['datum']);
 				$sql .= " AND basedate='$date'"; 
@@ -717,8 +728,16 @@ switch($mode){
 					var_dump($r);
 				}
 				$rr = $r['v'];
-				$response = array('success'=>$success, 'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
+				$response = array('success'=>$success,'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
 				$response['mymode'] = 'raster1ac';
+//				$response['sql'] = $sql;
+//				$response['idx'] = $r['k'];
+//				$response['pp'] = $pp;
+//				$response['i'] = $i;
+//				$response['j'] = $j;
+//				$response['w'] = $w;
+//				$response['h'] = $h;
+
 			}
 			else {
 				$url = build_url($base,$params,$limit,$start,$sort,$filter);
@@ -840,6 +859,7 @@ switch($mode){
 		$upper = $_REQUEST['totaldata'];
 		$layer_name = $_REQUEST['layer_name'];
 		$resource = find('datasets','layer_name',$layer_name);
+		$datas= $resource;
 		$lower = 0;
 		$found = false;
 		if($sorter!=null){
@@ -884,7 +904,17 @@ switch($mode){
 				else {
 					$sql = "SELECT $flds FROM $table ORDER BY $srt";
 				}
-				$conn = pg_connect($connection);
+				if (isset($datas['references']['datumdb'])) {
+					$dbname = $datas['references']['datumdb'];
+					$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+				}
+				else {
+					$ccx = $connection;
+				}
+				if ($dbg) {
+					echo "$ccx<br>";
+				}
+				$conn = pg_connect($ccx);
 //				fwrite($f,"$sql\n");
 				$result = pg_query($conn, $sql);
 				if($dbg) debugging("query: ",$sql);
@@ -998,7 +1028,17 @@ switch($mode){
 				else{
 					$sql = ($sorter == null ? "SELECT $reference_fid FROM $table ORDER BY $reference_fid LIMIT 1 OFFSET $start" :
 											  "SELECT $reference_fid,$field FROM $table ORDER BY $field $dir, $reference_fid LIMIT 1 OFFSET $start" );
-					$conn = pg_connect($connection);
+					if (isset($datas['references']['datumdb'])) {
+						$dbname = $datas['references']['datumdb'];
+						$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+					}
+					else {
+						$ccx = $connection;
+					}
+					if ($dbg) {
+						echo "$ccx<br>";
+					}
+					$conn = pg_connect($ccx);
 //					fwrite($f,"$sql\n");
 					$result = pg_query($conn, $sql);
 					if($dbg) debugging("query: ",$sql);
