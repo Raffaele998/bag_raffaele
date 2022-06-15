@@ -740,6 +740,17 @@ switch($mode){
 
 			}
 			else {
+				$layer_name = $params['layer_name'];
+				$datas = find('datasets','layer_name',$layer_name);
+				if ($dbg)
+					debugging('<b>datas</b>',$datas);
+				//var_dump($data);echo "<br>";
+				$datum = $datas['references']['datum'];
+				$datum_data = $datas['references']['datumdata'];
+				$idfield = ( isset($datas['references']['idfield']) ? $datas['references']['idfield'] : 'gid' );
+				if ($sort=='') {
+					$sort = $idfield;
+				}
 				$url = build_url($base,$params,$limit,$start,$sort,$filter);
 				if (isset($gfi_buffer))
 					$url .= $gfi_buffer;

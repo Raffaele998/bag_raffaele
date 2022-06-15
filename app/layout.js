@@ -60,7 +60,7 @@ function layoutInit()
                 xtype:'panel',
                 layout:'fit',
                 header : {
-                    title: (config.layout.west.title!=undefined)?config.layout.west.title: "MapTime Explorer",
+                    title: (config.layout.west.title!=undefined)?config.layout.west.title+" ("+MM.Version+")": "MapTime Explorer ("+MM.Version+")",
                     icon : (config.layout.west.icon!=undefined)?config.layout.west.icon: "resources/logos/irrisatth.png",
                     iconCls: (config.layout.west.icon!=undefined)?config.layout.west.iconCls: null
                 },
@@ -84,7 +84,14 @@ function layoutInit()
                     id: outersouthIds[1],
                     xtype : 'tabpanel',
                     activeTab : 0,
-                    items:[]
+                    items:[],
+                    listeners:{
+                        remove: function(container, component, eOpts){
+                            if(container.activeTab==null){
+                                container.up('panel').setCollapsed(true);
+                            }
+                        }
+                    }
                 }],
                 tools:[
                     {
@@ -126,8 +133,7 @@ function layoutInit()
                     frame: true
                 },
                 items:[
-                    {
-                        xtype:'panel',
+                    {   xtype:'panel',
                         layout: {
                             type: 'vbox',
                             pack: 'start',
@@ -135,8 +141,8 @@ function layoutInit()
                         },
                         height: '100%',
                         items:[
-                            {   xtype:'panel',
-                                id:'mapPanel',
+                            {   id:'mapPanel',
+                                xtype:'panel',
                                 height: '100%',
                                 header : (config.layout.center!=undefined)?{
                                     title : (config.layout.center.title!=undefined)?config.layout.center.title: null,
@@ -152,8 +158,7 @@ function layoutInit()
                                 },
                                 flex:2
                             },
-                            {
-                                id : outersouthIds_[0],
+                            {   id : outersouthIds_[0],
                                 height:(config.layout.south.height==0)?300:config.layout.south.height,
                                 collapsible: true,
                                 split:true,
@@ -165,11 +170,17 @@ function layoutInit()
                                     id:outersouthIds_[1],
                                     xtype : 'tabpanel',
                                     activeTab : 0,
-                                    items:[]
+                                    items:[],
+                                    listeners:{
+                                        remove: function(container, component, eOpts){
+                                            if(container.activeTab==null){
+                                                container.up('panel').setCollapsed(true);
+                                            }
+                                        }
+                                    }
                                 }],
                                 tools:[
-                                    {
-                                        iconCls: 'far fa-window-restore',
+                                    {   iconCls: 'far fa-window-restore',
                                         id: outersouthIds_[2],
                                         tooltip: 'Detach',
                                         detach: true,

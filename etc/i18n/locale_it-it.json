@@ -1,9 +1,11 @@
 {
     "abstract":"abstract",
     "acceptLicenceAndPrivacy": "Accettare la licenza e la privacy policy",
+    "actions":"Azioni",
     "addLayer": "Aggiungi Layer",
     "alert": "Attenzione",
     "allTimeSeries": "Tutta la serie temporale",
+    "apply": "Applica",
     "area": "Area",
     "attribute": "Attributo",
     "attributeName": "Nome dell'attributo",
@@ -13,6 +15,7 @@
     "baseLayers": "Base Layers",
 
     "cancel": "Cancella",
+    "close": "Chiudi",
     "collapseAll": "Chiudi tutto",
     "continueLineMsg": "Click per continuare a disegnare la linea",
     "continuePolygonMsg": "Click per continuare a disegnare il poligono",
@@ -33,6 +36,7 @@
     "exportData": "Esporta",
     "extraStyles": "Altri Stili",
 
+    "filters":"Filtri",
     "from": "Dal",
     "format": "Formato",
 

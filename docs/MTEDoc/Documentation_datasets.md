@@ -175,10 +175,12 @@ Indica se lo specifico gruppo di layers è aperto nello stato iniziale, in modo 
 ## `items`: array.<*object*>
 
 Tale oggetto definisce le proprietà di ciascun layer (foglia dell'albero) del Left Panel.
+Nel caso in cui la lista delle date (per le serie temporali), venga preparata a partire da informazioni nel database (ad esempio nel caso dell&apos;EOCALC),
+il valore di name **deve** corrispondere al valore assunto nella colonna _**layer**_ nella tabella _mte.datasets_.
 
 ```json
 "items": [
-    { "name": "parcels",
+    {   "name": "parcels",
         "title": "Parcels",
         "type": "vector",
         "menu": [],

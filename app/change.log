@@ -139,3 +139,7 @@ changeLOG:
         Aggiornato alla versione di OpenLayers 6.14.1
     20220526
         Versione 2.6.2
+    20220603
+        Rimossa la colonna "Azioni" dalla tabella degli attributi se non ci sono azioni da fare.
+    20220615
+        Aggiunta la chiusura automatica dell'are dati alla chiusuro dell'ultimo tab.

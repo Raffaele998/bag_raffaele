@@ -99,6 +99,13 @@ function MapManager()
         ]
     });
 
+    Ext.define('filterWindowModel',{
+        extend: 'Ext.data.Model',
+        fields:[
+            {name:'operator',type:'string'}
+        ]
+    });
+
     /** end data models */
 
     /**Internal stores 
@@ -7161,6 +7168,17 @@ function MapManager()
             }
         }
 
+        var filterWindowButton={
+            text: (config.button.text) ? "filtri" : '',
+            //iconCls: (config.button.icon) ? 'save' : '',
+            textAlign: config.button.textAlign,
+            iconAlign: config.button.iconAlign,
+            tooltip: locale.exportData,
+            //locales: ['exportData','exportData'],
+            xtype: "button",
+            handler:MM._filterWindow
+        }
+
 
         tBar=[
             {   text: (config.button.text) ? locale.selectAll : '',
@@ -7210,6 +7228,8 @@ function MapManager()
                     }
                 }
             },
+            "-",
+            filterWindowButton,
             "-",
             xlsExport,
             "->"
@@ -7528,89 +7548,91 @@ function MapManager()
                 var deleteField=this._checkColumnDelete(gridOptions,fields,type,lay);
                 if((type=='infoGrid')||(type=='infoGrid2zs')){
                     if(lay.getProperties().MTConfig.actioncolumn!=undefined || editor.length>0){
-                      var actioncolumn=lay.getProperties().MTConfig.actioncolumn;
-                      var items=[];
-                      if(editor.length>0){
-                          items.push({
-                              iconCls: 'drawTools',
-                              tooltip: locale.modify,
-                              handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
-                                    MM._columnEditableForm(editor,record,lay,grid);
-                              }
-                          });
-                      }
-                      if(deleteField.length>0){
-                          items.push({
-                              iconCls: 'delete',
-                              tooltip: locale.delete,
-                              handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
-                                Ext.Msg.show({
-                                    title:locale.info,
-                                    locales:['info'],
-                                    message: locale.removeRecord,
-                                    buttons: Ext.Msg.YESNO,
-                                    icon: Ext.Msg.QUESTION,
-                                    fn: function(btn) {
-                                        if (btn === 'yes') {
-                                            var params={
-                                                mode:'update',
-                                                layer_name:lay.getProperties().MTConfig.name,
-                                                fidfield:record.get(lay.getProperties().MTConfig.references.fidfield)
-                                            };
-                                            params[deleteField[0]["dataIndex"]]=true;
-                                            Ext.Ajax.request({
-                                                url: "server/reqx.php",
-                                                timeout : timeout,
-                                                params: params,
-                                                callback: function(){
-                                                    Ext.getBody().unmask();
-                                                },
-                                                success: function (res, opts) {
-                                                    var response=Ext.JSON.decode(res.responseText);
-                                                    if(response.success){
-                                                        grid.getStore().reload();
-                                                        var now=new Date;
-                                                        lay.getSource().updateParams({"time":now.toISOString()});
-                                                        MM.markerRemoveFeaturesBy('layerId','gridPoint'+lay.getProperties().MTConfig.idx);
-                                                        //Ext.getCmp('MTEModifyWin').close();
-                                                        Ext.Msg.alert('Info','Eliminazione Avvenuta con successo');
-                                                    }     
-                                                },
-                                                failure: function (response, opts) {
-                                                    console.error('Server-side failure with status code ' + response.status);
-                                                }
-                                            });
-                                        } else {
-                                            
-                                        }
-                                    }
-                                });
-                            }
-                          });
-                      }
-                      if(lay.getProperties().MTConfig.actioncolumn!=undefined){
-                        for(var k=0;k<actioncolumn.length;k++){
+                        var actioncolumn=lay.getProperties().MTConfig.actioncolumn;
+                        var items=[];
+                        if(editor.length>0){
                             items.push({
-                                iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
-                                tooltip: locale._TR([actioncolumn[k].title]),
-                                actionInfo:actioncolumn[k].action,
-                                layerName:lay.getProperties().MTConfig.name,
+                                iconCls: 'drawTools',
+                                tooltip: locale.modify,
                                 handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
-                                    //var rec = grid.getStore().getAt(rowIndex);
-                                    var custom={refreshStore:grid.store};
-                                    plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
+                                        MM._columnEditableForm(editor,record,lay,grid);
                                 }
                             });
                         }
-                    }
-                      var ac={
-                          text:'Azioni',
-                          xtype:'actioncolumn',
-                          width:50,
-                          items: items,
-                      };
-                      columns.push(ac);
-    
+                        if(deleteField.length>0){
+                            items.push({
+                                iconCls: 'delete',
+                                tooltip: locale.delete,
+                                handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                                    Ext.Msg.show({
+                                        title:locale.info,
+                                        locales:['info'],
+                                        message: locale.removeRecord,
+                                        buttons: Ext.Msg.YESNO,
+                                        icon: Ext.Msg.QUESTION,
+                                        fn: function(btn) {
+                                            if (btn === 'yes') {
+                                                var params={
+                                                    mode:'update',
+                                                    layer_name:lay.getProperties().MTConfig.name,
+                                                    fidfield:record.get(lay.getProperties().MTConfig.references.fidfield)
+                                                };
+                                                params[deleteField[0]["dataIndex"]]=true;
+                                                Ext.Ajax.request({
+                                                    url: "server/reqx.php",
+                                                    timeout : timeout,
+                                                    params: params,
+                                                    callback: function(){
+                                                        Ext.getBody().unmask();
+                                                    },
+                                                    success: function (res, opts) {
+                                                        var response=Ext.JSON.decode(res.responseText);
+                                                        if(response.success){
+                                                            grid.getStore().reload();
+                                                            var now=new Date;
+                                                            lay.getSource().updateParams({"time":now.toISOString()});
+                                                            MM.markerRemoveFeaturesBy('layerId','gridPoint'+lay.getProperties().MTConfig.idx);
+                                                            //Ext.getCmp('MTEModifyWin').close();
+                                                            Ext.Msg.alert('Info','Eliminazione Avvenuta con successo');
+                                                        }     
+                                                    },
+                                                    failure: function (response, opts) {
+                                                        console.error('Server-side failure with status code ' + response.status);
+                                                    }
+                                                });
+                                            } else {
+                                                
+                                            }
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                        if(lay.getProperties().MTConfig.actioncolumn!=undefined){
+                            for(var k=0;k<actioncolumn.length;k++){
+                                items.push({
+                                    iconCls: (actioncolumn[k].icon=='') ? 'default_icon' : actioncolumn[k].icon+'_icon',
+                                    tooltip: locale._TR([actioncolumn[k].title]),
+                                    actionInfo:actioncolumn[k].action,
+                                    layerName:lay.getProperties().MTConfig.name,
+                                    handler: function(grid, rowIndex, colIndex, item, eVnt, record) {
+                                        //var rec = grid.getStore().getAt(rowIndex);
+                                        var custom={refreshStore:grid.store};
+                                        plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
+                                    }
+                                });                    
+                            }                        
+                        }
+                        if(items.length>0){
+                            var ac={
+                                text:locale.actions,
+                                locales:['actions'],
+                                xtype:'actioncolumn',
+                                width:50,
+                                items: items,
+                            };
+                            columns.push(ac);
+                        }    
                     }
                     if(lay.getProperties().MTConfig.toolbar!=undefined){
                       var layTb=lay.getProperties().MTConfig.toolbar;
@@ -7801,6 +7823,203 @@ function MapManager()
             }
         }
     };
+
+    this._filterWindow=function(b,e){
+        console.log(b);
+        var ff=[];
+        var grid = b.up('panel');
+        var columns = grid.getColumns();
+        var items=[];
+        for(var i in columns){
+            if(columns[i].text!=locale.actions){
+                if(!columns[i].isHidden()){
+                    var filter=columns[i].getFilterType();
+                    if(filter){
+                        ff.push({
+                            columnIdx:i,
+                            text:columns[i].text,
+                            dataIndex:filter.dataIndex,
+                            isFirstInstance:filter.isFirstInstance,
+                            operator:filter.operator,
+                            operators:filter.operators,
+                            type:filter.type,
+                            value:filter.value
+                        });
+                    }
+
+                    var opts=[];
+                    for(var j in filter.operators){
+                        opts.push({
+                            operator: filter.operators[j]
+                        })
+                    }
+
+                    var valueType='textfield'
+                    valueItem={
+                        xtype: valueType,
+                        id: 'filterValue_'+filter.dataIndex,
+                        name: filter.dataIndex,
+                        value:filter.value,
+                        disabled:true,
+                    }
+                    switch(filter.type){
+                        case 'boolean':
+                            valueItem={
+                                xtype: 'combobox',
+                                fieldLabel: null,
+                                name: filter.dataIndex,
+                                id: 'filterValue_'+filter.dataIndex,
+                                enforceMaxLength: true,
+                                typeAhead: true,
+                                queryMode: 'local',
+                                valueField:'boolValue',
+                                displayField:'boolName',
+                                store:new Ext.data.Store({
+                                    field:[
+                                        {   name:'boolName',
+                                            type:'string'    
+                                        },
+                                        {   name:'boolValue',
+                                            type: 'integer'
+                                        }
+                                    ],
+                                    data: [
+                                        {boolName:'Yes', boolValue:1},
+                                        {boolName:'No', boolValue:1}
+                                    ]
+                                }),
+                                disabled:true,
+                            }
+                            break;
+                        case 'date':
+                            valueType='datefield',
+                            valueItem={
+                                xtype: valueType,
+                                id: 'filterValue_'+filter.dataIndex,
+                                name: filter.dataIndex,
+                                value:filter.value,
+                                disabled:true,
+                            }
+                            break;
+                        case 'list':
+                            break;
+                        case 'number':
+                            valueType='numberfield';
+                            valueItem={
+                                xtype: valueType,
+                                id: 'filterValue_'+filter.dataIndex,
+                                name: filter.dataIndex,
+                                value:filter.value,
+                                disabled:true,
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+
+                    items.push({
+                        xtype: 'container',
+                        layout: 'hbox',
+                        margin: '5',
+                        items:[
+                            {   xtype: 'combobox',
+                                fieldLabel:columns[i].text,
+                                name: 'MTEFilterOperator_'+filter.dataIndex,
+                                id:'operator_combo_'+i,
+                                idCon:'filterValue_'+filter.dataIndex,
+                                enforceMaxLength: true,
+                                typeAhead: true,
+                                queryMode: 'local',
+                                valueField:'operator',
+                                displayField:'operator',
+                                store:new Ext.data.Store({
+                                    model: 'filterWindowModel',
+                                    data: opts
+                                }),
+                                listeners:{
+                                    select:function(combo, record, eOpts){
+                                        Ext.getCmp(combo.idCon).setDisabled(false);
+                                        console.log(record);
+                                    }
+                                }
+                            },
+                            valueItem
+                        ]
+                    });
+                }
+            }
+        }
+
+        var form=new Ext.form.Panel({
+            frame: true,
+            items: items,
+            scrollable:true,
+            ff:ff,
+            fColumns:columns,
+            buttons:[
+                {   text:locale.close,
+                    localse:['close'],
+                    handler:function(btn,eopts){
+                        btn.up('window').close();
+                    }
+                },
+                {   text:locale.cancel,
+                    localse:['cancel'],
+                    handler:function(btn,eopts){
+                        var form=btn.up('form');
+                        var values=form.getValues();
+                        var filters=form.ff;
+                        var fColumns=form.fColumns;
+                        for(var i in fColumns){
+                            if(typeof fColumns[i].getFilterType().getField().setValue =='function'){
+                                fColumns[i].getFilterType().getField().setValue(null);
+                            }
+                        }
+                        form.reset();
+                        for(var i in filter){
+                            if(filters[i]!=undefined){
+                                if(filters[i].dataIndex!=undefined){
+                                    Ext.getCmp('filterValue_'+filters[i].dataIndex).setDisabled(true);
+                                }
+                            }
+                        }
+                    }
+                },
+                {   text: locale.apply,
+                    locales:['apply'],
+                    handler:function(btn,eopts){
+                        var form=btn.up('form');
+                        var values=form.getValues();
+                        var filters=form.ff;
+                        var fColumns=form.fColumns;
+                        console.log(form.ff);
+                        console.log(form.getValues());
+                        for(var i in values){
+                            if(i.split('_')[0]!='MTEFilterOperator'){
+                                if(values[i]!=''){
+                                    for(var j in filters){
+                                        if(filters[j].dataIndex==i){
+                                            fColumns[filters[j].columnIdx].getFilterType().setOperator(values["MTEFilterOperator_"+i]);
+                                            fColumns[filters[j].columnIdx].getFilterType().getField().setValue(values[i]);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        });
+
+        Ext.create('Ext.window.Window',{
+            title: locale.filters+' '+b.up('form').getTitle(),
+            height: (120+(50*items.length))<=500?(120+(60*items.length)):500,
+            width: 480,
+            layout: 'fit',
+            items: form,
+            scrollable:true
+        }).show();
+    }
 
     this._checkColumnEditable=function(gridOptions,fields,type,lay){
         var data=[];
@@ -8166,6 +8385,15 @@ function MapManager()
                     dateFormat:'Ymd',
                     serializer: serializer,
                     operators:["<","<=","=",">=",">"]
+                };
+            break;
+            case 'boolean':
+                filter={
+                    type:'boolean',
+                    serializer: serializer,
+                    yesText:'vero',
+                    noText:'falso',
+                    operators:["="]
                 };
             break;
             case 'object':
