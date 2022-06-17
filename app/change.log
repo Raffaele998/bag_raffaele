@@ -143,3 +143,5 @@ changeLOG:
         Rimossa la colonna "Azioni" dalla tabella degli attributi se non ci sono azioni da fare.
     20220615
         Aggiunta la chiusura automatica dell'are dati alla chiusuro dell'ultimo tab.
+    20220617
+        Esportazione in pdf della tabella degli attributi sincronizzata con filtri ed ordinamento

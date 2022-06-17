@@ -7143,14 +7143,14 @@ function MapManager()
                 tooltip: locale.exportData,
                 locales: ['exportData','exportData'],
                 xtype: "button",
-                handler:function(b,e){
+                handler:MM.exportXls/*function(b,e){
                     var store = b.ownerCt.ownerCt.getStore();
                     var xlsUrl= store.getProxy().url;
                     var xlsParams= store.getProxy().extraParams;
                     xlsParams.mode='build_xls';
                     var link=xlsUrl+"?"+Ext.urlEncode(xlsParams);
                     window.open(link,'_blank');
-                }
+                }*/
             }
         }
         else{
@@ -7229,7 +7229,7 @@ function MapManager()
                 }
             },
             "-",
-            filterWindowButton,
+            //filterWindowButton, TODO predisporre per la configurazione 20220617
             "-",
             xlsExport,
             "->"
@@ -7823,6 +7823,48 @@ function MapManager()
             }
         }
     };
+
+    this.exportXls=function(b,e)
+    {
+        var ff=[],ss=[];
+        var store=b.ownerCt.ownerCt.getStore();
+        var proxy=store.getProxy();
+        var url= proxy.getUrl();
+        var sorterers= store.getSorters().items;
+        var filters=store.getFilters().items;
+        var params=Object.assign({},proxy.getExtraParams());
+
+        params.mode='build_xls';
+
+        if (filters.length>0){
+            for(var i in filters){
+                ff.push({
+                    value:filters[i].getValue(),
+                    property:filters[i].getProperty(),
+                    operator:filters[i].getOperator(),
+                });  
+            }
+            params.filter=Ext.JSON.encode(ff);
+        }
+
+        if(sorterers.length>0){
+            for(var i in sorterers){
+                ss.push({
+                    property:sorterers[i].getProperty(),
+                    direction: sorterers[i].getDirection()
+                })
+            }
+            params.sort=Ext.JSON.encode(ss);
+        }
+
+        url+='?';
+        for (var i in params){
+            url+=i+'='+params[i]+'&';
+        }
+        console.log(params);
+        console.log(url);
+        window.open(url,'_blank');
+    }
 
     this._filterWindow=function(b,e){
         console.log(b);

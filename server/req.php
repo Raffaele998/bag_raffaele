@@ -776,6 +776,8 @@ switch($mode){
 			}
 			$xls .= xls_row($resexport[$i]['properties']);
 		}
+		if ($dbg)
+			exit(0);
 		$xls .= xls_footer();
 		xls_pragmas();
 		echo $xls;
