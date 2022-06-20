@@ -145,3 +145,5 @@ changeLOG:
         Aggiunta la chiusura automatica dell'are dati alla chiusuro dell'ultimo tab.
     20220617
         Esportazione in pdf della tabella degli attributi sincronizzata con filtri ed ordinamento
+    20220620
+        Versione 2.7.0
