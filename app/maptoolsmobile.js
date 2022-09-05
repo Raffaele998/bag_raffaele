@@ -38,7 +38,7 @@ function MapManagerMobile()
         parentIdProperty: 'parentId',
         filterer:'bottomup',
         proxy:{
-            url: 'server/mobile/layer_tree_store.php',
+            url: 'server/layer_tree_store.php',
             type:'ajax',
             reader:{
                 type:'json',
