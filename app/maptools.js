@@ -13,11 +13,11 @@ var __maxPendigTiles=0;
 var geolocation,accuracyFeature,trackPositionFeature,trackVector,lastTrack=null;
 
 function serializer(config){
-    console.log(config.property);
-    console.log(this.getOperator());
-    console.log(config.value);
-    console.log(config.operator);
     return {value:config.value,property:config.property,operator:this.getOperator()}
+}
+
+function serializerData(config){
+    return {value:Ext.Date.dateFormat(config.value,'Y-m-d'),property:config.property,operator:this.getOperator()}
 }
 
 function MapManager()
@@ -740,7 +740,7 @@ function MapManager()
             }
             else{
                 for(var i in plugins.plugins){
-                    if(plugins_data[plugins.plugins[i].id]!=undefined){
+                    if(typeof plugins_data[plugins.plugins[i].id].getident != 'undefined'){
                         if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
                             plugins_data[plugins.plugins[i].id].execute(evt);
                         }
@@ -2778,7 +2778,7 @@ function MapManager()
 
         var color = 'rgba('+rgb.r+','+rgb.g+','+rgb.b+','+opacity+')';
 
-        var iconStyle = new ol.style.Style({
+        var iconStyleCfg={
             fill: new ol.style.Fill({
                 color: color,
             }),
@@ -2786,16 +2786,11 @@ function MapManager()
                 color: colorH,//'#000000',
                 width: 6
             }),
-            image: new ol.style.Icon({
-                color: colorH,
-                //crosOrigin: 'anonymous',
-                //opacity: 0.5,
-                scale: 0.25,
-                anchor: [0.5, 1],
-                //imgSize: [40,20],
-                src: "resources/icone/marker.svg"
-            })
-            /*image: new ol.style.Circle({
+            text: label
+        }
+
+        if( typeof InstallTrigger !== 'undefined'){ //if browser is firefox
+            iconStyleCfg.image=new ol.style.Circle({
                 radius: 12,
                 fill: new ol.style.Fill({
                     color: colorH
@@ -2804,9 +2799,23 @@ function MapManager()
                     color: '#ffffff',
                     width: 3
                 })
-            })*/,
-            text: label
-        });
+            });
+        }
+        else{
+            iconStyleCfg.image=new ol.style.Icon({
+                color: colorH,
+                //crosOrigin: 'anonymous',
+                //opacity: 0.5,
+                scale: 0.25,
+                anchor: [0.5, 1],
+                //imgSize: [40,20],
+                src: "resources/icone/marker.svg"
+            });
+        }
+
+        var iconStyle = new ol.style.Style(iconStyleCfg);
+
+
 
         feature.setStyle(iconStyle);
 
@@ -4945,7 +4954,7 @@ function MapManager()
             "-",
             "->",
             {   text: (config.button.text) ? locale.tracking : '', //strumento per determinare la propria posizione
-                //iconCls: (config.button.icon) ? '':'',
+                iconCls: (config.button.icon) ? 'fas fa-crosshairs layerTreeBlue' : '',
                 textAlign:config.button.textAlign,
                 iconAlign:config.button.iconAlign,
                 tooltip: locale.tracking,
@@ -5692,12 +5701,21 @@ function MapManager()
 
                                     var pageSize = grid.getStore().getPageSize();
                                     var sorter = (grid.getStore().getSorters().items.length > 0) ? grid.getStore().getSorters().items[0] : null;
-
+                                    var filter = [];
+                                    var filters= grid.getStore().getFilters().items;
+                                    for (var ffi in filters){
+                                        var cc=filters[ffi];
+                                        filter.push({
+                                            property: cc._property,
+                                            operator: cc._operator,
+                                            value: cc._value
+                                        })
+                                    }
                                     var orderedValue= (sorter != null)? propertiesStore.getAt(0).get(sorter._property) : null;
 
                                     var totaldata = grid.getStore().totalCount;
 
-                                    var page = MM._getPage(fidx, orderedValue, totaldata, pageSize, sorter, layerType, layerName, requestParams);
+                                    var page = MM._getPage(fidx, orderedValue, totaldata, pageSize, sorter, layerType, layerName, requestParams, filter);
                                     var store=grid.getStore();
                                     store.fidx=fidx;
                                     var listener=store.on({
@@ -5713,6 +5731,7 @@ function MapManager()
                                                     console.info("Record found in grid.store "+position+" - "+fidx+ " - " + grid.getStore().getCount());
                                                 }
                                                 else{
+                                                    Ext.Msg.alert(locale.alert,"Record non trovato. Se alla tabella sono applicati filtri: rimuoverli e riprovare.");
                                                     console.info("No record found in grid.store "+position+" - "+fidx+ " - " + grid.getStore().getCount());
                                                 }
                                                 listener.destroy();
@@ -5808,7 +5827,7 @@ function MapManager()
         }
     };
 
-    this._getPage = function(fidx,orderedValue,totaldata,pageSize,sorter,layerType,layerName,requestParams)
+    this._getPage = function(fidx,orderedValue,totaldata,pageSize,sorter,layerType,layerName,requestParams, filter)
     {
         var params = (sorter != null) ?
             {
@@ -5822,7 +5841,8 @@ function MapManager()
                 totaldata: totaldata,
                 sort: JSON.stringify([
                     {property: sorter._property, direction: sorter._direction}
-                ])
+                ]),
+                filter: JSON.stringify(filter)
             } :
             {
                 mode:'page',
@@ -5832,6 +5852,7 @@ function MapManager()
                 layer_type: layerType,
                 layer_name: layerName,
                 params: JSON.stringify(requestParams),
+                filter: JSON.stringify(filter),
                 totaldata: totaldata
             };
         var page=-1;
@@ -5855,6 +5876,7 @@ function MapManager()
     this.totalPoint=0;
     this._graphRequestParse = function(url,lay,coor,srs)
     {
+        //debugger;
         if(typeof url=="object"){
             //{url:MM_graphServer,layer:lay,coordinate:coor,srs:srs,color:color}
             var gconfig=url;
@@ -5918,12 +5940,14 @@ function MapManager()
                             Ext.getCmp(idC).unmask();
                         }
                         Ext.getBody().unmask();
-                    } else {
+                    } 
+                    else {
                         Ext.getBody().unmask();
                         if(Ext.getCmp(idC)!=null){
                             Ext.getCmp(idC).unmask();
                             Ext.getCmp(idC).mask(locale.loading + ' ('+MM.totalPoint+' '+maskMessage+')....');
-                        }else{
+                        }
+                        else{
                             Ext.getBody().mask(locale.loading + ' ('+MM.totalPoint+' '+maskMessage+')....');
                         }
                     }
@@ -8425,7 +8449,7 @@ function MapManager()
                 filter={
                     type:'date',
                     dateFormat:'Ymd',
-                    serializer: serializer,
+                    serializer: serializerData,
                     operators:["<","<=","=",">=",">"]
                 };
             break;
@@ -9003,7 +9027,11 @@ function MapManager()
                     newRef = layer.getProperties().MTConfig.references.geoserver;
 					var vp = "date:" + newDate;
 					layer.getSource().updateParams({viewparams: vp});
-				}
+				} 
+                else if((layer.getProperties().MTConfig.references.type!=undefined)&&(layer.getProperties().MTConfig.references.type=='imagemosaic')){
+                    newRef = layer.getProperties().MTConfig.references.geoserver;
+					layer.getSource().updateParams({TIME: dateToRas(newDate)});
+                }
                 else{
                     newRef = layer.getProperties().MTConfig.references.geoserver + newDate;
                 }

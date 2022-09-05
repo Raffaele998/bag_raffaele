@@ -2,6 +2,7 @@
 var timeout = 10*60*1000;
 var config;
 var _MTEVersion_
+var isMobile=false;
 
 Ext.application({
     name   : 'MTE',
@@ -91,10 +92,19 @@ Ext.application({
             }
         })
 		var loginWidth=400;
+		var mobile='';
+		var labelAlign='left'
+		var style="margin: 200px auto 0px auto;";
+		if(isMobile){
+			mobile+=' mobile';
+			loginWidth= 300;
+			labelAlign='top';
+			var style="margin: 70px auto 0px auto;";
+		}
 
         Ext.create('Ext.form.Panel', {
 
-			title: (config.layout.title==undefined)? 'MTE Login V.'+_MTEVersion_: config.layout.title+ ' Login V.'+_MTEVersion_,
+			title: (config.layout.title==undefined)? 'MTE Login V.'+_MTEVersion_: config.layout.title+ ' Login V.'+_MTEVersion_+mobile,
 		    url: 'server/login.php',
 		    method: 'POST',
 		    frame:true,
@@ -105,9 +115,10 @@ Ext.application({
 		    renderTo: Ext.getBody(),
 		    layout: 'anchor',
 		    defaults: {
-		        anchor: '100%'
+		        anchor: '100%',
+				labelAlign: labelAlign
 		    },
-		    style: "margin: 200px auto 0px auto;",
+		    style: style,
 
 		    items: [
 				{	fieldLabel: locale.userName,
@@ -186,8 +197,14 @@ function submitForm(form)
 			form.submit({
 				success: function(form, action) {
 					setCookie('logged',true,10000);
+					setCookie('isMobile',isMobile,10000);
 					Ext.getBody().mask('Starting ....');
-					window.location.assign("template.html");
+					if(isMobile){
+						window.location.assign("templatemobile.html");
+					}
+					else{
+						window.location.assign("template.html");
+					}
 				},
 				failure: function(form, action) {
 					setCookie('logged',false,0);

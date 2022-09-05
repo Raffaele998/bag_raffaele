@@ -1,5 +1,5 @@
 <?php
-	session_start();
+session_start();
 
 function get_userid($un) {
 	global $users_from_db;

@@ -39,7 +39,7 @@
   * [`toolbar`: array (?)](#toolbar)
   
   * [`tstoolbar`: array (?)](#tstoolbar)
-
+  
   * [`toolAction`: object](#toolAction)
   
   * [`grid`: object](#grid)
@@ -345,6 +345,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   
   Action column da utilizzare nella tabella degli attributi dello specifico vettoriale.
   Ogni elemento del vettore deve essere del tipo:
+  
   * name: 'identificativo dell&apos;azione';
   * title: 'tooltip dell&apos;icona';
   * icon: 'css class per l&apos;icona':
@@ -360,6 +361,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   
   Action column da mettere nella tabella degli attributi dei tsvector vedi ANAS
   Ogni elemento del vettore deve essere del tipo:
+  
   * name: 'identificativo dell&apos;azione';
   * title: 'tooltip dell&apos;icona';
   * icon: 'css class per l&apos;icona':
@@ -374,6 +376,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
 * ### `toolbar`: array
   
   Array di "button" extjs da mettere nella toolbar della tabella degli attributi di un layer vettoriale.
+  
   * name: 'identificativo dell&apos;azione';
   * title: 'testo del bottone';
   * icon: 'css class per l&apos;icona':
@@ -387,6 +390,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
 * ### `tstoolbar`: array
   
   Array di "button" extjs da mettere nella toolbar della tabella degli attributi di un layer vettoriale.
+  
   * name: 'identificativo dell&apos;azione';
   * title: 'testo del bottone';
   * icon: 'css class per l&apos;icona':
@@ -398,15 +402,15 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
 <div id='toolActions />
 
 * ### `goolActions` : object
-
+  
   &Egrave; un oggetto che consente ad un plugin di sostituire &apos;l&apos;azione dell&apos;info.
   Esempio:
+  
   ```json
   "toolActions":{
     "info": "plugins.infoimage.info"
   }
   ```
-
 
 <div id='grid' />
 
@@ -456,6 +460,8 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       
       Valori possibili "combo". Il dataIndex **deve essere nella forma**: nomecampo**_name** e **deve essere presente un ulteriore campo con dataIndex nella forma**: nomecampo**_id**. Il secondo campo **non deve essere editabile** ed eventualmente pu&ograve; essere hidden (nascosto).
       
+      Il campo nel database che verrà editato sarà nomecampo_id quindi il layer deve essere pubblicato in modo che venga joinato con una tabela ausiliaria "nomecampo" con le colonne id e name che contengono i valori possibili.
+      
       **ATTENZIONE**
       I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.
 
@@ -464,8 +470,11 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
 * ### `edit` : object
   
   Abilita la possibilità di aggiungere ad un vettoriale un record con una geometria disegnata su mappa (con lo strumento disegna?). L'oggetto ha i seguenti parametri:
+  
   * editable: boolean (true o false);
+  
   * drawGeometry:["geometry type"];
+  
   * add plugin.method usato per aggiungere la geometria (standard.vector.add, metodo del plugin standard vector).
     Es.
     
@@ -526,6 +535,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   
   Se `chartMode` &egrave; settato come "highstock" definisci il periodo di visualizzazione iniziale.
   Possibili valori:
+  
   * 0 - un mese;
   * 1 - tre mesi;
   * 2 - sei mesi;
@@ -639,6 +649,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     Vettore contenenti i nomi di eventuali stili alternativi eccetto quello di default. <b>Non inserire se non ce ne sono</b>; oppure degli oggetti con due propriet&agrave;:
     
     * "name" il nome che viene mostrato nell&epos;interfaccia;
+    
     * "style" il nome dello stile.
       
       ```json

@@ -492,6 +492,22 @@ switch($mode){
 //		$connection="host=192.168.0.20 port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
 
 		$conn = pg_connect($connection);
+
+		$datums = explode('.',$datum);
+		if (count($datums==1)) {
+			$sch = 'public';
+			$tbl = $datum;
+		}
+		else {
+			$sch = $datums[0];
+			$tbl = $datums[1];
+		}
+		$sqlt = "SELECT table_schema,table_name,column_name,data_type,udt_name FROM information_schema.columns WHERE table_schema = '$sch' AND table_name='$tbl'";
+		$res = pg_query($conn,$sqlt);
+		while($r = pg_fetch_assoc($res)) {
+			$cols[$r['column_name']] = $r;
+		}
+
 		$flds = '';
 		foreach($_REQUEST as $idx=>$v) {
 			switch($idx) {
@@ -508,6 +524,10 @@ switch($mode){
 //				else if ($v=='false')
 //					$flds .= "$idx=false,";
 //				else
+
+				if ($v=='')
+					$flds .= "$idx=null,";
+				else
 					$flds .= "$idx='" . pg_escape_string($v) . "',";
 			break;
 			}

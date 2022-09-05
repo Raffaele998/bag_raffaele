@@ -90,6 +90,7 @@ function find($where, $what, $how)
 // for WMS GetFeatureInfo request 
 function request_parser($res)
 {
+global $dbg;
 	$data = array();
     $fields = array();
     $geometryType = 'Point';
@@ -101,6 +102,7 @@ function request_parser($res)
 //--	echo "<b>RES</b> " ; var_dump($res);echo "<br>";
 	if ($res===null) {
 		$total_data=0;
+		$success = false;
 	}
 	else {
 	    if (count($res['features']) > 0 ){
@@ -121,9 +123,10 @@ function request_parser($res)
 		if ($total_data=='unknown') {
 			$total_data=count($res['features']);
 		}
+		$success = true;
     }
 
-    $success=(count($data)>0);
+//    $success=(count($data)>0);
     return array('success'=>$success, 'totaldata' => $total_data, 'data'=>$data);
 }
 
@@ -311,6 +314,9 @@ function operator_translate($operator)
 		break;
 		case 'lt':
 			$return='<';
+		break;
+		case '==':
+			$return='=';
 		break;
 		default:
 			$return=$operator;
@@ -514,7 +520,14 @@ if(isset($_REQUEST['filter'])){
 	$filter = '';
 	$sqlfilter = 'true';
 }
-if($dbg) debugging("filter",$filterer);
+if($dbg) {
+	echo "<b>filter</b><br>";
+	echo "filterer: " . json_encode($filterer) . "<br>";
+	echo "filter: " . $filter . "<br>";
+	echo "sqlfilter: " . $sqlfilter . "<br>";
+	echo "<b>end filter</b><br>";	
+}
+
 //SORTING
 if(isset($_REQUEST['sort'])){
 	if(isset($_REQUEST['dir'])){
@@ -535,11 +548,19 @@ else {
 	$sort = '';
 	$sqlsort = '';					// PER IL TSVECTOR
 }
-if($dbg) debugging("sort",$sorter);
-
+if($dbg) {
+	echo "<b>sort</b><br>";
+	echo "sorter: " . json_encode($sorter) . "<br>";
+	echo "sort: " . $sort . "<br>";
+	echo "sqlsort: " . $sqlsort . "<br>";
+	echo "<b>end sort</b><br>";
+}
 switch($mode){
 	case 'build_store':
 		if ($layer_type=='tsvector' && !isset($params['url']) ) {	// DA COMPLETARE IN VERSIONE GENERALE
+			if ($dbg) {
+				echo "<b>build_store_1</b><br>";
+			}
 			//var_dump($_REQUEST);echo "<<br>";
 			//var_dump($params);echo "<br>";
 			$layer_name = $params['layer_name'];
@@ -592,6 +613,9 @@ switch($mode){
 			$response['mymode'] = 'vector';
 		}
 		else {
+			if ($dbg) {
+				echo "<b>build_store_2</b><br>";
+			}
 			$layer_name = $params['layer_name'];
 			$datas = find('datasets','layer_name',$layer_name);	
 			$dp = ( isset($datas['decimalPrecision']) ? $datas['decimalPrecision'] : 2 ); 
@@ -740,6 +764,9 @@ switch($mode){
 
 			}
 			else {
+				if ($dbg) {
+					echo "<b>build_store_LAST</b><br>";
+				}
 				$layer_name = $params['layer_name'];
 				$datas = find('datasets','layer_name',$layer_name);
 				if ($dbg)
@@ -864,11 +891,14 @@ switch($mode){
 		}
 	break;
 	case 'page':
+		if ($dbg) {
+			echo "<b>PAGE</b><br>";
+		}
 //		$f = fopen('/tmp/zzz/__page.log','a');
 //		fwrite($f,"----\n");
 		$fidx = $_REQUEST['fidx'];
 		$o_value = $_REQUEST['orderedValue'];
-		$page_size=$_REQUEST['pageSize'];
+		$page_size = $_REQUEST['pageSize'];
 		$upper = $_REQUEST['totaldata'];
 		$layer_name = $_REQUEST['layer_name'];
 		$resource = find('datasets','layer_name',$layer_name);
@@ -888,7 +918,9 @@ switch($mode){
 			$fidx_prefix = explode(':',$params['query_layers'])[1];
 		}
 //		fwrite($f,"$page_size $upper $layer_name #$o_value# '$fidx' $reference_type $reference_fid $table $fidx_prefix\n");
-
+		if ($dbg) {
+			echo "<b>reference_type</b> '$reference_type'<br>";
+		}
 		$service = "service=wfs&version=2.0.0";
 		$request = "request=GetFeature";
 		$typename = "typename=$params[query_layers]";
@@ -908,14 +940,14 @@ switch($mode){
 					}
 					if($nm=='where') {	// viewparams particolare
 						$nv = str_replace("\\,",',',$nv);
-						$sql = "SELECT $flds FROM $table WHERE $nv ORDER BY $srt";
+						$sql = "SELECT $flds FROM $table WHERE $nv AND $sqlfilter ORDER BY $srt";
 					}
 					else {
-						$sql =  "SELECT $flds FROM $table WHERE $nm='$nv' ORDER BY $srt";
+						$sql =  "SELECT $flds FROM $table WHERE $nm='$nv' AND $sqlfilter ORDER BY $srt";
 					}								
 				}
 				else {
-					$sql = "SELECT $flds FROM $table ORDER BY $srt";
+					$sql = "SELECT $flds FROM $table WHERE $sqlfilter ORDER BY $srt";
 				}
 				if (isset($datas['references']['datumdb'])) {
 					$dbname = $datas['references']['datumdb'];
@@ -925,7 +957,8 @@ switch($mode){
 					$ccx = $connection;
 				}
 				if ($dbg) {
-					echo "$ccx<br>";
+					echo "<b>CONN </b>$ccx<br>";
+					echo "<b>SQL </b>$sql<br>";
 				}
 				$conn = pg_connect($ccx);
 //				fwrite($f,"$sql\n");

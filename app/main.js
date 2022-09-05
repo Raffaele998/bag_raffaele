@@ -19,10 +19,10 @@
  */
 
 function serializer(config){
-    console.log(config.property);
+    /*console.log(config.property);
     console.log(this.getOperator());
     console.log(config.value);
-    console.log(config.operator);
+    console.log(config.operator);*/
     return {value:config.value,property:config.property,operator:this.getOperator()}
 }
 
@@ -60,6 +60,8 @@ var layerUserGeometry = 'Point';
 var _MTEVersion_
 
 var logged = getCookie('logged') ? getCookie('logged') : false;
+
+localStore.setItem('isMobile',getCookie('isMobile'));
 
 Ext.create('Ext.data.Store', {
     autoLoad: true,
@@ -494,11 +496,16 @@ function userSRS() {
 }
 
 function isMobile() {
-    var mobile = ['iphone', 'ipad', 'android', 'blackberry', 'nokia', 'opera mini', 'windows mobile', 'windows phone', 'iemobile'];
-    for (var i in mobile) if (navigator.userAgent.toLowerCase().indexOf(mobile[i].toLowerCase()) > 0) return true;
+    if(localStore.getItem('isMobile')=='true'){
+        return true;
+    }
+    else{
+        var mobile = ['iphone', 'ipad', 'android', 'blackberry', 'nokia', 'opera mini', 'windows mobile', 'windows phone', 'iemobile'];
+        for (var i in mobile) if (navigator.userAgent.toLowerCase().indexOf(mobile[i].toLowerCase()) > 0) return true;
 
-    // nothing found.. assume desktop
-    return false;
+        // nothing found.. assume desktop
+        return false;
+    }
 }
 
 function sessionKeepAlive(async) {

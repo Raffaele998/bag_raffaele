@@ -147,3 +147,11 @@ changeLOG:
         Esportazione in pdf della tabella degli attributi sincronizzata con filtri ed ordinamento
     20220620
         Versione 2.7.0
+    20220620
+        Sostituisce il marker con il cerchio se è firefox
+    20220720
+        Modificato il serialize per i filtri data
+    20220905
+        Prima versione del mobile
+    20220905
+        Versione 2.8.0
