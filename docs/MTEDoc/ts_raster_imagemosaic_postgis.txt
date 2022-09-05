@@ -1,0 +1,101 @@
+ ---------------------------------------------------------------------------------------------------------
+implementazione di una serie temporale raster ( tsraster ) con i dati inseriti in un imagemosaic geoserver
+l'idea e' realizzare le serie temporali di raster non piu' con una lista di layer singoli con un nome opportuno,
+ma come un unico layer imagemosaic col parametro temporale, e' richiesta per la gestione via rest una versione minima di geoserver 
+pari alla ....
+
+1) preparazione dei dati
+
+serve sull'host:
+a) una cartella, che sia scrivibile da tomcat, per ogni layer in cui vanno i tif originali piu' i metadati dell'imagemosaic
+b) una tabella in un db per ogni layer
+c) una versione modificata del pubblicatore eocalc/mte
+
+e' necessario almeno un primo raster ( eventualmente modificabile dopo ) per avviare l'imagemosaic geoserver
+
+2) pubblicazione dei dati in geoserver
+
+segue il caricamento di un imagemosaic "serie temporale", per cui va fatto:
+a) trasferimento nella cartella dell'imagemosaic del file .tif
+b) caricamento nella tabella del db del record corrispondente ( richiede la conoscenza del BB del raster )
+
+cfr. https://docs.geoserver.org/latest/en/user/tutorials/imagemosaic_timeseries/imagemosaic_timeseries.html
+
+3) setup del datasets.json
+
+nel blocco "references":
+il valore "type" va settato ad "imagemosaic" 
+
+tutto il resto va configurato come un tsraster standard
+
+ ---------------------------------------------------------------------------------------------------------
+ 
+implementazione di una serie temporale raster ( tsraster ) con dati di tipo vettoriale
+l'idea e' realizzare una serie temporale di mappe raster con i dati non conservati in una serie di immagini tif ma dentro una opportuna stuttura dati in un database
+ 
+1) preparazione dei dati
+
+sono necessarie 2 tabelle:
+1) la tabella con le geometrie che chiameremo in questo documento GRID
+2) la tabella con i dati per le singole geometrie e per ogni data che chiameremo DATA
+
+la tabella GRID deve almeno avere le seguenti colonne:
+1) una colonna univoca ( intera ) identificativa del poligono
+2) una colonna contenente la geometria , questa geometria puo' essere sia un punto che un rettangolo
+
+la tabella DATA deve avere almeno le seguenti colonne:
+1) una colonna intera che referenzia la colonna univoca di GRID
+2) una colonna di tipo date o timestamp con la data del "dato"
+
+inoltre deve avere una o piu' colonne contenenti i valori delle grandezze,
+in questa maniera una sola struttura dati puo' contenere i dati di piu' serie temporali purche' queste condividano la struttura geometrica e la lista delle date. 
+
+esempio: un ipotetico sistema per i dati meteo era5
+
+la struttura della GRID
+CREATE TABLE GRID
+(
+  id integer NOT NULL,
+  lat double precision,
+  lon double precision,
+  cover double precision,
+  height double precision,
+  geom geometry,             <- questa e' la colonna delle geometrie
+  i integer,
+  j integer,
+  k integer                  <- questa e' la colonna con l'identificativo della poligono
+);
+
+la struttura della DATA:
+
+CREATE TABLE DATA
+(
+  id integer NOT NULL,
+  i integer,
+  j integer,
+  k integer,                                 <- questa e' il riferimento nella GRID 
+  basedate timestamp without time zone,      <- questa e' la colonna con le date
+  meteodate timestamp without time zone,
+  u10 double precision,                      <- questa e le successive sono le colonne con i valori 
+  v10 double precision,
+  d2 double precision,
+  t2 double precision,
+  ssr double precision,
+  str double precision,
+  sp double precision,
+  ssrd double precision,
+  strd double precision,
+  tp double precision,
+  wind double precision
+);  
+
+2) pubblicazione layer in geoserver
+
+
+3) setup del datasets.json 
+
+nel blocco "references" : 
+il valore "type" va settato a "postgis",
+il valore "datum" va settato a "" 
+
+tutto il resto va configurato come un tsraster standard
