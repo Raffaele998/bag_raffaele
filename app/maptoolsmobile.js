@@ -450,6 +450,19 @@ function MapManagerMobile()
             maxZoom: config.view.maxZoom
         });
 
+        var olLayer=new ol.layer.Tile({
+            source: new ol.source.OSM()
+        });
+
+        var bingLayer=new ol.layer.Tile({
+            visible: true,
+            preload: Infinity,
+            source: new ol.source.BingMaps({
+                key: config.bingKey,
+                imagerySet: 'AerialWithLabels'
+            })
+        });
+
         //map
         map = new ol.Map({
             target: 'map',
@@ -463,9 +476,7 @@ function MapManagerMobile()
                 scaleLineControl,mousePositionControl
             ]),
             layers: [
-                new ol.layer.Tile({
-                  source: new ol.source.OSM()
-                })
+                bingLayer //,olLayer
             ]
         });
 
@@ -750,13 +761,19 @@ function MapManagerMobile()
             //debugger;
             if(record.get('leaf') && (record.get('group') != 'baselayer') && (record.get('dataset')!=undefined)){
                 var urlsrv=(record.get('dataset').geoserverurlsrv==undefined)?config.geoserver.urlsrv: record.get('dataset').geoserverurlsrv;
+                if(urlsrv.indexOf('?')==-1){
+                    urlsrv+='?';
+                }
+                else{
+                    urlsrv+='&';
+                }
                 var references=record.get('dataset').references;
                 if((references.type==undefined)||(references.type=='geoserver')||(references.type=='postgis')){
                     nameSpace = references.geoserver.split(':')[0];
-                    uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
+                    uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
                 }
                 else if(references.type!="xyz"){
-                    uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
+                    uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
                 }
                 if(uri!=null){
                     present=false;
@@ -807,30 +824,58 @@ function MapManagerMobile()
             console.info(err);
         }
         if(xmlJSON!=null){
-            var layers = xmlJSON.Capability.Layer.Layer;
-            for (var i = 0; i < layers.length; i++) {
-                s0 = layers[i].Name; //WMS layer name
-                attr = layers[i].BoundingBox;
-                var bboxId=MMM._bboxToSet(s0);
-                if((bboxId!=null)&&(MMM.bboxesMissed!=0)){
-                    if(Array.isArray(attr)){
-                        for (var j = 0; j < attr.length; j++) {
-                            if(attr[j].CRS.split(':')[0] == 'EPSG'){
-                                s1 = attr[j].CRS;
-                                if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+            if(xmlJSON.Capability!=undefined){
+                var layers = xmlJSON.Capability.Layer.Layer;
+                for (var i = 0; i < layers.length; i++) {
+                    s0 = layers[i].Name; //WMS layer name
+                    attr = layers[i].BoundingBox;
+                    var bboxId=MMM._bboxToSet(s0);
+                    if((bboxId!=null)&&(MMM.bboxesMissed!=0)){
+                        if(Array.isArray(attr)){
+                            for (var j = 0; j < attr.length; j++) {
+                                if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                                    s1 = attr[j].CRS;
+                                    if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+                                        s2 = [
+                                            Number(attr[j].miny),
+                                            Number(attr[j].minx),
+                                            Number(attr[j].maxy),
+                                            Number(attr[j].maxx)
+                                        ];
+                                    }
+                                    else{
+                                        s2 = [
+                                            Number(attr[j].minx),
+                                            Number(attr[j].miny),
+                                            Number(attr[j].maxx),
+                                            Number(attr[j].maxy)
+                                        ];
+                                    }
+                                    //data.push({name: s0, epsg: s1, bbox: s2});
+                                    console.groupCollapsed('layerName: '+s0+' set!');
+                                    console.table(s2);
+                                    console.info('epsg: '+s1);
+                                    console.groupEnd('layerName: '+s0+' set!');
+                                }
+                            }
+                        }
+                        else{
+                            if(attr.CRS.split(':')[0] == 'EPSG'){
+                                s1 = attr.CRS;
+                                if(attr.CRS.split(':')[1] == '4326'){
                                     s2 = [
-                                        Number(attr[j].miny),
-                                        Number(attr[j].minx),
-                                        Number(attr[j].maxy),
-                                        Number(attr[j].maxx)
+                                        Number(attr.miny),
+                                        Number(attr.minx),
+                                        Number(attr.maxy),
+                                        Number(attr.maxx)
                                     ];
                                 }
                                 else{
                                     s2 = [
-                                        Number(attr[j].minx),
-                                        Number(attr[j].miny),
-                                        Number(attr[j].maxx),
-                                        Number(attr[j].maxy)
+                                        Number(attr.minx),
+                                        Number(attr.miny),
+                                        Number(attr.maxx),
+                                        Number(attr.maxy)
                                     ];
                                 }
                                 //data.push({name: s0, epsg: s1, bbox: s2});
@@ -840,39 +885,13 @@ function MapManagerMobile()
                                 console.groupEnd('layerName: '+s0+' set!');
                             }
                         }
+                        MMM.bboxes[bboxId].epsg=s1;
+                        MMM.bboxes[bboxId].bbox=s2;
+                        MMM.bboxesMissed--;
                     }
-                    else{
-                        if(attr.CRS.split(':')[0] == 'EPSG'){
-                            s1 = attr.CRS;
-                            if(attr.CRS.split(':')[1] == '4326'){
-                                s2 = [
-                                    Number(attr.miny),
-                                    Number(attr.minx),
-                                    Number(attr.maxy),
-                                    Number(attr.maxx)
-                                ];
-                            }
-                            else{
-                                s2 = [
-                                    Number(attr.minx),
-                                    Number(attr.miny),
-                                    Number(attr.maxx),
-                                    Number(attr.maxy)
-                                ];
-                            }
-                            //data.push({name: s0, epsg: s1, bbox: s2});
-                            console.groupCollapsed('layerName: '+s0+' set!');
-                            console.table(s2);
-                            console.info('epsg: '+s1);
-                            console.groupEnd('layerName: '+s0+' set!');
-                        }
-                    }
-                    MMM.bboxes[bboxId].epsg=s1;
-                    MMM.bboxes[bboxId].bbox=s2;
-                    MMM.bboxesMissed--;
                 }
+                console.time(layers.length+' layers in ');
             }
-            console.time(layers.length+' layers in ');
         }
         console.groupCollapsed('Seting Bounding Boxes Set');
         //this.bboxes = this.bboxes.concat(data);
@@ -1005,7 +1024,7 @@ function MapManagerMobile()
                 height: 300,
                 width: 420,
                 id:name,
-                title: "Info "+newTitle,
+                title: "<h6><b>Info "+newTitle+'</b></h6>',
                 layout: 'fit',
                 scrollable:true,
                 html:html,
@@ -1013,8 +1032,8 @@ function MapManagerMobile()
                 flex:1,
                 closable:true,
                 listeners:{
-                    afterlayout: function(win, layout, eOpts){
-                        MMM.setWinPos(win.getX(), win.getY());
+                    afterlayout: function(panel, layout, eOpts){
+                        //MMM.setWinPos(win.getX(), win.getY());
                     },
                     close: function(panel, eOpts){
                         MMM.markerRemoveFeaturesBy('layerId',name);
@@ -1028,7 +1047,8 @@ function MapManagerMobile()
             MMM.setMarker('Point', coor, MMM.map.getView().getProjection().getCode(), name, undefined, name, 'info', undefined)
 
             Ext.getCmp('infopanel').setDisabled(false);
-            Ext.getCmp('infopanel').add(winConfig);
+            //Ext.getCmp('infopanel').add(winConfig);
+            Ext.getCmp('infopanel').insert(0,winConfig);
             Ext.getCmp('mainTabPanel').setActiveTab(1);
 
         }
@@ -1403,7 +1423,10 @@ function layoutInit()
                                     pack: 'start',
                                     align: 'stretch'
                                 },*/
-                                layout: 'accordion',
+                                layout: {
+                                    type: 'accordion',
+                                    animate: false
+                                },
                                 items:[],
                                 listeners:{
                                     remove:function(panel, component, eOpts){

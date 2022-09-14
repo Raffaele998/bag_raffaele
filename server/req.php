@@ -246,7 +246,11 @@ function build_url_rasdaman($base,$params,$limit,$start,$sort,$filter,$datas,$no
 
 function build_url($base,$params,$limit,$start,$sort,$filter,$nolimit=false) {
 	global $dbg;
-	$url = $base . "?";
+	if (strpos($base,'?')===false)
+		$chr = '?';
+	else
+		$chr = '&';
+	$url = $base . $chr;
 	if ($dbg) {
 		echo "<b>build_url</b><br>";
 		echo "base:$base<br>";
@@ -619,8 +623,10 @@ switch($mode){
 			$layer_name = $params['layer_name'];
 			$datas = find('datasets','layer_name',$layer_name);	
 			$dp = ( isset($datas['decimalPrecision']) ? $datas['decimalPrecision'] : 2 ); 
-			if ($dbg)
+			if ($dbg) {
 				debugging('<b>datas</b>',$datas);
+				echo "<b>datas_type</b> $datas[type]<br>";
+			}
 			if ( ($datas['type']=='raster' || $datas['type']=='tsraster') && isset($datas['references']['type']) && $datas['references']['type']=='rasdaman') {
 				$url = build_url_rasdaman($base,$params,$limit,$start,$sort,$filter,$datas);
 				if($dbg) debugging('<b>url</b>', $url);
@@ -825,7 +831,11 @@ switch($mode){
 			$request = "request=DescribeFeatureType";
 			//$typename = "typename=$params[typename]";
 			$outputformat = "outputformat=application/json";
-			$url = $base."?".$service."&".$request."&".$typename."&".$outputformat;
+			if (strpos($base,'?')===false)
+				$chr = '?';
+			else
+				$chr = '&';
+			$url = $base.$chr.$service."&".$request."&".$typename."&".$outputformat;
 			if ($dbg) {
 				echo "<b>URL</b> $url<br>";
 			}

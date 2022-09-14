@@ -3328,13 +3328,19 @@ function MapManager()
             var tmp, nameSpace, uri=null, present;
             if(record.get('leaf') && (record.get('group') != 'baselayer')){
                 var urlsrv=(record.get('layer').getProperties().MTConfig.geoserverurlsrv==undefined)?record.get('layer').getSource().getUrls()[0]: record.get('layer').getProperties().MTConfig.geoserverurlsrv;
+                if(urlsrv.indexOf('?')==-1){
+                    urlsrv+='?';
+                }
+                else{
+                    urlsrv+='&';
+                }
                 var references=record.get('layer').getProperties().MTConfig.references;
                 if((references.type==undefined)||(references.type=='geoserver')||(references.type=='postgis')){
                     nameSpace = record.get('layer').getSource().getParams().LAYERS.split(':')[0];
-                    uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
+                    uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
                 }
                 else if(references.type!="xyz"){
-                    uri =  urlsrv + '?service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
+                    uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
                 }
                 if(uri!=null){
                     present=false;
@@ -4774,7 +4780,13 @@ function MapManager()
                                 var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
                                 var typeName = lay.getSource().getParams().LAYERS;
                                 var viewParams= (lay.getSource().getParams().viewparams!=undefined)? lay.getSource().getParams().viewparams: '';
-                                var url= baseUrl + '?service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName+'&viewParams='+viewParams+'&outputFormat=json';
+                                if(baseUrl.indexOf('?')==-1){
+                                    baseUrl+='?';
+                                }
+                                else{
+                                    baseUrl+='&';
+                                }
+                                var url= baseUrl + 'service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName+'&viewParams='+viewParams+'&outputFormat=json';
                                 MM._requestParse('wfs2zs',url,lay,title,null);
                             }
                             else{
@@ -4787,7 +4799,13 @@ function MapManager()
                                 var typeName = lay.getSource().getParams().LAYERS;
                                 var viewParams= (lay.getSource().getParams().viewparams!=undefined)? lay.getSource().getParams().viewparams: '';
                                 var title = lay.getProperties().MTConfig.title+ ' - Table';
-                                var url= baseUrl + '?service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName + '&viewParams='+viewParams+'&outputFormat=json';
+                                if(baseUrl.indexOf('?')==-1){
+                                    baseUrl+='?';
+                                }
+                                else{
+                                    baseUrl+='&';
+                                }
+                                var url= baseUrl + 'service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName + '&viewParams='+viewParams+'&outputFormat=json';
 
                                 MM._requestParse('wfs',url,lay,title,null,false);
                             }
@@ -5316,6 +5334,7 @@ function MapManager()
     this._setBbox = function(response)
     {
         //TODO se c'è un solo layer va in errore poiche xmlJSON.Capability.Layer.Layer non è, in questo caso, un vettore.
+        //debugger;
         Ext.getBody().mask('Loading data ...');
         var s0,s1,s2, data = new Array(),attr;
         var xmlJSON=null;
@@ -5326,31 +5345,59 @@ function MapManager()
             console.info(err);
         }
         if(xmlJSON!=null){
-            var layers = xmlJSON.Capability.Layer.Layer;
-            for (var i = 0; i < layers.length; i++) {
-                s0 = layers[i].Name; //WMS layer name
-                attr = layers[i].BoundingBox;
-                var bboxId=MM._bboxToSet(s0);
-                //console.log('layername:'+s0+'- id: '+bboxId+' - responseId: '+i+' bboxesMissed: '+MM.bboxesMissed);
-                if((bboxId!=null)&&(MM.bboxesMissed!=0)){
-                    if(Array.isArray(attr)){
-                        for (var j = 0; j < attr.length; j++) {
-                            if(attr[j].CRS.split(':')[0] == 'EPSG'){
-                                s1 = attr[j].CRS;
-                                if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+            if(xmlJSON.Capability != undefined){
+                var layers = xmlJSON.Capability.Layer.Layer;
+                for (var i = 0; i < layers.length; i++) {
+                    s0 = layers[i].Name; //WMS layer name
+                    attr = layers[i].BoundingBox;
+                    var bboxId=MM._bboxToSet(s0);
+                    //console.log('layername:'+s0+'- id: '+bboxId+' - responseId: '+i+' bboxesMissed: '+MM.bboxesMissed);
+                    if((bboxId!=null)&&(MM.bboxesMissed!=0)){
+                        if(Array.isArray(attr)){
+                            for (var j = 0; j < attr.length; j++) {
+                                if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                                    s1 = attr[j].CRS;
+                                    if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+                                        s2 = [
+                                            Number(attr[j].miny),
+                                            Number(attr[j].minx),
+                                            Number(attr[j].maxy),
+                                            Number(attr[j].maxx)
+                                        ];
+                                    }
+                                    else{
+                                        s2 = [
+                                            Number(attr[j].minx),
+                                            Number(attr[j].miny),
+                                            Number(attr[j].maxx),
+                                            Number(attr[j].maxy)
+                                        ];
+                                    }
+                                    //data.push({name: s0, epsg: s1, bbox: s2});
+                                    console.groupCollapsed('layerName: '+s0+' set!');
+                                    console.table(s2);
+                                    console.info('epsg: '+s1);
+                                    console.groupEnd('layerName: '+s0+' set!');
+                                }
+                            }
+                        }
+                        else{
+                            if(attr.CRS.split(':')[0] == 'EPSG'){
+                                s1 = attr.CRS;
+                                if(attr.CRS.split(':')[1] == '4326'){
                                     s2 = [
-                                        Number(attr[j].miny),
-                                        Number(attr[j].minx),
-                                        Number(attr[j].maxy),
-                                        Number(attr[j].maxx)
+                                        Number(attr.miny),
+                                        Number(attr.minx),
+                                        Number(attr.maxy),
+                                        Number(attr.maxx)
                                     ];
                                 }
                                 else{
                                     s2 = [
-                                        Number(attr[j].minx),
-                                        Number(attr[j].miny),
-                                        Number(attr[j].maxx),
-                                        Number(attr[j].maxy)
+                                        Number(attr.minx),
+                                        Number(attr.miny),
+                                        Number(attr.maxx),
+                                        Number(attr.maxy)
                                     ];
                                 }
                                 //data.push({name: s0, epsg: s1, bbox: s2});
@@ -5360,39 +5407,13 @@ function MapManager()
                                 console.groupEnd('layerName: '+s0+' set!');
                             }
                         }
+                        MM.bboxes[bboxId].epsg=s1;
+                        MM.bboxes[bboxId].bbox=s2;
+                        MM.bboxesMissed--;
                     }
-                    else{
-                        if(attr.CRS.split(':')[0] == 'EPSG'){
-                            s1 = attr.CRS;
-                            if(attr.CRS.split(':')[1] == '4326'){
-                                s2 = [
-                                    Number(attr.miny),
-                                    Number(attr.minx),
-                                    Number(attr.maxy),
-                                    Number(attr.maxx)
-                                ];
-                            }
-                            else{
-                                s2 = [
-                                    Number(attr.minx),
-                                    Number(attr.miny),
-                                    Number(attr.maxx),
-                                    Number(attr.maxy)
-                                ];
-                            }
-                            //data.push({name: s0, epsg: s1, bbox: s2});
-                            console.groupCollapsed('layerName: '+s0+' set!');
-                            console.table(s2);
-                            console.info('epsg: '+s1);
-                            console.groupEnd('layerName: '+s0+' set!');
-                        }
-                    }
-                    MM.bboxes[bboxId].epsg=s1;
-                    MM.bboxes[bboxId].bbox=s2;
-                    MM.bboxesMissed--;
                 }
+                console.time(layers.length+' layers in ');
             }
-            console.time(layers.length+' layers in ');
         }
         console.groupCollapsed('Seting Bounding Boxes Set');
         //this.bboxes = this.bboxes.concat(data);
@@ -5419,13 +5440,22 @@ function MapManager()
 
     this._bboxToSet = function(name)
     {
+        //debugger;
         var idx=null;
-        
+        var bbname;
         for(var i=0;i<MM.bboxes.length; i++){
-            if(MM.bboxes[i].name==name && MM.bboxes[i].bbox==undefined){
+            if(name.indexOf(':')==-1){
+                var myName=MM.bboxes[i].name.split(':');
+                bbname=myName[myName.length-1];
+            }
+            else{
+                bbname=MM.bboxes[i].name;
+            }
+            
+            if(bbname==name && MM.bboxes[i].bbox==undefined){
                 idx=i;
             }
-            else if(MM.bboxes[i].name==name.substring(0,MM.bboxes[i].name.length)&& MM.bboxes[i].bbox==undefined){
+            else if(bbname==name.substring(0,bbname.length)&& MM.bboxes[i].bbox==undefined){
                 idx=i;
             }
         }
@@ -5487,7 +5517,13 @@ function MapManager()
                             layers=layer.getSource().getParams().LAYERS;
                             style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
                         }
-                        legendURL+="?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
+                        if(legendURL.indexOf('?')==-1){
+                            legendURL+='?';
+                        }
+                        else{
+                            legendURL+='&';
+                        }
+                        legendURL+="REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
                         "&WIDTH="+WIDTH+"&HEIGHT="+HEIGHT+LEGEND_OPTIONS+"&LAYER="+layers+"&STYLE="+style;
                     }
                     else{
@@ -5876,7 +5912,6 @@ function MapManager()
     this.totalPoint=0;
     this._graphRequestParse = function(url,lay,coor,srs)
     {
-        //debugger;
         if(typeof url=="object"){
             //{url:MM_graphServer,layer:lay,coordinate:coor,srs:srs,color:color}
             var gconfig=url;
@@ -9781,30 +9816,34 @@ function MapManager()
     this._downloadLayerUrl=function(type,lay)
     {
         var url=null;
+        var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
+        if(baseUrl.indexOf('?')==-1){
+            baseUrl+='?';
+        }
+        else{
+            baseUrl+='&';
+        }
         switch(type){
             case 'shape-zip':
-            case 'application/json':
-                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
+            case 'application/json':                
                 var typeName = lay.getSource().getParams().LAYERS;
-                url= baseUrl + '?service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
+                url= baseUrl + 'service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
                 if(lay.getSource().getParams().viewparams!=null){
                     url+= '&viewParams='+encodeURIComponent(lay.getSource().getParams().viewparams);
                 }
                 url+='&outputFormat='+type;
             break;
             case 'wfs':
-                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
                 var typeName = lay.getSource().getParams().LAYERS;
-                url= baseUrl + '?service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
+                url= baseUrl + 'service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
                 if(lay.getSource().getParams().viewparams!=null){
                     url+= '&viewParams='+encodeURIComponent(lay.getSource().getParams().viewparams);
                 }
                 url+='&outputFormat=shape-zip';
             break;
             case 'wcs':
-                var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
                 var typeName = lay.getSource().getParams().LAYERS;
-                url= baseUrl + '?service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName;
+                url= baseUrl + 'service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName;
             break;
         }
         return url;
@@ -9815,7 +9854,7 @@ function MapManager()
         lay=this._getLayerByName(layerName);
         var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
         var typeName = lay.getSource().getParams().LAYERS;
-        //var url= baseUrl + '?service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName+'&outputFormat=json&featureId='+featureId;
+        
         Ext.Ajax.request({
             async: false,
             url: 'server/req.php',
