@@ -426,7 +426,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       {"dataIndex":"comune","text":"Codice Comune","hidden":false, "editable":false},
       {"dataIndex":"foglio","text":"Foglio","hidden":false, "editable":false},
       {"dataIndex":"mappale","text":"Particella","hidden":false, "editable":false},
-      {"dataIndex":"livello_name","text":"Livello","hidden":false, "editable":true,"editMode":"combo"},
+      {"dataIndex":"livello_name","text":"Livello","hidden":false, "editable":true,"editMode":"combo","extras":{"allowBlank":false}},
       {"dataIndex":"livello_id","text":"Livello","hidden":true, "editable":false,"editMode":"combo"},
       {"dataIndex":"livello","text":"Livello","hidden":false, "editable":true},
       {"dataIndex":"cancellato","text":"Cancellato","hidden":false, "editable":false,"delfield":true}
@@ -461,6 +461,10 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       Valori possibili "combo". Il dataIndex **deve essere nella forma**: nomecampo**_name** e **deve essere presente un ulteriore campo con dataIndex nella forma**: nomecampo**_id**. Il secondo campo **non deve essere editabile** ed eventualmente pu&ograve; essere hidden (nascosto).
       
       Il campo nel database che verrà editato sarà nomecampo_id quindi il layer deve essere pubblicato in modo che venga joinato con una tabela ausiliaria "nomecampo" con le colonne id e name che contengono i valori possibili.
+    
+    * ### extras: objects
+      
+      Un oggetto che contenga i _"config"_ _ExtJs_ compatibili con il tipo (ad esempio **_allowBlank:false_** per rendere obbligatorio il campo).
       
       **ATTENZIONE**
       I campi che si vogliono far editare devono essere nella tabella indicata nel campo **datum** **e non di una eventuale tebella ad esso joinata**. La tabella indicata nel campo **datum** non dovr&agrave; essere una **vista**.

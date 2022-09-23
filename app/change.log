@@ -155,3 +155,6 @@ changeLOG:
         Prima versione del mobile
     20220905
         Versione 2.8.0
+    20220923
+        Aggiunta la possibilità di avere campi obbligatori e non per la funzione "edit"
+        Versione 2.8.1

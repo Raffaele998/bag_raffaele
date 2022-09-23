@@ -8132,11 +8132,13 @@ function MapManager()
                             if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
                                 if(gridOptions.fields[i].dataIndex==fields[j].name){
                                     var editMode = (gridOptions.fields[i].editMode!=undefined)? editMode=gridOptions.fields[i].editMode : null;
+                                    var extras= (gridOptions.fields[i].extras!=undefined)? extras=gridOptions.fields[i].extras : null;
                                     data.push({
                                         text:gridOptions.fields[i].text,
                                         dataIndex:gridOptions.fields[i].dataIndex,
                                         type:fields[j].type,
-                                        editMode:editMode
+                                        editMode:editMode,
+                                        extras:extras
                                     });
                                 }
                             }
@@ -8175,10 +8177,10 @@ function MapManager()
             Ext.getCmp('MTEModifyWin').close();
         }
         var formItems=[];
-
+        console.log(config);
         for (var i in config){
             var fi={
-                allowBlank:false,
+                //allowBlank:false,  TODO aggiungere tutti i parametri extjs possibili
                 fieldLabel:config[i].text,
                 name:config[i].dataIndex,
                 value:record.get(config[i].dataIndex)
@@ -8212,6 +8214,37 @@ function MapManager()
                     break;
                 }
             }
+            else if(config[i].editMode=='readOnly'){
+                switch(config[i].type){
+                    case 'number':
+                        //fi.format='000.00';
+                        fi.decimalSeparator='.';
+                        fi.decimalPrecision=2;
+                        fi.submitLocaleSeparator=false,
+                        fi.xtype='numberfield';
+                    break;
+                    case 'int':
+                    case 'integer':
+                        fi.xtype='numberfield';
+                        //fi.format='0';
+                        fi.decimalPrecision=0;
+                    break;
+                    case 'boolean':
+                        fi.xtype='checkbox';
+                        fi.inputValue=1;
+                        fi.uncheckedValue=0;
+                    break;
+                    case 'date':
+                        fi.format='Y-m-d';
+                        fi.xtype='datefield';
+                    break;
+                    default:
+                        fi.xtype='textfield';
+                    break;
+                }
+                fi.readOnly=true;
+                fi.submitValue=false;
+            }
             else{
                 
                 fi.store=new Ext.data.Store({
@@ -8241,6 +8274,14 @@ function MapManager()
                 fi.value=record.get(fi.name);
                 //fi.name=config[i].dataIndex.split("_")[0]+"_id",
                 //console.log(fi.value);
+            }
+
+            if(config[i].extras!=null){
+                var extras=config[i].extras;
+                console.log(config[i].extras);
+                for(var j in extras){
+                    fi[j]=extras[j];
+                }
             }
 
             formItems.push(fi);
