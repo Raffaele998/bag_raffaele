@@ -583,16 +583,19 @@ $def_highspeed = true;
 			$conn = pg_connect($ccx);
 			$res = pg_query($conn,$sql);
 			if ($dbg) {
-				ECHO "<b>SQL_NO</b> " . pg_num_rows($res) . "<br>";
+				echo "<b>SQL_NO</b> " . pg_num_rows($res) . "<br>";
+				echo "<b>DATE_NO</b> " . count($dataset['date']) . "<br>";
 			}
 			$result = '[';
 			$comma = '';
 			if(pg_num_rows($res)>0) {
 				while($r = pg_fetch_assoc($res)) {
 					$dt = $r['date'];
-					$rr = $r['v'];
-					$result .= $comma . '{"date":' . "\"$dt\"" . ',"value":' . $rr . '}'; 
-					$comma = ',';
+					if (in_array($dt,$dataset['date'])) {
+						$rr = $r['v'];
+						$result .= $comma . '{"date":' . "\"$dt\"" . ',"value":' . $rr . '}'; 
+						$comma = ',';
+					}
 				}
 			}
 			else {

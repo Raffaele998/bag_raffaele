@@ -8407,28 +8407,35 @@ function MapManager()
         return {color:color,number:featLength, coor, srs, geometryType};
     }
 
-    this._infoWindow=function(config)
+    this._infoWindow=function(mconfig)
     {
-		var tmplay = config.lay;
-        var id='infoWindow'+config.layerID;
-        var store=config.store;
-        console.log(store.getCount());
+        var winMode='single';
+        if(typeof config.infoInWindow!='undefined'){
+            if(config.infoInWindow){
+                if(typeof config.infoMultiLayer!='undefined'){
+                    if(config.infoMultiLayer){
+                        winMode='multi';
+                    }
+                }
+            }
+        }
+        var id='infoWindow'+mconfig.layerID;
+        var store=mconfig.store;
         if(Ext.getCmp(id)!=undefined){
             Ext.getCmp(id).destroy();
         }
 
         var fields = store.model.fields;
-        var gridOptions=config.lay.getProperties().MTConfig.grid;
+        var gridOptions=mconfig.lay.getProperties().MTConfig.grid;
         var columns=this._columnParse(gridOptions,fields,'info');
-        var infoMarker=this._gridInfoShowMarker(1, store.getAt(0), config.lay, config.pixelCoor);
-
+        var infoMarker=this._gridInfoShowMarker(1, store.getAt(0), mconfig.lay, mconfig.pixelCoor);
         var infoWinHeight=125;
         var html='<table class="info-table">';
         for(var i=0; i<store.getCount(); i++){
             var record=store.getAt(i).data;
-            var newTitle=config.lay.getProperties().MTConfig.title;
-            if(config.lay.getProperties().MTConfig.type=='tsraster'){
-                newTitle=config.lay.getProperties().MTConfig.titlePrefix+' ('+config.lay.getProperties().MTConfig.date+')';
+            var newTitle=mconfig.lay.getProperties().MTConfig.title;
+            if(mconfig.lay.getProperties().MTConfig.type=='tsraster'){
+                newTitle=mconfig.lay.getProperties().MTConfig.titlePrefix+' ('+mconfig.lay.getProperties().MTConfig.date+')';
             }
             html+="<thead><tr style='background-color:"+infoMarker.color+" !important;'><th colspan='2'>"+infoMarker.number+" - "+newTitle+"</th></tr></thead>";
             html+="<tbody>";
@@ -8481,11 +8488,11 @@ function MapManager()
                     }
                 }
             ],
-            title: locale.info,
+
             iconCls:'info',
             id:id,
             height: (infoWinHeight>335)?335:infoWinHeight,
-            width: 400,
+            //width: 400,
             layout: 'fit',
             items: {  // Let's put an empty grid in just to illustrate fit layout
                 xtype: 'panel',
@@ -8495,7 +8502,10 @@ function MapManager()
             },
             listeners:{
                 close: function(panel,eOpts){
-                    MM.markerRemoveFeaturesBy('layerId','gridPoint'+config.layerID);
+                    MM.markerRemoveFeaturesBy('layerId','gridPoint'+mconfig.layerID);
+                },
+                destroy:function(){
+                    MM.markerRemoveFeaturesBy('layerId','gridPoint'+mconfig.layerID)
                 }
             }
         }
@@ -8508,7 +8518,47 @@ function MapManager()
             }
         }
 
-        Ext.create('Ext.window.Window', infoWinConfig).show();
+        if(typeof winMode=='undefined' || winMode=='single'){
+            infoWinConfig.width=400;
+            infoWinConfig.title=locale.info;
+            this._infoSingleWindowContainer(infoWinConfig);
+        }
+        else{
+            infoWinConfig.title=locale.info+' - '+mconfig.lay.getProperties().MTConfig.title;
+            this._infoMultiWindowContainer(infoWinConfig);
+        }
+    }
+
+    this._infoSingleWindowContainer=function(config){
+        Ext.create('Ext.window.Window', config).show();
+    }
+
+    this._infoMultiWindowContainer=function(config){
+        var win;
+        if(Ext.getCmp('infoMultiWindowContainer')){
+            win=Ext.getCmp('infoMultiWindowContainer');
+            win.add(config);
+            //Ext.getCmp(config.id).expand(true);
+        }else{
+            win=Ext.create('Ext.window.Window',{
+                id:'infoMultiWindowContainer',
+                items:[config],
+                width: 420,
+                height: config.height+80,
+                layout: 'accordion',
+                cls: Ext.baseCSSPrefix + 'shadow',
+                defaults: {
+                    bodyPadding: 10
+                },
+                listeners:{
+                    /*add:function(win,component,index,eOpts){
+                        console.log(index);
+                        component.expand(true);
+                    }*/
+                }
+            });
+            win.show();
+        }
     }
 
     this._filter=function(fieldType)

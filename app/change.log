@@ -158,3 +158,6 @@ changeLOG:
     20220923
         Aggiunta la possibilità di avere campi obbligatori e non per la funzione "edit"
         Versione 2.8.1
+    20221020
+        Aggiunta la possibilità di visualizzare tutte le info dei layer visibili in un'unica finestra.
+        Corretto un baco (feature?) per le serie temporali di raster da vettoriali.

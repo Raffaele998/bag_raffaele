@@ -18,7 +18,7 @@
     * [`visible`: boolean](#visible-boolean)
     * [`disabled`: boolean](#disabled-boolean1)
 
-</details>infoInWindow
+</details>
 
 <details><summary><b>bbextent</b></summary>
 
@@ -126,6 +126,7 @@
 * [**`more-params`**]
 
     * [`infoInWindow`: boolean**](#enabled-boolean)
+    * [`infoMultiLayer`: boolean**](#enabled-boolean)
     * [`timeNavigator`: boolean**](#enabled-boolean)
     * [`tabLegend`: boolean**](#enabled-boolean)
 
@@ -1023,9 +1024,15 @@ Per le altre caratteristiche del grafico consultare il file *datasets.json*.
 
  Ulteriori parametri non obbligatori sono:
 
- * ### `infoInWindow`: boolean
+* ### `infoInWindow`: boolean
 
     Se settato *true* mostra l&apos;info dell&apos;interrogazione di un layer in una finestra anzicch&egrave; nell&apos;area in basso.
+    Valore di default: ***false***.
+
+* ### `infoMultiLayer`: boolean
+
+    Se settato *true* mostra le info di tutti i layer visibili (accessi), in un&apos;unica finestra.
+    Attivo solo se **infoInWindow** &egrave; settato come ***true***.
     Valore di default: ***false***.
 
 * ### `timeNavigator`: boolean
