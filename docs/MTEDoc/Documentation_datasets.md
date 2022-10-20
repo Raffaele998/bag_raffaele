@@ -596,7 +596,8 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     
     * `"postgis"`;
     * `"GEOjson"`;
-    * `"xyz"`.
+    * `"xyz"`;
+    * `"imagemosaic"` (per le serie temporali pubblicate su geoserver come ***imagemosaic***).
   
   <div id='datum-string' />
   
