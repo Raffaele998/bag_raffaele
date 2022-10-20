@@ -561,15 +561,24 @@ $def_highspeed = true;
 			$pp = "st_makepoint($x,$y),$srid)";
 			$sql = str_replace('%pp%',$pp,$dataset['references']['datum']);
 			$sql .= " ORDER BY date";
-			if ($dbg) {
-				echo "<b>SQL</b> $sql<br>";
-			}
+			$myhost = $host;
 			if (isset($dataset['references']['datumdb'])) {
-				$dbname = $dataset['references']['datumdb'];
-				$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+				$dbnamex = $dataset['references']['datumdb'];
+				$dbnamey = explode('@',$dbnamex);
+				$dbname = $dbnamey[0];
+				if (count($dbnamey)>1) {
+					$myhost = $dbnamey[1];
+				}
+				$ccx = "host=$myhost port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
 			}
 			else {
 				$ccx = $connection;
+			}
+			if ($dbg) {
+				echo "<b>HOST</b> $myhost<br>";
+				echo "<b>DB</b> $dbname<br>"; 
+				echo "<b>CCX</b> $ccx<br>";
+				echo "<b>SQL</b> $sql<br>";
 			}
 			$conn = pg_connect($ccx);
 			$res = pg_query($conn,$sql);

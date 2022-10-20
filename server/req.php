@@ -741,15 +741,25 @@ switch($mode){
 					echo "<b>X/Y</b> $x $y<br>";
 					echo "<b>SQL</b> $sql<br>";
 				}
+
+				$myhost = $host;
 				if (isset($datas['references']['datumdb'])) {
-					$dbname = $datas['references']['datumdb'];
-					$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+					$dbnamex = $dataset['references']['datumdb'];
+					$dbnamey = explode('@',$dbnamex);
+					$dbname = $dbnamey[0];
+					if (count($dbnamey)>1) {
+						$myhost = $dbnamey[1];
+					}
+					$ccx = "host=$myhost port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
 				}
 				else {
 					$ccx = $connection;
 				}
 				if ($dbg) {
-					echo "$ccx<br>";
+					echo "<b>HOST</b> $myhost<br>";
+					echo "<b>DB</b> $dbname<br>"; 
+					echo "<b>CCX</b> $ccx<br>";
+					echo "<b>SQL</b> $sql<br>";
 				}
 				$conn = pg_connect($ccx);
 				$res = pg_query($conn,$sql);
@@ -959,16 +969,24 @@ switch($mode){
 				else {
 					$sql = "SELECT $flds FROM $table WHERE $sqlfilter ORDER BY $srt";
 				}
+				$myhost = $host;
 				if (isset($datas['references']['datumdb'])) {
-					$dbname = $datas['references']['datumdb'];
-					$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+					$dbnamex = $dataset['references']['datumdb'];
+					$dbnamey = explode('@',$dbnamex);
+					$dbname = $dbnamey[0];
+					if (count($dbnamey)>1) {
+						$myhost = $dbnamey[1];
+					}
+					$ccx = "host=$myhost port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
 				}
 				else {
-					$ccx = $connection;
+						$ccx = $connection;
 				}
 				if ($dbg) {
-					echo "<b>CONN </b>$ccx<br>";
-					echo "<b>SQL </b>$sql<br>";
+					echo "<b>HOST</b> $myhost<br>";
+					echo "<b>DB</b> $dbname<br>"; 
+					echo "<b>CCX</b> $ccx<br>";
+					echo "<b>SQL</b> $sql<br>";
 				}
 				$conn = pg_connect($ccx);
 //				fwrite($f,"$sql\n");
@@ -1084,15 +1102,24 @@ switch($mode){
 				else{
 					$sql = ($sorter == null ? "SELECT $reference_fid FROM $table ORDER BY $reference_fid LIMIT 1 OFFSET $start" :
 											  "SELECT $reference_fid,$field FROM $table ORDER BY $field $dir, $reference_fid LIMIT 1 OFFSET $start" );
+					$myhost = $host;
 					if (isset($datas['references']['datumdb'])) {
-						$dbname = $datas['references']['datumdb'];
-						$ccx = $connection="host=$host port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+						$dbnamex = $dataset['references']['datumdb'];
+						$dbnamey = explode('@',$dbnamex);
+						$dbname = $dbnamey[0];
+						if (count($dbnamey)>1) {
+							$myhost = $dbnamey[1];
+						}
+						$ccx = "host=$myhost port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
 					}
 					else {
 						$ccx = $connection;
 					}
 					if ($dbg) {
-						echo "$ccx<br>";
+						echo "<b>HOST</b> $myhost<br>";
+						echo "<b>DB</b> $dbname<br>"; 
+						echo "<b>CCX</b> $ccx<br>";
+						echo "<b>SQL</b> $sql<br>";
 					}
 					$conn = pg_connect($ccx);
 //					fwrite($f,"$sql\n");

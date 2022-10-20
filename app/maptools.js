@@ -685,12 +685,42 @@ function MapManager()
                 }
             }
             else if(MM.clickOnMapMode==1){
+                var infoMultiLayer=false;
+                if(typeof config.infoInWindow!='undefined'){
+                    if(config.infoInWindow){
+                        if(typeof config.infoMultiLayer!='undefined'){
+                            if(config.infoMultiLayer){
+                                infoMultiLayer=true;
+                            }
+                        }
+                    }
+                }
                 if((lay==null)&&(!MM.drawing)){
                     Ext.Msg.alert(locale.info,locale.selectLayer);
                 }
+                else if(infoMultiLayer){
+                    if(MM.visibleLayers().length>0){
+                        for(var i in MM.visibleLayers()){
+                            var lay=MM.visibleLayers()[i];
+                            if(lay.getProperties().MTConfig.type != 'GeoJSON'){
+                                if(lay.getProperties().MTConfig.references.type=='xyz'){
+                                    var url=null;
+                                    MM._requestParse('wms', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.info, {coor:coor},ctrlKey);
+                                }
+                                else{
+                                    var url= lay.getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
+                                    if (url) { //info su raster singolo o vettoriale
+                                        MM._requestParse('wms', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.info, {coor:coor},ctrlKey);
+                                    }
+                                }
+                            }
+                            else{
+                                MM._requestParse('GeoJSON',null,lay, lay.getProperties().MTConfig.title + ' - ' + locale.info, {coor:coor}, ctrlKey);
+                            }
+                        }
+                    }
+                }
                 else{
-                    //aTEnabled= Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
-                    //zSTEnabled= Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
                     if(MM.selectedLayer == null){
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
@@ -748,6 +778,19 @@ function MapManager()
                 }
             }
         });
+
+        this.visibleLayers=function (){
+            var allLayers=this.map.getAllLayers();
+            var visibleLayers=[];
+            for(var i in allLayers){
+                if(allLayers[i].getVisible()){
+                    if(allLayers[i].getProperties().MTConfig.group!='special' && allLayers[i].getProperties().MTConfig.group!='baselayer'){
+                        visibleLayers.push(allLayers[i]);
+                    }
+                }
+            }
+            return visibleLayers;
+        }
 
         this.select= new ol.interaction.Select({
             condition: ol.events.condition.click
@@ -7238,7 +7281,6 @@ function MapManager()
             handler:MM._filterWindow
         }
 
-
         tBar=[
             {   text: (config.button.text) ? locale.selectAll : '',
                 iconCls: (config.button.icon) ? 'select' : '',
@@ -7802,46 +7844,7 @@ function MapManager()
     
                     listeners:{
                         select: function(rowModel, record, index, eOpts ){
-                            /*var geometryExist=true;
-                            var srs = MM.map.getView().getProjection().getCode();
-                            if (typeof record.get('geometry') != 'undefined') {
-                                var coor = record.get('geometry').coordinates;
-                                var geometryType = record.get('geometry').type;
-                                var srs = record.get('srs');
-                            }
-                            else {
-                                if(pixelCoor!=null){
-                                    var coor = pixelCoor;
-                                    var geometryType = 'Point';
-                                    var srs = MM.map.getView().getProjection().getCode();
-                                }
-                                else{
-                                    geometryExist=false;
-                                } //possibili record senza geometrie
-                            }
-                            if(rowModel.getCount() == 1){
-                                MM.markerRemoveFeaturesBy('layerId', 'gridPoint'+lay.getProperties().MTConfig.idx);
-                            }
-    
-                            var featLength = MM.markerLayer.getSource().getFeatures().length;
-                            var colorLength = config.graph.colors.length;
-                            var color;
-    
-                            if((config.selectedFeatureColor!=undefined) || (config.selectedFeatureColor!=null)){
-                                color=config.selectedFeatureColor;
-                            }
-                            else{
-                                color = config.graph.colors[featLength % colorLength];
-                            }
-    
-                            if(geometryExist){
-                                MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid');
-                            }
-                            else{
-                                Ext.Msg.alert(locale.alert, locale.noGeometry);
-                            }*/
-                            //console.log(rowModel);
-                            MM._gridInfoShowMarker(rowModel.getCount(), record, lay, pixelCoor)
+                            MM._gridInfoShowMarker(rowModel.getCount(), record, lay, pixelCoor);
                         },
                         rowdblclick: function( table, record, tr, rowIndex, e, eOpts ){
                             var records=[record];
@@ -8361,7 +8364,7 @@ function MapManager()
     }
 
     this._gridInfoShowMarker=function(rowModel, record, lay, pixelCoor)
-    {
+    {   
         var geometryExist=true;
         var srs = MM.map.getView().getProjection().getCode();
         if (typeof record.get('geometry') != 'undefined') {
@@ -8409,6 +8412,7 @@ function MapManager()
 		var tmplay = config.lay;
         var id='infoWindow'+config.layerID;
         var store=config.store;
+        console.log(store.getCount());
         if(Ext.getCmp(id)!=undefined){
             Ext.getCmp(id).destroy();
         }
@@ -8416,7 +8420,6 @@ function MapManager()
         var fields = store.model.fields;
         var gridOptions=config.lay.getProperties().MTConfig.grid;
         var columns=this._columnParse(gridOptions,fields,'info');
-
         var infoMarker=this._gridInfoShowMarker(1, store.getAt(0), config.lay, config.pixelCoor);
 
         var infoWinHeight=125;
