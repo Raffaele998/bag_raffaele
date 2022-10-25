@@ -744,7 +744,7 @@ switch($mode){
 
 				$myhost = $host;
 				if (isset($datas['references']['datumdb'])) {
-					$dbnamex = $dataset['references']['datumdb'];
+					$dbnamex = $datas['references']['datumdb'];
 					$dbnamey = explode('@',$dbnamex);
 					$dbname = $dbnamey[0];
 					if (count($dbnamey)>1) {
@@ -971,7 +971,7 @@ switch($mode){
 				}
 				$myhost = $host;
 				if (isset($datas['references']['datumdb'])) {
-					$dbnamex = $dataset['references']['datumdb'];
+					$dbnamex = $datas['references']['datumdb'];
 					$dbnamey = explode('@',$dbnamex);
 					$dbname = $dbnamey[0];
 					if (count($dbnamey)>1) {
