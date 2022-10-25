@@ -6581,14 +6581,18 @@ function MapManager()
             }
             for(var k in lay.getProperties().MTConfig.graphParams.charts){
                 var i=lay.getProperties().MTConfig.graphParams.charts[k].layer;
-                fields.push[{name:i}];
-
+                var name=(lay.getProperties().MTConfig.graphParams.charts[k].title != undefined)?lay.getProperties().MTConfig.graphParams.charts[k].title:i
+                fields.push[{name:name}];
+                var colorCh=(lay.getProperties().MTConfig.graphParams.charts[k].color!=undefined)?lay.getProperties().MTConfig.graphParams.charts[k].color:color;
+                if(lay.getProperties().MTConfig.graphParams.charts[k].layer==lay.getProperties().MTConfig.name){                    
+                    colorCh=color
+                }
                 multiseries.push(
-                    {   name:i,
+                    {   name:name,
                         dataIndex:i,
                         type:lay.getProperties().MTConfig.graphParams.charts[k].chart, 
                         yAxis:lay.getProperties().MTConfig.graphParams.charts[k].yaxis,
-                        color: color, //lay.getProperties().MTConfig.graphParams.charts[k].color
+                        color: colorCh,//color, //lay.getProperties().MTConfig.graphParams.charts[k].color
                         dashStyle: (lay.getProperties().MTConfig.graphParams.charts[k].dashStyle==undefined)?"Solid":lay.getProperties().MTConfig.graphParams.charts[k].dashStyle
                         //'Dash' | 'DashDot' | 'Dot' | 'LongDash' | 'LongDashDot' | 'LongDashDotDot' | 'ShortDash' | 'ShortDashDot' | 'ShortDashDotDot' | 'ShortDot' | 'Solid'
                     }

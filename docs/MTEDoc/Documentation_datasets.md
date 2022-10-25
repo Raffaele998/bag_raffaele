@@ -849,6 +849,11 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       
       Default a `"Solid"`.
 
+    * ##### `color`: string
+      
+      Il colore, in esadecimale, che verrà usato per il grafico non principale. Per il principale verrà utilizzato quello del punto.
+      Se non definito verr&agrave; usato quello del punto.
+
 ------
 
 <button type="button">[Torna su ↑](#table-of-contents)</button>
