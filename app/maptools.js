@@ -770,7 +770,10 @@ function MapManager()
             }
             else{
                 for(var i in plugins.plugins){
-                    if(typeof plugins_data[plugins.plugins[i].id].getident != 'undefined'){
+                    if(typeof plugins_data[plugins.plugins[i].id]=='undefined'){
+                        console.warning('plugin: (id '+i+') '+plugins.plugins[i].id+' not in plugins_data!');
+                    }
+                    else if(typeof plugins_data[plugins.plugins[i].id].getident != 'undefined'){
                         if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
                             plugins_data[plugins.plugins[i].id].execute(evt);
                         }

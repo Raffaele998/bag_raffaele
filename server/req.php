@@ -1356,7 +1356,7 @@ switch($mode){
 		//echo json_encode($datas);echo "<br>";
 		$table = $datas['references']['datum'];
 		$where = $datas['references']['extraParams']['sqlparams'];
-		$geom =  $datas['references']['extraParams']['geomname'];
+		$geom =  (isset($datas['references']['extraParams']['geomname']) ? $datas['references']['extraParams']['geomname'] : 'the_geom');
 		$sql = "SELECT 
 			st_xmin(st_extent(st_transform($geom,3857))) as xmin, 
 			st_ymin(st_extent(st_transform($geom,3857))) as ymin,

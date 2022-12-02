@@ -164,3 +164,5 @@ changeLOG:
         Aggiunta la voce nella documentazione del datasets.json per gli "imagemosic".
     20221025
         Versione 2.8.2
+    20221201
+        Aggiunto controllo sulla corretta registrazione del plugin in plugins_data;

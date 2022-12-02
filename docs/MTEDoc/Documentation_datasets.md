@@ -848,7 +848,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       Riferito a Highcharts.com.
       
       Default a `"Solid"`.
-
+    
     * ##### `color`: string
       
       Il colore, in esadecimale, che verrà usato per il grafico non principale. Per il principale verrà utilizzato quello del punto.
