@@ -161,8 +161,7 @@ changeLOG:
     20221020
         Aggiunta la possibilità di visualizzare tutte le info dei layer visibili in un'unica finestra.
         Corretto un baco (feature?) per le serie temporali di raster da vettoriali.
-        Aggiunta la voce nella documentazione del datasets.json per gli "imagemosic".
-    20221025
-        Versione 2.8.2
+        Aggiunta la voce nella documentazione del datasets.json per gli "imagemosic"
     20221201
         Aggiunto controllo sulla corretta registrazione del plugin in plugins_data;
+        Versione 2.8.2
