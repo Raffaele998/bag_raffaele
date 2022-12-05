@@ -113,6 +113,8 @@
     "resetPassword":"Reset Password",
 
     "save": "Salva",
+    "saveUserPolygonMsg":"Vuoi salvare il poligono disegnato?",
+    "saveUserPolygonsMsg":"Vuoi salvare i poligoni disegnato?",
     "search": "Cerca",
     "selectAll": "Seleziona tutti",
     "selectLayer": "Selezionare un layer",

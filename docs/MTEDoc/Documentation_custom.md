@@ -416,6 +416,7 @@ Definisce le proprietà per il salvataggio della geometria.
 * ### `params`: object
 
     Parametri usati per il salvataggio dei dati in remoto (devono essere settati per il caso specifico).
+    Viene passato un parametro aggiuntivo dalla UI chiamato geojson con il geojson delle features disegnate.
 
 <br>
 

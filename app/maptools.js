@@ -27,7 +27,7 @@ function MapManager()
     this.HzIndex=this.layerZIndex + 100000;
     this.lpFlex=2;
     this.lgpFlex=1;
-    /**Data models 
+    /**Data models
      * @type Ext.data.Model
     */
     this.baseModel= Ext.define('SZStoreModel', {
@@ -108,7 +108,7 @@ function MapManager()
 
     /** end data models */
 
-    /**Internal stores 
+    /**Internal stores
      * @type Ext.data.Store or Ext.data.TreeStore
     */
     this.layerStore= Ext.create('Ext.data.TreeStore', {
@@ -211,10 +211,10 @@ function MapManager()
     /**End internal stores */
 
     this.Version = _MTEVersion_;
-    /** 
-      For more detail see change.log file  
+    /**
+      For more detail see change.log file
     */
-   
+
     this._graphServer='server/graph.php';
 
     /** ol.map object */
@@ -306,7 +306,7 @@ function MapManager()
     this.format= new ol.format.GeoJSON({
         defaultDataProjection: BaseProj
     });
-    
+
     /**defaultMapIcons
      * Default icon in layer tree
      * @type object
@@ -335,7 +335,7 @@ function MapManager()
     /**setDrawGeometry(geometry)
     * Set geometry type (Point, Line, Polygon, etc), to use in drawing tool
     * @param {string} geometry
-    *      possible values for geometry are: 
+    *      possible values for geometry are:
     *          'Point';
     *          'LineString';
     *          'LinearRing';
@@ -369,7 +369,7 @@ function MapManager()
     */
     this.mapInit= function()
     {
-        
+
         var bbox=config.bbextent;
         var extent = ol.proj.transformExtent([bbox.left, bbox.bottom, bbox.right, bbox.top], 'EPSG:900913', 'EPSG:3857');
 
@@ -411,9 +411,9 @@ function MapManager()
             ])
         });
 
-        //first zoom on map extent;   
+        //first zoom on map extent;
         map.once('postcompose',function(evnt){
-            MM.map.getView().fit(MM.extent, {size: MM.map.getSize()});    
+            MM.map.getView().fit(MM.extent, {size: MM.map.getSize()});
         });
 
         // MapManager
@@ -637,7 +637,7 @@ function MapManager()
     /**setMap
     * Registers ol.map object and set some events
     * @param map (ol.map)
-    *      Registered event (ol.Observable): 
+    *      Registered event (ol.Observable):
     *          'click';
     *          'select'.
     */
@@ -754,13 +754,13 @@ function MapManager()
                         Ext.Msg.alert(locale.alert,locale.selectLayer);
                     }
                     else{
-                        if(lay.getProperties().MTConfig.type != 'GeoJSON'){  
+                        if(lay.getProperties().MTConfig.type != 'GeoJSON'){
                             if(lay.getProperties().MTConfig.type=='tsvector'){
                                 MM._getTsFeatures(lay,coor,srs);
                             }
                             else{
                                 MM._graphRequestParse(MM._graphServer,lay,coor,srs);
-                            }                      
+                            }
                         }
                     }
                 }
@@ -1192,7 +1192,7 @@ function MapManager()
                             }
                         }
                     });
-    
+
                     fi.xtype=gridFields[i].editMode;
                     fi.displayField= 'name';
                     fi.valueField= 'id';
@@ -1244,8 +1244,8 @@ function MapManager()
     }
 
     /**_dbTypeToXtype
-     * convert db field types in Ext.grid.column (xtype)     * 
-     * @param {string} type 
+     * convert db field types in Ext.grid.column (xtype)     *
+     * @param {string} type
      */
     this._dbTypeToXtype=function(type)
     {
@@ -1411,7 +1411,7 @@ function MapManager()
                 console.error('server-side failure with status code ' + response.status);
             }
         });
-        
+
         this.addElements(datasets,'root');
 
         this.getCapabilities();
@@ -1432,7 +1432,7 @@ function MapManager()
         })
     */
     this.addLayer = function(int, items, datasetsName, datasetsTitle, datasetsExpanded)
-    {   
+    {
         if((items.phantom == undefined) || (items.phantom==false)){
             if(int==1){
                 var myConfig, timeGroup, date, params, visible=false, def=true;
@@ -1464,7 +1464,7 @@ function MapManager()
                             source=new ol.source.XYZ(({
                                 url: geoserverurl,
                                 crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
-                                serverType: 'xyz', 
+                                serverType: 'xyz',
                                 maxZoom: (items.references.maxZoom!=undefined)? items.references.maxZoom: 42,
                                 minZoom: (items.references.minZoom!=undefined)? items.references.minZoom: 0
                             }));
@@ -1528,7 +1528,7 @@ function MapManager()
 							}
 							else {
 	                            xdatex = date;
-							}	
+							}
 						}
                         else{
                             xdatex = date;
@@ -1749,7 +1749,7 @@ function MapManager()
             myConfig.MTConfig.grid=(typeof myConfig.MTConfig.grid != 'undefined') ? myConfig.MTConfig.grid: null;
             myConfig.MTConfig.MMHidden=(typeof myConfig.MTConfig.MMHidden != 'undefined') ? myConfig.MTConfig.MMHidden: false;
             myConfig.MTConfig.geoserverurlsrv=myConfig.MTConfig.geoserverurlsrv;
-            
+
             if(myConfig.MTConfig.graphParams==undefined){
                 myConfig.MTConfig.bounds = (typeof myConfig.MTConfig.bounds != 'undefined') ? myConfig.MTConfig.bounds : null;
                 myConfig.MTConfig.um = (typeof myConfig.MTConfig.um != 'undefined') ? myConfig.MTConfig.um : null;
@@ -1915,12 +1915,12 @@ function MapManager()
                 checked:false,
                 children: []
             });
-            
+
         }
     }
 
     this.addElements=function(elements, parent)
-    {   
+    {
         for(var i in elements){
             if(elements[i].items!=undefined){
                 this.addLayerContainer(elements[i], parent);
@@ -2028,14 +2028,29 @@ function MapManager()
         }
         var fields,buttons,form;
         //console.log(drawOnUserLayer);
+        var winTitle={title:locale.save,locales:['save']};
         if(drawOnUserLayer){
-            fields=[{
-                fieldLabel: locale.layerName,
-                locales:['layerName'],
-                name: 'layerName',
-                id: 'layerName',
-                allowBlank: false
-            }];
+            var featT=MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
+            var textF=featT.features.length>1?locale.saveUserPolygonsMsg:locale.saveUserPolygonMsg
+            if(config.userGeometrySave.remote){
+                fields=[
+                    {   xtype:'displayfield',
+                        fieldLabel: 'would you like to save drawn polygon/s?',
+                        labelAlign: 'top',
+                        hideLabel: 'true',
+                        value: textF
+                    }
+                ]
+            }
+            else {
+                fields=[{
+                    fieldLabel: locale.layerName,
+                    locales:['layerName'],
+                    name: 'layerName',
+                    id: 'layerName',
+                    allowBlank: false
+                }];
+            }
 
             // Reset and Submit buttons
             buttons = [
@@ -2057,31 +2072,8 @@ function MapManager()
         }
         else{
             var lay=this.selectedLayer;
-            /*if(this.suspendingDraw){
-                this.drawArea.setActive(true);
-                this.suspendingDraw = false;
-                this.drawingActive = true;
-                Ext.getCmp('suspend').setText(locale.modify);
-            }*/
-
+            winTitle={title:locale.layerName,locales:['layername']};
             if(lay.getProperties().MTConfig.edit!=null){
-                /*Ext.Ajax.request({
-                    async: false,
-                    url: 'server/req.php',
-                    timeout : timeout,
-                    params: {
-                        mode: 'geomfields',
-                        params:{
-                            layer_name: lay.getProperties().MTConfig.name
-                        }
-                    },
-                    success: function (response, opts) {
-                        console.log(response.responseText);
-                    },
-                    failure: function (response, opts) {
-                        console.error('server-side failure with status code ' + response.status);
-                    }
-                });*/
                 fields=null;
                 buttons = [
                     {   text : locale.cancel,
@@ -2136,8 +2128,8 @@ function MapManager()
         }
 
         Ext.create('Ext.window.Window', {
-            title: locale.layerName,
-            locales:['layerName'],
+            title: winTitle.title,
+            locales:winTitle.locales,
             id: 'userLayerName',
             height: 200,
             width: 400,
@@ -2151,7 +2143,7 @@ function MapManager()
 
     /**saveUserGeometry
      * save user geometry
-     * @param {object} btn, 
+     * @param {object} btn,
      * @param {object} eOpts
      */
     this.saveUserGeometry = function(btn,eOpts)
@@ -2171,62 +2163,69 @@ function MapManager()
                     url: config.userGeometrySave.url,
                     params: config.userGeometrySave.params,
                     success: function(form, action) {
-                        window.close();
-                        Ext.Msg.alert('Success', "Success");
-                        var item=action.result.item;
-                        if(action.result.new){
-                            var params={'LAYERS': item.references.geoserver, 'TILED': true};
-                            if(typeof item.references.extraParams!= 'undefined'){
-                                var xPar=item.references.extraParams;
-                                for(var k in xPar){
-                                    params[k]=xPar[k];
-                                }
-                            }
-                            var geoserverurl=(typeof item.references.geoserverurl != 'undefined')?item.references.geoserverurl:config.geoserver.url;
-                            var geoserverurlsrv=(typeof item.references.geoserverurlsrv != 'undefined')?item.references.geoserverurlsrv: config.geoserver.urlsrv;
-                            var MConfig={
-                                source:new ol.source.TileWMS(({
-                                    url: geoserverurl,
-                                    params: params,
-                                    crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
-                                    zIndex:MM.HzIndex-1,
-                                    serverType: 'geoserver'
-                                })),
-                                MTConfig: {
-                                    zIndex:MM.HzIndex-1,
-                                    group: action.result.group,
-                                    groupTitle: action.result.grouptitle,
-                                    groupExpanded: true,
-                                    type: item.type,
-                                    name: item.name,
-                                    title: item.title,
-                                    titlePrefix: item.title,
-                                    tools: item.tools,
-                                    cors: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
-                                    actioncolumn: item.actioncolumn,
-                                    toolbar:item.toolbar,
-                                    idfield: item.references.idfield,
-                                    references: item.references,
-                                    grid:item.grid,
-                                    default: true,
-                                    timeGroup: null,
-                                    geoserverurlsrv:geoserverurlsrv
-                                }
-                            }
-                            MM.addLayerContainer({
-                                title: action.result.grouptitle,
-                                name: action.result.group,
-                                expanded: true
-                            });
-                            MM.addLayer(0,MConfig, action.result.group, action.result.grouptitle)
+                        var result=action.result;
+                        if(result.success){
+                          window.close();
+                          Ext.Msg.alert('Success', "Success");
+                          MM.afterUserLayerSave(action.result);
+                          /*var item=action.result.item;
+                          if(action.result.new){
+                              var params={'LAYERS': item.references.geoserver, 'TILED': true};
+                              if(typeof item.references.extraParams!= 'undefined'){
+                                  var xPar=item.references.extraParams;
+                                  for(var k in xPar){
+                                      params[k]=xPar[k];
+                                  }
+                              }
+                              var geoserverurl=(typeof item.references.geoserverurl != 'undefined')?item.references.geoserverurl:config.geoserver.url;
+                              var geoserverurlsrv=(typeof item.references.geoserverurlsrv != 'undefined')?item.references.geoserverurlsrv: config.geoserver.urlsrv;
+                              var MConfig={
+                                  source:new ol.source.TileWMS(({
+                                      url: geoserverurl,
+                                      params: params,
+                                      crossOrigin: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
+                                      zIndex:MM.HzIndex-1,
+                                      serverType: 'geoserver'
+                                  })),
+                                  MTConfig: {
+                                      zIndex:MM.HzIndex-1,
+                                      group: action.result.group,
+                                      groupTitle: action.result.grouptitle,
+                                      groupExpanded: true,
+                                      type: item.type,
+                                      name: item.name,
+                                      title: item.title,
+                                      titlePrefix: item.title,
+                                      tools: item.tools,
+                                      cors: (typeof items.references.cors == 'undefined') ? null : items.references.cors,
+                                      actioncolumn: item.actioncolumn,
+                                      toolbar:item.toolbar,
+                                      idfield: item.references.idfield,
+                                      references: item.references,
+                                      grid:item.grid,
+                                      default: true,
+                                      timeGroup: null,
+                                      geoserverurlsrv:geoserverurlsrv
+                                  }
+                              }
+                              MM.addLayerContainer({
+                                  title: action.result.grouptitle,
+                                  name: action.result.group,
+                                  expanded: true
+                              });
+                              MM.addLayer(0,MConfig, action.result.group, action.result.grouptitle)
+                          }
+                          else{
+                              var now=new Date;
+                              var layerName=item.name;
+                              var lay=MM._findLayerByName(layerName);
+                              lay.getSource().updateParams({"time":now.toISOString()});
+                          }*/
+                          MM._clearDrawd();
                         }
                         else{
-                            var now=new Date;
-                            var layerName=item.name;
-                            var lay=MM._findLayerByName(layerName);
-                            lay.getSource().updateParams({"time":now.toISOString()});
+                            Ext.Mslg.alert(locale.warning,result.errors.reason);
                         }
-                        MM._clearDrawd();                        
                     },
                     failure: function(form, action) {
                         switch (action.failureType) {
@@ -2241,6 +2240,19 @@ function MapManager()
                        }
                     }
                 });
+            }
+        }
+    }
+
+    this.afterUserLayerSave=function(result)
+    {
+        console.log(result);
+        var lay=MM._getLayerByName(result.layname);
+        if(lay!=null){
+            lay.getSource().updateParams('myUpdate',new Date());
+            if(Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx)!=undefined){
+                var store=Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx).getStore();
+                store.reload();
             }
         }
     }
@@ -2671,7 +2683,7 @@ function MapManager()
         }
         return output;
     };
- 
+
     /** Spercial layer: markers for info and time series */
     this.addMarkerLayer = function()
     {
@@ -2967,7 +2979,7 @@ function MapManager()
                                                     MM.selectedLayer.getProperties().MTConfig.default=false;
                                                     MM.removeLayer(config);
                                                 } else {
-                                                    
+
                                                 }
                                             }
                                         });
@@ -2979,7 +2991,7 @@ function MapManager()
                                     Ext.Msg.alert(locale.info,locale.selectLayer);
                                 }
                             }
-                        },                    
+                        },
                         "->",
                         {   tooltip: locale.expandAll,
                             //locales: ["expandAll"],
@@ -3015,7 +3027,7 @@ function MapManager()
                                                     MM._legendRemove(layer)
                                                 }
                                             } else {
-                                                
+
                                             }
                                         } else {
                                             checkedNode[i].set('checked',false);
@@ -3065,19 +3077,19 @@ function MapManager()
                                                 filterFn: function(node) {
                                                     var children = node.childNodes,
                                                         len = children && children.length,
-                        
+
                                                         // Visibility of leaf nodes is whether they pass the test.
                                                         // Visibility of branch nodes depends on them having visible children.
                                                         //visible = node.isLeaf() ? v.test(node.get('title')) : false,
                                                         visible=v.test(node.get('text')),
                                                         i;
-                        
+
                                                     // We're visible if one of our child nodes is visible.
                                                     // No loop body here. We are looping only while the visible flag remains false.
                                                     // Child nodes are filtered before parents, so we can check them here.
                                                     // As soon as we find a visible child, this branch node must be visible.
                                                     for (i = 0; i < len && !(visible = children[i].get('visible')); i++);
-                        
+
                                                     if (visible){//} && node.isLeaf()) {
                                                         matches++;
                                                     }
@@ -3682,7 +3694,7 @@ function MapManager()
                         }
                     }
                 ]
-            }, 
+            },
             {
                 text: locale.inLayerTree,
                 tooltip: locale.inLayerTree,
@@ -3815,7 +3827,7 @@ function MapManager()
                     var tag=Ext.getCmp('allLayerTag');
                     var records=tag.getValueRecords();
                     for(var i in records){
-                        records[i].get('config').MTConfig.default=false;  
+                        records[i].get('config').MTConfig.default=false;
 
                         MM.removeLayer(records[i].get('config').MTConfig);
                     }
@@ -4414,7 +4426,7 @@ function MapManager()
                                         bbox=result.bbox;
                                     }
                                     else{
-                                        Ext.Msg.alert(locale.alert,result.errors.reason);                                        
+                                        Ext.Msg.alert(locale.alert,result.errors.reason);
                                     }
                                 },
                                 failure: function (response, opts) {
@@ -4758,7 +4770,7 @@ function MapManager()
                     }
                     else {
                         Ext.MessageBox.show({
-                            title:locale.alert, 
+                            title:locale.alert,
                             message: locale.destroyConfirm,
                             buttons: Ext.Msg.YESNO,
                             icon: Ext.Msg.QUESTION,
@@ -5194,9 +5206,9 @@ function MapManager()
                                     var allDate = lay.getProperties().MTConfig.allDate;
                                     if(lay.getProperties().MTConfig.date!=dateToString(newValue)){
                                         MM._rasterPreCng(lay, dateToString(newValue));
-                                        dateFld.up('window').setTitle('Time Navigator - '+MM.selectedLayer.getProperties().MTConfig.titlePrefix+' ('+dateToString(newValue)+')');  
+                                        dateFld.up('window').setTitle('Time Navigator - '+MM.selectedLayer.getProperties().MTConfig.titlePrefix+' ('+dateToString(newValue)+')');
                                     };
-                                    MM._tnMenage();              
+                                    MM._tnMenage();
                                 }
                             }
                         },
@@ -5497,7 +5509,7 @@ function MapManager()
             else{
                 bbname=MM.bboxes[i].name;
             }
-            
+
             if(bbname==name && MM.bboxes[i].bbox==undefined){
                 idx=i;
             }
@@ -6021,7 +6033,7 @@ function MapManager()
                             Ext.getCmp(idC).unmask();
                         }
                         Ext.getBody().unmask();
-                    } 
+                    }
                     else {
                         Ext.getBody().unmask();
                         if(Ext.getCmp(idC)!=null){
@@ -6115,7 +6127,7 @@ function MapManager()
                     storeId: 'hsstore'+index,
                     // reader configs
                     fields: [
-                        { name : 'time', type:'int'}, 
+                        { name : 'time', type:'int'},
                         { name : 'value', type:'number', allowNull:true }
                     ],
                     data:fData
@@ -6177,13 +6189,13 @@ function MapManager()
                         scrollbar.enabled=false;
                     }
                     var rangeSelected=lay.getProperties().MTConfig.rangeSelected==undefined?3:lay.getProperties().MTConfig.rangeSelected;
-                    
+
                     var container = new Ext.create('Ext.panel.Panel', {
                         title: title + ' - ' + locale.graph,
                         id: 'graphContainer' + layerID,
                         layout: 'fit',
                         closable: true,
-                        timeLen:timeLen, 
+                        timeLen:timeLen,
                         tickInterval:tickInterval,
                         idChart:'graph' + layerID,
                         //tbar:tbar,
@@ -6294,7 +6306,7 @@ function MapManager()
                     var h = Ext.getCmp('graph' + layerID);
                     var rS=h.chart.rangeSelector.selected;
                     var extremes=h.chart.xAxis[0].getExtremes();
-                    h.stores.push(hsStore);                    
+                    h.stores.push(hsStore);
                     h.addSeries([{
                         name: title + ' ' + index,
                         marker:{
@@ -6361,7 +6373,7 @@ function MapManager()
                 var timeLen=fData[fData.length - 1].x-fData[0].x;
                 var tickInterval=this._getChartTickInterval(timeLen);
                 var step=this._getChartStep(timeLen, tickInterval)
-                
+
 
                 if(!graphShow) {
                     var um = '';
@@ -6416,7 +6428,7 @@ function MapManager()
                         id: 'graphContainer' + layerID,
                         layout: 'fit',
                         closable: true,
-                        timeLen:timeLen, 
+                        timeLen:timeLen,
                         tickInterval:tickInterval,
                         idChart:'graph' + layerID,
                          //tbar:tbar,
@@ -6587,13 +6599,13 @@ function MapManager()
                 var name=(lay.getProperties().MTConfig.graphParams.charts[k].title != undefined)?lay.getProperties().MTConfig.graphParams.charts[k].title:i
                 fields.push[{name:name}];
                 var colorCh=(lay.getProperties().MTConfig.graphParams.charts[k].color!=undefined)?lay.getProperties().MTConfig.graphParams.charts[k].color:color;
-                if(lay.getProperties().MTConfig.graphParams.charts[k].layer==lay.getProperties().MTConfig.name){                    
+                if(lay.getProperties().MTConfig.graphParams.charts[k].layer==lay.getProperties().MTConfig.name){
                     colorCh=color
                 }
                 multiseries.push(
                     {   name:name,
                         dataIndex:i,
-                        type:lay.getProperties().MTConfig.graphParams.charts[k].chart, 
+                        type:lay.getProperties().MTConfig.graphParams.charts[k].chart,
                         yAxis:lay.getProperties().MTConfig.graphParams.charts[k].yaxis,
                         color: colorCh,//color, //lay.getProperties().MTConfig.graphParams.charts[k].color
                         dashStyle: (lay.getProperties().MTConfig.graphParams.charts[k].dashStyle==undefined)?"Solid":lay.getProperties().MTConfig.graphParams.charts[k].dashStyle
@@ -6627,11 +6639,11 @@ function MapManager()
                 data:[data]
             });
 
-            
+
             var timeLen=last-first;
             var tickInterval=this._getChartTickInterval(timeLen);
             var step=this._getChartStep(timeLen, tickInterval)
-            
+
 
             var um = '';
             if (lay.getProperties().MTConfig.um != null){
@@ -6672,7 +6684,7 @@ function MapManager()
                 id: 'graphContainer' + layerID,
                 layout: 'fit',
                 closable: true,
-                timeLen:timeLen, 
+                timeLen:timeLen,
                 tickInterval:tickInterval,
                 idChart:'graph' + layerID,
                 tbar:tbar,
@@ -6744,7 +6756,7 @@ function MapManager()
 
             MM.dataContainer.add(container);
 
-            MM.dataContainer.setActiveTab(container);         
+            MM.dataContainer.setActiveTab(container);
 
         }
     }
@@ -6932,7 +6944,7 @@ function MapManager()
                     id: 'graphContainer' + layerID,
                     layout: 'fit',
                     closable: true,
-                    timeLen:timeLen, 
+                    timeLen:timeLen,
                     tickInterval:tickInterval,
                     idChart:'graph' + layerID,
                     tbar:tbar,
@@ -7645,9 +7657,9 @@ function MapManager()
                     this._createGridContainer(baseIdContainer, layerID, title, removeMarker);
                 }
                 var container = Ext.getCmp(baseIdContainer+layerID);
-    
+
                 (container.items.items.length > 0) ? container.removeAll() : null;
-    
+
                 //var columns = new Array();
                 var fields = store.model.fields;
                 var gridOptions=lay.getProperties().MTConfig.grid;
@@ -7702,14 +7714,14 @@ function MapManager()
                                                             MM.markerRemoveFeaturesBy('layerId','gridPoint'+lay.getProperties().MTConfig.idx);
                                                             //Ext.getCmp('MTEModifyWin').close();
                                                             Ext.Msg.alert('Info','Eliminazione Avvenuta con successo');
-                                                        }     
+                                                        }
                                                     },
                                                     failure: function (response, opts) {
                                                         console.error('Server-side failure with status code ' + response.status);
                                                     }
                                                 });
                                             } else {
-                                                
+
                                             }
                                         }
                                     });
@@ -7728,8 +7740,8 @@ function MapManager()
                                         var custom={refreshStore:grid.store};
                                         plugins_dispatcher(item.actionInfo,item.layerName,record.data,custom);
                                     }
-                                });                    
-                            }                        
+                                });
+                            }
                         }
                         if(items.length>0){
                             var ac={
@@ -7740,7 +7752,7 @@ function MapManager()
                                 items: items,
                             };
                             columns.push(ac);
-                        }    
+                        }
                     }
                     if(lay.getProperties().MTConfig.toolbar!=undefined){
                       var layTb=lay.getProperties().MTConfig.toolbar;
@@ -7813,9 +7825,9 @@ function MapManager()
                     }
                   }
                 }
-    
+
                 var bbar={};
-    
+
                 if(config.usepaging){
                     bbar={
                         xtype: 'pagingtoolbar',
@@ -7825,7 +7837,7 @@ function MapManager()
                         emptyMsg: "No topics to display"
                     }
                 }
-    
+
                 var grid = Ext.create('Ext.grid.Panel', {
                     id : type+lay.getProperties().MTConfig.idx,
                     layerID : layerID,
@@ -7846,9 +7858,9 @@ function MapManager()
                         pruneRemoved: false
                     },
                     tbar:tBar,
-    
+
                     bbar: bbar,
-    
+
                     listeners:{
                         select: function(rowModel, record, index, eOpts ){
                             MM._gridInfoShowMarker(rowModel.getCount(), record, lay, pixelCoor);
@@ -7860,7 +7872,7 @@ function MapManager()
                         }
                     }
                 });
-    
+
                 if(type == 'info'){
                     store.on('load',function(thisStore, records, successful, operation, eOpts ){
                         if(successful){
@@ -7871,17 +7883,17 @@ function MapManager()
                         }
                     })
                 }
-    
+
                 grid.on('beforerender',function(grid){
                     grid.setStore(store);
                 })
-    
+
                 container.setTitle(title);
                 container.add(grid);
                 if((type == 'zSResult')&&((lay.getProperties().MTConfig.type=='tsraster')||(toShowGraph))) {
                     container.add(showGraph);
                 }
-    
+
                 container.setTitle(title);
                 container.setIconCls(iconCls);
                 MM.dataContainer.up('panel').collapsed ? MM.dataContainer.up('panel').expand() : null;
@@ -7911,7 +7923,7 @@ function MapManager()
                     value:filters[i].getValue(),
                     property:filters[i].getProperty(),
                     operator:filters[i].getOperator(),
-                });  
+                });
             }
             params.filter=Ext.JSON.encode(ff);
         }
@@ -7988,7 +8000,7 @@ function MapManager()
                                 store:new Ext.data.Store({
                                     field:[
                                         {   name:'boolName',
-                                            type:'string'    
+                                            type:'string'
                                         },
                                         {   name:'boolValue',
                                             type: 'integer'
@@ -8256,7 +8268,7 @@ function MapManager()
                 fi.submitValue=false;
             }
             else{
-                
+
                 fi.store=new Ext.data.Store({
                     //storeId: idStore,
                     autoDestroy: true,
@@ -8330,7 +8342,7 @@ function MapManager()
                                         Ext.getCmp('MTEModifyWin').close();
                                         Ext.Msg.alert('Info','Modifica Avvenuta con successo');
                                         console.log(lay);
-                                    }                       
+                                    }
                                 },
                                 failure: function(form, action) {
                                     switch (action.failureType) {
@@ -8351,7 +8363,7 @@ function MapManager()
                 { text: 'Cancella',handler:function(btn,eOpt){btn.up('window').close();} }
             ]
         }
-        
+
         Ext.create('Ext.window.Window',{
             id:'MTEModifyWin',
             title: locale.modify+' '+locale.attributeTable+' ('+lay.getProperties().MTConfig.title+')',
@@ -8371,7 +8383,7 @@ function MapManager()
     }
 
     this._gridInfoShowMarker=function(rowModel, record, lay, pixelCoor)
-    {   
+    {
         var geometryExist=true;
         var srs = MM.map.getView().getProjection().getCode();
         if (typeof record.get('geometry') != 'undefined') {
@@ -8576,7 +8588,7 @@ function MapManager()
             case 'float':
             case 'number':
                 filter = {
-                    type: 'number', 
+                    type: 'number',
                     serializer: serializer,
                     operators:["<","<=","=",">=",">"]
                 };
@@ -8624,7 +8636,7 @@ function MapManager()
                         //hidden = ((fields[i].name.toLowerCase() == idfield) || (fields[i].name.toLowerCase() == 'date') || (fields[i].name.toLowerCase() == 'min') || (fields[i].name.toLowerCase() == 'max') || (fields[i].name.toLowerCase() == 'avg') || (fields[i].name.toLowerCase() == 'stddev') ) ? false :true;
                         hidden=false;
                     }
-                    
+
                     var filter=this._filter(fields[i].type);
 
                     var columnCfg=this._dbTypeToColumnXtype(fields[i].type);
@@ -9163,7 +9175,7 @@ function MapManager()
                     newRef = layer.getProperties().MTConfig.references.geoserver;
 					var vp = "date:" + newDate;
 					layer.getSource().updateParams({viewparams: vp});
-				} 
+				}
                 else if((layer.getProperties().MTConfig.references.type!=undefined)&&(layer.getProperties().MTConfig.references.type=='imagemosaic')){
                     newRef = layer.getProperties().MTConfig.references.geoserver;
 					layer.getSource().updateParams({TIME: dateToRas(newDate)});
@@ -9354,7 +9366,7 @@ function MapManager()
             var lays=[];
     	    for (var i = 0; i < layers.length; i++) {
                 if (layers[i].getVisible()) {
-                    var laymtc = layers[i].getProperties().MTConfig;        	    
+                    var laymtc = layers[i].getProperties().MTConfig;
                     if ((typeof laymtc != "undefined") && (laymtc.group != 'baselayer')
                         && (laymtc.group != 'special')) {
                         if (typeof layers[i].getSource() != "undefined") {
@@ -9857,7 +9869,7 @@ function MapManager()
                                 else{
                                     url=MM._downloadLayerUrl(form.getValues().outformat,btn.lay);
                                 }
-                                
+
                                 window.open(url,"_blank)");
                                 btn.up('window').close();
                             }
@@ -9926,7 +9938,7 @@ function MapManager()
         }
         switch(type){
             case 'shape-zip':
-            case 'application/json':                
+            case 'application/json':
                 var typeName = lay.getSource().getParams().LAYERS;
                 url= baseUrl + 'service=WFS&version=1.0.0&request=GetFeature&typeName=' + typeName;
                 if(lay.getSource().getParams().viewparams!=null){
@@ -9955,7 +9967,7 @@ function MapManager()
         lay=this._getLayerByName(layerName);
         var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
         var typeName = lay.getSource().getParams().LAYERS;
-        
+
         Ext.Ajax.request({
             async: false,
             url: 'server/req.php',
@@ -9986,7 +9998,7 @@ function MapManager()
                     var colorLength = config.graph.colors.length;
 
                     var color = config.graph.colors[featLength % colorLength];
-                    
+
                     MM.setMarker(geometryType, coor, srs, featLength, color, groupFeatureId, groupFeatureId);
                 }
                 else{
@@ -10088,9 +10100,9 @@ function layersPosition()
                                 position=position+1;
                             }
                         }
-                        
+
                         node.insertChild(position,layer);
-                        
+
                         if(MM.layerStore.getNodeById(this.position[i].oldParent)!=null){
                             console.info('layer "'+layer.data.text+'" moved in node "'+node.data.text+'" in position '+position+', from "'+MM.layerStore.getNodeById(this.position[i].oldParent).get('text')+'" - position: '+this.position[i].removedIndex);
                         }
@@ -10195,7 +10207,7 @@ function exportPDF()
         var imgDatajpg = canvas.toDataURL("image/jpeg", 1.0);
         var pdf = new jsPDF('p', 'pt', [PDF_Width, PDF_Height]);
         pdf.addImage(imgDatajpg, 'JPG', top_left_margin, top_left_margin, canvas_image_width, canvas_image_height);
-        for (var i = 1; i <= totalPDFPages; i++) { 
+        for (var i = 1; i <= totalPDFPages; i++) {
             pdf.addPage(PDF_Width, PDF_Height);
             pdf.addImage(imgData, 'JPG', top_left_margin, -(PDF_Height*i)+(top_left_margin*4),canvas_image_width,canvas_image_height);
         }
@@ -10261,7 +10273,7 @@ function map2Pdf()
             MM.map.getView().setResolution(viewResolution);
           });
       });
-  
+
       // Set print size
       scaleLine.setDpi(resolution);
       MM.map.getTargetElement().style.width = width + 'px';

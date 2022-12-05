@@ -165,3 +165,5 @@ changeLOG:
     20221201
         Aggiunto controllo sulla corretta registrazione del plugin in plugins_data;
         Versione 2.8.2
+    20221205
+        Aggiunta la possibilità di salvare un poligono come geometria di uno specifico layer nell'iterfaccia. Per il server fare riferimento a: userGeometrySave in custom.json

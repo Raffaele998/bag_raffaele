@@ -113,6 +113,8 @@
     "resetPassword":"Reset Password",
 
     "save": "Salvar",
+    "saveUserPolygonMsg":"Would you like to save drawn polygon?",
+    "saveUserPolygonsMsg":"Would you like to save drawn polygons?",
     "search": "Search",
     "selectAll": "Seleccionar todo",
     "selectLayer": "Por favor, seleccione una capa",
