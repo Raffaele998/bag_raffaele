@@ -105,6 +105,14 @@
       * [`yaxis`: string](#yaxis-string)
       * [`dashStyle`: string](#dashstyle-string)
 
+  * [`geometryEdit`: object](#geometryEdit-object)
+
+    * [`nameField`: string](#nameField-string)
+    * [`geometryType`: string](#geometryType-string)
+    * [`geometryField`: string](#geometryField-string)
+    * [`geometrySRID`: string](#geometrySRID-string)
+
+
 ------
 
 <br>
@@ -853,6 +861,52 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       
       Il colore, in esadecimale, che verrà usato per il grafico non principale. Per il principale verrà utilizzato quello del punto.
       Se non definito verr&agrave; usato quello del punto.
+
+  <div id='geometryEdit-object' />
+
+  * #### `geometryEdit`: object
+
+    Se nel custom.json si attiva il salvataggio delle geometrie disegnate dagli utenti (vedere la sezione _**userGeometrySave**_ della documentazione del custom.json). I layer nei quali si vorrà far salvare le geometrie disegnate dovranno avere, **necessariamente** questa sezione definita (altrimenti quando si tenterà di salvare il combo box che permetterà la scelta del layer in cui salvare risulterà vuoto)!
+
+    Questo oggetto dovrà essere del tipo:
+    ``` json
+      "geometryEdit":{
+        "nameField":"name",
+        "geometryType":"Polygon",
+        "geometryField":"the_geom",
+        "geometrySRID":"32633"
+      }
+    ```
+
+    <div id='nameField-string'/>
+
+    * #### `nameField`: string
+      
+      Il nome del campo, nella tabella del layer in cui viene salvato il nome della geometria disegnata.
+
+    <div id='nameField-string'/>
+
+    * #### `geometryType`: string
+      
+      Il tipo di geometria dei record del layer.
+      I valori possibili possono essere:
+      * "Point";
+      * "Line";
+      * "Polygon".
+
+    <div id='geometryField-string'/>
+
+    * #### `geometryField`: string
+      
+      Il nome del campo che contiene la geometria nella tabella del layer.
+
+    <div id='geometrySRID-string'/>
+
+    * #### `geometrySRID`: string
+      
+      Il sistema di riferimento della tabella associata al layer. 
+
+      
 
 ------
 

@@ -398,6 +398,7 @@ Definisce le proprietà per il salvataggio della geometria.
     }
 }
 ```
+**N.b.** Aggiungere al layer al quale verrà aggiunto la geometria disegnata il blocco _**geometryEdit**_ (vedere la voce nella documentazione del dataset.json)!
 
 <div id='remote-boolean1' />
 

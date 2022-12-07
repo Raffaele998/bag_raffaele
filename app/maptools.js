@@ -99,6 +99,14 @@ function MapManager()
         ]
     });
 
+    Ext.define('comboModel2', {
+        extend: 'Ext.data.Model',
+        fields: [
+            {name: 'name',   type:'string'},
+            {name: 'id',     type: 'string'}
+        ]
+    });
+
     Ext.define('filterWindowModel',{
         extend: 'Ext.data.Model',
         fields:[
@@ -369,7 +377,34 @@ function MapManager()
     */
     this.mapInit= function()
     {
-
+        Ext.create('Ext.data.Store',{
+            model:'comboModel2',
+            storeId:'field2GeometryComboStore',
+            proxy:{
+                type:'ajax',
+                url: config.userGeometrySave.url,
+                extraParams:{
+                    act:'combo',
+                    sub:'layers',
+                    geometrytype:MM.drawGeometry
+                },
+                reader: {
+                    type: 'json',
+                    rootProperty:'data'
+                }
+            },
+            listeners:{
+                load: function(store,records,successful,operation,eOpts){
+                    console.log(records);
+                    if(successful){
+                        console.log(Ext.getCmp('MTE-field2GeometryCombo'));
+                        if(Ext.getCmp('MTE-field2GeometryCombo')!=undefined){
+                            Ext.getCmp('MTE-field2GeometryCombo').setValue(records[0].get('id'));
+                        }
+                    }
+                }
+            }
+        });
         var bbox=config.bbextent;
         var extent = ol.proj.transformExtent([bbox.left, bbox.bottom, bbox.right, bbox.top], 'EPSG:900913', 'EPSG:3857');
 
@@ -945,7 +980,7 @@ function MapManager()
                                 properties.attributes= {};
                                 properties.attributes['gid']= form.getValues().gid;
                                 //properties.attributes[form.getValues().attrName]= form.getValues().attrValue;
-                                properties.attributes[locale.name]=form.getValues().attrValue;
+                                properties.attributes['name']=form.getValues().attrValue;
                                 form.owner.myAttr.feature.setProperties(properties);
                                 Ext.Msg.alert(locale.warning,locale.drawWorning);
                             }
@@ -1023,7 +1058,8 @@ function MapManager()
                         else{
                             fields=MM._armonizeFields(tblFields,lay.getProperties().MTConfig.grid.fields);
                         }
-                        buttons = [{
+                        buttons = [
+                            {
                                 text: locale.cancel,
                                 locales:['cancel'],
                                 handler: function() {
@@ -1044,43 +1080,44 @@ function MapManager()
                                     Ext.getCmp('AttrInfo').close();
                                 }
                             }, {
-                            text: locale.submit,
-                            locales:['submit'],
-                            formBind: true, //only enabled once the form is valid
-                            disabled: true,
-                            handler: function() {
-                                var form = this.up('form').getForm();
-                                if (form.isValid()) {
-                                    var lay=MM.selectedLayer;
-                                    var geoJson = MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
-                                    var record=form.getValues();
-                                    var response=plugins_dispatcher(lay.getProperties().MTConfig.edit.add, lay.getProperties().MTConfig.name, record, geoJson);
-                                    if(response.success){
-                                        var button = Ext.getCmp('DrawTools');
-                                        if(config.button.text){
-                                            button.setText(locale.draw + ' ('+MM.drawGeometry+')');
+                                text: locale.submit,
+                                locales:['submit'],
+                                formBind: true, //only enabled once the form is valid
+                                disabled: true,
+                                handler: function() {
+                                    var form = this.up('form').getForm();
+                                    if (form.isValid()) {
+                                        var lay=MM.selectedLayer;
+                                        var geoJson = MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
+                                        var record=form.getValues();
+                                        var response=plugins_dispatcher(lay.getProperties().MTConfig.edit.add, lay.getProperties().MTConfig.name, record, geoJson);
+                                        if(response.success){
+                                            var button = Ext.getCmp('DrawTools');
+                                            if(config.button.text){
+                                                button.setText(locale.draw + ' ('+MM.drawGeometry+')');
+                                            }
+                                            if(config.button.icon){
+                                                button.setIconCls('drawTools');
+                                            }
+                                            button.setTooltip(locale.draw + ' ('+MM.drawGeometry+')');
+                                            button.locales=['draw','draw'];
+                                            Ext.getCmp('suspend').setDisabled(true);
+                                            Ext.getCmp('deletefeature').setDisabled(true);
+                                            Ext.getCmp('cancellayer').setDisabled(true);
+                                            button.setDisabled(false);
+                                            MM._clearDrawd();
+                                            var now=new Date;
+                                            lay.getSource().updateParams({"time":now.toISOString()});
+                                            Ext.getCmp('AttrInfo').close();
                                         }
-                                        if(config.button.icon){
-                                            button.setIconCls('drawTools');
+                                        else{
+                                            console.error(response);
                                         }
-                                        button.setTooltip(locale.draw + ' ('+MM.drawGeometry+')');
-                                        button.locales=['draw','draw'];
-                                        Ext.getCmp('suspend').setDisabled(true);
-                                        Ext.getCmp('deletefeature').setDisabled(true);
-                                        Ext.getCmp('cancellayer').setDisabled(true);
-                                        button.setDisabled(false);
-                                        MM._clearDrawd();
-                                        var now=new Date;
-                                        lay.getSource().updateParams({"time":now.toISOString()});
-                                        Ext.getCmp('AttrInfo').close();
                                     }
-                                    else{
-                                        console.error(response);
+                                    //Ext.getCmp('AttrInfo').close();
                                     }
-                                }
-                                //Ext.getCmp('AttrInfo').close();
-                                }
-                            }];
+                            }
+                        ];
 
                         form = formCreate("",fields,buttons,"",null);
                         form.setScrollable(true);
@@ -1953,20 +1990,42 @@ function MapManager()
         group.removeChild(child);
     }
 
+    this.drawMenuReset=function(button)
+    {
+        var b=button;
+        if(config.button.icon){
+            b.setIconCls('drawTools');
+        }
+        if(config.button.text){
+            b.setText(locale.draw + ' ('+MM.drawGeometry+')');
+        }
+        b.setTooltip(locale.draw + ' ('+MM.drawGeometry+')');
+        b.locales=['draw','draw'];
+        var items=b.getMenu().items.items;
+        for(var i in items){
+            if((items[i].id!='geometryPolygon')&&(items[i].id!='geometryPoint')){
+                items[i].setDisabled(true);
+            }
+            else{
+                items[i].setDisabled(false);
+            }
+        }
+    }
+
     this.drawing=false;
     this._drawStart = function()
     {
-        var lay=this.selectedLayer;
-        var layerGeometry=[layerUserGeometry];
-        if(lay!=null){
+        //var lay=this.selectedLayer;
+        //var layerGeometry=[layerUserGeometry];
+        /*if(lay!=null){
             var layerGeometry= drawOnUserLayer ? layerUserGeometry: lay.getProperties().MTConfig.edit.drawGeometry;
-        }
-        if(layerGeometry.length>1){
+        }*/
+        /*if(layerGeometry.length>1){
           console.warn('Caso non ancora implementato (multigeometria).');
         }
         else{
           this.setDrawGeometry(layerGeometry[0]);
-        }
+        }*/
         if(MM.measureActive){
             MM._removeInteraction();
             Ext.getCmp('MeasureTools').setText(locale.measureActivate);
@@ -2018,7 +2077,7 @@ function MapManager()
         layer.getSource().removeFeature(feature);
     }
 
-    this._drawStop = function()
+    this._drawStop = function(b)
     {
         if(this.suspendingDraw){
             this.drawArea.setActive(true);
@@ -2033,14 +2092,16 @@ function MapManager()
             var featT=MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
             var textF=featT.features.length>1?locale.saveUserPolygonsMsg:locale.saveUserPolygonMsg
             if(config.userGeometrySave.remote){
-                fields=[
+                /*fields=[
                     {   xtype:'displayfield',
                         fieldLabel: 'would you like to save drawn polygon/s?',
                         labelAlign: 'top',
                         hideLabel: 'true',
                         value: textF
                     }
-                ]
+                ]*/
+                fields=[this.field2GeometryCombo()];
+
             }
             else {
                 fields=[{
@@ -2064,6 +2125,7 @@ function MapManager()
                     locales:['submit'],
                     formBind: true, //only enabled once the form is valid
                     disabled: true,
+                    b:b, //drawmenu to reset;
                     handler: MM.saveUserGeometry
                 }
             ];
@@ -2086,9 +2148,11 @@ function MapManager()
                         locales:['submit'],
                         formBind: true, //only enabled once the form is valid
                         disabled: true,
-                        handler: function() {
+                        b:b, //drawmenu to reset;
+                        handler: function(btn) {
                             var form = this.up('form').getForm();
                             if (form.isValid()) {
+                                MM.drawMenuReset(btn.b);
                                 /*var uLName = Ext.getCmp('layerName').getValue();
                                 MM._updateDrawed(uLName);
                                 Ext.getCmp('userLayerName').close();*/
@@ -2119,6 +2183,7 @@ function MapManager()
                         locales:['submit'],
                         formBind: true, //only enabled once the form is valid
                         disabled: true,
+                        b:b, //drawmenu to reset;
                         handler: MM.saveUserGeometry
                     }
                 ];
@@ -2139,6 +2204,26 @@ function MapManager()
         }).show();
 
         this.drawing=false;
+    }
+
+    this.field2GeometryCombo=function()
+    {
+        var store=Ext.StoreManager.lookup('field2GeometryComboStore');
+        store.getProxy().setExtraParam('geometrytype',MM.drawGeometry);
+        store.reload();
+        var fieldComboConfig= {
+            labelAlign: 'top',
+            id:'MTE-field2GeometryCombo',
+            xtype:'combobox',
+            fieldLabel: locale.layers,
+            locales: ['layers'],
+            store: Ext.StoreManager.lookup('field2GeometryComboStore'),
+            queryMode: 'local',
+            displayField: 'name',
+            valueField: 'id',
+            name:'layername'
+        };
+        return fieldComboConfig;
     }
 
     /**saveUserGeometry
@@ -2222,6 +2307,7 @@ function MapManager()
                               lay.getSource().updateParams({"time":now.toISOString()});
                           }*/
                           MM._clearDrawd();
+                          MM.drawMenuReset(btn.b)
                         }
                         else{
                             Ext.Mslg.alert(locale.warning,result.errors.reason);
@@ -4544,8 +4630,8 @@ function MapManager()
                     var lay=MM.selectedLayer;
                     if(MM.drawingActive){
                         if(drawOnUserLayer){
-                            MM._drawStop();
-                            if(config.button.icon){
+                            MM._drawStop(b);
+                            /*if(config.button.icon){
                                 b.setIconCls('drawTools');
                             }
                             if(config.button.text){
@@ -4561,7 +4647,7 @@ function MapManager()
                                 else{
                                     items[i].setDisabled(false);
                                 }
-                            }
+                            }*/
                         }
                         else{
                             if(lay.getProperties().MTConfig.edit!=null){
