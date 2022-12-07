@@ -395,9 +395,7 @@ function MapManager()
             },
             listeners:{
                 load: function(store,records,successful,operation,eOpts){
-                    console.log(records);
                     if(successful){
-                        console.log(Ext.getCmp('MTE-field2GeometryCombo'));
                         if(Ext.getCmp('MTE-field2GeometryCombo')!=undefined){
                             Ext.getCmp('MTE-field2GeometryCombo').setValue(records[0].get('id'));
                         }
@@ -1204,8 +1202,6 @@ function MapManager()
 
     this._armonizeFields=function(wfsFields,gridFields)
     {
-        console.log(wfsFields);
-        console.log(gridFields);
         var fields=[];
         for(var i in gridFields){
             if(!gridFields[i].hidden){
@@ -1853,8 +1849,6 @@ function MapManager()
 
             /********************************Costruzione dei children dell'albero**********************************/
             if(myConfig.MTConfig.default){
-                /*console.log(myConfig.MTConfig.title);
-                console.log(myConfig.MTConfig.default);*/
                 var layer;
                 switch(myConfig.MTConfig.type){
                     case 'geoJSON':
@@ -1921,7 +1915,6 @@ function MapManager()
                 if((lay.getProperties().MTConfig.group!='baselayer')&&(lay.getProperties().MTConfig.group!='user')){
                     /*var lpid=LP.findByIdx(lay.getProperties().MTConfig.idx);
                     if(lpid!=-1){
-                        console.log(LP.get(lpid));
                     }*/
                     lay.setZIndex(MM.layerZIndex-position);
                     //LP.add(lay.getProperties().MTConfig.idx,'zIndex',MM.layerZIndex-position);
@@ -2086,7 +2079,6 @@ function MapManager()
             Ext.getCmp('suspend').setText(locale.modify);
         }
         var fields,buttons,form;
-        //console.log(drawOnUserLayer);
         var winTitle={title:locale.save,locales:['save']};
         if(drawOnUserLayer){
             var featT=MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
@@ -2332,7 +2324,6 @@ function MapManager()
 
     this.afterUserLayerSave=function(result)
     {
-        console.log(result);
         var lay=MM._getLayerByName(result.layname);
         if(lay!=null){
             lay.getSource().updateParams('myUpdate',new Date());
@@ -3150,8 +3141,6 @@ function MapManager()
                                     var tree = this.up('treepanel'),
                                         v,
                                         matches = 0;
-                                    //console.log(tree);
-                                    //console.log(this.getValue().length);
                                     if(this.getValue().length==0){
                                         tree.store.clearFilter();
                                     }
@@ -3391,7 +3380,7 @@ function MapManager()
                     MM.setLayerWidth(width);
                 },
                 beforedrop :function(node, data, overModel, dropPosition, dropHndlers, eOpts){
-                    //console.log(dropPosition);
+
                 },
                 drop: function(node, data, overModel, dropPosition, eOpts) {
                    //MM.setZIndexies();
@@ -3873,7 +3862,6 @@ function MapManager()
             locales=["addLayer"];
             iconCls='fas fa-layer-plus';
             store.filterBy(function(record){
-                //console.log(record);
                 if(!record.get('config').MTConfig.default){
                     return record;
                 }
@@ -5495,7 +5483,6 @@ function MapManager()
                     s0 = layers[i].Name; //WMS layer name
                     attr = layers[i].BoundingBox;
                     var bboxId=MM._bboxToSet(s0);
-                    //console.log('layername:'+s0+'- id: '+bboxId+' - responseId: '+i+' bboxesMissed: '+MM.bboxesMissed);
                     if((bboxId!=null)&&(MM.bboxesMissed!=0)){
                         if(Array.isArray(attr)){
                             for (var j = 0; j < attr.length; j++) {
@@ -6110,7 +6097,6 @@ function MapManager()
             },
             callback: function(option,success,faillure){
                 var idC=option.idContainer;
-                //console.log(idC);
                 if( MM.totalPoint > 0){
                     MM.totalPoint--;
                     var maskMessage=MM.totalPoint>1 ? locale.pointsLeft : locale.pointLeft;
@@ -6896,8 +6882,6 @@ function MapManager()
     {
         var panelId=btn.up('panel').getId();
         var btns=MM.markerGetFeatureById(panelId.replace('Container','Point'));
-        //var layerIdx=panelId.replace('graphContainer','');
-        //console.log(btns);
         if(btns.length>0){
             var coors=[];
             var newGeom=new ol.source.Vector({
@@ -7953,7 +7937,6 @@ function MapManager()
                         },
                         rowdblclick: function( table, record, tr, rowIndex, e, eOpts ){
                             var records=[record];
-                            //console.log(records);
                             MM._zoomToSelectedRow(records);
                         }
                     }
@@ -8028,13 +8011,10 @@ function MapManager()
         for (var i in params){
             url+=i+'='+params[i]+'&';
         }
-        console.log(params);
-        console.log(url);
         window.open(url,'_blank');
     }
 
     this._filterWindow=function(b,e){
-        console.log(b);
         var ff=[];
         var grid = b.up('panel');
         var columns = grid.getColumns();
@@ -8148,7 +8128,6 @@ function MapManager()
                                 listeners:{
                                     select:function(combo, record, eOpts){
                                         Ext.getCmp(combo.idCon).setDisabled(false);
-                                        console.log(record);
                                     }
                                 }
                             },
@@ -8201,8 +8180,6 @@ function MapManager()
                         var values=form.getValues();
                         var filters=form.ff;
                         var fColumns=form.fColumns;
-                        console.log(form.ff);
-                        console.log(form.getValues());
                         for(var i in values){
                             if(i.split('_')[0]!='MTEFilterOperator'){
                                 if(values[i]!=''){
@@ -8285,7 +8262,6 @@ function MapManager()
             Ext.getCmp('MTEModifyWin').close();
         }
         var formItems=[];
-        console.log(config);
         for (var i in config){
             var fi={
                 //allowBlank:false,  TODO aggiungere tutti i parametri extjs possibili
@@ -8381,12 +8357,10 @@ function MapManager()
                 fi.name=config[i].dataIndex.substring(0,config[i].dataIndex.lastIndexOf('_'))+'_id';
                 fi.value=record.get(fi.name);
                 //fi.name=config[i].dataIndex.split("_")[0]+"_id",
-                //console.log(fi.value);
             }
 
             if(config[i].extras!=null){
                 var extras=config[i].extras;
-                console.log(config[i].extras);
                 for(var j in extras){
                     fi[j]=extras[j];
                 }
@@ -8416,7 +8390,6 @@ function MapManager()
                     handler:function(btn,eOpt){
                         var form=btn.up('form');
                         if(form.isValid()){
-                            console.log(form.getValues());
                             form.submit({
                                 success: function(form, action) {
                                     var resp=action.result;
@@ -8427,7 +8400,6 @@ function MapManager()
                                         MM.markerRemoveFeaturesBy('layerId','gridPoint'+lay.getProperties().MTConfig.idx);
                                         Ext.getCmp('MTEModifyWin').close();
                                         Ext.Msg.alert('Info','Modifica Avvenuta con successo');
-                                        console.log(lay);
                                     }
                                 },
                                 failure: function(form, action) {
@@ -8461,10 +8433,6 @@ function MapManager()
     }
 
     this._serializer= function(config){
-        /*console.log(config.property);
-        console.log(this.getOperator());
-        console.log(config.value);
-        console.log(config.operator);*/
         return {value:config.value,property:config.property,operator:this.getOperator()}
     }
 
@@ -8657,7 +8625,6 @@ function MapManager()
                 },
                 listeners:{
                     /*add:function(win,component,index,eOpts){
-                        console.log(index);
                         component.expand(true);
                     }*/
                 }
@@ -9448,7 +9415,6 @@ function MapManager()
 			var urlx = printurl;
 			urlx += '';
 	        var layers = MM.map.getLayers().getArray();
-			console.log('layers.length '+ layers.length);
             var lays=[];
     	    for (var i = 0; i < layers.length; i++) {
                 if (layers[i].getVisible()) {
@@ -10224,7 +10190,7 @@ function layersPosition()
             else if(this.position[i].action=='added'){
                 if(MM.allLayersStore.findExact('name',this.position[i].node)!=-1){
                     MM._addHiddenLayer(this.position[i].node);
-                    console.log('layer "'+MM.allLayersStore.getAt(MM.allLayersStore.findExact('name',this.position[i].node)).get('title')+'" added');
+                    console.info('layer "'+MM.allLayersStore.getAt(MM.allLayersStore.findExact('name',this.position[i].node)).get('title')+'" added');
                 }
                 else {
                     console.info('Node id: '+this.position[i].node+' not found!');
