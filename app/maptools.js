@@ -476,22 +476,6 @@ function MapManager()
         //add base layers to map
         if(config.baseLayers==undefined){
             MM.addLayer(0, {
-                visible: true,
-                preload: Infinity,
-                source: new ol.source.BingMaps({
-                    key: config.bingKey,
-                    imagerySet: 'AerialWithLabels'
-                }),
-                MTConfig : {
-                    group : 'baselayer',
-                    name : 'Bing Aerial',
-                    title : 'Bing Aerial',
-                    icon: "fad fa-globe-stand layerTreeBlue",
-                    tools : []
-                }
-            },'baselayer');
-
-            MM.addLayer(0, {
                 visible: false,
                 source: new ol.source.OSM(),
                 MTConfig : {
@@ -539,6 +523,23 @@ function MapManager()
                                     tools : []
                                 }
                             },'baselayer');
+                        break;
+                        case "MapTiler":
+                            MM.addLayer(0,{
+                                visible:canBeVisible&&config.baseLayers[i].visible,
+                                source:  new ol.source.TileJSON({
+                                    url: `https://api.maptiler.com/maps/hybrid/tiles.json?key=${config.baseLayers[i].key}`, // source URL
+                                    tileSize: 512,
+                                    crossOrigin: 'anonymous'
+                                }),
+                                MTConfig : {
+                                    group : 'baselayer',
+                                    name : 'baselayer'+i,
+                                    icon: "fad fa-globe-stand layerTreeBlue",
+                                    title : config.baseLayers[i].title,
+                                    tools : []
+                                }
+                                },'baselayer');
                         break;
                         default:
                             console.warn("Base layer "+config.baseLayers[i].name+" not implemented!");

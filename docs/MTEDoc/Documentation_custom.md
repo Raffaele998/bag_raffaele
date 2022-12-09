@@ -184,6 +184,23 @@ Definisce le proprietà relative ai layers di base presenti nella struttura ad a
         "visible":false,
         "title":"Bing Aerial (with labels)",
         "disabled":false
+    },
+    {   "type":"Bing",
+        "imagerySet":"Aerial",
+        "visible":false,
+        "title":"Bing Aerial",
+        "disabled":false
+    },
+    {   "type":"OSM", 
+        "visible":false,
+        "title":"Open Street Map",
+        "disabled":false
+    },
+    {   "type":"MapTiler",
+        "visible":true,
+        "title":"MapTiler",
+        "disabled":false,
+        "key": "GLtAaQR1no6zTjXnGWCP"
     }
 ]
 ```

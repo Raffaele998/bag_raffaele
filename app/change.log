@@ -169,3 +169,5 @@ changeLOG:
         Aggiunta la possibilità di salvare un poligono come geometria di uno specifico layer nell'iterfaccia. Per il server fare riferimento a: userGeometrySave in custom.json e geometryEdit in dataset.json
     20221207
         Versione 2.9.0
+    20221209
+        Aggiunto MapTiler come baslayer.
