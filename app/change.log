@@ -174,3 +174,4 @@ changeLOG:
     20230104
         Modificata la dipendenza del login dal custom.php info spostate nel projectinvo.json
         Implementata la possibilità di un utente di avere più di una tripletta: custom.json, datasets.json, plugins.json
+        Versione 2.10.0
