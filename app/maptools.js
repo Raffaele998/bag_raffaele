@@ -114,6 +114,7 @@ function MapManager()
         ]
     });
 
+
     /** end data models */
 
     /**Internal stores
@@ -528,7 +529,7 @@ function MapManager()
                             MM.addLayer(0,{
                                 visible:canBeVisible&&config.baseLayers[i].visible,
                                 source:  new ol.source.TileJSON({
-                                    url: `https://api.maptiler.com/maps/hybrid/tiles.json?key=${config.baseLayers[i].key}`, // source URL
+                                    url: `${config.baseLayers[i].url}${config.baseLayers[i].key}`, // source URL
                                     tileSize: 512,
                                     crossOrigin: 'anonymous'
                                 }),
@@ -1435,6 +1436,10 @@ function MapManager()
             async:false,
             timeout : timeout,
             url:"server/datasets.php",//"etc/datasets.json",
+            method:'GET',
+            params:{
+                env:localStore.getItem('env')
+            },
             success:function(response, opts) {
                 datasets = Ext.decode(response.responseText);
                 MTConfig.init(datasets);
@@ -3573,7 +3578,8 @@ function MapManager()
 
     this.prefPanel = function()
     {
-        var generalPanel = this._generlPrefereces();
+        var generalPanel = this._generalPreferences();
+        var envPanel=this._envPanel();
         var layersGrid = this._layersManagerGrid(); //griglia gestione layer superata con i pulsanti aggiungi e rimuovi layer sulla toolbar dell'albero dei layer
         var timeGroupGrid= this._timeGroupManager();
 
@@ -3588,7 +3594,7 @@ function MapManager()
                 align: 'stretch'
             },
             bodyPadding: 10,
-            items: [generalPanel,timeGroupGrid,/*layersGrid*/],
+            items: [envPanel, generalPanel,timeGroupGrid,/*layersGrid*/],
             listeners: {
                 activate: function(panel, eOpts ){
                     if(panel.ownerCt.getWidth() < MM.prefWidth){
@@ -4096,7 +4102,68 @@ function MapManager()
         return grid;
     }
 
-    this._generlPrefereces = function()
+    this._envPanel= function()
+    {
+        var labelWidth = 185;
+        var labelAlign = 'left';
+
+        var envStore= Ext.create('Ext.data.Store',{
+            model:'comboModel',
+            storeId:'envStore',
+            autoLoad:true,
+            proxy:{
+                type:'ajax',
+                url: "server/env.php",
+                reader: {
+                    type: 'json',
+                    rootProperty:'data'
+                }
+            }
+        });
+
+        var envCombo = Ext.create('Ext.form.ComboBox', {
+            id:'envcombo',
+            labelAlign: labelAlign,
+            labelWidth: labelWidth,
+            fieldLabel: locale.envPanel,
+            locales: ['envPanel'],
+            store: envStore,
+            queryMode: 'local',
+            displayField: 'name',
+            valueField: 'id',
+            value: localStore.getItem('env'),
+            listeners:{
+                'select': function(combo, record, eOpts){
+                    var newEnv = record.get('id');
+                    localStore.setItem('env',newEnv);
+                    //setTimeout("updateLayout()", 500);
+                    location.reload();
+                },
+                render:function( combo, eOpts ){
+                    /*var store=combo.getStore();
+                    var valueIdx=(store.findExact('uri',getCookie('themes'))>-1)? store.findExact('uri',getCookie('themes')):0;
+                    combo.setValue(store.getAt(valueIdx));*/
+                }
+            }
+        });
+
+        var panel= Ext.create('Ext.form.Panel',{
+            id: 'envpanel',
+            title: locale.envPanel,
+            locales: ['envPanel'],
+            autoDestroy : true,
+            flex: 0,
+            minHeight: 45,
+            collapsible: true,
+            forceFit: true,
+            scrollable:true,
+            items: envCombo
+        })
+
+        return panel;
+    }
+
+    this._generalPreferences = function()
     {
         var labelWidth = 185;
         var labelAlign = 'left';
@@ -10085,6 +10152,9 @@ function MapManager()
             async:false,
             timeout : timeout,
             url:"server/datasets.php?extrasdataset="+localStore.getItem('extrasdataset'),
+            params:{
+                env:localStore.getItem('env')
+            },
             success:function(response, opts) {
                 datasets = Ext.decode(response.responseText, true);
                 if(datasets==null){

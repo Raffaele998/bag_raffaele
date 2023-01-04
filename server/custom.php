@@ -55,6 +55,8 @@ global $users_from_db;
 		$user_id = get_userid($un);
 		//echo "GOT FOR $un -> $user_id<br>";
 	}
+	$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+
 	//var_dump($_SESSION);echo "<br>";
 	$mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 	//echo "<b>mode</b> " . ($mode ? 'true' : 'false') . '<br>'; 
@@ -68,7 +70,10 @@ global $users_from_db;
 		else if(file_exists('../etc/users.json')){
 			$users_s = file_get_contents('../etc/users.json');
 			$users=json_decode($users_s,true);
-			$custom=$users[$user_id]["custom"];
+			$custom = $users[$user_id]["custom"];
+			if (is_array($custom)) {
+				$custom = $custom[$env];
+			}
 		}
 		else {
 			$custom="custom.json";

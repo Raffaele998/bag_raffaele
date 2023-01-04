@@ -30,7 +30,7 @@ Ext.application({
 		Ext.Ajax.request({
 			async:false,
 			timeout : timeout,
-			url:"server/custom.php",//"etc/custom.json",
+			url:"etc/projectinfo.json",//"server/custom.php",//"etc/custom.json",
 			success:function(response, opts) {
 				config = Ext.decode(response.responseText);
 				if(config.footer.left[0]!=undefined){
@@ -42,7 +42,29 @@ Ext.application({
 				config.user.resetPassword=(config.user==undefined)?false:config.user.resetPassword;
 			},
 			failure: function(response, opts) {
-				console.error('server-side failure with status code ' + response.status);
+				console.error('server-side failure with status code ' + response.status + '(check projectinfo.json)');
+
+				config={
+					"layout":{
+						"title":"MTE"
+					},
+					"user":{
+						"resetPassword":false
+					},
+					"footer":{
+						"left":[
+							"<a href='http://ariespace.com' target='_blank'><img src='resources/logos/logo_aries.jpg' height='110px'></a>"
+						],
+						"right":[]
+					}
+				}
+				if(config.footer.left[0]!=undefined){
+					document.getElementById('left').innerHTML=config.footer.left[0];
+				};
+				if(config.footer.right[0]!=undefined){
+					document.getElementById('right').innerHTML=config.footer.right[0];
+				}
+				config.user.resetPassword=(config.user==undefined)?false:config.user.resetPassword;
 			}
 		});
 

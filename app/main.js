@@ -63,6 +63,11 @@ var logged = getCookie('logged') ? getCookie('logged') : false;
 
 localStore.setItem('isMobile',getCookie('isMobile'));
 
+if(localStore.getItem('env')===null){
+    console.info('main environment');
+    localStore.setItem('env','0');
+}
+
 Ext.create('Ext.data.Store', {
     autoLoad: true,
     storeId: 'projstore',
@@ -276,6 +281,10 @@ function appInit() {
         async: false,
         timeout: timeout,
         url: "server/plugins.php",
+        method:'GET',
+        params:{
+            env:localStore.getItem('env')
+        },
         success: function (response, opts) {
             plugins = Ext.decode(response.responseText);
 
@@ -312,6 +321,10 @@ function appInit() {
                         async: false,
                         timeout: timeout,
                         url: "server/custom.php",//"etc/custom.json",
+                        method:'GET',
+                        params:{
+                            env:localStore.getItem('env')
+                        },
                         success: function (response, opts) {
                             config = Ext.decode(response.responseText);
                             //var lsId=config.MTEId==undefined ? config.layout.title : config.MTEId;
