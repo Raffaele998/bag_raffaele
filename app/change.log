@@ -177,3 +177,4 @@ changeLOG:
         Versione 2.10.0
     20230120
         Aggiunta la possibilità della selezione della data da calendario nel timeNavigator vedi timeNavigator nella documentazione del custom.json.
+        RangeSelected di default messo a 4 (vedi datasets.json).

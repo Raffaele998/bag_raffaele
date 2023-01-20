@@ -551,8 +551,8 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   * 0 - un mese;
   * 1 - tre mesi;
   * 2 - sei mesi;
-  * 3 - un anno dall'ultima data presente (valore di default);
-  * 4 - un anno;
+  * 3 - un anno dall'ultima data presente;
+  * 4 - un anno (valore di default);
   * 5 - tutto il periodo disponibile.
 
 <div id='references-object' />

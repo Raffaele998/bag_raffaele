@@ -1795,7 +1795,7 @@ function MapManager()
                 myConfig.MTConfig.chart = (typeof myConfig.MTConfig.chart != 'undefined') ? myConfig.MTConfig.chart : null;
                 myConfig.MTConfig.chartMode = (typeof myConfig.MTConfig.chartMode != 'undefined') ? myConfig.MTConfig.chartMode : null;
                 myConfig.MTConfig.chartNavigator= (typeof myConfig.MTConfig.chartNavigator != 'undefined') ? myConfig.MTConfig.chartNavigator : false;
-                myConfig.MTConfig.rangeSelected= (typeof myConfig.MTConfig.rangeSelected != 'undefined') ? myConfig.MTConfig.rangeSelected : 3;
+                myConfig.MTConfig.rangeSelected= (typeof myConfig.MTConfig.rangeSelected != 'undefined') ? myConfig.MTConfig.rangeSelected : 4;
             }else{
                 myConfig.MTConfig.graphParams=myConfig.MTConfig.graphParams;
             }
@@ -6383,7 +6383,7 @@ function MapManager()
                     if(lay.getProperties().MTConfig.chartNavigator){
                         scrollbar.enabled=false;
                     }
-                    var rangeSelected=lay.getProperties().MTConfig.rangeSelected==undefined?3:lay.getProperties().MTConfig.rangeSelected;
+                    var rangeSelected=lay.getProperties().MTConfig.rangeSelected==undefined?4:lay.getProperties().MTConfig.rangeSelected;
 
                     var container = new Ext.create('Ext.panel.Panel', {
                         title: title + ' - ' + locale.graph,
