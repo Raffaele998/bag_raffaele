@@ -689,19 +689,21 @@ switch($mode){
 				$srsx = explode(':',$srs);
 				$crs = $srsx[1];
 				$time = substr($xdt,0,4) . '-' . substr($xdt,4,2) . '-' . substr($xdt,6,2);
-				$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg";
+				$url = "$bs?date=$time&dateFrom=$time&srcSrid=$crs&srid=$crs&geometry=$gg&daily=1";
 				//echo "xdt $xdt time $time bs $bs gg $gg<br>";
-				//echo "url $url<br>";
-
+				if ($dbg)
+					echo "url $url<br>";
 				$rs = file_get_contents($url);						// MC skippa eventuali errori di rasdaman
-				//echo "<b>RS</b> '$rs'</br>";
+				if ($dbg)
+					echo "rs $rs<br>";
 				$rsx = json_decode($rs,true);
-				//var_dump($rsx);echo '<br>';
-				if (isset($rsx[0]['value']))
-					if ($rsx[0]['value']==null)
+				if ($dbg)
+					echo "rsx " . json_encode($rsx) . "<br>";
+				if (isset($rsx[0]['mean']))
+					if ($rsx[0]['mean']==null)
 						$rr = null;
 					else
-						$rr = round($rsx[0]['value'],$dp); /* *$scalef */
+						$rr = round($rsx[0]['mean'],$dp); /* *$scalef */
 				else 	
 					$rr = null;
 				
@@ -798,7 +800,7 @@ switch($mode){
 				if (isset($gfi_buffer))
 					$url .= $gfi_buffer;
 				if($dbg) debugging('<b>url</b>', $url);
-				//$url=str_replace(' ','%20',$url);
+				$url=str_replace(' ','%20',$url);
 				$res = json_decode(file_get_contents($url),true);
 				$response = request_parser($res);
 				$response['mymode'] = "raster2 $layer_type";

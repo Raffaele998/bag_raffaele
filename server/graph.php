@@ -384,6 +384,9 @@ $def_highspeed = true;
 					$times = substr($xdates[0],0,4) . '-' . substr($xdates[0],4,2) . '-' . substr($xdates[0],6,2);
 					$timee = substr($xdates[count($xdates)-1],0,4) . '-' . substr($xdates[count($xdates)-1],4,2) . '-' . substr($xdates[count($xdates)-1],6,2);
 					$url = "$bs?dateTo=$timee&dateFrom=$times&srcSrid=$crs&srid=$crs&geometry=$gg";
+					if (isset($dataset['references']['daily'])) {
+						$url .= '&daily=1';
+					}
 					if ($dbg)
 						echo "<b>$url</b><br>";
 					$urlx = str_replace([ '{','}','[',']' ],['%7b','%7d','%5b','%5d'], $url);

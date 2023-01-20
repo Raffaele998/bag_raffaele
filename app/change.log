@@ -172,6 +172,8 @@ changeLOG:
     20221209
         Aggiunto MapTiler come baslayer.
     20230104
-        Modificata la dipendenza del login dal custom.php info spostate nel projectinvo.json
+        Modificata la dipendenza del login dal custom.php info spostate nel projectinfo.json
         Implementata la possibilità di un utente di avere più di una tripletta: custom.json, datasets.json, plugins.json
         Versione 2.10.0
+    20230120
+        Aggiunta la possibilità della selezione della data da calendario nel timeNavigator vedi timeNavigator nella documentazione del custom.json.

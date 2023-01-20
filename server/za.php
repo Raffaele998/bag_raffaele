@@ -333,6 +333,9 @@ $zatable = "zaresults";
 			}
 			$datumza = str_replace('/timeseries','/rasterData',$dslayer['references']['datum']);
 			$datumza .= "?srcSrid=3857&encode=stats&scale=real&";
+			if (isset($dslayer['references']['daily'])) {
+				$datumza .= 'daily=1&';
+			}
 			if ($dbg) 
 				echo "<b>DATUMZA</b> " . $datumza . "<br>";
 			$ssrs = 'test.shp';

@@ -3475,8 +3475,13 @@ function MapManager()
                 }
                 var references=record.get('layer').getProperties().MTConfig.references;
                 if((references.type==undefined)||(references.type=='geoserver')||(references.type=='postgis')){
-                    nameSpace = record.get('layer').getSource().getParams().LAYERS.split(':')[0];
-                    uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities&namespace=' + nameSpace;
+                    _ln_=record.get('layer').getSource().getParams().LAYERS.split(':');
+                    if(_ln_.length>1)
+                        nameSpace = '&namespace='+_ln_[0];
+                    else{
+                        nameSpace = '';
+                    }
+                    uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities' + nameSpace;
                 }
                 else if(references.type!="xyz"){
                     uri =  urlsrv + 'service=WMS&version=1.3.0&request=GetCapabilities';//&namespace=' + nameSpace;
@@ -5231,6 +5236,7 @@ function MapManager()
                 disabled: false,
                 handler: function(){
                     removeAllCookie();
+                    localStorage.clear();
                     window.location.assign("index.html");
                 }
             }
@@ -5257,6 +5263,10 @@ function MapManager()
 
     this.timeNavigator= function()
     {
+        var calendar=false;
+        if(typeof config.timeNavigator==='object'){
+            calendar=config.timeNavigator.calendar;
+        }
         var winWidth=400;
         var winHeight=110;
         var x=250 ,y=Ext.getBody().getHeight() - winHeight - 200;
@@ -5276,6 +5286,91 @@ function MapManager()
         if(lay!=null){
             if(lay.getProperties().MTConfig.tools.includes('timetools')){
                 var layName=lay.getProperties().MTConfig.title;
+                var dateField;
+
+                if(calendar){
+                    dateField={   
+                        fieldLabel: locale.date,
+                        locales:['date'],
+                        hideTrigger:false,
+                        labelWidth: 50,
+                        xtype: 'datefield',
+                        id: 'tnDatefield',
+                        editable: true,
+                        readOnly: false,
+                        flex:2,
+                        format: 'd/m/Y',
+                        listeners:{
+                            render:function(dateFld,eOpts){
+                                var lay=MM.selectedLayer;
+                                allDate = lay.getProperties().MTConfig.allDate;
+                                var date = lay.getProperties().MTConfig.date;
+                                var actualDate = allDate.indexOf(date);
+                                var Mdd= new Date(dateFromString(allDate[allDate.length-1]));
+                                var mdd= new Date(dateFromString(allDate[0]));
+                                dateFld.setMaxValue(Mdd);
+                                dateFld.setMinValue(mdd);
+                                dateFld.setValue(new Date(dateFromString(allDate[actualDate])));
+                                var disabledDD= MM._disabledDates(allDate);
+                                if(disabledDD.length>0){
+                                    dateFld.setDisabledDates(disabledDD);
+                                };
+                            },
+                            change: function(dateFld,newValue,oldValue,eOpts){
+                                var lay=MM.selectedLayer;
+                                var allDate = lay.getProperties().MTConfig.allDate;
+                                if(lay.getProperties().MTConfig.date!=dateToString(newValue)){
+                                    MM._rasterPreCng(lay, dateToString(newValue));
+                                    dateFld.up('window').setTitle('Time Navigator - '+MM.selectedLayer.getProperties().MTConfig.titlePrefix+' ('+dateToString(newValue)+')');
+                                };
+                                MM._tnMenage();
+                            }
+                        }
+                    };
+                }
+                else {
+                    dateField={   fieldLabel: locale.date,
+                        locales:['date'],
+                        hideTrigger:true,
+                        labelWidth: 50,
+                        xtype: 'datefield',
+                        id: 'tnDatefield',
+                        editable: false,
+                        readOnly:true,
+                        flex:2,
+                        format: 'd/m/Y',
+                        listeners:{
+                            render:function(dateFld,eOpts){
+                                var lay=MM.selectedLayer;
+                                allDate = lay.getProperties().MTConfig.allDate;
+                                var date = lay.getProperties().MTConfig.date;
+                                var actualDate = allDate.indexOf(date);
+                                /*
+                                var Mdd= new Date(dateFromString(allDate[allDate.length-1]));
+                                var mdd= new Date(dateFromString(allDate[0]));
+                                dateFld.setMaxValue(Mdd);
+                                dateFld.setMinValue(mdd);
+                                */
+                                dateFld.setValue(new Date(dateFromString(allDate[actualDate])));
+                                /*
+                                var disabledDD= MM._disabledDates(allDate);
+                                if(disabledDD.length>0){
+                                    dateFld.setDisabledDates(disabledDD);
+                                };
+                                */
+                            },
+                            change: function(dateFld,newValue,oldValue,eOpts){
+                                var lay=MM.selectedLayer;
+                                var allDate = lay.getProperties().MTConfig.allDate;
+                                if(lay.getProperties().MTConfig.date!=dateToString(newValue)){
+                                    MM._rasterPreCng(lay, dateToString(newValue));
+                                    dateFld.up('window').setTitle('Time Navigator - '+MM.selectedLayer.getProperties().MTConfig.titlePrefix+' ('+dateToString(newValue)+')');
+                                };
+                                MM._tnMenage();
+                            }
+                        }
+                    };
+                }
 
                 var tnForm={
                     xtype: 'form',
@@ -5313,47 +5408,7 @@ function MapManager()
                                 }
                             }
                         },
-                        {   fieldLabel: locale.date,
-                            locales:['date'],
-                            hideTrigger:true,
-                            labelWidth: 50,
-                            xtype: 'datefield',
-                            id: 'tnDatefield',
-                            editable: false,
-                            readOnly:true,
-                            flex:2,
-                            format: 'd/m/Y',
-                            listeners:{
-                                render:function(dateFld,eOpts){
-                                    var lay=MM.selectedLayer;
-                                    allDate = lay.getProperties().MTConfig.allDate;
-                                    var date = lay.getProperties().MTConfig.date;
-                                    var actualDate = allDate.indexOf(date);
-                                    /*
-                                    var Mdd= new Date(dateFromString(allDate[allDate.length-1]));
-                                    var mdd= new Date(dateFromString(allDate[0]));
-                                    dateFld.setMaxValue(Mdd);
-                                    dateFld.setMinValue(mdd);
-                                    */
-                                    dateFld.setValue(new Date(dateFromString(allDate[actualDate])));
-                                    /*
-                                    var disabledDD= MM._disabledDates(allDate);
-                                    if(disabledDD.length>0){
-                                        dateFld.setDisabledDates(disabledDD);
-                                    };
-                                    */
-                                },
-                                change: function(dateFld,newValue,oldValue,eOpts){
-                                    var lay=MM.selectedLayer;
-                                    var allDate = lay.getProperties().MTConfig.allDate;
-                                    if(lay.getProperties().MTConfig.date!=dateToString(newValue)){
-                                        MM._rasterPreCng(lay, dateToString(newValue));
-                                        dateFld.up('window').setTitle('Time Navigator - '+MM.selectedLayer.getProperties().MTConfig.titlePrefix+' ('+dateToString(newValue)+')');
-                                    };
-                                    MM._tnMenage();
-                                }
-                            }
-                        },
+                        dateField,
                         {  text: '>>',
                             id: 'tnNext',
                             xtype:'button',

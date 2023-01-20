@@ -127,7 +127,7 @@
 
     * [`infoInWindow`: boolean**](#enabled-boolean)
     * [`infoMultiLayer`: boolean**](#enabled-boolean)
-    * [`timeNavigator`: boolean**](#enabled-boolean)
+    * [`timeNavigator`: boolean** or object**](#enabled-boolean)
     * [`tabLegend`: boolean**](#enabled-boolean)
 
 ------
@@ -1054,10 +1054,17 @@ Per le altre caratteristiche del grafico consultare il file *datasets.json*.
     Attivo solo se **infoInWindow** &egrave; settato come ***true***.
     Valore di default: ***false***.
 
-* ### `timeNavigator`: boolean
+* ### `timeNavigator`: boolean or object
 
     Se settato *true* per la navigazione temporale delle mappe vine utilizzato il **time navigator** in una finestra e non sulla *toolbar* della mappa.
     Valore di default: ***false***.
+    Se settato come oggetto deve contenero la propriet&agrave; _booleana_: **calendar**. Se **calendar** &egrave; settato a _**true**_ nella finestra di navigazione la data verr&agrave; riportata con un trigger che mostrer&agrave; un calendario per la navigazione delle date.
+    es.:
+    ```json
+    "timeNavigator":{
+        "calendar":true
+    }
+    ```
 
 * ### `tabLegend`: boolean
 
