@@ -897,6 +897,34 @@ function MapManager()
             })
         });
 
+
+        //disegno poligono con misura area
+        this.drawArea.on('drawstart',
+            function(evt) {
+                MM._createMeasureTooltip(true);  //eliminare il tooltip con MM._createMeasureTooltip(false) all'eliminazione dell'area.
+                MM._createHelpTooltip(true);
+                // set sketch
+                MM.sketch = evt.feature;
+
+                /** @type {ol.Coordinate|undefined} */
+                var tooltipCoord = evt.coordinate;
+
+                listener = MM.sketch.getGeometry().on('change', function(evt) {
+                    var geom = evt.target;
+                    var output;
+                    if (geom instanceof ol.geom.Polygon) {
+                        output = MM._formatArea(/** @type {ol.geom.Polygon} */ (geom));
+                        tooltipCoord = geom.getInteriorPoint().getCoordinates();
+                    } else if (geom instanceof ol.geom.LineString) {
+                        output = MM._formatLength( /** @type {ol.geom.LineString} */ (geom));
+                        tooltipCoord = geom.getLastCoordinate();
+                    }
+                    MM.measureTooltipElement.innerHTML = output;
+                    MM.measureTooltip.setPosition(tooltipCoord);
+                });
+            }, this
+        );
+
         this.drawArea.on('drawend',
             function(evt) {
                 if(drawOnUserLayer){
@@ -2251,6 +2279,7 @@ function MapManager()
                           window.close();
                           Ext.Msg.alert('Success', "Success");
                           MM.afterUserLayerSave(action.result);
+
                           /*var item=action.result.item;
                           if(action.result.new){
                               var params={'LAYERS': item.references.geoserver, 'TILED': true};
@@ -2320,7 +2349,7 @@ function MapManager()
                                 Ext.Msg.alert('Failure', 'Ajax communication failed');
                                 break;
                             case Ext.form.action.Action.SERVER_INVALID:
-                               Ext.Msg.alert('Failure', action.result.msg);
+                               Ext.Msg.alert('Failure', action.result.errors.reason);
                        }
                     }
                 });
@@ -2337,6 +2366,9 @@ function MapManager()
                 var store=Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx).getStore();
                 store.reload();
             }
+        }
+        else{
+            console.log(lay);
         }
     }
 
@@ -2453,6 +2485,7 @@ function MapManager()
         this.drawingActive=false;
         this.drawArea.setActive(false);
         this.measureLayer.getSource().clear();
+        MM._createMeasureTooltip(false);
     }
 
     this._features2GeoJSON = function(features)

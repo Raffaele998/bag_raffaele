@@ -178,3 +178,5 @@ changeLOG:
     20230120
         Aggiunta la possibilità della selezione della data da calendario nel timeNavigator vedi timeNavigator nella documentazione del custom.json.
         RangeSelected di default messo a 4 (vedi datasets.json).
+    20230127
+        Aggiunta la visualizzazione dell'area del poligono mentre si disegana.

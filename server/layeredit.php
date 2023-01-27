@@ -217,6 +217,8 @@ case 'usergeom':
 //		exit(0);
 
 		$feat = $geojson['features'];
+		$success = true;
+		$ree = '';
 		for($i=0;$i<count($feat);$i++) {
 			$geom = $feat[$i]['geometry'];
 			$geoms = json_encode($geom);
@@ -225,6 +227,7 @@ case 'usergeom':
 			$props = json_encode($prop);
 //			var_dump($prop);echo "<br>";
 			$flds = "$lay[geomfld]";
+
 			$values = "st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])";
 			if (true) {
 				$flds .= ',"' . $lay['namefld'] . '"';
@@ -254,24 +257,41 @@ case 'usergeom':
 //				$preq = $prequery;
 //				$res = pg_query($conn,$preq);
 //			}
+			$sqlt = "SELECT st_isvalid(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as isvalid,st_isvalidreason(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as reason";
 			$sql = "INSERT INTO $lay[tbl]($flds) VALUES ($values) RETURNING $lay[idfld]";
+			$sqls[] = $sql;
 //			echo "<b>SQL</b> $sql<br>";
-			$res = pg_query($conn,$sql);
-			$r = pg_fetch_assoc($res);
-			$idv = $r[$lay['idfld']];
-//			if ($postquery!='') {
-//				$postq = str_replace(['{tbl}','{idfld}','{idval}'],[$tbl,$idfld,$idv],$postquery);
-//				echo "<b> PSQL</b> $postq<br>";
-//				$res = pg_query($conn,$postq);
-//			}
-			$gid[] = $idv;
+			$rest = pg_query($conn,$sqlt);
+			$rt = pg_fetch_assoc($rest);
+			if ($rt['isvalid']!='t') {
+				$success = false;
+				$err .= " '$prop[name]' Geometry error: $rt[reason]";
+			}
+		}
+		if ($success) {
+			for($i=0;$i<count($sqls);$i++) {
+				$sql = $sqls[$i];
+				$res = pg_query($conn,$sql);
+				$r = pg_fetch_assoc($res);
+				$idv = $r[$lay['idfld']];
+//				if ($postquery!='') {
+//					$postq = str_replace(['{tbl}','{idfld}','{idval}'],[$tbl,$idfld,$idv],$postquery);
+//					echo "<b> PSQL</b> $postq<br>";
+//					$res = pg_query($conn,$postq);
+//				}
+				$gid[] = $idv;
+			}
+		}
+		else {
+			$err = "Layer $ln - $err"; 
 		}
 //		$reply['req'] = $_REQUEST;
 //		$reply['json'] = $geojson;
 //		$reply['srcsrid'] = $srcsrid;
 		$reply['gid'] = $gid;
 		$reply['layname'] = $ln;
-		$reply['success'] = true;
+		$reply['success'] = $success;
+		$reply['errors']['reason'] = $err;
 	break;
 	case 'update':
 		$id = (isset($_REQUEST[$idfld]) ? $_REQUEST[$idfld] : -1);
