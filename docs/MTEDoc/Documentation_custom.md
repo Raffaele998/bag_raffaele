@@ -33,6 +33,8 @@
 
 * [**`opacita` (?): number**](#opacita-number)
 
+* [**`polyColor`: string**](#polyColor-string)
+
 * [**`view`: object**](#view-object)
 
     * [`zoom`: number](#zoom-number)
@@ -320,12 +322,29 @@ Definisce le proprietà relative ai layers di base presenti nella struttura ad a
 
 <div id='opacita-number' />
 
-## `opacita` (?): number
+## `opacita`: number
 
 Opacità della mappa.
 
 ```json
 "opacita":0.75
+```
+<br>
+
+<button type="button">[Torna su ↑](#table-of-contents)</button>
+
+------
+
+<div id='polyColor-string'/>
+
+##  `polyColor`: string
+
+Se definito le geometrie visualizzate in mappa (per la selezione o interrogazione), diverse da punti avranno il coloro indicato.
+La stringa deve essere un colore in formato esadecimale.
+Se non definito verranno seguito il ciclo dei colori per i [grafici](#graph-object).
+
+```json
+"polyColor":"#03d3fc"
 ```
 <br>
 

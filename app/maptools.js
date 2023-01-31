@@ -2000,7 +2000,6 @@ function MapManager()
     this.removeLayer = function(MyConfig)
     {
         var layerName = MyConfig.name;
-        //TODO remove layer from map (done?);
         var layer = this._findLayerByName(layerName);
         layer.getProperties().MTConfig.removed=true;
         layer.setVisible(false);
@@ -2858,6 +2857,7 @@ function MapManager()
 
     this.setMarker = function(geometryType,coor,srs,id,colorH,layerID,infoType, title)
     {
+        //debugger;
         var labelTxt;
         var marker=this.markerLayer;
 
@@ -2902,6 +2902,8 @@ function MapManager()
                 break;
         }
         var geometry;
+        var color = 'rgba('+rgb.r+','+rgb.g+','+rgb.b+','+opacity+')';
+
         switch(geometryType) {
             case 'Point':
             default:
@@ -2916,26 +2918,54 @@ function MapManager()
                 break;
             case 'LineString':
                 geometry = new ol.geom.LineString(coor);
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'LinearRing':
                 geometry = new ol.geom.LinearRing(coor);
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'Polygon':
                 geometry = new ol.geom.Polygon(coor);
                 opacity = 0.2;
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'MultiPoint':
                 geometry = new ol.geom.MultiPoint(coor);
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'MultiLineString':
                 geometry = new ol.geom.MultiLineString(coor);
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'MultiPolygon':
                 geometry = new ol.geom.MultiPolygon(coor);
                 //opacity = 0.5;
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'GeometryCollection':
                 geometry = new ol.geom.GeometryCollection(coor);
+                if(typeof config.polyColor != 'undefined'){
+                    var rgbx = MM._hexToRgb(config.polyColor);
+                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                }
                 break;
             case 'Circle':
                 geometry = new ol.geom.Circle(coor);
@@ -2950,7 +2980,7 @@ function MapManager()
             layerId : layerID
         });
 
-        var color = 'rgba('+rgb.r+','+rgb.g+','+rgb.b+','+opacity+')';
+        //var color = 'rgba('+rgb.r+','+rgb.g+','+rgb.b+','+opacity+')';
 
         var iconStyleCfg={
             fill: new ol.style.Fill({
@@ -3740,7 +3770,7 @@ function MapManager()
                 dataIndex: 'timeGroup',
                 sortable:true,
                 filter: 'list',
-                hidden:true, //todo configurabile
+                hidden:true,
                 renderer: function(value, record){
                     if(value==''){
                         return '';
@@ -5621,7 +5651,6 @@ function MapManager()
 
     this._setBbox = function(response)
     {
-        //TODO se c'è un solo layer va in errore poiche xmlJSON.Capability.Layer.Layer non è, in questo caso, un vettore.
         //debugger;
         Ext.getBody().mask('Loading data ...');
         var s0,s1,s2, data = new Array(),attr;
@@ -8067,7 +8096,7 @@ function MapManager()
                 var grid = Ext.create('Ext.grid.Panel', {
                     id : type+lay.getProperties().MTConfig.idx,
                     layerID : layerID,
-                    pixelCoor: pixelCoor,
+                    pixelCoor: pixelCoor,  //TODO colore fisso selezionabile
                     //plugins: 'gridfilters',
                     autoDestroy : true,
                     //store : store,
