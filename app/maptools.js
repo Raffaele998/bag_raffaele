@@ -3099,6 +3099,7 @@ function MapManager()
                     items:[
                         {   text:locale.addLayer,
                             tooltip:locale.addLayer,
+                            iconAlign:'bottom',
                             locales:['addLayer'],
                             iconCls:'fas fa-layer-plus layerTreeBlue',
                             handler:function(btn,eOpts){
@@ -3107,6 +3108,7 @@ function MapManager()
                         },
                         {   text:locale.removeLayer,
                             tooltip:locale.removeLayer,
+                            iconAlign:'bottom',
                             locales:['removeLayer'],
                             iconCls:'fas fa-layer-minus layerTreeBlue',
                             handler:function(btn,eOpts){
@@ -3138,6 +3140,7 @@ function MapManager()
                                 }
                             }
                         },
+                        this._envCombo(),
                         "->",
                         {   tooltip: locale.expandAll,
                             //locales: ["expandAll"],
@@ -3647,7 +3650,7 @@ function MapManager()
     this.prefPanel = function()
     {
         var generalPanel = this._generalPreferences();
-        var envPanel=this._envPanel();
+        //var envPanel=this._envPanel();
         var layersGrid = this._layersManagerGrid(); //griglia gestione layer superata con i pulsanti aggiungi e rimuovi layer sulla toolbar dell'albero dei layer
         var timeGroupGrid= this._timeGroupManager();
 
@@ -3662,7 +3665,7 @@ function MapManager()
                 align: 'stretch'
             },
             bodyPadding: 10,
-            items: [envPanel, generalPanel,timeGroupGrid,/*layersGrid*/],
+            items: [/*envPanel,*/ generalPanel,timeGroupGrid,/*layersGrid*/],
             listeners: {
                 activate: function(panel, eOpts ){
                     if(panel.ownerCt.getWidth() < MM.prefWidth){
@@ -4229,6 +4232,55 @@ function MapManager()
         })
 
         return panel;
+    }
+
+    this._envCombo= function()
+    {
+        var labelWidth = 185;
+        var labelAlign = 'left';
+
+        var envStore= Ext.create('Ext.data.Store',{
+            model:'comboModel',
+            storeId:'envStore',
+            autoLoad:true,
+            proxy:{
+                type:'ajax',
+                url: "server/env.php",
+                reader: {
+                    type: 'json',
+                    rootProperty:'data'
+                }
+            }
+        });
+
+        var envCombo = Ext.create('Ext.form.ComboBox', {
+            id:'envcombo',
+            labelAlign: 'top',
+            labelWidth: 125,
+            maxWidth: 125,
+            fieldLabel: locale.envPanel,
+            locales: ['envPanel'],
+            store: envStore,
+            queryMode: 'local',
+            displayField: 'name',
+            valueField: 'id',
+            value: localStore.getItem('env'),
+            listeners:{
+                'select': function(combo, record, eOpts){
+                    var newEnv = record.get('id');
+                    localStore.setItem('env',newEnv);
+                    //setTimeout("updateLayout()", 500);
+                    location.reload();
+                },
+                render:function( combo, eOpts ){
+                    /*var store=combo.getStore();
+                    var valueIdx=(store.findExact('uri',getCookie('themes'))>-1)? store.findExact('uri',getCookie('themes')):0;
+                    combo.setValue(store.getAt(valueIdx));*/
+                }
+            }
+        });
+
+        return envCombo;
     }
 
     this._generalPreferences = function()

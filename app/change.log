@@ -182,3 +182,6 @@ changeLOG:
         Aggiunta la visualizzazione dell'area del poligono mentre si disegana.
     20230131
         Aggiunta la possibilità di definire un colore che verrà utilizzato per tutte le geometrie (marker per la selezione o interrogazione), diversi dai punti usati in mappa.
+    20230208
+        Spostato il combobox per la scelta degli "ambienti" (datasets), nella toolbar dell'albero dei layers.
+        Versione 2.10.1

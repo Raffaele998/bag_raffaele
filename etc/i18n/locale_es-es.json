@@ -2,7 +2,7 @@
     "abstract":"abstract",
     "acceptLicenceAndPrivacy": "Accept license and privacy policy",
     "actions":"Actions",
-    "addLayer": "Add Layer/s",
+    "addLayer": "Add",
     "alert": "Alerta",
     "allTimeSeries": "Todas las series temporales",
     "apply": "Apply",
@@ -106,7 +106,7 @@
     "publicationPanel": "Publication panel",
     "publish": "Publish",
 
-    "removeLayer":"Remove layer",
+    "removeLayer":"Remove",
     "removeRecord":"Remove record",
     "raster": "Raster",
     "rasterForZonalStatistics": "Raster para la estadistica zonal",
