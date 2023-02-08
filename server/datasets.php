@@ -62,7 +62,7 @@ $extras = (isset($_REQUEST['extras']) ? $_REQUEST['extras'] : '');
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 
 if ($mode) {
-	echo blddatasets($user_id);
+	echo blddatasets($user_id,$env);
 }
 else {
 	if(file_exists('../etc/users.json')){

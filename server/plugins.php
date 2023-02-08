@@ -19,7 +19,7 @@
 	//echo "<b>mode</b> " . ($mode ? 'true' : 'false') . '<br>'; 
 	if ($mode) {
 //		echo "a";
-		return buildplugins($user_id);
+		return buildplugins($user_id,$env);
 	}
 	else {
 //		echo "b";
