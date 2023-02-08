@@ -99,9 +99,10 @@ else {
 //	exit(0);
 }
 
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
-	$dataset_s= blddatasets($user_id);
+	$dataset_s= blddatasets($user_id,$env);
 }
 else {
 	if(file_exists('../etc/users.json')){

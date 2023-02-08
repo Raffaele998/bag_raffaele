@@ -190,9 +190,11 @@ if (!isset($user_id))
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
-	$dataset_s = blddatasets($user_id);
+	$dataset_s = blddatasets($user_id,$env);
 }
 else {
 	$dataset_f = '../etc/datasets.json';

@@ -140,11 +140,12 @@ if(isset($_SESSION['id'])){
 else{
 	$user_id=null;
 }
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 
 
 if ($mode) {
-	$ds= blddatasets($user_id);
+	$ds= blddatasets($user_id,$env);
 }
 else {
 	if(file_exists('../etc/users.json')){

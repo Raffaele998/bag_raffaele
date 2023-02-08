@@ -32,7 +32,7 @@
     "draw": "Dessiner",
     "drawWorning":"Please, draw another polygon/point or save the layer",
 
-    "envPanel": "Environments",
+    "envPanel": "Datasets",
     "expandAll": "Expand all",
     "exportData": "Export",
     "extraStyles": "Extra Styles",

@@ -76,11 +76,12 @@ if (!isset($user_id))
 
 if ($dbg)
 	echo "USER_ID $user_id<br>";
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
 
 // lettura del datasests.json principale
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
-	$dataset_s= blddatasets($user_id);
+	$dataset_s= blddatasets($user_id,$env);
 }
 else {
 	if(file_exists('../etc/users.json')){

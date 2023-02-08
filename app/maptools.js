@@ -1061,6 +1061,7 @@ function MapManager()
                             idStore: 'propertiesStore_'+lay.getProperties().MTConfig.type+'_'+lay.getProperties().MTConfig.idx,
                             params: {
                                 mode: 'geomfields',
+                                env:localStore.getItem('env'),
                                 params:Ext.JSON.encode({
                                     layer_name: lay.getProperties().MTConfig.name
                                 })
@@ -1247,7 +1248,8 @@ function MapManager()
                             url: 'server/req.php',
                             extraParams: {
                                 mode:'vectorcombo',
-                                dataindex: gridFields[i].dataIndex
+                                dataindex: gridFields[i].dataIndex,
+                                env:localStore.getItem('env')
                             },
                             reader: {
                                 rootProperty: 'data',
@@ -3833,7 +3835,7 @@ function MapManager()
                         iconCls: 'metadata',
                         handler: function(view, rowIndex, colIndex, item, e, record, row){
                             var layerDate=record.get('config').MTConfig.date;
-                            window.open('server/metadata.php?mode=download&layer='+record.get('name')+'&date='+layerDate, '_blank');
+                            window.open('server/metadata.php?mode=download&layer='+record.get('name')+'&date='+layerDate+'&env='+localStore.getItem('env'), '_blank');
                         }
                     },
                     {   /*textAlign: 'left',
@@ -3843,7 +3845,7 @@ function MapManager()
                         iconCls: 'abstract',
                         handler: function(view, rowIndex, colIndex, item, e, record, row){
                             var layerDate=record.get('config').MTConfig.date;
-                            window.open('server/metadata.php?mode=download&sub=abstract&layer='+record.get('name')+'&date='+layerDate, '_blank');
+                            window.open('server/metadata.php?mode=download&sub=abstract&layer='+record.get('name')+'&date='+layerDate+"&env="+localStore.getItem('env'), '_blank');
                         }
                     }
                 ]
@@ -4678,6 +4680,7 @@ function MapManager()
                                 timeout : timeout,
                                 params: {
                                     mode: 'bbox',
+                                    env:localStore.getItem('env'),
                                     params:Ext.JSON.encode({
                                         layer_name: name
                                     })
@@ -5629,7 +5632,7 @@ function MapManager()
           url: 'server/req.php',
           timeout : timeout,
           async:false,
-          params: {mode:'getalldate',layer_name:layerName},
+          params: {mode:'getalldate',layer_name:layerName,env:localStore.getItem('env')},
           callback: function(){
               Ext.getBody().unmask();
           },
@@ -5997,7 +6000,7 @@ function MapManager()
                 url: 'server/req.php',
                 timeout : timeout,
                 params: {
-                    mode:'fields', layer_type: layerType, params: JSON.stringify(requestParams)
+                    mode:'fields', layer_type: layerType, params: JSON.stringify(requestParams),env:localStore.getItem('env')
                 },
                 callback: function(){
                     Ext.getBody().unmask();
@@ -6043,7 +6046,8 @@ function MapManager()
                                     type: 'ajax',
                                     url: 'server/req.php',
                                     extraParams: {
-                                        coor:JSON.stringify(coor),mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams)
+                                        coor:JSON.stringify(coor),mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams),
+                                        env:localStore.getItem('env')
                                     },
                                     reader: {
                                         rootProperty: 'data',
@@ -6067,7 +6071,7 @@ function MapManager()
                                     type: 'ajax',
                                     url: 'server/req.php',
                                     extraParams: {
-                                        mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams)
+                                        mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams),env:localStore.getItem('env')
                                     },
                                     reader: {
                                         rootProperty: 'data',
@@ -6260,6 +6264,7 @@ function MapManager()
                 totaldata: totaldata
             };
         var page=-1;
+        params["env"]=localStore.getItem('env');
         Ext.Ajax.request({
             async: false,
             url: 'server/req.php',
@@ -6330,7 +6335,8 @@ function MapManager()
                 srs : srs,
                 pixels: getCookie('pixelvalue'),
                 start: start,
-                end: end
+                end: end,
+                env:localStore.getItem('env')
             },
             callback: function(option,success,faillure){
                 var idC=option.idContainer;
@@ -7382,6 +7388,7 @@ function MapManager()
         if(url==undefined){
             url="server/za.php";
         }
+        parameters["env"]=localStore.getItem('env');
         Ext.Ajax.request({
             url: url,
             timeout : timeout,
@@ -8005,6 +8012,7 @@ function MapManager()
                                                     fidfield:record.get(lay.getProperties().MTConfig.references.fidfield)
                                                 };
                                                 params[deleteField[0]["dataIndex"]]=true;
+                                                params['env']=localStore.getItem('env');
                                                 Ext.Ajax.request({
                                                     url: "server/reqx.php",
                                                     timeout : timeout,
@@ -8578,7 +8586,8 @@ function MapManager()
                         url: 'server/req.php',
                         extraParams: {
                             mode:'vectorcombo',
-                            dataindex: config[i].dataIndex
+                            dataindex: config[i].dataIndex,
+                            env:localStore.getItem('env')
                         },
                         reader: {
                             rootProperty: 'data',
@@ -8613,7 +8622,8 @@ function MapManager()
             baseParams:{
                 mode:'update',
                 layer_name:lay.getProperties().MTConfig.name,
-                fidfield:record.get(lay.getProperties().MTConfig.references.fidfield)
+                fidfield:record.get(lay.getProperties().MTConfig.references.fidfield),
+                env:localStore.getItem('env')
             },
             scrollable:true,
             frame:true,
@@ -10153,7 +10163,7 @@ function MapManager()
                                 var layName=lay.getProperties().MTConfig.name;
 
                                 if(form.getValues().outformat=='kml'){
-                                    url='server/req.php?mode=download&layer_name='+layName;
+                                    url='server/req.php?mode=download&layer_name='+layName+'&env='+localStore.getItem('env');
                                 }
                                 else{
                                     url=MM._downloadLayerUrl(form.getValues().outformat,btn.lay);
@@ -10272,7 +10282,8 @@ function MapManager()
                     typeName:typeName,
                     viewparams:'',
                     outputFormat:'json',
-                    featureID:featureId
+                    featureID:featureId,
+                    env:localStore.getItem('env')
                 }),
                 start:0,
                 limit:1
