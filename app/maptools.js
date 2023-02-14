@@ -9009,6 +9009,7 @@ function MapManager()
     {
         var url='server/intersect.php'
         var name=this._myNameBuilder(params.master+' on '+params.slave);
+        params['env']=localStore.getItem('env');
         Ext.Ajax.request({
             url: url,
             timeout : timeout,
@@ -10197,6 +10198,9 @@ function MapManager()
                 else if(subtype=='xyz'){
                     Ext.Msg.alert(locale.info,"Not implemented yet!");
                     return;
+                } else if(subtype=='imagemosaic'){
+                    url=this._downloadLayerUrl('wcs',lay);
+                    url+='&TIME='+dateToRas(lay.getProperties().MTConfig.date);
                 }
                 else {
                     url=this._downloadLayerUrl('wcs',lay);

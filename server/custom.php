@@ -55,7 +55,7 @@ global $users_from_db;
 		$user_id = get_userid($un);
 		//echo "GOT FOR $un -> $user_id<br>";
 	}
-	$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+	$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 
 	//var_dump($_SESSION);echo "<br>";
 	$mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
@@ -76,7 +76,7 @@ global $users_from_db;
 			}
 		}
 		else {
-			$custom="custom.json";
+			$custom = "custom.json";
 		}
 		//echo "<b>custom</b> ../etc/$custom<br>";
 		readfile("../etc/$custom");

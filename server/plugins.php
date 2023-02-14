@@ -12,7 +12,7 @@
 		$user_id=null;
 	}
 
-	$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+	$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 
 	//var_dump($_SESSION);echo "<br>";
 	$mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
@@ -30,15 +30,15 @@
 		else if(file_exists('../etc/users.json')){
 //			echo "d";
 			$users_s = file_get_contents('../etc/users.json');
-			$users=json_decode($users_s,true);
+			$users = json_decode($users_s,true);
 			if (isset($users[$user_id]["plugins"])) {
-				$plugins=$users[$user_id]["plugins"];
+				$plugins = $users[$user_id]["plugins"];
 				if (is_array($plugins)) {
 					$plugins = $plugins[$env];
 				}
 			}
 			else
-				$plugins="plugins.json";
+				$plugins = "plugins.json";
 		}
 		else {
 //			echo "e";

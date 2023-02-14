@@ -99,7 +99,7 @@ else {
 //	exit(0);
 }
 
-$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
 	$dataset_s= blddatasets($user_id,$env);
@@ -107,11 +107,14 @@ if ($mode) {
 else {
 	if(file_exists('../etc/users.json')){
 		$users_s = file_get_contents('../etc/users.json');
-		$users=json_decode($users_s,true);
-		$datasets=$users[$user_id]["datasets"];
+		$users = json_decode($users_s,true);
+		if (is_array($users[$user_id]["datasets"]))
+			$datasets = $users[$user_id]["datasets"][$env];
+		else
+			$datasets = $users[$user_id]["datasets"];
 	}
 	else {
-		$datasets="datasets.json";
+		$datasets = "datasets.json";
 	}
 	$dataset_f = "../etc/$datasets";
 	$dataset_s = file_get_contents($dataset_f);

@@ -57,7 +57,7 @@ else if (isset($_REQUEST['NAME'])) {	// tenta accesso diretto per nome utente
 	$user_id = get_userid($un);
 }
 
-$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 $extras = (isset($_REQUEST['extras']) ? $_REQUEST['extras'] : ''); 
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 
@@ -67,14 +67,14 @@ if ($mode) {
 else {
 	if(file_exists('../etc/users.json')){
 		$users_s = file_get_contents('../etc/users.json');
-		$users=json_decode($users_s,true);
-		$datasets=$users[$user_id]["datasets"];
+		$users = json_decode($users_s,true);
+		$datasets = $users[$user_id]["datasets"];
 		if (is_array($datasets)) {
 			$datasets = $datasets[$env];
 		}
 	}
 	else {
-		$datasets="datasets.json";
+		$datasets = "datasets.json";
 	}
 	readfile("../etc/$datasets");
 }
