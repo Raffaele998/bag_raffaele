@@ -4641,6 +4641,13 @@ function MapManager()
             items: [dateFld,pl,rew,pause,ff,geometryReturn]
         });*/
 
+        var infoDisabled=true;
+        if(config.infoMultiLayer!=undefined){
+            if(config.infoMultiLayer){
+                infoDisabled=false;
+            }
+        }
+
         var mapToolBarItems=[
             {   text: (config.button.text) ? locale.zoomToExtent : '',
                 iconCls:(config.button.icon) ? "zoomToExtentIcon" : '',
@@ -5058,7 +5065,7 @@ function MapManager()
                 id : 'info',
                 enableToggle: true,
                 toggleGroup : 'info',
-                disabled : true,
+                disabled : infoDisabled,
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.info.hidden: false,
                 handler : function() {
                     //Ext.Msg.alert('Info','Info');
@@ -5696,10 +5703,18 @@ function MapManager()
     /** make legend url from a ol.layer. private */
     this._resetToolBar = function()
     {
+        console.log('reset');
         for(var i = 0; i < this.toolBarSpecialEl.length; i++){
             if( Ext.getCmp(this.toolBarSpecialEl[i])!=undefined){
                 Ext.getCmp(this.toolBarSpecialEl[i]).setPressed(false);
                 Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(true);
+                if(this.toolBarSpecialEl[i]=='info'){
+                    if(config.infoMultiLayer!=undefined){
+                        if(config.infoMultiLayer){
+                            Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(false);
+                        }
+                    }
+                }
             }
         }
     };

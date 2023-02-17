@@ -39,6 +39,9 @@ Ext.application({
 				if(config.footer.right[0]!=undefined){
 					document.getElementById('right').innerHTML=config.footer.right[0];
 				}
+				if(config.footer.address[0]!=undefined){
+					document.getElementById('address').innerHTML=config.footer.address[0];
+				}
 				config.user.resetPassword=(config.user==undefined)?false:config.user.resetPassword;
 			},
 			failure: function(response, opts) {

@@ -185,3 +185,5 @@ changeLOG:
     20230208
         Spostato il combobox per la scelta degli "ambienti" (datasets), nella toolbar dell'albero dei layers.
         Versione 2.10.1
+    20230217
+        Il tasto info rimane sempre attivo se nel custom.json si configura "infoMultiLayer"= true
