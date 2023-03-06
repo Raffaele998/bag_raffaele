@@ -18,6 +18,7 @@ var standard_data = {
 			if (true){
 				var params = {
            			mode: 'vectorfind',
+					env:localStore.getItem('env'),
 					params:Ext.JSON.encode({
 						layer_name: lay,
 						geom : custom
@@ -49,11 +50,12 @@ var standard_data = {
 			if (true) {
 				var params = {
                     mode: 'vectorcreate',
+					env:localStore.getItem('env'),
                     params:Ext.JSON.encode({
-                    layer_name: lay,
-					record : record,
-					geom : custom
-                    			})
+						layer_name: lay,
+						record : record,
+						geom : custom
+                    })
 				};
 				Ext.Ajax.request({
 		                	async: false,
@@ -61,6 +63,7 @@ var standard_data = {
 		                	timeout : timeout,
 		                	params: params,
 		                	success: function (response, opts) {
+								//aggiungere l'auto aggiornamento dello store della tabella
 								rc.success=true;
 		                	},
 		                	failure: function (response, opts) {
@@ -117,6 +120,7 @@ var standard_data = {
 								rc.success = true;
 								var params = {
                     				mode: 'vectordestroy',
+									env:localStore.getItem('env'),
                     				params:Ext.JSON.encode({
                     					layer_name: lay,
 										record : {gid:rc1.gid},

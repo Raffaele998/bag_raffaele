@@ -3,6 +3,10 @@
   color: #3892d3 !important;
 }
 
+.layerTreeViolet {
+  color: #2777B1 !important;
+}
+
 .layerTreeRed {
   color: #d33838 !important;
 }
@@ -167,6 +171,9 @@
 .info-table tbody tr.active-row {
     font-weight: bold;
     color: #3892d4;
+}
+.bw {
+  filter: grayscale(100%);
 }
 
 /* END css INFO TABLE*/

@@ -322,6 +322,7 @@ function MapManager()
     */
     this.defaultMapIcons={
         vector: "fas fa-vector-square layerTreeBlue", //"resources/icone/icone_attive/16x16_mappa.png",
+        editablevector: "fa fa-pen-to-square layerTreeViolet", //layerTreeViolet,
         raster: "fad fa-map layerTreeBlue", //"resources/icone/icone_attive/16x16_mappa.png",
         tsraster: "fad fa-layer-group layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_tempo.png",
         praster: "fas fa-file layerTreeBlue", //"resources/icone/icone_attive/16x16_serie_generica.png",
@@ -513,6 +514,7 @@ function MapManager()
                         case "OSM":
                             MM.addLayer(0, {
                                 visible: canBeVisible&&config.baseLayers[i].visible,
+                                className: config.baseLayers[i].className==undefined ? null : config.baseLayers[i].className,
                                 source: new ol.source.OSM({
                                     url: 'https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png'
                                 }),
@@ -528,6 +530,7 @@ function MapManager()
                         case "MapTiler":
                             MM.addLayer(0,{
                                 visible:canBeVisible&&config.baseLayers[i].visible,
+                                className: config.baseLayers[i].className==undefined ? null : config.baseLayers[i].className,
                                 source:  new ol.source.TileJSON({
                                     url: `${config.baseLayers[i].url}${config.baseLayers[i].key}`, // source URL
                                     tileSize: 512,
@@ -806,7 +809,7 @@ function MapManager()
             else{
                 for(var i in plugins.plugins){
                     if(typeof plugins_data[plugins.plugins[i].id]=='undefined'){
-                        console.warning('plugin: (id '+i+') '+plugins.plugins[i].id+' not in plugins_data!');
+                        console.warn('plugin: (id '+i+') '+plugins.plugins[i].id+' not in plugins_data!');
                     }
                     else if(typeof plugins_data[plugins.plugins[i].id].getident != 'undefined'){
                         if(MM.clickOnMapMode==plugins_data[plugins.plugins[i].id].getident()){
@@ -1218,7 +1221,7 @@ function MapManager()
                     id: 'AttrInfo',
                     height: height,
                     width: 400,
-                    height:150,
+                    height:250,
                     layout: 'fit',
                     closable: false,
                     items: form
@@ -1259,6 +1262,7 @@ function MapManager()
                     });
 
                     fi.xtype=gridFields[i].editMode;
+                    fi.queryMode= 'local';
                     fi.displayField= 'name';
                     fi.valueField= 'id';
                     fi.fieldLabel=gridFields[i].text;
@@ -1863,6 +1867,10 @@ function MapManager()
                     case "vector":
                     case "GeoJSON":
                         icon = this.defaultMapIcons.vector;
+                        console.log(myConfig.MTConfig);
+                        if(MM.isEditable(myConfig.MTConfig)){
+                            icon =this.defaultMapIcons.editablevector;
+                        }
                     break;
                     case "raster":
                     default:
@@ -1941,6 +1949,27 @@ function MapManager()
             MM.setZIndexies();
         }
     };
+
+    this.isEditable=function(config)
+    {
+        if(config.edit!=null){
+            return true;
+        }
+        else if (config.grid==null){
+            return false;
+        }
+        else{
+            for(var i in config.grid.fields){
+                for(var j in config.grid.fields[i]){
+                    if(config.grid.fields[i].editable){
+                        return true;
+                    }
+                    console.log(config.grid.fields[i].editable);
+                }
+            }
+        }
+        return false;
+    }
 
     this.setZIndexies=function()
     {
@@ -8614,6 +8643,7 @@ function MapManager()
                 fi.xtype=config[i].editMode;
                 fi.displayField= 'name';
                 fi.valueField= 'id';
+                fi.queryMode= 'local';
                 //fi.value=record.get(config[i].dataIndex.split("_")[0]+"_id");
                 fi.name=config[i].dataIndex.substring(0,config[i].dataIndex.lastIndexOf('_'))+'_id';
                 fi.value=record.get(fi.name);

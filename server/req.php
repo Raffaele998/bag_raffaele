@@ -1242,7 +1242,7 @@ switch($mode){
 			'cc'=>$cc
 		);		
 	break;
-	case 'vectorcombo':
+	case 'vectorcombo':							// usato per popolare gli eventuali combobox nei layer editabili
 		//$layer_name = $params['layer_name'];
 		//$datas = find('datasets','layer_name',$layer_name);
 

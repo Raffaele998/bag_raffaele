@@ -872,7 +872,6 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     ``` json
       "geometryEdit":{
         "nameField":"name",
-        "geometryType":"Polygon",
         "geometryField":"the_geom",
         "geometrySRID":"32633"
       }
@@ -883,16 +882,6 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     * #### `nameField`: string
       
       Il nome del campo, nella tabella del layer in cui viene salvato il nome della geometria disegnata.
-
-    <div id='nameField-string'/>
-
-    * #### `geometryType`: string
-      
-      Il tipo di geometria dei record del layer.
-      I valori possibili possono essere:
-      * "Point";
-      * "Line";
-      * "Polygon".
 
     <div id='geometryField-string'/>
 

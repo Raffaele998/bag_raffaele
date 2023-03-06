@@ -514,6 +514,7 @@ switch($mode){
 			switch($idx) {
 			case 'mode':
 			case 'layer_name':
+			case 'env':
 			break;
 			case 'fidfield':
 				$wh = "$ref[fidfield]=$v";

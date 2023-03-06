@@ -187,3 +187,6 @@ changeLOG:
         Versione 2.10.1
     20230217
         Il tasto info rimane sempre attivo se nel custom.json si configura "infoMultiLayer"= true
+    20230306
+        icone diverse per i layer editabili;
+        menu a tendina con ricerca nei layer editabili.
