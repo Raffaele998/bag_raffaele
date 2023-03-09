@@ -191,3 +191,8 @@ changeLOG:
         icone diverse per i layer editabili;
         menu a tendina con ricerca nei layer editabili.
         Versione 2.10.2
+    20230308
+        Aggiunto l'autoaggiornamento della tabella degli attributi quando si disegna una nuova geometria.
+        Aggiunto il supporto per il parametro edit.drawGeometry relativa alla geometria di editazione del layer editabile.
+    20230309
+        Corretto baco sul disegno dei poligoni utente.

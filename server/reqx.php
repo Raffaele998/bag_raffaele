@@ -495,7 +495,7 @@ switch($mode){
 		$conn = pg_connect($connection);
 
 		$datums = explode('.',$datum);
-		if (count($datums==1)) {
+		if (count($datums)==1) {
 			$sch = 'public';
 			$tbl = $datum;
 		}
@@ -542,6 +542,34 @@ switch($mode){
 
 		$response = ['success'=>true,'totaldata'=>1,'layer'=>$layer_name,'sql'=>$sql];
 	break;
+	case 'duplicate':
+// $sql1 = "SELECT column_name,ordinal_position,data_type FROM information_schema.columns WHERE table_schema='$sch' AND table_name='$tbl'";
+// $sql2 = "SELECT tco.constraint_name,kcu.ordinal_position as position,kcu.column_name as key_column FROM information_schema.table_constraints tco
+// JOIN information_schema.key_column_usage kcu on kcu.constraint_name = tco.constraint_name and kcu.constraint_schema = tco.constraint_schema and kcu.constraint_name = tco.constraint_name
+// WHERE tco.constraint_type = 'PRIMARY KEY' and kcu.table_schema='$sch' and kcu.table_name=='$tbl' ORDER BY position";
+
+		$layer_name = $_REQUEST['layer_name'];
+		$resource = find('datasets','layer_name',$layer_name);
+		$ref = $resource['references'];
+		$datum = $ref['datum'];
+
+		$conn = pg_connect($connection);
+
+		$datums = explode('.',$datum);
+		if (count($datums)==1) {
+			$sch = 'public';
+			$tbl = $datum;
+		}
+		else {
+			$sch = $datums[0];
+			$tbl = $datums[1];
+		}
+		$sql1 = "SELECT column_name,ordinal_position,data_type FROM information_schema.columns WHERE table_schema='$sch' AND table_name='$tbl'";
+		$sql2 = "SELECT tco.constraint_name,kcu.ordinal_position as position,kcu.column_name as key_column FROM information_schema.table_constraints tco
+				JOIN information_schema.key_column_usage kcu on kcu.constraint_name = tco.constraint_name and kcu.constraint_schema = tco.constraint_schema and kcu.constraint_name = tco.constraint_name
+				WHERE tco.constraint_type = 'PRIMARY KEY' and kcu.table_schema='$sch' and kcu.table_name=='$tbl' ORDER BY position";
+		$sql3 = "INSERT INTO $sch.$tbl($flds) SELECT $flds FROM $sch.$tbl WHERE $id=$idv";
+		break;
 	default:
 		$response = error("Not implemented case: $mode");
 	break;

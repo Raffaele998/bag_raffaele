@@ -63,7 +63,6 @@ var standard_data = {
 		                	timeout : timeout,
 		                	params: params,
 		                	success: function (response, opts) {
-								//aggiungere l'auto aggiornamento dello store della tabella
 								rc.success=true;
 		                	},
 		                	failure: function (response, opts) {

@@ -81,6 +81,7 @@
     * [`extraParams` (?)](#extraparams)
     * [`extraStyles`: vector of string or object](#extrastyles-vector-string)
     * [`cors`: string|null|undefined](#cors)
+    * [`datumprj` : string](#datumprj)
   
   * [`chart`: string](#chart-string1)
   
@@ -104,6 +105,11 @@
       * [`chart`: string](#chart-string2)
       * [`yaxis`: string](#yaxis-string)
       * [`dashStyle`: string](#dashstyle-string)
+  
+  * [`edit`: object](#edit)
+    * [`editable`:boolean](#editable)
+		* [`drawGeometry`: string](#drawGeometry),
+		* [`add`: string](#add)
 
   * [`geometryEdit`: object](#geometryEdit-object)
 
@@ -483,20 +489,28 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   
   Abilita la possibilità di aggiungere ad un vettoriale un record con una geometria disegnata su mappa (con lo strumento disegna?). L'oggetto ha i seguenti parametri:
   
+  <div id='editable' />
+  
   * editable: boolean (true o false);
   
-  * drawGeometry:["geometry type"];
+  <div id='drawgeometry' />
   
-  * add plugin.method usato per aggiungere la geometria (standard.vector.add, metodo del plugin standard vector).
+  * drawGeometry: string ("geometry type");
+  **Attenzione ad eventuali constraint sulla geometria della tabella collegata al vettoriale**
+  
+  <div id='add' />
+  
+  * add : string plugin.method usato per aggiungere la geometria (standard.vector.add, metodo del plugin standard vector).
     Es.
     
     ```json
     "edit": {
     "editable":true,
-    "drawGeometry":["Point"],
+    "drawGeometry": "Point",
     "add": "standard.vector.add"
     }
     ```
+    **Attenzione indicare correttamente il sistema di riferimento del layer di destinazione (editabile), nella proprit&agrve; _datumprj_ nel blocco _references_.**
 
 <div id='alldate-array' />
 
@@ -678,6 +692,11 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     
     Stringa o null o non definitio. Se non definito assume il valore di default "Anonymous".
     *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate (<b>comunque quando il nome dell&apos;host del server OGC &egrave; diverso da quello dell&apos;MTE</b>), va valorizzato come null (senza virgolette).
+
+  <div id='datumprj' />
+
+  * ### `datumprj`: string
+    il codice _epsg_ del sistema di riferimento del layer se il layer ha la geometria editabile (vedi il gruppo _edit_).
 
 ------
 

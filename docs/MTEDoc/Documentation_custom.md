@@ -2,13 +2,8 @@
 
 # [**Table of contents**](#table-of-contents)
 
-<details><summary><b>bingkey: string</b></summary>
 
 * [**`bingkey`: string**](#bingkey-string)
-
-</details>
-
-<details><summary><b>baseLayers</b></summary>
 
 * [**`baseLayers`: array**](#baselayers-array)
 
@@ -18,18 +13,12 @@
     * [`visible`: boolean](#visible-boolean)
     * [`disabled`: boolean](#disabled-boolean1)
 
-</details>
-
-<details><summary><b>bbextent</b></summary>
-
 * [**`bbextent`: object**](#bbextent-object)
 
     * [`left`: number](#left-number)
     * [`bottom`: number](#bottom-number)
     * [`right`: number](#right-number)
     * [`top`: number](#top-number)
-
-</details>
 
 * [**`opacita` (?): number**](#opacita-number)
 
@@ -42,6 +31,8 @@
     * [`maxZoom`: number](#maxzoom-number)
 
 * [**`drawGeometry`: string**](#drawgeometry-string)
+
+* [**`userGeometryRemoteSave`: boolean**](#usergeometryremotesave-boolean)
 
 * [**`userGeometrySave`: object**](#usergeometrysave-object)
 
@@ -418,11 +409,18 @@ Possibili valori:
 
 ------
 
+<div id='usergeometryremotesave-boolean' />
+
+## `userGeometryRemoteSave`: boolean
+
+Se impostato come true abilita la possibilità di poter salvare la geometria disegnata nell layer dell'albero selezionato. Questo layer deve avere essere specificato nel dataset.json (vedi la propriet&agrave; _"edit"_ nel dataset.json).
+
 <div id='usergeometrysave-object' />
 
 ## `userGeometrySave`: object
 
-Definisce le proprietà per il salvataggio della geometria.
+Definisce l'eventuale plugin per il salvataggio della geometria.
+**NB non usare _userGeometryRemoteSave_=false**
 
 ```json
 "userGeometrySave":{
