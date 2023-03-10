@@ -900,7 +900,6 @@ function MapManager()
             })
         });
 
-
         //disegno poligono con misura area
         this.drawArea.on('drawstart',
             function(evt) {
@@ -1332,39 +1331,6 @@ function MapManager()
 
         map.addInteraction(this.drawArea);
         this.drawArea.setActive(false);
-    }
-
-    this._addEditInteraction=function(lay)
-    {
-        //this._removedDrawInteraction();
-        lay=MM.selectedLayer;
-        var u=MM._downloadLayerUrl('wfs',lay);
-        url=u.split('?');
-        var mainUrl=url[0];
-        var prm=url[1].split('&');
-        console.log(mainUrl);
-        console.log(prm);
-        var params={};
-        for(var i in prm){
-            var tmp=prm[i].split("=");
-            params[tmp[0]]=tmp[1];
-        }
-        params.outputFormat='application/json';
-        console.log(params);
-        Ext.Ajax.request({
-            async: false,
-            timeout: timeout,
-            url: mainUrl,
-            method:'Post',
-            params:params,
-            success: function (response, opts) {
-                var res=Ext.JSON.decode(response.responseText);
-                console.log(res);
-            },
-            failure: function (response, opts) {
-                console.error('server-side failure with status code ' + response.status);
-            }
-        });
     }
 
     this._armonizeFields=function(wfsFields,gridFields)

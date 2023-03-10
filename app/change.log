@@ -196,3 +196,5 @@ changeLOG:
         Aggiunto il supporto per il parametro edit.drawGeometry relativa alla geometria di editazione del layer editabile.
     20230309
         Corretto baco sul disegno dei poligoni utente.
+    20230310
+        Versione 2.10.3
