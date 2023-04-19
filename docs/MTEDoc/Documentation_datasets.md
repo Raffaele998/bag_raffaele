@@ -107,17 +107,17 @@
       * [`dashStyle`: string](#dashstyle-string)
   
   * [`edit`: object](#edit)
+    
     * [`editable`:boolean](#editable)
-		* [`drawGeometry`: string](#drawGeometry),
-		* [`add`: string](#add)
-
+      * [`drawGeometry`: string](#drawGeometry),
+      * [`add`: string](#add)
+  
   * [`geometryEdit`: object](#geometryEdit-object)
-
+    
     * [`nameField`: string](#nameField-string)
     * [`geometryType`: string](#geometryType-string)
     * [`geometryField`: string](#geometryField-string)
     * [`geometrySRID`: string](#geometrySRID-string)
-
 
 ------
 
@@ -496,7 +496,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   <div id='drawgeometry' />
   
   * drawGeometry: string ("geometry type");
-  **Attenzione ad eventuali constraint sulla geometria della tabella collegata al vettoriale**
+    **Attenzione ad eventuali constraint sulla geometria della tabella collegata al vettoriale**
   
   <div id='add' />
   
@@ -510,6 +510,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     "add": "standard.vector.add"
     }
     ```
+    
     **Attenzione indicare correttamente il sistema di riferimento del layer di destinazione (editabile), nella proprit&agrve; _datumprj_ nel blocco _references_.**
 
 <div id='alldate-array' />
@@ -565,7 +566,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   * 0 - un mese;
   * 1 - tre mesi;
   * 2 - sei mesi;
-  * 3 - un anno dall'ultima data presente;
+  * 3 - l&apso;anno dall'ultima data presente;
   * 4 - un anno (valore di default);
   * 5 - tutto il periodo disponibile.
 
@@ -692,10 +693,11 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     
     Stringa o null o non definitio. Se non definito assume il valore di default "Anonymous".
     *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate (<b>comunque quando il nome dell&apos;host del server OGC &egrave; diverso da quello dell&apos;MTE</b>), va valorizzato come null (senza virgolette).
-
+  
   <div id='datumprj' />
-
+  
   * ### `datumprj`: string
+    
     il codice _epsg_ del sistema di riferimento del layer se il layer ha la geometria editabile (vedi il gruppo _edit_).
 
 ------
@@ -880,41 +882,40 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       
       Il colore, in esadecimale, che verrà usato per il grafico non principale. Per il principale verrà utilizzato quello del punto.
       Se non definito verr&agrave; usato quello del punto.
-
+  
   <div id='geometryEdit-object' />
-
+  
   * #### `geometryEdit`: object
-
+    
     Se nel custom.json si attiva il salvataggio delle geometrie disegnate dagli utenti (vedere la sezione _**userGeometrySave**_ della documentazione del custom.json). I layer nei quali si vorrà far salvare le geometrie disegnate dovranno avere, **necessariamente** questa sezione definita (altrimenti quando si tenterà di salvare il combo box che permetterà la scelta del layer in cui salvare risulterà vuoto)!
-
+    
     Questo oggetto dovrà essere del tipo:
-    ``` json
+    
+    ```json
       "geometryEdit":{
         "nameField":"name",
         "geometryField":"the_geom",
         "geometrySRID":"32633"
       }
     ```
-
+    
     <div id='nameField-string'/>
-
+    
     * #### `nameField`: string
       
       Il nome del campo, nella tabella del layer in cui viene salvato il nome della geometria disegnata.
-
+    
     <div id='geometryField-string'/>
-
+    
     * #### `geometryField`: string
       
       Il nome del campo che contiene la geometria nella tabella del layer.
-
+    
     <div id='geometrySRID-string'/>
-
+    
     * #### `geometrySRID`: string
       
       Il sistema di riferimento della tabella associata al layer. 
-
-      
 
 ------
 

@@ -177,3 +177,30 @@
 }
 
 /* END css INFO TABLE*/
+
+/*icone anas*/
+.default_icon{
+  background-image: url(../resources/icone/icone_attive/16x16_info.png) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+.download_icon{
+  background-image: url(../resources/icone/icone_attive/16x16_salva.png) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+.delete_icon{
+background-image: url(../resources/icone/icone_attive/16x16_elimina.png) !important;
+background-repeat: no-repeat !important;
+background-position: center !important;
+}
+.timeSeries_icon{
+background-image: url("../resources/icone/icone_attive/16x16_serie_tempo.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+.gallery_icon{
+  background-image: url("../resources/icone/icone_attive/16x16-galleria-img.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}

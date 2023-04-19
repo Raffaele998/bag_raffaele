@@ -773,8 +773,19 @@ switch($mode){
 				if ($dbg) {
 					var_dump($r);
 				}
-				$rr = $r['v'];
-				$response = array('success'=>$success,'totaldata'=>1, 'data'=>array(array('GRAY_INDEX'=>$rr)));
+				if (isset($datas['references']['infofields'])) {
+					$data = [];
+					$flds = $datas['references']['infofields'];
+					for($i=0;$i<count($flds);$i++) {
+						$data[] = [$flds[$i]['name']=>$r[$flds[$i]['name']]];
+					}
+				}
+				else {
+					$rr = $r['v'];		
+					$data = array(array('GRAY_INDEX'=>$rr));
+				}
+				$success = true;
+				$response = array('success'=>$success,'totaldata'=>count($data), 'data'=>$data);
 				$response['mymode'] = 'raster1ac';
 //				$response['sql'] = $sql;
 //				$response['idx'] = $r['k'];
@@ -911,6 +922,9 @@ switch($mode){
 					["name"=>"Particella", "type" => "string"],
 				];
 			}
+			else if (isset($datas['references']['infofields'])) {
+				$response = $datas['references']['infofields'];
+			}
 			else {
 				$response = array(array("name"=>"GRAY_INDEX", "type" => "float"));
 			}
@@ -928,6 +942,31 @@ switch($mode){
 		$upper = $_REQUEST['totaldata'];
 		$layer_name = $_REQUEST['layer_name'];
 		$resource = find('datasets','layer_name',$layer_name);
+		$grid = $resource['grid']; 
+		if ($dbg) {
+			echo "<b>RESOURCE</B> " . json_encode($resource) ."<br>";
+			echo "<b>GRID</b> " . json_encode($grid) . "<br>"; 
+		}
+		// verifica se il layer e' uno di quelli a record cancellabili e identifica il campo di cancellazione
+		$delfld = '';
+		if (isset($grid)) {
+			$gridf = $grid['fields'];
+			for($i=0;$i<count($gridf);$i++) {
+				if (isset($gridf[$i]['delfield']) & $gridf[$i]['delfield']==true) {
+					$delfld = $gridf[$i]['dataIndex'];
+					break;
+				}
+			}
+		}
+		if ($delfld=='') {
+			$delwhere = 'true';
+		}
+		else {
+			$delwhere = "NOT $delfld";
+		}
+		if ($dbg) {
+			echo "<b>DELFIELD</b> '$delfld' '$delwhere'<br>";
+		}
 		$datas= $resource;
 		$lower = 0;
 		$found = false;
@@ -966,14 +1005,14 @@ switch($mode){
 					}
 					if($nm=='where') {	// viewparams particolare
 						$nv = str_replace("\\,",',',$nv);
-						$sql = "SELECT $flds FROM $table WHERE $nv AND $sqlfilter ORDER BY $srt";
+						$sql = "SELECT $flds FROM $table WHERE $nv AND $sqlfilter AND $delwhere ORDER BY $srt";
 					}
 					else {
-						$sql =  "SELECT $flds FROM $table WHERE $nm='$nv' AND $sqlfilter ORDER BY $srt";
+						$sql =  "SELECT $flds FROM $table WHERE $nm='$nv' AND $sqlfilter AND $delwhere ORDER BY $srt";
 					}								
 				}
 				else {
-					$sql = "SELECT $flds FROM $table WHERE $sqlfilter ORDER BY $srt";
+					$sql = "SELECT $flds FROM $table WHERE $sqlfilter AND $delwhere ORDER BY $srt";
 				}
 				$myhost = $host;
 				if (isset($datas['references']['datumdb'])) {
