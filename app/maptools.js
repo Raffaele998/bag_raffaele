@@ -7801,13 +7801,41 @@ function MapManager()
                         MM._zoomToSelectedRow(records);
                     }
                 }
-            },
-            "-",
-            //filterWindowButton, TODO predisporre per la configurazione 20220617
-            "-",
-            xlsExport,
-            "->"
+            }            
         ];
+
+        try{
+            if(lay.getProperties().MTConfig.edit.editable){
+                console.log("Editable layer");
+                tBar.push("-");
+                tBar.push({
+                    text: (config.button.text) ? locale.editGeometry : '',
+                    iconCls: (config.button.icon) ? 'drawTools' : '',
+                    textAlign: config.button.textAlign,
+                    iconAlign: config.button.iconAlign,
+                    tooltip: locale.editGeometry,
+                    locales: ['editGeometry','editGeometry'],
+                    xtype: "button",
+                    handler: function(b,e){
+                        var grid=b.up('grid');
+                        var layerID=grid.layerID;
+                        if(grid.getSelection().length>0){
+                            MM.editableGeometries(layerID, grid.getId());
+                        }
+                        else{
+                            Ext.Msg.alert(locale.warning,locale.selectPolygons);
+                        }
+                    }
+                });
+            }
+        } catch (error){
+            console.log(error);
+        }
+
+        tBar.push("-");
+        tBar.push(xlsExport);
+        tBar.push("->");
+
         var tools=lay.getProperties().MTConfig.tools;
         switch(type){
             case 'tsvector0':
@@ -8105,7 +8133,8 @@ function MapManager()
                     }
                 });
             }
-        } else {
+        } 
+        else {
             if(this.dataContainer!=null) {
                 if(typeof Ext.getCmp(baseIdContainer+layerID) == 'undefined'){
                     this._createGridContainer(baseIdContainer, layerID, title, removeMarker);
@@ -8358,6 +8387,150 @@ function MapManager()
             }
         }
     };
+
+    this.editableGeometries=function(layerID,gridID)
+    {
+        var editableFeatures=[];
+        if(MM.markerLayer.getSource().getFeatures().length>0){
+            for(var i in MM.markerLayer.getSource().getFeatures()){
+                if(MM.markerLayer.getSource().getFeatures()[i].getProperties().layerId=='gridPoint'+layerID){
+                    editableFeatures.push(MM.markerLayer.getSource().getFeatures()[i]);
+                }
+            }
+        }
+        console.log(editableFeatures);
+
+        var editableVector = new ol.layer.Vector({
+            source: new ol.source.Vector({features:new ol.Collection(editableFeatures)}),
+            zIndex: MM.HzIndex-1,
+            style: new ol.style.Style({
+                fill: new ol.style.Fill({
+                    color: 'rgba(37, 150, 190, 0.7)'
+                }),
+                stroke: new ol.style.Stroke({
+                    color: '#2596be',
+                    width: 2
+                }),
+                image: new ol.style.Circle({
+                    radius: 7,
+                    fill: new ol.style.Fill({
+                        color: '#2596be'
+                    })
+                })
+            }),
+            MTConfig: {
+                group: "special",
+                groupTitle: locale.special,
+                idx: 'editable'+layerID,
+                name: "editableLayer",
+                title: locale.measure,
+                type: 'tmpLayer',
+                zIndex:MM.HzIndex-1
+            }
+        });
+
+        var select = new ol.interaction.Select({
+            layers:[editableVector]
+        });
+
+        var modify =new ol.interaction.Modify({
+            features:select.getFeatures()
+        });
+
+        var snap = new ol.interaction.Snap({
+            source:editableVector.getSource()
+        });
+
+        MM.map.addLayer(editableVector);
+
+        MM.map.addInteraction(select);
+
+        MM.map.addInteraction(modify);
+
+        MM.map.addInteraction(snap);
+
+        MM.lockForEditing(true,gridID);
+
+        Ext.create('Ext.window.Window', {
+            title:'Modifying',
+            layerID:layerID,
+            width: 110,
+            height: 75,
+            closable: false,
+            maximizable: false,
+            collapsible: false,
+            constrain: true,
+            layout: 'fit',
+            scrollable: true,
+            gridID:gridID,
+            x:100,
+            y:200,
+            //alwaysOnTop:true,
+            tbar:[{
+                text:locale.stopModify,
+                tooltip:locale.stopModify,
+                locales:['stopModify','stopModify'],
+                handler:function(btn,eOpts){
+                    MM.map.removeInteraction(select);
+                    MM.map.removeInteraction(modify);
+                    MM.map.removeInteraction(snap);
+                    editableVector.setVisible(false);
+                    MM.map.removeLayer(editableVector);
+                    MM.lockForEditing(false,gridID);
+                    btn.up('window').close()
+                }
+            }],
+            items: []
+        }).show();
+    }
+
+    this.lockForEditing=function(lock,gridID)
+    {
+        try{
+            if(gridID!=undefined){
+                var grid=Ext.getCmp(gridID);
+                var lid=grid.layerID;
+                var lay=MM._getLayerByIdx(lid);
+                lay.setVisible(!lock);
+            }
+            if(config.layout.infosInSouth){
+                var regionIds=['north','outerwest',outersouthIds[0],'outereast','mapToolBar'];
+                if(!Ext.getCmp(outersouthIds[2]).detach){
+                    Ext.getCmp(outersouthIds[2]).handler();
+                }
+            }
+            else{
+                var regionIds=['north','outerwest',outersouthIds_[0],'outereast','mapToolBar'];
+                if(!Ext.getCmp(outersouthIds_[2]).detach){
+                    Ext.getCmp(outersouthIds_[2]).handler();
+                }
+            }
+            /*if(!Ext.getCmp('outereast').getCollapsed()){
+                Ext.getCmp('outereast').collapse();
+            }*/
+            for(var i in regionIds){
+                if((regionIds[i]!='mapToolBar')&&(regionIds[i]!='west')&&(!Ext.getCmp(regionIds[i]).getCollapsed())){
+                    Ext.getCmp(regionIds[i]).collapse();
+                }
+                Ext.getCmp(regionIds[i]).setDisabled(lock);
+            }
+            if(!lock){
+                if(config.layout.infosInSouth){
+                    Ext.getCmp(outersouthIds[0]).setCollapsed(false);
+                }
+                else{
+                    Ext.getCmp(outersouthIds_[0]).setCollapsed(false);
+                }
+                Ext.getCmp('outerwest').setCollapsed(false);
+                var now=new Date();
+                lay.getSource().updateParams({"time":now.toISOString()});
+                grid.getStore().reload()
+            }            
+        }
+        catch(error){
+            console.log(error);
+        }
+    }
 
     this.exportXls=function(b,e)
     {
@@ -9423,6 +9596,21 @@ function MapManager()
                 layer = record.get('layer');
                 lName = layer.getProperties().MTConfig.name;
                 if(lName==name){
+                    result=layer;
+                }
+            }
+        },this, {filtered: true, collapsed:true});
+        return result;
+    }
+
+    this._getLayerByIdx = function(idx)
+    {
+        var result=null;
+        this.layerStore.each(function(record){
+            if(record.get('leaf')){
+                layer = record.get('layer');
+                id=layer.getProperties().MTConfig.idx;
+                if(id==idx){
                     result=layer;
                 }
             }

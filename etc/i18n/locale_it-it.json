@@ -32,6 +32,7 @@
     "draw": "Disegna",
     "drawWorning":"Per favore, Disegna un altro poligono/punto o salva il layer.",
 
+    "editGeometry": "Edita la geometria",
     "envPanel": "Datasets",
     "expandAll": "Espandi tutto",
     "exportData": "Esporta",

@@ -23,6 +23,8 @@ function updateLayout()
 }
 
 var firstLayout=true;
+var outersouthIds;
+var outersouthIds_
 function layoutInit()
 {
     /********** MAIN LAYOUT **********/
@@ -30,12 +32,12 @@ function layoutInit()
     var footer=build(config.footer.left,'left')+build(config.footer.right,'right');
 
     /**Configure infos position: south (default) or in map area. */
-    var outersouthIds=['outersouth','south','soutDetachButton',false];
-    var outersouthIds_=['outersouth_','south_','soutDetachButton_',true];
+    outersouthIds=['outersouth','south','soutDetachButton',false];
+    outersouthIds_=['outersouth_','south_','soutDetachButton_',true];
     if(config.layout.infosInSouth!=undefined){
         if(!config.layout.infosInSouth){
-            var outersouthIds_=['outersouth','south','soutDetachButton',false];
-            var outersouthIds=['outersouth_','south_','soutDetachButton_',true];
+            outersouthIds_=['outersouth','south','soutDetachButton',false];
+            outersouthIds=['outersouth_','south_','soutDetachButton_',true];
         }
     }
 
