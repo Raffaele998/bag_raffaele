@@ -2983,7 +2983,7 @@ function MapManager()
         this.markerLayer = vectorLayer;
     };
 
-    this.setMarker = function(geometryType,coor,srs,id,colorH,layerID,infoType, title)
+    this.setMarker = function(geometryType,coor,srs,id,colorH,layerID,infoType, title, featIdValue)
     {
         var labelTxt;
         var marker=this.markerLayer;
@@ -3104,7 +3104,8 @@ function MapManager()
         var feature = new ol.Feature({
             geometry: geometry,
             name: 'Selected pixel',
-            layerId : layerID
+            layerId : layerID,
+            featIdValue: featIdValue
         });
 
         //var color = 'rgba('+rgb.r+','+rgb.g+','+rgb.b+','+opacity+')';
@@ -6238,57 +6239,62 @@ function MapManager()
                             case 'wfs-reverse2zs':
                                 //propertiesStore.load();_requestParse
                                 propertiesStore.on('load',function(){
-                                    var fidx = propertiesStore.getAt(0).get('fidx');
-                                    var grid;
-                                    if(type=='wfs-reverse2zs'){
-                                        grid = Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
+                                    if(propertiesStore.getCount()>0){
+                                        var fidx = propertiesStore.getAt(0).get('fidx');
+                                        var grid;
+                                        if(type=='wfs-reverse2zs'){
+                                            grid = Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
+                                        }
+                                        else{
+                                            grid = Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                                        }
+
+                                        var pageSize = grid.getStore().getPageSize();
+                                        var sorter = (grid.getStore().getSorters().items.length > 0) ? grid.getStore().getSorters().items[0] : null;
+                                        var filter = [];
+                                        var filters= grid.getStore().getFilters().items;
+                                        for (var ffi in filters){
+                                            var cc=filters[ffi];
+                                            filter.push({
+                                                property: cc._property,
+                                                operator: cc._operator,
+                                                value: cc._value
+                                            })
+                                        }
+                                        var orderedValue= (sorter != null)? propertiesStore.getAt(0).get(sorter._property) : null;
+
+                                        var totaldata = grid.getStore().totalCount;
+
+                                        var page = MM._getPage(fidx, orderedValue, totaldata, pageSize, sorter, layerType, layerName, requestParams, filter);
+                                        var store=grid.getStore();
+                                        store.fidx=fidx;
+                                        var listener=store.on({
+                                            destroyable: true,
+                                            'load':{
+                                                fn:function(st, records, successful, operation, eOpts){
+                                                    var position = st.findExact('fidx',fidx);
+                                                    //MM.markerRemoveFeatures();
+                                                    if(position>-1){
+                                                        var keepExisting= ctrlKey;
+                                                        grid.getSelectionModel().select(position,keepExisting);
+                                                        grid.getView().focusRow(grid.getStore().getAt(position));
+                                                        console.info("Record found in grid.store "+position+" - "+fidx+ " - " + grid.getStore().getCount());
+                                                    }
+                                                    else{
+                                                        Ext.Msg.alert(locale.alert,"Record non trovato. Se alla tabella sono applicati filtri: rimuoverli e riprovare.");
+                                                        console.info("No record found in grid.store "+position+" - "+fidx+ " - " + grid.getStore().getCount());
+                                                    }
+                                                    listener.destroy();
+                                                },
+                                                scope: this,
+                                                single: false
+                                            }
+                                        });
+                                        store.loadPage(page);
                                     }
                                     else{
-                                        grid = Ext.getCmp('infoGrid'+lay.getProperties().MTConfig.idx);
+                                        console.info('Properites Store Returned no Data!');
                                     }
-
-                                    var pageSize = grid.getStore().getPageSize();
-                                    var sorter = (grid.getStore().getSorters().items.length > 0) ? grid.getStore().getSorters().items[0] : null;
-                                    var filter = [];
-                                    var filters= grid.getStore().getFilters().items;
-                                    for (var ffi in filters){
-                                        var cc=filters[ffi];
-                                        filter.push({
-                                            property: cc._property,
-                                            operator: cc._operator,
-                                            value: cc._value
-                                        })
-                                    }
-                                    var orderedValue= (sorter != null)? propertiesStore.getAt(0).get(sorter._property) : null;
-
-                                    var totaldata = grid.getStore().totalCount;
-
-                                    var page = MM._getPage(fidx, orderedValue, totaldata, pageSize, sorter, layerType, layerName, requestParams, filter);
-                                    var store=grid.getStore();
-                                    store.fidx=fidx;
-                                    var listener=store.on({
-                                        destroyable: true,
-                                        'load':{
-                                            fn:function(st, records, successful, operation, eOpts){
-                                                var position = st.findExact('fidx',fidx);
-                                                //MM.markerRemoveFeatures();
-                                                if(position>-1){
-                                                    var keepExisting= ctrlKey;
-                                                    grid.getSelectionModel().select(position,keepExisting);
-                                                    grid.getView().focusRow(grid.getStore().getAt(position));
-                                                    console.info("Record found in grid.store "+position+" - "+fidx+ " - " + grid.getStore().getCount());
-                                                }
-                                                else{
-                                                    Ext.Msg.alert(locale.alert,"Record non trovato. Se alla tabella sono applicati filtri: rimuoverli e riprovare.");
-                                                    console.info("No record found in grid.store "+position+" - "+fidx+ " - " + grid.getStore().getCount());
-                                                }
-                                                listener.destroy();
-                                            },
-                                            scope: this,
-                                            single: false
-                                        }
-                                    });
-                                    store.loadPage(page);
                                 });
                             break;
                             case 'tsvector0':
@@ -7325,7 +7331,7 @@ function MapManager()
                 data: mySeries[idSeries].data
             });
 
-            this.setMarker(mySeries[idSeries].geometry.type, mySeries[idSeries].geometry.coordinates, mySeries[idSeries].srs, featLength, color, 'graphPointZS' + layerID,'graph');
+            this.setMarker(mySeries[idSeries].geometry.type, mySeries[idSeries].geometry.coordinates, mySeries[idSeries].srs, featLength, color, 'graphPointZS' + layerID,'graph',undefined);
 
             idMarker++;
         }
@@ -7806,7 +7812,7 @@ function MapManager()
 
         try{
             if(lay.getProperties().MTConfig.edit.editable){
-                console.log("Editable layer");
+                console.info("Editable layer");
                 tBar.push("-");
                 tBar.push({
                     text: (config.button.text) ? locale.editGeometry : '',
@@ -7829,7 +7835,7 @@ function MapManager()
                 });
             }
         } catch (error){
-            console.log(error);
+            console.info(error);
         }
 
         tBar.push("-");
@@ -8398,7 +8404,6 @@ function MapManager()
                 }
             }
         }
-        console.log(editableFeatures);
 
         var editableVector = new ol.layer.Vector({
             source: new ol.source.Vector({features:new ol.Collection(editableFeatures)}),
@@ -8471,13 +8476,82 @@ function MapManager()
                 tooltip:locale.stopModify,
                 locales:['stopModify','stopModify'],
                 handler:function(btn,eOpts){
-                    MM.map.removeInteraction(select);
-                    MM.map.removeInteraction(modify);
-                    MM.map.removeInteraction(snap);
-                    editableVector.setVisible(false);
-                    MM.map.removeLayer(editableVector);
-                    MM.lockForEditing(false,gridID);
-                    btn.up('window').close()
+                    try{
+                        var features=editableVector.getSource().getFeatures();
+                        var writer = new ol.format.GeoJSON();
+                        var geoJsonStr = writer.writeFeatures(features);
+                        var layerName=MM._getLayerByIdx(Ext.getCmp('infoGrid2zs8').layerID).getProperties().MTConfig.name;
+                        
+                        var params={
+                            mode:'vectorupdatemulti',
+                            env:localStore.getItem('env'),
+                            features:geoJsonStr,
+                            layer_name:layerName
+                        };
+
+                        Ext.Msg.show({
+                            title:locale.info,
+                            message: locale.saveChanges,
+                            buttons: Ext.Msg.YESNOCANCEL,
+                            icon: Ext.Msg.QUESTION,
+                            fn: function(wbtn) {
+                                if (wbtn === 'yes') {
+                                    var success=false;
+                                    var error;
+
+                                    Ext.Ajax.request({
+                                        async: false,
+                                        timeout: timeout,
+                                        params: params,
+                                        url: "server/req.php",
+                                        success: function (response, opts) {
+                                            var res = Ext.decode(response.responseText);
+                                            if(res.success){
+                                                success=true;
+                                            }
+                                            else{
+                                                success=false;
+                                                error=res.errors.reason();
+                                            }
+                                        },
+                                        failure: function (response, opts) {
+                                            success=true;
+                                            error='server-side failure with status code ' + response.status;
+                                        }
+                                    });
+
+                                    if(success){
+                                        //dopo la risposta del server
+                                        MM.map.removeInteraction(select);
+                                        MM.map.removeInteraction(modify);
+                                        MM.map.removeInteraction(snap);
+                                        editableVector.setVisible(false);
+                                        MM.map.removeLayer(editableVector);
+                                        MM.lockForEditing(false,gridID);
+                                        btn.up('window').close();
+                                    }
+                                    else{
+                                        Ext.Msg.alert(locale.warning,error);
+                                    }
+
+                                } else if (wbtn === 'no') {
+                                    MM.map.removeInteraction(select);
+                                    MM.map.removeInteraction(modify);
+                                    MM.map.removeInteraction(snap);
+                                    editableVector.setVisible(false);
+                                    MM.map.removeLayer(editableVector);
+                                    MM.lockForEditing(false,gridID);
+                                    btn.up('window').close()
+                                } else {
+                                    
+                                }
+                            }
+                        });
+                    }
+                    catch(error){
+                        console.info(error);
+                    }
+                    
                 }
             }],
             items: []
@@ -9032,7 +9106,16 @@ function MapManager()
         }
 
         if(geometryExist){
-            MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid');
+            var featIdValue;
+            try{
+                var layerIdfld=lay.getProperties().MTConfig.references.idfield;
+                featIdValue=record.get(layerIdfld);
+            }
+            catch(error){
+                console.info('No vector layer or idfield not setted!');
+                console.info(error);
+            }
+            MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid',undefined,featIdValue);
         }
         else{
             Ext.Msg.alert(locale.alert, locale.noGeometry);
@@ -10328,7 +10411,7 @@ function MapManager()
                                 var layerID='pointlocatorlayer';
                                 var infoType='info';
 
-                                var geometry=MM.setMarker(geometryType,coor,srs,id,colorH,layerID,infoType);
+                                var geometry=MM.setMarker(geometryType,coor,srs,id,colorH,layerID,infoType,undefined);
 
                                 var center=geometry.getCoordinates();
                                 MM.map.getView().setCenter(center);
@@ -10632,7 +10715,7 @@ function MapManager()
 
                     var color = config.graph.colors[featLength % colorLength];
 
-                    MM.setMarker(geometryType, coor, srs, featLength, color, groupFeatureId, groupFeatureId);
+                    MM.setMarker(geometryType, coor, srs, featLength, color, groupFeatureId, groupFeatureId,undefined);
                 }
                 else{
                     Ext.Msg.alert(locale.alert,locale.noGeometry);

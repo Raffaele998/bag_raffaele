@@ -1342,7 +1342,7 @@ switch($mode){
 			's_srs'=>$s_srs
 		);
 	break;
-	case 'vectorupdate':	// aggiornamento di una  geometria ad un layer
+	case 'vectorupdate':	// aggiornamento di una geometria ad un layer
 		$conn = pg_connect($connection);
 		$layer_name = $params['layer_name'];
 		$datas = find('datasets','layer_name',$layer_name);
@@ -1358,6 +1358,38 @@ switch($mode){
 		$values = substr($values,0,-1);
 		$sql = "UPDATE \"$table\" SET $values WHERE gid=$gid"; 
 		$response = array('success'=>true,'sql'=>$sql);
+
+	break;
+	case 'vectorupdatemulti':	// aggiornamento di geometrie di un layer
+		$conn = pg_connect($connection);
+		$layer_name = $_REQUEST['layer_name'];
+		$features = json_decode($_REQUEST['features'],true);
+		$datas = find('datasets','layer_name',$layer_name);
+		$table = $datas['references']['datum'];
+		$table_data = $datas['references']['datumdata'];
+		$prj = (isset($datas['references']['datumprj']) ? $datas['references']['datumprj'] : '') ;
+		$s_srs = 3857;		// fixed for now!!
+
+		//echo "<b>LAYER_NAME/TABLE/PRJ</b> '$layer_name/'$table'/'$prj'<br>";
+		//echo "<b>FEAT</b><br>";
+		for($i=0;$i<count($features['features']);$i++) {
+ 			$feat = $features['features'][$i];
+			$the_geom = json_encode($feat['geometry']);
+			if ($prj=='') {
+				$values = 'st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . ')';
+			}
+			else {
+				$values = 'st_transform(st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . '),' . $prj . ')';
+			}
+
+			$idx = $feat['properties']['featIdValue'];
+			//echo "<b>$i: </b>" . $idx . ' - ' . $the_geom .  "<br>";
+			$sql = "UPDATE \"$table\" SET the_geom=$values WHERE gid=$idx";
+			//echo "<b>SQL </b>$sql<br>";
+			$res = pg_query($conn,$sql);
+			$response = array('success'=>true,'sql'=>'');
+
+		}
 	break;
 	case 'vectordestroy':	// eliminazione di una geometria da un layer
 		$conn = pg_connect($connection);

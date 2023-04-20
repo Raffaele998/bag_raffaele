@@ -117,6 +117,7 @@
     "save": "Enregistrer",
     "saveUserPolygonMsg":"Would you like to save drawn polygon?",
     "saveUserPolygonsMsg":"Would you like to save drawn polygons?",
+    "saveChanges":"Would you like to save changes?",
     "search": "Search",
     "selectAll": "S\u00E9lectionner tous",
     "selectLayer": "S\u00E9lectionner une Couche",
