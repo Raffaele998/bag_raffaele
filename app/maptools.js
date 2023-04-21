@@ -8510,12 +8510,13 @@ function MapManager()
                                             }
                                             else{
                                                 success=false;
-                                                error=res.errors.reason();
+                                                error=res.errors.reason;
                                             }
                                         },
                                         failure: function (response, opts) {
                                             success=true;
                                             error='server-side failure with status code ' + response.status;
+                                            debugger;
                                         }
                                     });
 
@@ -8583,7 +8584,9 @@ function MapManager()
             }*/
             for(var i in regionIds){
                 if((regionIds[i]!='mapToolBar')&&(regionIds[i]!='west')&&(!Ext.getCmp(regionIds[i]).getCollapsed())){
-                    Ext.getCmp(regionIds[i]).collapse();
+                    if(!Ext.getCmp(regionIds[i]).isHidden()){
+                        Ext.getCmp(regionIds[i]).collapse();
+                    }
                 }
                 Ext.getCmp(regionIds[i]).setDisabled(lock);
             }

@@ -1372,6 +1372,8 @@ switch($mode){
 
 		//echo "<b>LAYER_NAME/TABLE/PRJ</b> '$layer_name/'$table'/'$prj'<br>";
 		//echo "<b>FEAT</b><br>";
+
+		$ok = true;
 		for($i=0;$i<count($features['features']);$i++) {
  			$feat = $features['features'][$i];
 			$the_geom = json_encode($feat['geometry']);
@@ -1384,11 +1386,34 @@ switch($mode){
 
 			$idx = $feat['properties']['featIdValue'];
 			//echo "<b>$i: </b>" . $idx . ' - ' . $the_geom .  "<br>";
-			$sql = "UPDATE \"$table\" SET the_geom=$values WHERE gid=$idx";
+			$sql = "SELECT st_isvalid($values),st_isvalidreason($values);";
 			//echo "<b>SQL </b>$sql<br>";
 			$res = pg_query($conn,$sql);
+			$r = pg_fetch_assoc($res);			
+			if ($r['st_isvalid']=='f') {
+				$ok = false;
+			}	
+		}
+		if ($ok) {
+			for($i=0;$i<count($features['features']);$i++) {
+ 				$feat = $features['features'][$i];
+				$the_geom = json_encode($feat['geometry']);
+				if ($prj=='') {
+					$values = 'st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . ')';
+				}
+				else {
+					$values = 'st_transform(st_setsrid(st_geomfromgeojson(' . pg_escape_literal($the_geom) . '),' . $s_srs . '),' . $prj . ')';
+				}
+				$idx = $feat['properties']['featIdValue'];
+				//echo "<b>$i: </b>" . $idx . ' - ' . $the_geom .  "<br>";
+				$sql = "UPDATE \"$table\" SET the_geom=$values WHERE gid=$idx";
+				//echo "<b>SQL </b>$sql<br>";
+				$res = pg_query($conn,$sql);
+			}
 			$response = array('success'=>true,'sql'=>'');
-
+		}
+		else {
+			$response = array('success'=>$ok,'errors'=>['reason'=>'At least a geometry is not valid'],'sql'=>'');
 		}
 	break;
 	case 'vectordestroy':	// eliminazione di una geometria da un layer

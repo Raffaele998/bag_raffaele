@@ -51,7 +51,8 @@ function layoutInit()
                 collapsible: config.layout.north.collapsible,
                 collapsed: (config.layout.north.collapsed==undefined)?null:config.layout.north.collapsed,
                 border: false,
-                height:config.layout.north.height
+                height:config.layout.north.height,
+                hidden:(config.layout.north.hidden==undefined)?true:config.layout.north.hidden,
             },
             {   region: 'west',
                 id:'outerwest',
