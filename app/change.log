@@ -198,3 +198,7 @@ changeLOG:
         Corretto baco sul disegno dei poligoni utente.
     20230310
         Versione 2.10.3
+    20230421
+        Aggiunta la possibilità, per i layer editabili, di modificare le geometrie.
+        vedi documentazione blocco edit del dataset.json
+        Versione 2.11.0

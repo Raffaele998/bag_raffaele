@@ -108,9 +108,10 @@
   
   * [`edit`: object](#edit)
     
-    * [`editable`:boolean](#editable)
-      * [`drawGeometry`: string](#drawGeometry),
-      * [`add`: string](#add)
+    * [`editable`:boolean](#editable).
+    * [`editableGeometry`:boolean](#editableGeometry),
+    * [`drawGeometry`: string](#drawGeometry),
+    * [`add`: string](#add)
   
   * [`geometryEdit`: object](#geometryEdit-object)
     
@@ -492,6 +493,9 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   <div id='editable' />
   
   * editable: boolean (true o false);
+
+  <div id='editableGeometry'/>
+  *editableGeometry: boolean (true o false) false default;
   
   <div id='drawgeometry' />
   
@@ -506,6 +510,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     ```json
     "edit": {
     "editable":true,
+    "editableGeometry":true,
     "drawGeometry": "Point",
     "add": "standard.vector.add"
     }

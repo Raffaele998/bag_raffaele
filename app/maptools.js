@@ -7811,8 +7811,7 @@ function MapManager()
         ];
 
         try{
-            if(lay.getProperties().MTConfig.edit.editable){
-                console.info("Editable layer");
+            if(lay.getProperties().MTConfig.edit.editableGeometry){
                 tBar.push("-");
                 tBar.push({
                     text: (config.button.text) ? locale.editGeometry : '',
@@ -7835,7 +7834,7 @@ function MapManager()
                 });
             }
         } catch (error){
-            console.info(error);
+            console.info("Not ediable layer!");
         }
 
         tBar.push("-");
