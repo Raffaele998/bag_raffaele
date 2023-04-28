@@ -3685,7 +3685,7 @@ function MapManager()
 
                     for(var i = 0;i < wmsServers.length; i++){
 
-                        present = (wmsServers[i] == uri) ? true : false;
+                        present ||= (wmsServers[i] == uri);
 
                     }
 
@@ -10090,7 +10090,113 @@ function MapManager()
                 }
 			}
             parameters.layers=lays;
-            window.open('server/print.php?params='+Ext.JSON.encode(parameters),'_blank');
+            //window.open('server/print.php?env='+localStore.getItem('env')+'&params='+Ext.JSON.encode(parameters),'_blank');
+
+            var printForm=Ext.create('Ext.form.Panel', {
+                frame: true,
+                bodyPadding: 10,
+                scrollable: true,
+
+                fieldDefaults: {
+                    labelAlign: "left",
+                    labelWidth: 115,
+                    msgTarget: 'side'
+                },
+
+                layout: 'hbox',
+
+                items:[
+                    {   title: locale.printLayout,
+                        locales: ['printLayout'],
+                        xtyep: 'fieldset',
+                        flex:1,
+                        scrollable: true,
+                        layout: 'anchor',
+                        defaults: {
+                            anchor: '100%',
+                            componentCls: ""
+                        },
+                        items: [{
+                            xtype: 'radiogroup',
+                
+                            layout: {
+                                autoFlex: false
+                            },
+                
+                            defaults: {
+                                name: 'layout',
+                                margin: '0 15 0 0'
+                            },
+                
+                            items: [{
+                                boxLabel: 'Portrait',
+                                inputValue: 'P'
+                            }, {
+                                boxLabel: 'Landscape',
+                                inputValue: 'L',
+                                checked: true
+                            }]
+                        }]
+                    },
+                    {   title: locale.format,
+                        locales: ['format'],
+                        xtyep: 'fieldset',
+                        flex:1,
+                        scrollable: true,
+                        layout: 'anchor',
+                        defaults: {
+                            anchor: '100%',
+                            componentCls: ""
+                        },
+                        items: [{
+                            xtype: 'radiogroup',
+                
+                            layout: {
+                                autoFlex: false
+                            },
+                
+                            defaults: {
+                                name: 'format',
+                                margin: '0 15 0 0'
+                            },
+                
+                            items: [{
+                                boxLabel: 'A4',
+                                inputValue: 'A4',
+                                checked: true
+                            }, {
+                                boxLabel: 'A3',
+                                inputValue: 'A3'
+                            }]
+                        }]
+                    }
+                ],
+                buttons:[{
+                    text:locale.print,
+                    locales:['print'],
+                    handler:function(btn,eOpt){
+                        form=btn.up('form');
+                        var url='server/print.php?env='+localStore.getItem('env')+'&params='+Ext.JSON.encode(parameters);
+                        var values=form.getValues();
+                        for (var i in values){
+                            url+='&'+i+'='+values[i];
+                        }
+                        window.open(url,'_blank');
+                        btn.up('window').close();
+                    }
+                }]
+
+            });
+
+            Ext.create('Ext.window.Window', {
+                title: locale.print,
+                locales: ['print'],
+                height: 200,
+                width: 400,
+                layout: 'fit',
+                items: printForm
+            }).show();
+
 		}
 		else {
 	        if(getCookie('printDpi')==null){

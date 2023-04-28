@@ -202,3 +202,7 @@ changeLOG:
         Aggiunta la possibilità, per i layer editabili, di modificare le geometrie.
         vedi documentazione blocco edit del dataset.json
         Versione 2.11.0
+    20230427
+        Corretto un baco sulla getCapabilities.
+    20230428
+        Versione 2.11.1

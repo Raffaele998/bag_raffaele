@@ -54,17 +54,17 @@ function osmurl($w,$h,$srid,$bb) {
 
 function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp) {
 	if ($userlayervp=='') 
-		$url = "http://$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
+		$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
 	else
-		$url = "http://$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&viewparams=$userlayervp&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
+		$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&viewparams=$userlayervp&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
 	return $url;
 }
 
 function legurl($gshost,$userlayer,$userlayervp) {
 	if ($userlayervp=='') 
-		$url = "http://$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=$userlayer";
+		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=$userlayer";
 	else
-		$url = "http://$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=$userlayer";
+		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=$userlayer";
 	return $url;
 }
 

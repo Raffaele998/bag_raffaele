@@ -58,36 +58,61 @@ else {
 	$user_id=$_SESSION['id'];
 }
 
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : 0);
+
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
-	$dataset_s= blddatasets($user_id);
+	$dataset_s = blddatasets($user_id,$env);
+    $custom_s = bldcustom($user_id,$env); 
 }
 else {
 	if(file_exists('../etc/users.json')){
 		$users_s = file_get_contents('../etc/users.json');
 		$users=json_decode($users_s,true);
 		$datasets=$users[$user_id]["datasets"];
+        if (is_array($datasets)) {
+            $datasets = $datasets[$env];
+        }
+        $customs =$users[$user_id]['custom'];
+        if (is_array($customs)) {
+            $customs = $customs[$env];
+        }
 	}
 	else {
 		$datasets="datasets.json";
+        $customs="customs.json";
 	}
 	$dataset_f = "../etc/$datasets";
 	$dataset_s = file_get_contents($dataset_f);
+	$custom_f = "../etc/$customs";
+	$custom_s = file_get_contents($custom_f);
 }
 
 $datasets = json_decode($dataset_s,true);
 $datasets_errmsg = json_last_error_msg();
 $datasets_err = json_last_error();
+$customs = json_decode($custom_s,true);
+
+$glgeoserver = $customs['geoserver']['urlsrv'];
 
 $debug = ( isset($_REQUEST['debug']) ? true : false );
+
 $dopng = ( isset($_REQUEST['dopng']) && $_REQUEST['dopng']=='true' ? true : false );
 $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] : 60 );
-$scale = ( isset($_REQUEST['scale']) ? $_REQUEST['dopng'] : 1 );
+$scale = ( isset($_REQUEST['scale']) ? $_REQUEST['scale'] : 1 );
+$size = ( isset($_REQUEST['format']) ? $_REQUEST['format'] : 'A4');
+$orientation = ( isset($_REQUEST['layout']) ? $_REQUEST['layout'] : 'L');
+
+$basew = 600;   // dimensioni w ed h della immagine
+$baseh = 400;
+
 	$paramss = $_REQUEST['params'];
 	$params = json_decode($paramss,true);
 	if ($debug) {
-		echo "DATASETS " . $datasets . "<br>";
-		var_dump($params);echo "<br>";
+		echo "<b>DATASETS</b> " . $datasets . "<br>";
+        echo "<b>CUSTOM</b> " . $customs . "<br>";
+        echo "<b>GL_GEOSERVER</b> $glgeoserver<br>";
+		echo "<b>PARAMS</b> ";var_dump($params);echo "<br>";
 	}
 
 	$srid = explode(':',$params['epsg'])[1];
@@ -97,11 +122,11 @@ $scale = ( isset($_REQUEST['scale']) ? $_REQUEST['dopng'] : 1 );
 		'xmax' => $params['mapextent'][2],
 		'ymax' => $params['mapextent'][3]
 	];
-	$w = 600*$scale;
-	$h = 400*$scale;
+	$w = $basew*$scale;
+	$h = $baseh*$scale;
 	$bbox = bbbox($r,$w,$h);
 
-	$pdf = new PDF_MemImage();	
+	$pdf = new PDF_MemImage($orientation,'mm',$size);	
 	$pdf->addPage();
 	$pdf->SetFont('Arial',$fontst,$fontsz);
 	$pdf->SetXY(10,10);
@@ -138,14 +163,20 @@ $scale = ( isset($_REQUEST['scale']) ? $_REQUEST['dopng'] : 1 );
 		$ds = recursive_find($datasets,$layer);
 		//var_dump($dslay);
 		$dslay = $ds[1];
-		$gshost = 'localhost:8080/geoserver218/wms';
 		$dsref = $dslay['references'];
 		$userlayer = $dsref['geoserver'];
-
+        if (isset($dsref['geoserverurlsrv']))
+    		$gshost = $dsref['geoserverurlsrv'];
+        else
+    		$gshost = $glgeoserver; // 'localhost:8080/geoserver/wms';
 		if ($dslay['type']=='tsraster') {
 			if ($dsref['type']=='postgis') {
 				$userlayervp = "date%3A$date";
 			}
+            else if ($dsref['type']=='imagemosaic') {    // TBI supporto per le serie temporali "imagemosaic"
+				$userlayervp = '';
+				$userlayer .= "_$date";
+            } 
 			else {
 				$userlayervp = '';
 				$userlayer .= "_$date";
