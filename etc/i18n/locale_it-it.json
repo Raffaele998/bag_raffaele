@@ -31,6 +31,7 @@
     "destroyConfirm": "Confermare l&apos;eliminazione dell&apos;elemento selezionato?",
     "draw": "Disegna",
     "drawWorning":"Per favore, Disegna un altro poligono/punto o salva il layer.",
+    "dynamicStyle":"Stile dinamico",
 
     "editGeometry": "Edita la geometria",
     "envPanel": "Datasets",

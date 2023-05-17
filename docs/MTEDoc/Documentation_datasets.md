@@ -683,7 +683,9 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     
     * "name" il nome che viene mostrato nell&epos;interfaccia;
     
-    * "style" il nome dello stile.
+    * "style" il nome dello stile;
+
+    * "url" l'immagine per la legenda (opzionale).
       
       ```json
       extraStyels:[

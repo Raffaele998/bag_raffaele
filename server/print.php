@@ -102,9 +102,7 @@ $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] :
 $scale = ( isset($_REQUEST['scale']) ? $_REQUEST['scale'] : 1 );
 $size = ( isset($_REQUEST['format']) ? $_REQUEST['format'] : 'A4');
 $orientation = ( isset($_REQUEST['layout']) ? $_REQUEST['layout'] : 'L');
-
-$basew = 600;   // dimensioni w ed h della immagine
-$baseh = 400;
+$style = ( isset($_REQUEST['style']) ? $_REQUEST['style'] : '');
 
 	$paramss = $_REQUEST['params'];
 	$params = json_decode($paramss,true);
@@ -122,14 +120,45 @@ $baseh = 400;
 		'xmax' => $params['mapextent'][2],
 		'ymax' => $params['mapextent'][3]
 	];
-	$w = $basew*$scale;
-	$h = $baseh*$scale;
-	$bbox = bbbox($r,$w,$h);
 
 	$pdf = new PDF_MemImage($orientation,'mm',$size);	
 	$pdf->addPage();
+	$pgw = round($pdf->GetPageWidth(),1);
+	$pgh = round($pdf->GetPageHeight(),1);
+
 	$pdf->SetFont('Arial',$fontst,$fontsz);
 	$pdf->SetXY(10,10);
+
+	if ($style='fullpage') {
+		if (orientation=='P') {
+			$lm = 10;		// left margin
+			$ww = $pgw-2*$lm;		// width effettiva dell'immagine nel pdf
+			$hh = $pgh-2*$lm;
+		}
+		else {
+			$lm = 10;
+			$ww = $pgw-2*$lm;		// width effettiva dell'immagine nel pdf
+			$hh = $pgh-2*$lm;
+		}
+		$basew = $ww;   // dimensioni w ed h della immagine
+		$baseh = $hh;
+	}
+	else{
+		$basew = 600;   // dimensioni w ed h della immagine
+		$baseh = 400;
+		if (orientation=='P') {
+			$lm = 10;		// left margin
+			$ww = 190;		// width effettiva dell'immagine nel pdf
+		}
+		else {
+			$lm = 10;
+			$ww = 190;		// width effettiva dell'immagine nel pdf
+		}
+	}
+
+	$w = $basew*$scale;
+	$h = $baseh*$scale;
+	$bbox = bbbox($r,$w,$h);
 
 	$osmurl = osmurl($w,$h,$srid,$bbox);
 	if ($debug) {
@@ -216,7 +245,7 @@ $baseh = 400;
 
 		imagecopymerge($bg,$fgn,0,0,0,0,$bg_x,$bg_y,$transparency);
 
-		$legurl = legurl($gshost,$userlayer,$userlayervp);
+		$legurl = legurl($gshost,$userlayer,$userlayervp,30);
 		$legn = imagecreatefrompng($legurl);
 		$legimgs[] = $legn;
 		$legurls[] = $legurl;
@@ -231,11 +260,21 @@ $baseh = 400;
 			echo $ff;
 		}
 		else {
-			$pdf->GDImage($bg, 10, 10, 190);
-			$pdf->SetXY(10,5+10+190*$bg_y/$bg_x);
+			if ($style=='fullpage') {
+				$pdf->GDImage($bg, $lm, $lm, $ww,$hh);		// altezza automatica
+			}
+			else {
+				$pdf->GDImage($bg, $lm, $lm, $ww);		// altezza automatica
+			}
+			if ($style=='fullpage') {
+				$pdf->addPage();
+			}
+			$pdf->SetXY($lm,5+$lm+$ww*$bg_y/$bg_x);
 			$pdf->SetFontSize(8);
 			for($i=0;$i<count($wmsurls);$i++) {
-				$pdf->Write(5,$i . ' ' . $layers[$i] . ' ' . $wmsurls[$i]);
+				$pdf->Write(5,"LAYER (" . $i . ') ' . $layers[$i]);
+				$pdf->ln();
+				$pdf->Write(5,$wmsurls[$i]);
 				$pdf->ln();
 				$pdf->Write(5,$legurls[$i]);
 				$pdf->ln();
@@ -245,6 +284,21 @@ $baseh = 400;
 				$pdf->GDImage($legimgs[$i], 10, $y, imagesx($legimgs[$i])/10);
 				$pdf->SetY($y+10);
 			}
+			$pdf->Write(5,"STYLE '$style'");
+			$pdf->ln();
+			$pdf->Write(5,"WW $ww W/H $w/$h");
+			$pdf->ln();
+ 			$pdf->Write(5,"PAGEW/PAGEH $pgw/$pgh");
+			$pdf->ln();
+ 			$pdf->Write(5,"BASEW/BASEH $basew/$baseh");
+			$pdf->ln();
+			$pdf->Write(5,"BGX/BGY $bg_x/$bg_y");
+			$pdf->ln();
+			$pdf->Write(5,"R " . json_encode($r));
+			$pdf->ln();
+			$pdf->Write(5,"BBOX " . json_encode($bbox));
+			$pdf->ln();
+
 			$pdf->Output();
 		}
 	}

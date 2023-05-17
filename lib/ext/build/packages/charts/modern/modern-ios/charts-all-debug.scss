@@ -1,4 +1,4 @@
-$image-search-path: '/home/teamcity/buildAgent/work/2ab44da583de48da/sencha/ext/build/packages/charts/modern/modern-ios/resources' !default;
+$image-search-path: '/home/teamcity/buildAgent/work/7c43d2df43071e14/sencha/ext/build/packages/charts/modern/modern-ios/resources' !default;
 $theme-name:  'theme-ios' !default;
 $include-ext-abstractcomponent: dynamic(false);;
 $include-ext-abstractmanager: dynamic(false);;
@@ -712,6 +712,7 @@ $include-ext-grid-filters-plugin: dynamic(false);;
 $include-ext-grid-filters-menu-base: dynamic(false);;
 $include-ext-grid-filters-menu-boolean: dynamic(false);;
 $include-ext-grid-filters-menu-date: dynamic(false);;
+$include-ext-grid-filters-menu-list: dynamic(false);;
 $include-ext-grid-filters-menu-number: dynamic(false);;
 $include-ext-grid-filters-menu-string: dynamic(false);;
 $include-ext-grid-grouped-navigationmodel: dynamic(false);;

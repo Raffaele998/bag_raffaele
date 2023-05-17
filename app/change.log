@@ -206,3 +206,8 @@ changeLOG:
         Corretto un baco sulla getCapabilities.
     20230428
         Versione 2.11.1
+    20230512
+        Corretto un problema nello script di inizializzazione degli MTE
+    20230517
+        Aggiunta la possibilità di indicare l'url della legenda anche agli extrastyles
+        Versiione 2.11.2

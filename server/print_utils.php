@@ -60,11 +60,11 @@ function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp) {
 	return $url;
 }
 
-function legurl($gshost,$userlayer,$userlayervp) {
+function legurl($gshost,$userlayer,$userlayervp,$wh=20) {
 	if ($userlayervp=='') 
-		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=$userlayer";
+		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
 	else
-		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=$userlayer";
+		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
 	return $url;
 }
 

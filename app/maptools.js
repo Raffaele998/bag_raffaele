@@ -1618,6 +1618,7 @@ function MapManager()
                 var geoserverurl=(typeof items.references.geoserverurl != 'undefined')?items.references.geoserverurl: config.geoserver.url;
                 var geoserverurlsrv=(typeof items.references.geoserverurlsrv != 'undefined')?items.references.geoserverurlsrv: config.geoserver.urlsrv;
                 geoserverurlsrv=(typeof geoserverurlsrv==undefined)?geoserverurl:geoserverurlsrv;
+                var dynamicStyle=(items.references.dynamicStyle != undefined)? items.references.dynamicStyle: false;
                 if(typeof items.references.projection=='undefined'){
                     items.references.projection=null;
                 }
@@ -1921,6 +1922,7 @@ function MapManager()
             myConfig.MTConfig.grid=(typeof myConfig.MTConfig.grid != 'undefined') ? myConfig.MTConfig.grid: null;
             myConfig.MTConfig.MMHidden=(typeof myConfig.MTConfig.MMHidden != 'undefined') ? myConfig.MTConfig.MMHidden: false;
             myConfig.MTConfig.geoserverurlsrv=myConfig.MTConfig.geoserverurlsrv;
+            myConfig.MTConfig.dynamicStyle=dynamicStyle;
 
             if(myConfig.MTConfig.graphParams==undefined){
                 myConfig.MTConfig.bounds = (typeof myConfig.MTConfig.bounds != 'undefined') ? myConfig.MTConfig.bounds : null;
@@ -3323,6 +3325,17 @@ function MapManager()
                     dock: 'bottom',
                     scrollable:true,
                     items:[
+                        {   text:locale.dynamicStyle,
+                            tooltip: locale.dynamicStyle,
+                            locales: ["dynamicStyle","dynamicStyle"],
+                            id:'dynamicStyle',
+                            iconCls: 'fas fa-vest',
+                            disabled:true,
+                            handler:function(btn, eOpts){
+                                var lay=MM.selectedLayer;
+                                MM._dynamicStyle(lay);
+                            }
+                        },
                         {   fieldLabel: locale.search,
                             labelWidth: 50,
                             disabled:false,
@@ -3528,16 +3541,29 @@ function MapManager()
                             else{
                                 Ext.getCmp('DrawTools').setDisabled(false);
                             }
+                            if(layer.getProperties().MTConfig.dynamicStyle!=undefined){
+                                if(layer.getProperties().MTConfig.dynamicStyle){
+                                    Ext.getCmp('dynamicStyle').setDisabled(false);
+                                }
+                                else{
+                                    Ext.getCmp('dynamicStyle').setDisabled(true);
+                                }
+                            }
+                            else{
+                                Ext.getCmp('dynamicStyle').setDisabled(true);
+                            }
                         }
                         else{
                             MM._resetToolBar();
                             Ext.getCmp('ZoomToLayerExtent').setDisabled(true);
+                            Ext.getCmp('dynamicStyle').setDisabled(true);
                         }
                     }
                     else{
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(true);
                         MM.selectedLayer = null;
                         Ext.getCmp('mapToolBar').getComponent('ZoomToLayerExtent').setDisabled(true);
+                        Ext.getCmp('dynamicStyle').setDisabled(true);
                     }
                     if(config.timeNavigator){
                         MM.timeNavigator();
@@ -3599,15 +3625,95 @@ function MapManager()
         return panel;
     };
 
+    this._dynamicStyle=function(layer)
+    {
+        console.log('Dynamic Style');
+        console.log(layer.getProperties().MTConfig);
+        var form=Ext.create('Ext.form.Panel',{
+            bodyPadding: 5,
+            frame: true,
+            resizable: true,
+            layout: {
+                type: 'vbox',
+                align: 'stretch'
+            },
+
+            items: [
+                {   xtype: 'component',
+                    cls: 'x-panel-header-title-default-framed',
+                    html: 'fill &#8680;'
+                },
+                {
+                    xtype: 'colorbutton',
+                    value: '#0f0',
+                    width: 15,
+                    height: 15,
+                    listeners: {
+                        change: function(picker) {
+                            if (window.console && window.console.log) {
+                                console.log(picker.getId() + '.color: ' + picker.getValue());
+                            }
+                        }
+                    }
+                },
+                {   xtype: 'component',
+                    cls: 'x-panel-header-title-default-framed',
+                    html: 'stroke color &#8680;'
+                },
+                {
+                    xtype: 'colorbutton',
+                    value: '#0f0',
+                    width: 15,
+                    height: 15,
+                    listeners: {
+                        change: function(picker) {
+                            if (window.console && window.console.log) {
+                                console.log(picker.getId() + '.color: ' + picker.getValue());
+                            }
+                        }
+                    }
+                },
+                {   xtype: 'component',
+                    cls: 'x-panel-header-title-default-framed',
+                    html: 'stroke width &#8680;'
+                },
+                {   xtype: 'numberfield',
+                    cls: 'x-panel-header-title-default-framed',
+                    name: 'bottles',
+                    labelAlign:'top',
+                    value: 1,
+                    maxValue: 99,
+                    minValue: 0
+                }
+            ]
+        });
+
+        Ext.create('Ext.window.Window', {
+            title: 'Hello',
+            height: 200,
+            width: 400,
+            layout: 'fit',
+            items: form
+        }).show();
+    }
+
     this.manageExtraStyles=function(layer)
     {
         //check if there are extraStyles
         var params, defaultStyle, usedStyle, allStyles=[],legendaurl;
         var details=(layer==null) ? null : layer.getProperties().MTConfig;
+
         var legendabaseurl=this._legendURL(layer);
-        if(legendabaseurl.split('STYLE=')[1]!=""){
-            legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
+        console.log(legendabaseurl);
+        if(layer.getProperties().MTConfig.references.styleUrl != undefined){
+
         }
+        else{
+            if(legendabaseurl.split('STYLE=')[1]!=""){
+                legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
+            }
+        }
+
         if(details!=null && details.references!=null){
             if(details.references.extraStyles!=undefined){
                 //look for default style
@@ -3623,14 +3729,22 @@ function MapManager()
                 }
                 //and create datastore
                 legendaurl=(defaultStyle=='noname') ? legendabaseurl : legendabaseurl+defaultStyle;
+
                 allStyles.push({"name":"default",'id':defaultStyle,'legendaurl':legendaurl});
                 for(var i in details.references.extraStyles){
                     if(typeof details.references.extraStyles[i] == "string"){
+
                         legendaurl=legendabaseurl+details.references.extraStyles[i];
+                        
                         allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i],'legendaurl':legendaurl})
                     }
                     else{
-                        legendaurl=legendabaseurl+details.references.extraStyles[i].style;
+                        if(details.references.extraStyles[i].url != undefined){
+                            legendaurl=details.references.extraStyles[i].url;
+                        }
+                        else{
+                            legendaurl=legendabaseurl+details.references.extraStyles[i].style;
+                        }
                         allStyles.push({"name":details.references.extraStyles[i].name,"id":details.references.extraStyles[i].style,'legendaurl':legendaurl});
                     }
                 }
