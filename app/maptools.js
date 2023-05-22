@@ -3627,74 +3627,13 @@ function MapManager()
 
     this._dynamicStyle=function(layer)
     {
-        console.log('Dynamic Style');
-        console.log(layer.getProperties().MTConfig);
-        var form=Ext.create('Ext.form.Panel',{
-            bodyPadding: 5,
-            frame: true,
-            resizable: true,
-            layout: {
-                type: 'vbox',
-                align: 'stretch'
-            },
-
-            items: [
-                {   xtype: 'component',
-                    cls: 'x-panel-header-title-default-framed',
-                    html: 'fill &#8680;'
-                },
-                {
-                    xtype: 'colorbutton',
-                    value: '#0f0',
-                    width: 15,
-                    height: 15,
-                    listeners: {
-                        change: function(picker) {
-                            if (window.console && window.console.log) {
-                                console.log(picker.getId() + '.color: ' + picker.getValue());
-                            }
-                        }
-                    }
-                },
-                {   xtype: 'component',
-                    cls: 'x-panel-header-title-default-framed',
-                    html: 'stroke color &#8680;'
-                },
-                {
-                    xtype: 'colorbutton',
-                    value: '#0f0',
-                    width: 15,
-                    height: 15,
-                    listeners: {
-                        change: function(picker) {
-                            if (window.console && window.console.log) {
-                                console.log(picker.getId() + '.color: ' + picker.getValue());
-                            }
-                        }
-                    }
-                },
-                {   xtype: 'component',
-                    cls: 'x-panel-header-title-default-framed',
-                    html: 'stroke width &#8680;'
-                },
-                {   xtype: 'numberfield',
-                    cls: 'x-panel-header-title-default-framed',
-                    name: 'bottles',
-                    labelAlign:'top',
-                    value: 1,
-                    maxValue: 99,
-                    minValue: 0
-                }
-            ]
-        });
-
-        Ext.create('Ext.window.Window', {
-            title: 'Hello',
-            height: 200,
-            width: 400,
-            layout: 'fit',
-            items: form
-        }).show();
+        try{
+            var pid=layer.getProperties().MTConfig.references.dynamicStyle;
+            plugins_dispatcher(pid,layer,null,null);
+        } catch(error) {
+            console.log('Dynamic Style:');
+            console.log(error);
+        }
     }
 
     this.manageExtraStyles=function(layer)
@@ -10198,7 +10137,7 @@ function MapManager()
                     if ((typeof laymtc != "undefined") && (laymtc.group != 'baselayer')
                         && (laymtc.group != 'special')) {
                         if (typeof layers[i].getSource() != "undefined") {
-                            lays.push({name:laymtc.name,date:laymtc.date,style:layers[i].getSource().getParams().STYLE,zindex:layers[i].getZIndex()});
+                            lays.push({name:laymtc.name,date:laymtc.date,style:layers[i].getSource().getParams().STYLES,zindex:layers[i].getZIndex()});
                         }
                     }
                 }

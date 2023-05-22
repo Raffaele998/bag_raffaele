@@ -82,6 +82,7 @@
     * [`extraStyles`: vector of string or object](#extrastyles-vector-string)
     * [`cors`: string|null|undefined](#cors)
     * [`datumprj` : string](#datumprj)
+    * [`dynamicStyle` : string](#dynamicStyle)
   
   * [`chart`: string](#chart-string1)
   
@@ -694,18 +695,24 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
       ]
       ```
   
-  <div id='cors' />
+  <div id='cors'></div>
   
   * ### `cors`: string or null or undefined
     
     Stringa o null o non definitio. Se non definito assume il valore di default "Anonymous".
     *Aattenzione* per i server che non usano il CrosOrigin, come quello dell&apos;Agenzia delle Entrate (<b>comunque quando il nome dell&apos;host del server OGC &egrave; diverso da quello dell&apos;MTE</b>), va valorizzato come null (senza virgolette).
   
-  <div id='datumprj' />
+  <div id='datumprj'></div>
   
   * ### `datumprj`: string
     
     il codice _epsg_ del sistema di riferimento del layer se il layer ha la geometria editabile (vedi il gruppo _edit_).
+
+  <div id='dynamicStyle'></div>
+
+  * ### `dynamicStyle`: strig 
+
+    l&apos;id del plugin che lo gestir&agrave; (verr&agrave; chiamato il **metodo exec** del plugin.)
 
 ------
 

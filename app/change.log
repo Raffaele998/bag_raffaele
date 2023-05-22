@@ -211,3 +211,5 @@ changeLOG:
     20230517
         Aggiunta la possibilità di indicare l'url della legenda anche agli extrastyles
         Versione 2.11.2
+    20230519
+        Aggiunto il support per i plugins di stile dinamico.
