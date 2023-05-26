@@ -52,14 +52,23 @@ function osmurl($w,$h,$srid,$bb) {
 	return $osmurl;
 }
 
-function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp) {
-	if ($userlayervp=='') 
-		$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
-	else
-		$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&viewparams=$userlayervp&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
+function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp,$sty='') {
+	if ($userlayervp=='') {
+		if ($sty=='')
+			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
+		else
+			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=$sty&BBOX=$bb";
+	}
+	else {
+		if ($sty=='')
+			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&viewparams=$userlayervp&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
+		else
+			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&viewparams=$userlayervp&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=$sty&BBOX=$bb";
+	}
 	return $url;
 }
 
+// via WMS stile di default
 function legurl($gshost,$userlayer,$userlayervp,$wh=20) {
 	if ($userlayervp=='') 
 		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
@@ -68,4 +77,34 @@ function legurl($gshost,$userlayer,$userlayervp,$wh=20) {
 	return $url;
 }
 
+// via WMS stile alternativo
+function legurlst($gshost,$userlayer,$userlayervp,$sty,$wh=20) {
+	if ($userlayervp=='') 
+		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer&STYLE=$sty";
+	else
+		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer&STYLE=$sty";
+	return $url;
+}
+
+function legurlx($gshost,$style,$wh=20) {
+	$url = "../$style";
+	return $url;
+}
+
+// ritorna la lunghezza del ruler normalizzata
+function rulersz($sz) {
+	$sizes = [
+		1,2,5,
+		10,20,50,
+		100,200,500,
+		1000,2000,5000,
+		10000,20000,50000,
+		100000
+	];
+	for($i=0;$i<count($sizes);$i++) {
+		if ($sizes[$i]>$sz)
+			return $sizes[$i];
+	}
+	return $sizes[count($sizes)-1];
+}
 ?>
