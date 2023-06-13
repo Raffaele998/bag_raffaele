@@ -42,6 +42,9 @@ Ext.application({
 				if(config.footer.address[0]!=undefined){
 					document.getElementById('address').innerHTML=config.footer.address[0];
 				}
+				if(config.noLogin == undefined){
+					config.noLogin = false;
+				}
 				config.user.resetPassword=(config.user==undefined)?false:config.user.resetPassword;
 			},
 			failure: function(response, opts) {
@@ -68,6 +71,7 @@ Ext.application({
 					document.getElementById('right').innerHTML=config.footer.right[0];
 				}
 				config.user.resetPassword=(config.user==undefined)?false:config.user.resetPassword;
+				config.noLogin = false;
 			}
 		});
 
@@ -127,6 +131,54 @@ Ext.application({
 			var style="margin: 70px auto 0px auto;";
 		}
 
+		var loginItems=[];
+		if(!config.noLogin){
+			loginItems.push({	fieldLabel: locale.userName,
+				allowBlank: false,
+				locales:['userName'],
+				name: 'un',
+				//emptyText: 'Type demo for demo version',
+				listeners: {
+					specialkey: function(field, e){
+						if (e.getKey() == e.ENTER) {
+							var form = field.up('form').getForm();
+							submitForm(form);
+						}
+					}
+				}
+			});
+			loginItems.push({	fieldLabel: locale.password,
+				allowBlank: false,
+				locales:['password'],
+				name: 'pswd',
+				//emptyText: 'Type demo for demo version',
+				inputType: 'password',
+				listeners: {
+					specialkey: function(field, e){
+						// e.HOME, e.END, e.PAGE_UP, e.PAGE_DOWN,
+						// e.TAB, e.ESC, arrow keys: e.LEFT, e.RIGHT, e.UP, e.DOWN
+						if (e.getKey() == e.ENTER) {
+							var form = field.up('form').getForm();
+							submitForm(form);
+						}
+					}
+				}
+			});
+		}
+		loginItems.push({	fieldLabel: locale.license2,
+			xtype:'checkbox',
+			locales:['license2'],
+			id:'licenseagreement',
+			labelWidth:loginWidth/1.15
+		});
+		loginItems.push({	fieldLabel: locale.privacy,
+			xtype:'checkbox',
+			locales:['privacy'],
+			id:'privacypolicy',
+			labelWidth:loginWidth/1.15
+		});
+		loginItems.push(langCombo);
+
         Ext.create('Ext.form.Panel', {
 
 			title: (config.layout.title==undefined)? 'MTE Login V.'+_MTEVersion_: config.layout.title+ ' Login V.'+_MTEVersion_+mobile,
@@ -145,52 +197,7 @@ Ext.application({
 		    },
 		    style: style,
 
-		    items: [
-				{	fieldLabel: locale.userName,
-					allowBlank: false,
-					locales:['userName'],
-					name: 'un',
-					//emptyText: 'Type demo for demo version',
-					listeners: {
-						specialkey: function(field, e){
-							if (e.getKey() == e.ENTER) {
-								var form = field.up('form').getForm();
-								submitForm(form);
-							}
-						}
-					}
-				},
-				{	fieldLabel: locale.password,
-					allowBlank: false,
-					locales:['password'],
-					name: 'pswd',
-					//emptyText: 'Type demo for demo version',
-					inputType: 'password',
-					listeners: {
-						specialkey: function(field, e){
-							// e.HOME, e.END, e.PAGE_UP, e.PAGE_DOWN,
-							// e.TAB, e.ESC, arrow keys: e.LEFT, e.RIGHT, e.UP, e.DOWN
-							if (e.getKey() == e.ENTER) {
-								var form = field.up('form').getForm();
-								submitForm(form);
-							}
-						}
-					}
-				},
-				{	fieldLabel: locale.license2,
-					xtype:'checkbox',
-					locales:['license2'],
-					id:'licenseagreement',
-					labelWidth:loginWidth/1.15
-				},
-				{	fieldLabel: locale.privacy,
-					xtype:'checkbox',
-					locales:['privacy'],
-					id:'privacypolicy',
-					labelWidth:loginWidth/1.15
-				},
-				langCombo
-			],
+		    items: loginItems,
 
 		    buttons: [
 				{	text:locale.resetPassword,

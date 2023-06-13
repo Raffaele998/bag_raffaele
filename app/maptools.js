@@ -10243,6 +10243,7 @@ function MapManager()
 
             Ext.create('Ext.window.Window', {
                 title: locale.print,
+                modal:true,
                 locales: ['print'],
                 height: 200,
                 width: 400,
