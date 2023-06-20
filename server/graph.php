@@ -354,7 +354,7 @@ $def_highspeed = true;
 					echo "--- datelimit $sf, $ef<br>";
 				}
 				if(true) {
-					$resfld = 'mean';
+					$resfld = 'value'; // ERA 20230613 :'mean';
 					foreach($dates as $dt) {
 						$dtx = new DateTime($dt);
 						$ok = true;
@@ -418,7 +418,7 @@ $def_highspeed = true;
 						$dd = str_replace('-','',$rsx[$i]['date']);
 						if($dbg)
 							echo $rsx[$i]['date'] . ' ' . $dd . "<br>";
- 						$xres[$dd] = $rsx[$i][$resfld];
+ 						$xres[$dd] = $rsx[$i]['raster'][0][$resfld];	// ERA 20230613: $rsx[$i][$resfld]
 					}
 					for($i=0;$i<count($xdates);$i++) {
 						$res[] = [ 'date'=>$xdates[$i],'value'=>$xres[$xdates[$i]] ];

@@ -25,6 +25,8 @@
   * [`visibility`: boolean](#visibility-boolean)
   
   * [`default`: boolean](#default-boolean)
+
+  * [`disabled`: boolean](#disabled-boolean)
   
   * [`group`: string (?)](#group-string)
   
@@ -319,13 +321,7 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   
     Indica se il layer deve essere attivato, quindi visibile sulla mappa, allo stato iniziale.
   
-    Default a `false`.
-  
-  ```json
-  {
-    "visibility": false
-  }
-  ```
+    Default: `false`.
 
 <div id='default-boolean' />
 
@@ -335,15 +331,17 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
   
     Se è `true`, si attiva il flag *"In Layer Tree"* nel tab *"Preferences"* del Left Panel.
   
-    Default a `true`.
-  
-  ```json
-  {
-    "default": true
-  }
-  ```
-  
-  <div id='group-string' />
+    Default: `true`.
+
+<div id='disabled-boolean'></div>
+
+* ### `disabled`: boolean
+
+    Se settato come `true` il layer o il ramo verrà ignorato nella costruzione dell&apos;albero dei layer.
+
+    Default: `false`
+
+<div id='group-string' />
 
 * ### `group`: string
 

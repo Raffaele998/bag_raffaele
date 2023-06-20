@@ -2116,13 +2116,15 @@ function MapManager()
     this.addElements=function(elements, parent)
     {
         for(var i in elements){
-            if(elements[i].items!=undefined){
-                this.addLayerContainer(elements[i], parent);
-                this.addElements(elements[i].items, elements[i].name);
-            }
-            else{
-                var node=this.layerStore.getNodeById(parent);
-                this.addLayer(1, elements[i], parent, node.data.text, node.data.expanded);
+            if(!(elements[i].disabled!=undefined && elements[i].disabled==true)){
+                if(elements[i].items!=undefined){
+                    this.addLayerContainer(elements[i], parent);
+                    this.addElements(elements[i].items, elements[i].name);
+                }
+                else{
+                    var node=this.layerStore.getNodeById(parent);
+                    this.addLayer(1, elements[i], parent, node.data.text, node.data.expanded);
+                }
             }
         }
     }
