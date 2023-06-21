@@ -221,3 +221,5 @@ changeLOG:
         Aggiunta la possibilità di avere l'accesso senza login.
     20230620
         Aggiunga la possibilità di ignorare un elemento del dataset (ramo o foglia), tramite il parametro disabled.
+    20230621
+        Versione 2.12.1
