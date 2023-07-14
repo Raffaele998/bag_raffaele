@@ -1291,6 +1291,10 @@ switch($mode){
 
 		$conn = pg_connect($connection);
 		$res = pg_query($conn,$sql);
+		if (pg_num_rows($res)==0) {
+			$sql = "SELECT rid as id,name FROM $dix[0] ORDER BY name";
+		}
+		$res = pg_query($conn,$sql);
 		$data = [];
 		while($r = pg_fetch_assoc($res)) {
 			$data[] = $r;

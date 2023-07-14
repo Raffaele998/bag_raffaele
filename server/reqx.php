@@ -482,7 +482,10 @@ switch($mode){
 		$layer_name = $_REQUEST['layer_name'];
 		$resource = find('datasets','layer_name',$layer_name);
 		$ref = $resource['references'];
-		$datum = $ref['datum'];
+		if (isset($ref['datumedit']))
+			$datum = $ref['datumedit'];
+		else
+			$datum = $ref['datum'];
 		$grd = $resource['grid'];
 
 //		echo json_encode($_REQUEST);echo "<br>";

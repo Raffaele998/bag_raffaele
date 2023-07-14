@@ -3051,14 +3051,16 @@ function MapManager()
                 geometry = new ol.geom.LineString(coor);
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'LinearRing':
                 geometry = new ol.geom.LinearRing(coor);
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";                    
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'Polygon':
@@ -3066,21 +3068,24 @@ function MapManager()
                 opacity = 0.2;
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";                    
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'MultiPoint':
                 geometry = new ol.geom.MultiPoint(coor);
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";                    
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'MultiLineString':
                 geometry = new ol.geom.MultiLineString(coor);
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";                    
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'MultiPolygon':
@@ -3088,14 +3093,16 @@ function MapManager()
                 //opacity = 0.5;
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";                    
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'GeometryCollection':
                 geometry = new ol.geom.GeometryCollection(coor);
                 if(typeof config.polyColor != 'undefined'){
                     var rgbx = MM._hexToRgb(config.polyColor);
-                    colorH=color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+","+opacity+")";
+                    colorH="rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",1)";                    
+                    color= "rgba("+rgbx.r+","+rgbx.g+","+rgbx.b+",0)";
                 }
                 break;
             case 'Circle':

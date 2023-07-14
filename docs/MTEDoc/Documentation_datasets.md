@@ -75,6 +75,7 @@
     * [`styleUrl`: string](#styleurl-string)
     * [`type`: string](#type-string2)
     * [`datum`: string](#datum-string)
+    * [`datumedit`: string](#datumedit-string)
     * [`fidfield`: string](#fidfield-string)
     * [`idfield`: string](#idfield-string)
     * [`precalculated`: boolean](#precalculated-boolean)
@@ -637,6 +638,11 @@ il valore di name **deve** corrispondere al valore assunto nella colonna _**laye
     Se `items.type: "tsraster"`, definisce la prima parte del nome del file fisico del raster presente nella cartella "raster". Il formato del nome completo è il valore di `"datum"` concatenato con il valore `"date"`.
     
     Se `items.type: "tsraster"` e `items.references.type: "xyz"`, definisce l'endpoint del layer delle serie temporali del rispettivo raster.
+
+  <div id='datumedit-string'/>
+  * ### `datumedit`: string
+
+    Il datumedit, se presente, viene usato lato server nella fasi di editazione del layer se diverso dal datum.
   
   <div id='fidfield-string' />
   
