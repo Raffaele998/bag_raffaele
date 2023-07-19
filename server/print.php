@@ -9,9 +9,14 @@ require_once('print_utils.php');
 require_once('fpdf/fpdf.php');
 require_once('fpdf/memimage.php');
 
+if(file_exists('../etc/buildcustom.php')){
+   	include('../etc/buildcustom.php');
+}
+
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
+
 
 define("LEGEND_ONMAPTOPLEFT",1);
 define("LEGEND_ONMAPBOTOMLEFT",2);
@@ -25,9 +30,11 @@ define("LEGEND_NEXTPAGE",8);
 //echo json_encode(gd_info());
 //exit(0);
 
+$debug = ( isset($_REQUEST['debug']) ? true : false );
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : 0);
+
 if (isset($_SESSION['id'])) {
 	$user_id=$_SESSION['id'];
-//	echo "USER_ID $user_id<br>\n";
 //	exit(0);
 }
 else {
@@ -71,12 +78,18 @@ else {
 	$user_id=$_SESSION['id'];
 }
 
-$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : 0);
+if ($debug)
+ echo "<b>USER_ID/ENV</b> $user_id/$env<br>\n";
+
 
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
+if ($debug)
+ echo "<b>MODE</b> ". ($mode ? 'true' : 'false') . "<br>";
 if ($mode) {
 	$dataset_s = blddatasets($user_id,$env);
-    $custom_s = bldcustom($user_id,$env); 
+    $custom_s = buildcustom($user_id,$env);
+ 	if ($debug) 
+		echo "<b>LEN DATASET/CUSTOM</b> " . strlen($dataset_s) . '/' . strlen($custom_s) ."<br>"; 
 }
 else {
 	if(file_exists('../etc/users.json')){
@@ -108,7 +121,6 @@ $customs = json_decode($custom_s,true);
 
 $glgeoserver = $customs['geoserver']['urlsrv'];
 
-$debug = ( isset($_REQUEST['debug']) ? true : false );
 
 $dopng = ( isset($_REQUEST['dopng']) && $_REQUEST['dopng']=='true' ? true : false );
 $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] : 60 );
@@ -309,7 +321,14 @@ else
 			else
 				$legurl = legurlst($gshost,$userlayer,$userlayervp,$sty,30);
 		}
+
 		$legn = imagecreatefrompng($legurl);
+		$size = imagesx($legn) . 'x' . imagesy($legn);
+		if ($debug) {
+			echo "<b>$i LEG_URL</b> $legurl<br>";
+			echo "<b>$i SIZE</b> $size<br>";
+		}
+
 		$legimgs[] = $legn;
 		$legurls[] = $legurl;
 

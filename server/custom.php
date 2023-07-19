@@ -59,9 +59,9 @@ global $users_from_db;
 
 	//var_dump($_SESSION);echo "<br>";
 	$mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
-	//echo "<b>mode</b> " . ($mode ? 'true' : 'false') . '<br>'; 
+//	echo "<b>mode</b> " . ($mode ? 'true' : 'false') . '<br>'; 
 	if ($mode) {
-		return buildcustom($user_id,$env);
+		echo buildcustom($user_id,$env);
 	}
 	else {
 		if (is_null($user_id)) {

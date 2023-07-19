@@ -70,19 +70,27 @@ function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp,$sty='') {
 
 // via WMS stile di default
 function legurl($gshost,$userlayer,$userlayervp,$wh=20) {
-	if ($userlayervp=='') 
-		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
+    if (strpos($gshost,'?')===false)
+	    $br = '?';
 	else
-		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
+	    $br = '&';
+	if ($userlayervp=='') 
+		$url = "$gshost{$br}REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
+	else
+		$url = "$gshost{$br}REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer";
 	return $url;
 }
 
 // via WMS stile alternativo
 function legurlst($gshost,$userlayer,$userlayervp,$sty,$wh=20) {
-	if ($userlayervp=='') 
-		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer&STYLE=$sty";
+    if (strpos($gshost,'?')===false)
+	    $br = '?';
 	else
-		$url = "$gshost?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer&STYLE=$sty";
+	    $br = '&';
+	if ($userlayervp=='') 
+		$url = "$gshost{$br}REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer&STYLE=$sty";
+	else
+		$url = "$gshost{$br}REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=$wh&HEIGHT=$wh&LAYER=$userlayer&STYLE=$sty";
 	return $url;
 }
 
