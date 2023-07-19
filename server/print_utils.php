@@ -53,11 +53,15 @@ function osmurl($w,$h,$srid,$bb) {
 }
 
 function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp,$sty='') {
+   if (strpos($gshost,'?')===false)
+	    $br = '?';
+	else
+	    $br = '&';
 	if ($userlayervp=='') {
 		if ($sty=='')
-			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
+			$url = "$gshost{$br}SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=&BBOX=$bb";
 		else
-			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=$sty&BBOX=$bb";
+			$url = "$gshost{$br}SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=$sty&BBOX=$bb";
 	}
 	else {
 		if ($sty=='')
