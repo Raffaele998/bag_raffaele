@@ -244,7 +244,8 @@ else
 	}
 
 	$lays = $params['layers'];
-	for($i=0;$i<count($lays);$i++) {
+//	for($i=0;$i<count($lays);$i++) {
+	for($i=count($lays)-1;$i>=0;$i--) {
 		$lay = $lays[$i];
 		$layer = $lay['name'];
 		$date = $lay['date'];
@@ -267,7 +268,7 @@ else
 			}
             else if ($dsref['type']=='imagemosaic') {    // TBI supporto per le serie temporali "imagemosaic"
 				$userlayervp = '';
-				$userlayer .= "_$date";
+//				$userlayer .= "_$date";
             } 
 			else {
 				$userlayervp = '';
