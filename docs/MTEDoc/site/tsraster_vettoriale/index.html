@@ -1,0 +1,663 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../tsraster_davettoriali/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.1, mkdocs-material-9.1.21">
+    
+    
+      
+        <title>Time series vettoriali - MTEDoc</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.eebd395e.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#preaprazione-dati-nel-db" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MTEDoc" class="md-header__button md-logo" aria-label="MTEDoc" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MTEDoc
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Time series vettoriali
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MTEDoc" class="md-nav__button md-logo" aria-label="MTEDoc" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    MTEDoc
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Home
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          Configurazioni client
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Configurazioni client
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectinfo/" class="md-nav__link">
+        projectifno.json
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users/" class="md-nav__link">
+        users.json
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom/" class="md-nav__link">
+        custom.json
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/" class="md-nav__link">
+        datasets.json
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+      
+      
+      
+        <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          Altre Configurazioni lato server
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Altre Configurazioni lato server
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tsraster_imagemosaic_postgis/" class="md-nav__link">
+        Time series image mosaic
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tsraster_davettoriali/" class="md-nav__link">
+        Time series raster da dati vettoriali
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Time series vettoriali
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Time series vettoriali
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preaprazione-dati-nel-db" class="md-nav__link">
+    Preaprazione dati nel DB
+  </a>
+  
+    <nav class="md-nav" aria-label="Preaprazione dati nel DB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabella-con-le-geometrie" class="md-nav__link">
+    Tabella con le geometrie:
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabella-con-i-dati-temporali" class="md-nav__link">
+    Tabella con i dati "temporali":
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pubblicazione-in-geoserver" class="md-nav__link">
+    Pubblicazione in geoserver
+  </a>
+  
+    <nav class="md-nav" aria-label="Pubblicazione in geoserver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql_view" class="md-nav__link">
+    sql_view
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stile-pubblicazione" class="md-nav__link">
+    Stile pubblicazione
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datasetsjson" class="md-nav__link">
+    datasets.json
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preaprazione-dati-nel-db" class="md-nav__link">
+    Preaprazione dati nel DB
+  </a>
+  
+    <nav class="md-nav" aria-label="Preaprazione dati nel DB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabella-con-le-geometrie" class="md-nav__link">
+    Tabella con le geometrie:
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabella-con-i-dati-temporali" class="md-nav__link">
+    Tabella con i dati "temporali":
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pubblicazione-in-geoserver" class="md-nav__link">
+    Pubblicazione in geoserver
+  </a>
+  
+    <nav class="md-nav" aria-label="Pubblicazione in geoserver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql_view" class="md-nav__link">
+    sql_view
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stile-pubblicazione" class="md-nav__link">
+    Stile pubblicazione
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datasetsjson" class="md-nav__link">
+    datasets.json
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  <h1>Time series vettoriali</h1>
+
+<p>Tsraster su base vettoriale</p>
+<h2 id="preaprazione-dati-nel-db">Preaprazione dati nel DB</h2>
+<p>I nomi delle tabelle sono abbastanza liberi.</p>
+<h3 id="tabella-con-le-geometrie">Tabella con le geometrie:</h3>
+<pre><code class="language-sql">CREATE TABLE volumigrid(gid integer,the_geom geometry(MultiPolygon,32632));
+</code></pre>
+<h3 id="tabella-con-i-dati-temporali">Tabella con i dati "temporali":</h3>
+<pre><code class="language-sql">CREATE TABLE volumidata(gid integer,basedate timestamp without time zone,volume numeric);
+</code></pre>
+<h2 id="pubblicazione-in-geoserver">Pubblicazione in geoserver</h2>
+<h3 id="sql_view"><em>sql_view</em></h3>
+<p>Va creato un layer "sql_view" con una query del genere:</p>
+<pre><code class="language-sql">SELECT volumigrid.gid as myid,volumigrid.gid, the_geom,volume 
+FROM volumidata 
+INNER JOIN volumigrid ON volumidata.gid=volumigrid.gid 
+WHERE basedate='%date%'
+</code></pre>
+<p>la <em>sql_view</em> deve fare il <em>join</em> tra la tabella delle geometrie e quella dei dati; e deve avere un parametro <code>%date%</code> per vincolare la data della serie temporale.</p>
+<h3 id="stile-pubblicazione">Stile pubblicazione</h3>
+<p>Lo stile deve essere compatibile con un layer vettoriale e pu&ograve;/deve essere basato sui campi <strong>"valoriali"</strong> della tabella dei dati.</p>
+<h3 id="datasetsjson">datasets.json</h3>
+<p>Dal punto di vista dell'MTE e' comunque un layer raster e la sua definizione <strong>deve</strong> essere di questo tipo:</p>
+<pre><code class="language-json">{       &quot;name&quot;: &quot;volumi&quot;,
+        &quot;title&quot;: &quot;Volumi&quot;,
+        &quot;type&quot;: &quot;tsraster&quot;,
+        &quot;date&quot;: [
+                &quot;20200101&quot;,&quot;20200201&quot;,&quot;20200301&quot;,
+                &quot;20200401&quot;,&quot;20200501&quot;,&quot;20200601&quot;,
+                &quot;20200701&quot;,&quot;20200801&quot;,&quot;20200901&quot;,
+                &quot;20201001&quot;,&quot;20201101&quot;,&quot;20201201&quot;
+        ],
+        &quot;chartMode&quot;:&quot;highstock&quot;,
+        &quot;menu&quot;: [],
+        &quot;tools&quot;: [&quot;info&quot;,&quot;infoT&quot;,&quot;timetools&quot;,&quot;downloadlayer&quot;],
+        &quot;visibility&quot;: false,
+        &quot;default&quot;: true,
+        &quot;references&quot;: {
+                &quot;geoserver&quot;: &quot;meteo:volumi&quot;,
+                &quot;type&quot;: &quot;postgis&quot;,
+                &quot;datum&quot;: &quot;SELECT to_char(basedate,'YYYYMMDD') as date,volume as v FROM volumidata INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))&quot;,
+                &quot;datumdb&quot;: &quot;meteo&quot;,
+                &quot;fidfield&quot;: &quot;gid&quot;,
+                &quot;idfield&quot;: &quot;gid&quot;,
+                &quot;precalculated&quot;: false,
+                &quot;cors&quot;: null
+        }
+}
+</code></pre>
+<p><strong>NOTE:</strong></p>
+<ul>
+<li><code>"type": "tsraster"</code>: &egrave; una serie temporale di rasters; </li>
+<li><code>"geoserver": "meteo:volumi"</code>: questa &egrave; la definizione "standard" per le serie temporali, notare che esiste un unico layer pubblicato a quel nome:</li>
+<li><code>"type": "postgis"</code>: va usato <code>"postgis"</code> come subtype del dato in modo che MTE riconosce la particolarit&agrave; del layer:</li>
+<li><code>"datum": "SELECT to_char(basedate,'YYYYMMDD') as date,volume as v FROM volumidata INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))"</code>: il <code>datum</code>, usato dalla parte server per estrarre la serie temporale per il grafico va scritto ad "arte", deve tornare 2 colonne <strong>"date"</strong> e <strong>"v"</strong> con le coppie <strong>"data/valore"</strong>. Deve avere nella parte where il filtro <strong>"spaziale"</strong>. Il pezzo <code>%pp%</code> &egrave; necessario e sar&agrave; cura del server sostituirlo con un POINT ricevuto dal client poich&egrave; il client passa le coordinate del punto in 3857 probabilmente &egrave; necessario la funzione <code>st_transform(....)</code>; nel nostro caso sia ha:</li>
+</ul>
+<pre><code class="language-sql">SELECT 
+        to_char(basedate,'YYYYMMDD') as date,                                  -- LE DUE COLONNE CON DATA E VALORE
+        volume as v 
+FROM volumidata                                                                -- LA TABELLA CON I DATI 
+INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid                         -- JOIN CON LA TABELLA DELLE GEOMETRIE    
+WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))   -- FILTRO SPAZIALE ( %pp% E' PASSATO DAL CLIENT AL SERVER )
+</code></pre>
+<ul>
+<li><code>"datumdb": "meteo"</code>: il database in cui sono storati i dati</li>
+<li><code>"fidfield": "gid"</code> e <code>"idfield": "gid"</code>: sono analoghi agli equivalenti nei layer vector (gid as myid ....)       </li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.220ee61c.min.js"></script>
+      
+    
+  </body>
+</html>
