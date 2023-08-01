@@ -1,0 +1,2759 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../users/">
+      
+      
+        <link rel="next" href="../datasets/">
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.1, mkdocs-material-9.1.21">
+    
+    
+      
+        <title>custom.json - MTEDoc</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.eebd395e.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#customjson" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MTEDoc" class="md-header__button md-logo" aria-label="MTEDoc" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MTEDoc
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              custom.json
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MTEDoc" class="md-nav__button md-logo" aria-label="MTEDoc" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    MTEDoc
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Home
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectinfo/" class="md-nav__link">
+        projectifno.json
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users/" class="md-nav__link">
+        users.json
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          custom.json
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        custom.json
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parametri" class="md-nav__link">
+    Parametri
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bingkey-string" class="md-nav__link">
+    bingkey: string
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baselayers-array" class="md-nav__link">
+    baseLayers: array
+  </a>
+  
+    <nav class="md-nav" aria-label="baseLayers: array">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#type-string" class="md-nav__link">
+    type: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imageryset-string" class="md-nav__link">
+    imagerySet: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title-string" class="md-nav__link">
+    title: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visible-boolean" class="md-nav__link">
+    visible: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disabled-boolean" class="md-nav__link">
+    disabled: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bbextent-object" class="md-nav__link">
+    bbextent: object
+  </a>
+  
+    <nav class="md-nav" aria-label="bbextent: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#left-number" class="md-nav__link">
+    left: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bottom-number" class="md-nav__link">
+    bottom: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#right-number" class="md-nav__link">
+    right: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#top-number" class="md-nav__link">
+    top: number
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opacita-number" class="md-nav__link">
+    opacita: number
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polycolor-string" class="md-nav__link">
+    polyColor: string
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#view-object" class="md-nav__link">
+    view: object
+  </a>
+  
+    <nav class="md-nav" aria-label="view: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zoom-number" class="md-nav__link">
+    zoom: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minzoom-number" class="md-nav__link">
+    minZoom: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maxzoom-number" class="md-nav__link">
+    maxZoom: number
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drawgeometry-string" class="md-nav__link">
+    drawGeometry: string
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usergeometryremotesave-boolean" class="md-nav__link">
+    userGeometryRemoteSave: boolean
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usergeometrysave-object" class="md-nav__link">
+    userGeometrySave: object
+  </a>
+  
+    <nav class="md-nav" aria-label="userGeometrySave: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-boolean" class="md-nav__link">
+    remote: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-string" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#params-object" class="md-nav__link">
+    params: object
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usergeometrydelete-object" class="md-nav__link">
+    userGeometryDelete: object
+  </a>
+  
+    <nav class="md-nav" aria-label="userGeometryDelete: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-boolean_1" class="md-nav__link">
+    remote: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-string_1" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#params-object_1" class="md-nav__link">
+    params: object
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#button-object" class="md-nav__link">
+    button: object
+  </a>
+  
+    <nav class="md-nav" aria-label="button: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#icon-boolean" class="md-nav__link">
+    icon: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-boolean" class="md-nav__link">
+    text: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconalign-string" class="md-nav__link">
+    iconAlign: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#textalign-string" class="md-nav__link">
+    textAlign: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu-object" class="md-nav__link">
+    menu: object
+  </a>
+  
+    <nav class="md-nav" aria-label="menu: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#icon-boolean_1" class="md-nav__link">
+    icon: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-boolean_1" class="md-nav__link">
+    text: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconalign-string_1" class="md-nav__link">
+    iconAlign: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#textalign-string_1" class="md-nav__link">
+    textAlign: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking-object" class="md-nav__link">
+    tracking: object
+  </a>
+  
+    <nav class="md-nav" aria-label="tracking: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disabled-boolean_1" class="md-nav__link">
+    disabled: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hidden-boolean" class="md-nav__link">
+    hidden: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#print-object" class="md-nav__link">
+    print: object
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usepaging-boolean" class="md-nav__link">
+    usepaging: boolean
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout-object" class="md-nav__link">
+    layout: object
+  </a>
+  
+    <nav class="md-nav" aria-label="layout: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#language-string" class="md-nav__link">
+    language: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#width-number" class="md-nav__link">
+    width: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title-string_1" class="md-nav__link">
+    title: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infosinsouth-boolean" class="md-nav__link">
+    infosInSouth: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#north-south-object" class="md-nav__link">
+    north, south: object
+  </a>
+  
+    <nav class="md-nav" aria-label="north, south: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#height-number-string" class="md-nav__link">
+    height: number, string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsible-boolean" class="md-nav__link">
+    collapsible: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsed-boolean" class="md-nav__link">
+    collapsed: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#east-west-object" class="md-nav__link">
+    east, west: object
+  </a>
+  
+    <nav class="md-nav" aria-label="east, west: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#title-string_2" class="md-nav__link">
+    title: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#width-number-string" class="md-nav__link">
+    width: number, string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsible-boolean_1" class="md-nav__link">
+    collapsible: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsed-boolean_1" class="md-nav__link">
+    collapsed: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hidden-boolean_1" class="md-nav__link">
+    hidden: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#icon-string" class="md-nav__link">
+    icon: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconcls-string" class="md-nav__link">
+    iconCls: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plugintitle-object" class="md-nav__link">
+    pluginTitle: object
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-footer-object" class="md-nav__link">
+    header, footer: object
+  </a>
+  
+    <nav class="md-nav" aria-label="header, footer: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#left-right-arrayobject" class="md-nav__link">
+    left, right : array.&lt;object&gt;
+  </a>
+  
+    <nav class="md-nav" aria-label="left, right : array.<object>">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#image-string" class="md-nav__link">
+    image: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-string_2" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geoserver-object" class="md-nav__link">
+    geoserver: object
+  </a>
+  
+    <nav class="md-nav" aria-label="geoserver: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#url-string_3" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#urlsrv-string" class="md-nav__link">
+    urlsrv: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printurl-string" class="md-nav__link">
+    printUrl: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defaultworkspace-string" class="md-nav__link">
+    defaultWorkspace: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#userprj-array" class="md-nav__link">
+    userprj: array
+  </a>
+  
+    <nav class="md-nav" aria-label="userprj: array">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#srs-string" class="md-nav__link">
+    srs: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#def-string" class="md-nav__link">
+    def: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enabled-boolean" class="md-nav__link">
+    enabled: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skipgetcapabilities-boolean" class="md-nav__link">
+    skipGetCapabilities: boolean
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-object" class="md-nav__link">
+    graph: object
+  </a>
+  
+    <nav class="md-nav" aria-label="graph: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#colors-array" class="md-nav__link">
+    colors: array
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ulteriori-parametri" class="md-nav__link">
+    Ulteriori parametri
+  </a>
+  
+    <nav class="md-nav" aria-label="Ulteriori parametri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#infoinwindow-boolean" class="md-nav__link">
+    infoInWindow: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infomultilayer-boolean" class="md-nav__link">
+    infoMultiLayer: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timenavigator-boolean-or-object" class="md-nav__link">
+    timeNavigator: boolean or object
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tablegend-boolean" class="md-nav__link">
+    tabLegend: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/" class="md-nav__link">
+        datasets.json
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parametri" class="md-nav__link">
+    Parametri
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bingkey-string" class="md-nav__link">
+    bingkey: string
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baselayers-array" class="md-nav__link">
+    baseLayers: array
+  </a>
+  
+    <nav class="md-nav" aria-label="baseLayers: array">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#type-string" class="md-nav__link">
+    type: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imageryset-string" class="md-nav__link">
+    imagerySet: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title-string" class="md-nav__link">
+    title: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visible-boolean" class="md-nav__link">
+    visible: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disabled-boolean" class="md-nav__link">
+    disabled: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bbextent-object" class="md-nav__link">
+    bbextent: object
+  </a>
+  
+    <nav class="md-nav" aria-label="bbextent: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#left-number" class="md-nav__link">
+    left: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bottom-number" class="md-nav__link">
+    bottom: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#right-number" class="md-nav__link">
+    right: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#top-number" class="md-nav__link">
+    top: number
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opacita-number" class="md-nav__link">
+    opacita: number
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polycolor-string" class="md-nav__link">
+    polyColor: string
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#view-object" class="md-nav__link">
+    view: object
+  </a>
+  
+    <nav class="md-nav" aria-label="view: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zoom-number" class="md-nav__link">
+    zoom: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minzoom-number" class="md-nav__link">
+    minZoom: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maxzoom-number" class="md-nav__link">
+    maxZoom: number
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drawgeometry-string" class="md-nav__link">
+    drawGeometry: string
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usergeometryremotesave-boolean" class="md-nav__link">
+    userGeometryRemoteSave: boolean
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usergeometrysave-object" class="md-nav__link">
+    userGeometrySave: object
+  </a>
+  
+    <nav class="md-nav" aria-label="userGeometrySave: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-boolean" class="md-nav__link">
+    remote: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-string" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#params-object" class="md-nav__link">
+    params: object
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usergeometrydelete-object" class="md-nav__link">
+    userGeometryDelete: object
+  </a>
+  
+    <nav class="md-nav" aria-label="userGeometryDelete: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-boolean_1" class="md-nav__link">
+    remote: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-string_1" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#params-object_1" class="md-nav__link">
+    params: object
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#button-object" class="md-nav__link">
+    button: object
+  </a>
+  
+    <nav class="md-nav" aria-label="button: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#icon-boolean" class="md-nav__link">
+    icon: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-boolean" class="md-nav__link">
+    text: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconalign-string" class="md-nav__link">
+    iconAlign: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#textalign-string" class="md-nav__link">
+    textAlign: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu-object" class="md-nav__link">
+    menu: object
+  </a>
+  
+    <nav class="md-nav" aria-label="menu: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#icon-boolean_1" class="md-nav__link">
+    icon: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-boolean_1" class="md-nav__link">
+    text: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconalign-string_1" class="md-nav__link">
+    iconAlign: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#textalign-string_1" class="md-nav__link">
+    textAlign: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking-object" class="md-nav__link">
+    tracking: object
+  </a>
+  
+    <nav class="md-nav" aria-label="tracking: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disabled-boolean_1" class="md-nav__link">
+    disabled: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hidden-boolean" class="md-nav__link">
+    hidden: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#print-object" class="md-nav__link">
+    print: object
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usepaging-boolean" class="md-nav__link">
+    usepaging: boolean
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout-object" class="md-nav__link">
+    layout: object
+  </a>
+  
+    <nav class="md-nav" aria-label="layout: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#language-string" class="md-nav__link">
+    language: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#width-number" class="md-nav__link">
+    width: number
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title-string_1" class="md-nav__link">
+    title: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infosinsouth-boolean" class="md-nav__link">
+    infosInSouth: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#north-south-object" class="md-nav__link">
+    north, south: object
+  </a>
+  
+    <nav class="md-nav" aria-label="north, south: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#height-number-string" class="md-nav__link">
+    height: number, string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsible-boolean" class="md-nav__link">
+    collapsible: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsed-boolean" class="md-nav__link">
+    collapsed: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#east-west-object" class="md-nav__link">
+    east, west: object
+  </a>
+  
+    <nav class="md-nav" aria-label="east, west: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#title-string_2" class="md-nav__link">
+    title: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#width-number-string" class="md-nav__link">
+    width: number, string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsible-boolean_1" class="md-nav__link">
+    collapsible: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsed-boolean_1" class="md-nav__link">
+    collapsed: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hidden-boolean_1" class="md-nav__link">
+    hidden: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#icon-string" class="md-nav__link">
+    icon: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconcls-string" class="md-nav__link">
+    iconCls: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plugintitle-object" class="md-nav__link">
+    pluginTitle: object
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-footer-object" class="md-nav__link">
+    header, footer: object
+  </a>
+  
+    <nav class="md-nav" aria-label="header, footer: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#left-right-arrayobject" class="md-nav__link">
+    left, right : array.&lt;object&gt;
+  </a>
+  
+    <nav class="md-nav" aria-label="left, right : array.<object>">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#image-string" class="md-nav__link">
+    image: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-string_2" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geoserver-object" class="md-nav__link">
+    geoserver: object
+  </a>
+  
+    <nav class="md-nav" aria-label="geoserver: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#url-string_3" class="md-nav__link">
+    url: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#urlsrv-string" class="md-nav__link">
+    urlsrv: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printurl-string" class="md-nav__link">
+    printUrl: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defaultworkspace-string" class="md-nav__link">
+    defaultWorkspace: string
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#userprj-array" class="md-nav__link">
+    userprj: array
+  </a>
+  
+    <nav class="md-nav" aria-label="userprj: array">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#srs-string" class="md-nav__link">
+    srs: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#def-string" class="md-nav__link">
+    def: string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enabled-boolean" class="md-nav__link">
+    enabled: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skipgetcapabilities-boolean" class="md-nav__link">
+    skipGetCapabilities: boolean
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-object" class="md-nav__link">
+    graph: object
+  </a>
+  
+    <nav class="md-nav" aria-label="graph: object">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#colors-array" class="md-nav__link">
+    colors: array
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ulteriori-parametri" class="md-nav__link">
+    Ulteriori parametri
+  </a>
+  
+    <nav class="md-nav" aria-label="Ulteriori parametri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#infoinwindow-boolean" class="md-nav__link">
+    infoInWindow: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infomultilayer-boolean" class="md-nav__link">
+    infoMultiLayer: boolean
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timenavigator-boolean-or-object" class="md-nav__link">
+    timeNavigator: boolean or object
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tablegend-boolean" class="md-nav__link">
+    tabLegend: boolean
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="customjson">custom.json</h1>
+<h2 id="parametri"><a href="#parametri"><strong>Parametri</strong></a></h2>
+<ul>
+<li>
+<p><a href="#bingkey-string"><strong><code>bingkey</code>: string</strong></a></p>
+</li>
+<li>
+<p><a href="#baselayers-array"><strong><code>baseLayers</code>: array</strong></a></p>
+<ul>
+<li><a href="#type-string"><code>type</code>: string</a></li>
+<li><a href="#imageryset-string"><code>imagerySet</code>: string</a></li>
+<li><a href="#title-string1"><code>title</code>: string</a></li>
+<li><a href="#visible-boolean"><code>visible</code>: boolean</a></li>
+<li><a href="#disabled-boolean1"><code>disabled</code>: boolean</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#bbextent-object"><strong><code>bbextent</code>: object</strong></a></p>
+<ul>
+<li><a href="#left-number"><code>left</code>: number</a></li>
+<li><a href="#bottom-number"><code>bottom</code>: number</a></li>
+<li><a href="#right-number"><code>right</code>: number</a></li>
+<li><a href="#top-number"><code>top</code>: number</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#opacita-number"><strong><code>opacita</code> (?): number</strong></a></p>
+</li>
+<li>
+<p><a href="#polyColor-string"><strong><code>polyColor</code>: string</strong></a></p>
+</li>
+<li>
+<p><a href="#view-object"><strong><code>view</code>: object</strong></a></p>
+<ul>
+<li><a href="#zoom-number"><code>zoom</code>: number</a></li>
+<li><a href="#minzoom-number"><code>minZoom</code>: number</a></li>
+<li><a href="#maxzoom-number"><code>maxZoom</code>: number</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#drawgeometry-string"><strong><code>drawGeometry</code>: string</strong></a></p>
+</li>
+<li>
+<p><a href="#usergeometryremotesave-boolean"><strong><code>userGeometryRemoteSave</code>: boolean</strong></a></p>
+</li>
+<li>
+<p><a href="#usergeometrysave-object"><strong><code>userGeometrySave</code>: object</strong></a></p>
+<ul>
+<li><a href="#remote-boolean1"><code>remote</code>: boolean</a></li>
+<li><a href="#url-string1"><code>url</code>: string</a></li>
+<li><a href="#params-object1"><code>params</code>: object</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#usergeometrydelete-object"><strong><code>userGeometryDelete</code>: object</strong></a></p>
+<ul>
+<li><a href="#remote-boolean2"><code>remote</code>: boolean</a></li>
+<li><a href="#url-string2"><code>url</code>: string</a></li>
+<li><a href="#params-object2"><code>params</code>: object</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#button-object"><strong><code>button</code>: object</strong></a></p>
+<ul>
+<li><a href="#icon-boolean1"><code>icon</code>: boolean</a></li>
+<li><a href="#text-boolean1"><code>text</code>: boolean</a></li>
+<li><a href="#iconalign-string1"><code>iconAlign</code>: string</a></li>
+<li><a href="#textalign-string1"><code>textAlign</code>: string</a><ul>
+<li><a href="#icon-boolean2"><code>icon</code>: boolean</a></li>
+<li><a href="#text-boolean2"><code>text</code>: boolean</a></li>
+<li><a href="#iconalign-string2"><code>iconAlign</code>: string</a></li>
+<li><a href="#textalign-string2"><code>textAlign</code>: string</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="#tracking-object"><strong><code>tracking</code>: object</strong></a></p>
+<ul>
+<li><a href="#disabled-boolean2"><code>disabled</code>: boolean</a></li>
+<li><a href="#hidden-boolean1"><code>hidden</code>: boolean</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#print-object"><strong><code>print</code>: object</strong></a></p>
+</li>
+<li>
+<p><a href="#usepaging-boolean"><strong><code>usepaging</code>: boolean</strong></a></p>
+</li>
+<li>
+<p><a href="#layout-object"><strong><code>layout</code>: object</strong></a></p>
+<ul>
+<li><a href="#language-string"><code>language</code>: string</a></li>
+<li><a href="#width-number-string1"><code>width</code>: number, string</a></li>
+<li><a href="#title-string2"><code>title</code>: string</a></li>
+<li><a href="#infosInSouth"><code>infosInSouth</code>: boolean</a></li>
+<li>
+<p><a href="#north-south-object"><code>north</code>, <code>south</code>: object</a></p>
+<ul>
+<li><a href="#height-number-string"><code>height</code>: number, string</a></li>
+<li><a href="#collapsible-boolean1"><code>collapsible</code>: boolean</a></li>
+<li><a href="#collapsed-boolean1"><code>collapsed</code>: boolean</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#east-west-object"><code>east</code>, <code>west</code>: object</a></p>
+<ul>
+<li><a href="#title-string3"><code>title</code>: string</a></li>
+<li><a href="#width-number-string2"><code>width</code>: number, string</a></li>
+<li><a href="#collapsible-boolean2"><code>collapsible</code>: boolean</a></li>
+<li><a href="#collapsed-boolean2"><code>collapsed</code>: boolean</a></li>
+<li><a href="#hidden-boolean2"><code>hidden</code>: boolean</a></li>
+<li><a href="#icon-string"><code>icon</code>: string</a></li>
+<li><a href="#iconcls-string"><code>iconCls</code>: string</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="#plugintitle-object"><strong><code>pluginTitle</code>: object</strong></a></p>
+</li>
+<li>
+<p><a href="#header-footer-object"><strong><code>header</code>,<code>footer</code> : object</strong></a></p>
+<ul>
+<li>
+<p><a href="#left-right-array"><code>left</code>, <code>right</code> : array</a></p>
+<ul>
+<li><a href="#image-string"><code>image</code> : string</a></li>
+<li><a href="#url-string3"><code>url</code> : string</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="#geoserver-object"><strong><code>geoserver</code>: object</strong></a></p>
+<ul>
+<li><a href="#url-string4"><code>url</code>: string</a></li>
+<li><a href="#urlsrv-string"><code>urlsrv</code>: string</a></li>
+<li><a href="#printurl-string"><code>printUrl</code>: string</a></li>
+<li><a href="#defaultworkspace-string"><code>defaultWorkspace</code>: string</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#userprj-array"><strong><code>userprj</code>: array</strong></a></p>
+<ul>
+<li><a href="#srs-string"><code>srs</code>: string</a></li>
+<li><a href="#def-string"><code>def</code>: string</a></li>
+<li><a href="#enabled-boolean"><code>enabled</code>: boolean</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#skipgetcapabilities-boolean"><strong><code>skipGetCapabilities</code>: boolean</strong></a></p>
+</li>
+<li>
+<p><a href="#graph-object"><strong><code>graph</code>: object</strong></a></p>
+<ul>
+<li><a href="#colors-array"><code>colors</code>: array</a></li>
+</ul>
+</li>
+<li>
+<p>[<strong><code>more-params</code></strong>]</p>
+<ul>
+<li><a href="#enabled-boolean"><code>infoInWindow</code>: boolean**</a></li>
+<li><a href="#enabled-boolean"><code>infoMultiLayer</code>: boolean**</a></li>
+<li><a href="#enabled-boolean"><code>timeNavigator</code>: boolean<strong> or object</strong></a></li>
+<li><a href="#enabled-boolean"><code>tabLegend</code>: boolean**</a></li>
+</ul>
+</li>
+</ul>
+<div id='bingkey-string' />
+
+<h2 id="bingkey-string"><code>bingkey</code>: string</h2>
+<p>Chiave di autenticazione per le Mappe Bing.</p>
+<pre><code class="language-json">{
+  &quot;bingKey&quot;:&quot;AkakbAJ8Rv9M5qxPXcTjraIU3gWVCMTBIbu7G1KyAQYrCqgEwjlVIHIBvlEYbBez&quot;
+}
+</code></pre>
+<div id='baselayers-array' />
+
+<h2 id="baselayers-array"><code>baseLayers</code>: array</h2>
+<p>Definisce le proprietà relative ai layers di base presenti nella struttura ad albero nel pannello sinistro dell'applicazione (Left Panel).  </p>
+<pre><code class="language-json">&quot;baseLayers&quot;:[
+    {   
+        &quot;type&quot;:&quot;Bing&quot;,
+        &quot;imagerySet&quot;:&quot;AerialWithLabels&quot;,
+        &quot;visible&quot;:false,
+        &quot;title&quot;:&quot;Bing Aerial (with labels)&quot;,
+        &quot;disabled&quot;:false
+    },
+    {   &quot;type&quot;:&quot;Bing&quot;,
+        &quot;imagerySet&quot;:&quot;Aerial&quot;,
+        &quot;visible&quot;:false,
+        &quot;title&quot;:&quot;Bing Aerial&quot;,
+        &quot;disabled&quot;:false
+    },
+    {   &quot;type&quot;:&quot;OSM&quot;, 
+        &quot;visible&quot;:false,
+        &quot;title&quot;:&quot;Open Street Map&quot;,
+        &quot;disabled&quot;:false
+    },
+    {   &quot;type&quot;:&quot;MapTiler&quot;,
+        &quot;visible&quot;:true,
+        &quot;title&quot;:&quot;MapTiler&quot;,
+        &quot;disabled&quot;:false,
+        &quot;key&quot;: &quot;GLtAaQR1no6zTjXnGWCP&quot;
+    }
+]
+</code></pre>
+<div id='type-string' />
+
+<ul>
+<li>
+<h3 id="type-string"><code>type</code>: string</h3>
+<p>Tipo di mappa.</p>
+<p>Possibili valori:  </p>
+<ul>
+<li>
+<p><code>"Bing"</code>: Mappe di Bing;</p>
+</li>
+<li>
+<p><code>"OSM"</code>: Mappe di Open Street Map.</p>
+</li>
+</ul>
+</li>
+</ul>
+<div id='imageryset-string' />
+
+<ul>
+<li>
+<h3 id="imageryset-string"><code>imagerySet</code>: string</h3>
+<p>Solo se <code>"type": "Bing"</code>.<br />
+Tipo di layer della mappa che viene visualizzato nel Mapviewer.  </p>
+<p>Possibili valori:</p>
+<ul>
+<li>
+<p><code>"Aerial"</code>: immagini aeree.</p>
+</li>
+<li>
+<p><code>"AerialWithLabels"</code> (Sconsigliato): immagini aeree con sovrapposizione di un layer che mostra le strade con relative etichette, usando lo static tile service. Per le nuove applicazioni è consigliato l'uso del layer <code>AerialWithLabelsOnDemand</code>.</p>
+</li>
+<li>
+<p><code>"AerialWithLabelsOnDemand"</code>: immagini aeree con sovrapposizione di un layer che mostra le strade con relative etichette, usando il dynamic tile service.</p>
+</li>
+<li>
+<p><code>"Birdseye"</code>: immagini che mostrano la vista a volo d'uccello (Bird’s eye view) con un angolo obliquo.</p>
+</li>
+<li>
+<p><code>"BirdseyeWithLabels"</code>: immagini che mostrano la vista a volo d'uccello (Bird’s eye view) con strade e relative etichette sovrapposte.</p>
+</li>
+<li>
+<p><code>"BirdseyeV2"</code>: seconda generazione di immagini che mostrano la vista a volo d'uccello (Bird’s eye view) con un angolo obliquo.</p>
+</li>
+<li>
+<p><code>"BirdseyeV2WithLabels"</code>: seconda generazione di immagini che mostrano la vista a volo d'uccello (Bird’s eye view), con un angolo obliquo, con strade e relative etichette sovrapposte.</p>
+</li>
+<li>
+<p><code>"CanvasDark"</code>: versione scura della mappa stradale.</p>
+</li>
+<li>
+<p><code>"CanvasLight"</code>: versione più chiara della mappa stradale.</p>
+</li>
+<li>
+<p><code>"CanvasGray"</code>: versione in scala di grigi della mappa stradale.</p>
+</li>
+<li>
+<p><code>"Road"</code>(Sconsigliato): immagini vettoriali di strade attraverso una mappa statica.</p>
+</li>
+<li>
+<p><code>"RoadOnDemand"</code>: immagini vettoriali di strade attraverso una mappa dinamica.</p>
+</li>
+<li>
+<p><code>"Streetside"</code>: immagini che mostrano la Street view.</p>
+</li>
+</ul>
+</li>
+</ul>
+<div id='title-string1' />
+
+<ul>
+<li>
+<h3 id="title-string"><code>title</code>: string</h3>
+<p>Nome dello specifico layer mostrato nel Left Panel.</p>
+</li>
+</ul>
+<div id='visible-boolean' />
+
+<ul>
+<li>
+<h3 id="visible-boolean"><code>visible</code>: boolean</h3>
+<p>Indica se il layer deve essere visibile nel MapViewer nello stato iniziale.</p>
+</li>
+</ul>
+<div id='disabled-boolean1' />
+
+<ul>
+<li>
+<h3 id="disabled-boolean"><code>disabled</code>: boolean</h3>
+<p>Indica se il layer deve essere nascosto dalla struttura ad albero.  </p>
+</li>
+</ul>
+<p><br></p>
+<div id='bbextent-object' />
+
+<h2 id="bbextent-object"><code>bbextent</code>: object</h2>
+<pre><code class="language-json">&quot;bbextent&quot;:{
+    &quot;left&quot;:16215455.97,
+    &quot;bottom&quot;:-4184812.24,
+    &quot;right&quot;:16281976.99,
+    &quot;top&quot;:-4094613.97
+}
+</code></pre>
+<div id='left-number' />
+
+<ul>
+<li>
+<h3 id="left-number"><code>left</code>: number</h3>
+<p>Definisce l'estensione sinistra del Mapviewer. Sistema di riferimento: EPSG:3857.</p>
+</li>
+</ul>
+<div id='bottom-number' />
+
+<ul>
+<li>
+<h3 id="bottom-number"><code>bottom</code>: number</h3>
+<p>Definisce l'estensione inferiore del Mapviewer. Sistema di riferimento: EPSG:3857.</p>
+</li>
+</ul>
+<div id='right-number' />
+
+<ul>
+<li>
+<h3 id="right-number"><code>right</code>: number</h3>
+<p>Definisce l'estensione destra del Mapviewer. Sistema di riferimento: EPSG:3857.</p>
+</li>
+</ul>
+<div id='top-number' />
+
+<ul>
+<li>
+<h3 id="top-number"><code>top</code>: number</h3>
+<p>Definisce l'estensione superiore del Mapviewer. Sistema di riferimento: EPSG:3857.</p>
+</li>
+</ul>
+<div id='opacita-number' />
+
+<h2 id="opacita-number"><code>opacita</code>: number</h2>
+<p>Opacità della mappa.</p>
+<pre><code class="language-json">&quot;opacita&quot;:0.75
+</code></pre>
+<div id='polyColor-string'/>
+
+<h2 id="polycolor-string"><code>polyColor</code>: string</h2>
+<p>Se definito le geometrie visualizzate in mappa (per la selezione o interrogazione), diverse da punti avranno il coloro indicato.
+La stringa deve essere un colore in formato esadecimale.
+Se non definito verranno seguito il ciclo dei colori per i <a href="#graph-object">grafici</a>.</p>
+<pre><code class="language-json">&quot;polyColor&quot;:&quot;#03d3fc&quot;
+</code></pre>
+<div id='view-object' />
+
+<h2 id="view-object"><code>view</code>: object</h2>
+<p>Non in uso. Vedi line 339 di <em>maptools.js</em>.</p>
+<pre><code class="language-json">&quot;view&quot;:{
+    &quot;zoom&quot;:15,
+    &quot;minZoom&quot;:0,
+    &quot;maxZoom&quot;:19
+}
+</code></pre>
+<div id='zoom-number' />
+
+<ul>
+<li>
+<h3 id="zoom-number"><code>zoom</code>: number</h3>
+<p>Zoom di default della mappa all'atto del caricamento. (?)</p>
+</li>
+</ul>
+<div id='minzoom-number' />
+
+<ul>
+<li>
+<h3 id="minzoom-number"><code>minZoom</code>: number</h3>
+<p>Minimo zoom possibile della mappa. (?)</p>
+</li>
+</ul>
+<div id='maxzoom-number' />
+
+<ul>
+<li>
+<h3 id="maxzoom-number"><code>maxZoom</code>: number</h3>
+<p>Massimo zoom possibile della mappa. (?)</p>
+</li>
+</ul>
+<div id='drawgeometry-string' />
+
+<h2 id="drawgeometry-string"><code>drawGeometry</code>: string</h2>
+<p>Tipo di geometria che può essere disegnata di default sulla mappa cliccando sul tasto <em>"Disegna"</em> nella Toolbar.</p>
+<pre><code class="language-json">&quot;drawGeometry&quot;:&quot;Polygon&quot;
+</code></pre>
+<p>Possibili valori:</p>
+<ul>
+<li><code>"Point"</code>;</li>
+<li><code>"LineString"</code>;</li>
+<li><code>"LinearRing"</code>;</li>
+<li><code>"Polygon"</code>;</li>
+<li><code>"MultiPoint"</code>;</li>
+<li><code>"MultiLineString"</code>;</li>
+<li><code>"MultiPolygon"</code>;</li>
+<li><code>"GeometryCollection"</code>;</li>
+<li><code>"Circle"</code>.  </li>
+</ul>
+<div id='usergeometryremotesave-boolean' />
+
+<h2 id="usergeometryremotesave-boolean"><code>userGeometryRemoteSave</code>: boolean</h2>
+<p>Se impostato come true abilita la possibilità di poter salvare la geometria disegnata nell layer dell'albero selezionato. Questo layer deve avere essere specificato nel dataset.json (vedi la propriet&agrave; <em>"edit"</em> nel dataset.json).</p>
+<div id='usergeometrysave-object' />
+
+<h2 id="usergeometrysave-object"><code>userGeometrySave</code>: object</h2>
+<p>Definisce l'eventuale plugin per il salvataggio della geometria.
+<strong>NB non usare <em>userGeometryRemoteSave</em>=false</strong></p>
+<pre><code class="language-json">&quot;userGeometrySave&quot;:{
+    &quot;remote&quot;:false,
+    &quot;url&quot;:&quot;plugins/landsupport/landsupport.php&quot;,
+    &quot;params&quot;:{
+        &quot;act&quot;:&quot;usergeom&quot;,
+        &quot;sub&quot;:&quot;create&quot;
+    }
+}
+</code></pre>
+<p><strong>N.b.</strong> Aggiungere al layer al quale verrà aggiunto la geometria disegnata il blocco <em><strong>geometryEdit</strong></em> (vedere la voce nella documentazione del dataset.json)!</p>
+<div id='remote-boolean1' />
+
+<ul>
+<li>
+<h3 id="remote-boolean"><code>remote</code>: boolean</h3>
+<p>Indica se il dato deve essere salvato in remoto.</p>
+</li>
+</ul>
+<div id='url-string1' />
+
+<ul>
+<li>
+<h3 id="url-string"><code>url</code>: string</h3>
+<p>Url chiamato per il salvataggio dei dati.</p>
+</li>
+</ul>
+<div id='params-object1' />
+
+<ul>
+<li>
+<h3 id="params-object"><code>params</code>: object</h3>
+<p>Parametri usati per il salvataggio dei dati in remoto (devono essere settati per il caso specifico).
+Viene passato un parametro aggiuntivo dalla UI chiamato geojson con il geojson delle features disegnate.</p>
+</li>
+</ul>
+<div id='usergeometrydelete-object' />
+
+<h2 id="usergeometrydelete-object"><code>userGeometryDelete</code>: object</h2>
+<p>Definisce le proprietà per la cancellazione della geometria.</p>
+<pre><code class="language-json">&quot;userGeometryDelete&quot;:{
+    &quot;remote&quot;:false,
+    &quot;url&quot;:&quot;plugins/landsupport/landsupport.php&quot;,
+    &quot;params&quot;:{
+        &quot;act&quot;:&quot;usergeom&quot;,
+        &quot;sub&quot;:&quot;deleteUL&quot;
+    }
+}
+</code></pre>
+<div id='remote-boolean2' />
+
+<ul>
+<li>
+<h3 id="remote-boolean_1"><code>remote</code>: boolean</h3>
+<p>Indica se il dato deve essere cancellato in remoto.</p>
+</li>
+</ul>
+<div id='url-string2' />
+
+<ul>
+<li>
+<h3 id="url-string_1"><code>url</code>: string</h3>
+<p>Url chiamato per la cancellazione dei dati.</p>
+</li>
+</ul>
+<div id='params-object2' />
+
+<ul>
+<li>
+<h3 id="params-object_1"><code>params</code>: object</h3>
+<p>Parametri usati per la cancellazione dei dati in remoto (devono essere settati per il caso specifico).</p>
+</li>
+</ul>
+<div id='button-object' />
+
+<h2 id="button-object"><code>button</code>: object</h2>
+<p>Definisce le proprietà del testo e delle icone per i bottoni presenti nella Toolbar.</p>
+<pre><code class="language-json">&quot;button&quot;:{
+    &quot;icon&quot;:true,
+    &quot;text&quot;:true,
+    &quot;iconAlign&quot;:&quot;left&quot;,
+    &quot;textAlign&quot;:&quot;center&quot;,
+    &quot;menu&quot;:{
+        &quot;icon&quot;:true,
+        &quot;text&quot;:true,
+        &quot;iconAlign&quot;:&quot;left&quot;,
+        &quot;textAlign&quot;:&quot;center&quot;
+    }
+}
+</code></pre>
+<div id='icon-boolean1' />
+
+<ul>
+<li>
+<h3 id="icon-boolean"><code>icon</code>: boolean</h3>
+<p>Indica se mostrare l'icona all'interno dei bottoni.</p>
+</li>
+</ul>
+<div id='text-boolean1' />
+
+<ul>
+<li>
+<h3 id="text-boolean"><code>text</code>: boolean</h3>
+<p>Indica se mostrare il testo all'interno dei bottoni.</p>
+</li>
+</ul>
+<div id='iconalign-string1' />
+
+<ul>
+<li>
+<h3 id="iconalign-string"><code>iconAlign</code>: string</h3>
+<p>Allineamento dell'icona all'interno dei bottoni.</p>
+</li>
+</ul>
+<div id='textalign-string1' />
+
+<ul>
+<li>
+<h3 id="textalign-string"><code>textAlign</code>: string</h3>
+<p>Allineamento del testo all'interno dei bottoni.</p>
+</li>
+</ul>
+<div id='menu-object' />
+
+<ul>
+<li>
+<h3 id="menu-object"><code>menu</code>: object</h3>
+<p>Definisce le proprietà del testo e delle icone degli elementi del menù aperto all'atto del click su un bottone della Toolbar.</p>
+<div id='icon-boolean2' />
+<ul>
+<li>
+<h4 id="icon-boolean_1"><code>icon</code>: boolean</h4>
+<p>Indica se mostrare l'icona per gli elementi del menù.</p>
+</li>
+</ul>
+<div id='text-boolean2' />
+<ul>
+<li>
+<h4 id="text-boolean_1"><code>text</code>: boolean</h4>
+<p>Indica se mostrare il testo per gli elementi del menù.</p>
+</li>
+</ul>
+<div id='iconalign-string2' />
+<ul>
+<li>
+<h4 id="iconalign-string_1"><code>iconAlign</code>: string</h4>
+<p>Allineamento dell'icona all'iterno del menù.</p>
+</li>
+</ul>
+<div id='textalign-string2' />
+<ul>
+<li>
+<h4 id="textalign-string_1"><code>textAlign</code>: string</h4>
+<p>Allineamento del testo all'interno del menù.</p>
+</li>
+</ul>
+</li>
+</ul>
+<div id='tracking-object' />
+
+<h2 id="tracking-object"><code>tracking</code>: object</h2>
+<p>Proprietà del tasto <em>"Tracking"</em> presente nella Toolbar.</p>
+<pre><code class="language-json">&quot;tracking&quot;:{
+    &quot;disabled&quot;: false,
+    &quot;hidden&quot;:false
+}
+</code></pre>
+<div id='disabled-boolean2' />
+
+<ul>
+<li>
+<h3 id="disabled-boolean_1"><code>disabled</code>: boolean</h3>
+</li>
+</ul>
+<p>Indica se il tasto deve essere disabilitato.</p>
+<div id='hidden-boolean1' />
+
+<ul>
+<li>
+<h3 id="hidden-boolean"><code>hidden</code>: boolean</h3>
+</li>
+</ul>
+<p>Indica se il tasto deve essere mostrato.</p>
+<div id='print-object' />
+
+<h2 id="print-object"><code>print</code>: object</h2>
+<p>Questa funzionalità non è in uso.</p>
+<pre><code class="language-json">&quot;print&quot;:{
+    &quot;disabled&quot;: true,
+    &quot;hidden&quot;:true,
+    &quot;dpi&quot;: 150,
+    &quot;dpiList&quot;:[
+        {&quot;value&quot;:75, &quot;description&quot;:&quot;75 dpi&quot;},
+        {&quot;value&quot;:150, &quot;description&quot;:&quot;150 dpi&quot;},
+        {&quot;value&quot;:300, &quot;description&quot;:&quot;300 dpi&quot;}
+    ],
+    &quot;printProfile&quot;: &quot;BagA4Landscape&quot;,
+    &quot;printProfiles&quot;:[
+        {   &quot;name&quot;:&quot;BagA4Portrait&quot;,
+            &quot;title&quot;:&quot;A4 portrait&quot;
+        },{
+            &quot;name&quot;:&quot;BagA4Landscape&quot;,
+            &quot;title&quot;:&quot;A4 landscape&quot;
+        }
+    ]
+}
+</code></pre>
+<div id='usepaging-boolean' />
+
+<h2 id="usepaging-boolean"><code>usepaging</code>: boolean</h2>
+<p>Definisce la modalità di visualizzazione della tabella degli attributi nella'area inferiore della pagina (Table/Chart viewer):</p>
+<ul>
+<li>se è <code>false</code>, la tabella viene visualizzata con un scroll infinito;</li>
+<li>se è <code>true</code>, la tabella viene visualizzata per pagine.</li>
+</ul>
+<pre><code class="language-json">&quot;usepaging&quot;:false
+</code></pre>
+<div id='layout-object' />
+
+<h2 id="layout-object"><code>layout</code>: object</h2>
+<p>Definisce le proprietà del layot della differenti aree dell'applicazione.</p>
+<p>Gli oggetti <code>north</code>, <code>south</code>, <code>east</code>, <code>west</code> indicano rispettivamente le proprietà del pannello superiore, inferiore, destro e sinistro.</p>
+<pre><code class="language-json">&quot;layout&quot;:{
+    &quot;language&quot;:&quot;en&quot;,
+    &quot;width&quot;: 1000, 
+    &quot;title&quot;:&quot;MTE - COALA DEMO&quot;,
+    &quot;infosInSouth&quot;:true,
+    &quot;north&quot;: {
+        &quot;height&quot;: 0,
+        &quot;collapsible&quot;: true
+    },
+    &quot;south&quot;: {
+        &quot;height&quot;: 0,
+        &quot;collapsible&quot;: false
+    },
+    &quot;east&quot;: {
+        &quot;title&quot;:&quot;Header definition in custom.js&quot;,
+        &quot;width&quot;: &quot;0&quot;,
+        &quot;collapsible&quot;: true,
+        &quot;collapsed&quot;:true,
+        &quot;hidden&quot;:false
+    },
+    &quot;west&quot;: {
+        &quot;title&quot;:&quot;Layers&quot;,
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;iconCls&quot;: &quot;&quot;,
+        &quot;width&quot;: &quot;25%&quot;,
+        &quot;collapsible&quot;: true,
+        &quot;collapsed&quot;: false
+    }
+}
+</code></pre>
+<div id='language-string' />
+
+<ul>
+<li>
+<h3 id="language-string"><code>language</code>: string</h3>
+<p>Definisce la lingua impostata di default.</p>
+</li>
+</ul>
+<div id='width-number-string1' />
+
+<ul>
+<li>
+<h3 id="width-number"><code>width</code>: number</h3>
+<p>Non in uso.</p>
+</li>
+</ul>
+<div id='title-string2' />
+
+<ul>
+<li>
+<h3 id="title-string_1"><code>title</code>: string</h3>
+<p>Titolo dell'applicazione mostrato sulla scheda del browser.</p>
+</li>
+</ul>
+<div id='infosInSouth' />
+
+<ul>
+<li>
+<h3 id="infosinsouth-boolean"><code>infosInSouth</code>: boolean</h3>
+<p><strong>true</strong> per mostrare tabella degli attributi e grafici nell&apos;area <em>south</em> (opzione di default), <strong>false</strong> per mostrarla nell&apos;area <em>center</em> sotto la mappa.</p>
+</li>
+</ul>
+<div id='north-south-object' />
+
+<ul>
+<li>
+<h3 id="north-south-object"><code>north</code>, <code>south</code>: object</h3>
+<div id='height-number-string' />
+<ul>
+<li>
+<h4 id="height-number-string"><code>height</code>: number, string</h4>
+<p>Altezza del pannello.  </p>
+<p>Per l'oggetto <code>north</code>, se <code>height</code> è 0 (number), il pannello viene nascosto.</p>
+<p>Per l'oggetto <code>south</code>, se <code>height</code> è 0 (number), usa le impostazioni di default (<code>"height": 300</code>), altrimenti usa le impostazioni settate.</p>
+<p>Possibili valori:  </p>
+<ul>
+<li><code>number</code>: l'altezza è in pixel;  </li>
+<li><code>string</code>: l'altezza è una percentuale (es. "25%").</li>
+</ul>
+</li>
+</ul>
+<div id='collapsible-boolean1' />
+<ul>
+<li>
+<h4 id="collapsible-boolean"><code>collapsible</code>: boolean</h4>
+<p>Indica la possibilità di chiudere il pannello.</p>
+</li>
+</ul>
+<p><div id='collapsed-boolean1' />  </p>
+<ul>
+<li>
+<h4 id="collapsed-boolean"><code>collapsed</code>: boolean</h4>
+<p>Indica se il pannello è chiuso nello stato iniziale.</p>
+</li>
+</ul>
+</li>
+</ul>
+<div id='east-west-object' />
+
+<ul>
+<li>
+<h3 id="east-west-object"><code>east</code>, <code>west</code>: object</h3>
+<div id='title-string3' />
+<ul>
+<li>
+<h4 id="title-string_2"><code>title</code>: string</h4>
+<p>Nome del pannello mostrato nell'applicazione.</p>
+</li>
+</ul>
+<div id='width-number-string2' />
+<ul>
+<li>
+<h4 id="width-number-string"><code>width</code>: number, string</h4>
+<p>Larghezza del pannello.  </p>
+<p>Per l'oggetto <code>west</code>, se <code>width</code> è "0" (string), il sistema usa le impostazioni di default; altrimenti, usa le impostazioni settate.  </p>
+<p>Possibili valori:</p>
+<ul>
+<li><code>number</code>: la larghezza è in pixel;  </li>
+<li><code>string</code>: la larghezza è una percentuale (es. "25%").</li>
+</ul>
+</li>
+</ul>
+<div id='collapsible-boolean2' />
+<ul>
+<li>
+<h4 id="collapsible-boolean_1"><code>collapsible</code>: boolean</h4>
+<p>Indica la possibilità di chiudere il pannello.</p>
+</li>
+</ul>
+<p><div id='collapsed-boolean2' />  </p>
+<ul>
+<li>
+<h4 id="collapsed-boolean_1"><code>collapsed</code>: boolean</h4>
+<p>Indica se il pannello è chiuso nello stato iniziale.</p>
+</li>
+</ul>
+<p><div id='hidden-boolean2' /> </p>
+<ul>
+<li>
+<h4 id="hidden-boolean_1"><code>hidden</code>: boolean</h4>
+<p>Indica se il pannello deve essere nascosto.</p>
+<p>Solo per l'oggetto <code>east</code>.</p>
+</li>
+</ul>
+<div id='icon-string' />
+<ul>
+<li>
+<h4 id="icon-string"><code>icon</code>: string</h4>
+<p>Url dell'icona fisica.</p>
+</li>
+</ul>
+<div id='iconcls-string' />
+<ul>
+<li>
+<h4 id="iconcls-string"><code>iconCls</code>: string</h4>
+<p>Classe CSS dell'icona.</p>
+<p>Solo per l'oggetto <code>west</code>.</p>
+</li>
+</ul>
+</li>
+</ul>
+<div id='plugintitle-object' />
+
+<h2 id="plugintitle-object"><code>pluginTitle</code>: object</h2>
+<p>Non in uso.  </p>
+<pre><code class="language-json">&quot;pluginTitle&quot;:{
+    &quot;east&quot;:&quot;&quot;
+}
+</code></pre>
+<div id='header-footer-object' />
+
+<h2 id="header-footer-object"><code>header</code>, <code>footer</code>: object</h2>
+<p>Proprietà dell'header e del footer nella schermata di accesso.  </p>
+<pre><code class="language-json">&quot;header&quot;:{
+    &quot;left&quot;:[
+    ],
+    &quot;right&quot;:[
+        {
+            &quot;image&quot;:&quot;logo_aries.jpg&quot;,
+            &quot;url&quot;:&quot;http://www.ariespace.com/&quot;
+        }
+    ]
+}
+ &quot;footer&quot;:{
+    &quot;left&quot;:[
+
+    ],
+    &quot;right&quot;:[
+        {
+            &quot;image&quot;:&quot;logo_aries.jpg&quot;,
+            &quot;url&quot;:&quot;http://www.ariespace.com/&quot;
+        }
+    ]
+}
+</code></pre>
+<div id='left-right-array' />
+
+<ul>
+<li>
+<h3 id="left-right-arrayobject"><code>left</code>, <code>right</code> : array.&lt;<em>object</em>&gt;</h3>
+<div id='image-string' />
+<ul>
+<li>
+<h4 id="image-string"><code>image</code>: string</h4>
+<p>Nome dell'icona fisica che viene mostrata a sinistra/destra dell'header.</p>
+</li>
+</ul>
+<div id='url-string3' />
+<ul>
+<li>
+<h4 id="url-string_2"><code>url</code>: string</h4>
+<p>Url aperto all'atto del click sull'icona definita in <code>image</code>.</p>
+</li>
+</ul>
+</li>
+</ul>
+<div id='geoserver-object' />
+
+<h2 id="geoserver-object"><code>geoserver</code>: object</h2>
+<p>Informazioni per lo scambio di dati con geoserver.</p>
+<pre><code class="language-json">&quot;geoserver&quot;:{
+    &quot;url&quot;:&quot;http://188.213.169.177/geoserver/wms&quot;,
+    &quot;urlsrv&quot;:&quot;http://188.213.169.177/geoserver/wms&quot;,
+    &quot;printUrl&quot;:&quot;&quot;,
+    &quot;defaultWorkspace&quot;:&quot;coala&quot;
+}
+</code></pre>
+<div id='url-string4' />
+
+<ul>
+<li>
+<h3 id="url-string_3"><code>url</code>: string</h3>
+<p>Url di geoserver lato client.</p>
+</li>
+</ul>
+<div id='urlsrv-string' />
+
+<ul>
+<li>
+<h3 id="urlsrv-string"><code>urlsrv</code>: string</h3>
+<p>Url di geoserver lato server.</p>
+</li>
+</ul>
+<div id='printUrl-string' />
+
+<ul>
+<li>
+<h3 id="printurl-string"><code>printUrl</code>: string</h3>
+<p>Server di stampa.</p>
+</li>
+</ul>
+<div id='defaultWorkspace-string' />
+
+<ul>
+<li>
+<h3 id="defaultworkspace-string"><code>defaultWorkspace</code>: string</h3>
+<p>Wokspace di default dell'app.</p>
+</li>
+</ul>
+<div id='userprj-array' />
+
+<h2 id="userprj-array"><code>userprj</code>: array</h2>
+<p>Proiezioni che vengono aggiunte al sistema.</p>
+<pre><code class="language-json">&quot;userprj&quot;:[
+    {
+        &quot;srs&quot;: &quot;EPSG:4326&quot;,
+        &quot;def&quot;: &quot;+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs &quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:32755&quot;,
+        &quot;def&quot;: &quot;+proj=utm +zone=55 +south +datum=WGS84 +units=m +no_defs&quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:4258&quot;,
+        &quot;def&quot;: &quot;+proj=longlat +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +no_defs&quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:32630&quot;,
+        &quot;def&quot;: &quot;+proj=utm +zone=30 +datum=WGS84 +units=m +no_defs&quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:32633&quot;,
+        &quot;def&quot;: &quot;+proj=utm +zone=33 +datum=WGS84 +units=m +no_defs&quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:3035&quot;,
+        &quot;def&quot;: &quot;+proj=laea +lat_0=52 +lon_0=10 +x_0=4321000 +y_0=3210000 +ellps=GRS80 +units=m +axis=neu +no_defs&quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:3004&quot;,
+        &quot;def&quot;: &quot;+proj=tmerc +lat_0=0 +lon_0=15 +k=0.9996 +x_0=2520000 +y_0=0 +ellps=intl +units=m +no_defs&quot;
+    },
+    {
+        &quot;srs&quot;: &quot;EPSG:3857&quot;,
+        &quot;def&quot;: &quot;+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext  +no_defs&quot;
+    }
+]
+</code></pre>
+<div id='srs-string' />
+
+<ul>
+<li>
+<h3 id="srs-string"><code>srs</code>: string</h3>
+<p>Codice Spaced Repetition System.</p>
+</li>
+</ul>
+<div id='def-string' />
+
+<ul>
+<li>
+<h3 id="def-string"><code>def</code>: string</h3>
+<p>Definizione del sistema di riferimento PRJ4.</p>
+</li>
+</ul>
+<div id='enabled-boolean' />
+
+<ul>
+<li>
+<h3 id="enabled-boolean"><code>enabled</code>: boolean</h3>
+<p>Abilita la proiezione in un (?) menù a tendina sul sistema.</p>
+</li>
+</ul>
+<div id='skipgetcapabilities-boolean' />
+
+<h2 id="skipgetcapabilities-boolean"><code>skipGetCapabilities</code>: boolean</h2>
+<p>Indica se è abilitato il tasto <em>"Zoom sul Layer"</em> quando viene selezionato un layer.</p>
+<p>Se è <code>true</code> il tasto è inattivo, e viceversa.</p>
+<pre><code class="language-json">&quot;skipGetCapabilities&quot;:false
+</code></pre>
+<div id='graph-object' />
+
+<h2 id="graph-object"><code>graph</code>: object</h2>
+<p>Proprietà del grafico delle serie temporali che viene mostrato nel Table/Chart viewer.</p>
+<p><code>width</code>, <code>height</code>, <code>style</code> non vengono usati per settare il tipo di grafico per ogni layer.</p>
+<p>Per le altre caratteristiche del grafico consultare il file <em>datasets.json</em>.</p>
+<pre><code class="language-json">&quot;graph&quot;: {
+    &quot;width&quot;: 0,
+    &quot;height&quot;: 0,
+    &quot;style&quot;: &quot;line&quot;,
+    &quot;colors&quot;: [&quot;#d43c39&quot;,&quot;#277aa6&quot;,&quot;#87a453&quot;,&quot;#2e9689&quot;,&quot;#d97721&quot;,&quot;#c5447d&quot;,&quot;#3366a5&quot;]
+}
+</code></pre>
+<div id='colors-array' />
+
+<ul>
+<li>
+<h3 id="colors-array"><code>colors</code>: array</h3>
+<p>Sequenza di colori che definiscono, sul grafico, i punti selezionati sulla mappa. Una volta usati tutti i colori, il sistema ritorna al primo colore della sequenza.</p>
+</li>
+</ul>
+<div id='more-params'/>
+
+<h2 id="ulteriori-parametri"><code>Ulteriori parametri</code></h2>
+<p>Ulteriori parametri non obbligatori sono:</p>
+<ul>
+<li>
+<h3 id="infoinwindow-boolean"><code>infoInWindow</code>: boolean</h3>
+<p>Se settato <em>true</em> mostra l&apos;info dell&apos;interrogazione di un layer in una finestra anzicch&egrave; nell&apos;area in basso.
+Valore di default: <strong><em>false</em></strong>.</p>
+</li>
+<li>
+<h3 id="infomultilayer-boolean"><code>infoMultiLayer</code>: boolean</h3>
+<p>Se settato <em>true</em> mostra le info di tutti i layer visibili (accessi), in un&apos;unica finestra.
+Attivo solo se <strong>infoInWindow</strong> &egrave; settato come <strong><em>true</em></strong>.
+Valore di default: <strong><em>false</em></strong>.</p>
+</li>
+<li>
+<h3 id="timenavigator-boolean-or-object"><code>timeNavigator</code>: boolean or object</h3>
+<p>Se settato <em>true</em> per la navigazione temporale delle mappe vine utilizzato il <strong>time navigator</strong> in una finestra e non sulla <em>toolbar</em> della mappa.
+Valore di default: <strong><em>false</em></strong>.
+Se settato come oggetto deve contenero la propriet&agrave; <em>booleana</em>: <strong>calendar</strong>. Se <strong>calendar</strong> &egrave; settato a <em><strong>true</strong></em> nella finestra di navigazione la data verr&agrave; riportata con un trigger che mostrer&agrave; un calendario per la navigazione delle date.
+es.:
+<code>json
+"timeNavigator":{
+    "calendar":true
+}</code></p>
+</li>
+<li>
+<h3 id="tablegend-boolean"><code>tabLegend</code>: boolean</h3>
+<p>Se settato <em>false</em> le leggende non vengono visualizzate nel <em>tab</em> delle leggende ma in un pannello al disotto dell&apos;albero dei <em>layers</em>.
+Valore di default: <strong><em>true</em></strong>.</p>
+</li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.220ee61c.min.js"></script>
+      
+    
+  </body>
+</html>
