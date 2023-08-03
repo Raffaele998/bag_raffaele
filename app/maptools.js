@@ -5534,10 +5534,12 @@ function MapManager()
                 hidden: false,
                 handler: function(btn,eOpts){
                     if(getCookie('langId')=='it'){
-                        window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                        //window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                        window.open('docs/docit/', '_blank');
                     }
                     else{
-                        window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                        //window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                        window.open('docs/docen/', '_blank');
                     }
                 }
             },

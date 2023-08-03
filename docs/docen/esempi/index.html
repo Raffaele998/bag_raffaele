@@ -1,0 +1,468 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../gettingstarted/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.1, mkdocs-material-9.1.21">
+    
+    
+      
+        <title>Use cases - Map Time Explorer - Essential Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.eebd395e.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-exploring-time-series-ndvi-time-series-in-a-specific-point" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Map Time Explorer - Essential Guide" class="md-header__button md-logo" aria-label="Map Time Explorer - Essential Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Map Time Explorer - Essential Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Use cases
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Map Time Explorer - Essential Guide" class="md-nav__button md-logo" aria-label="Map Time Explorer - Essential Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Map Time Explorer - Essential Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gettingstarted/" class="md-nav__link">
+        Getting started
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Use cases
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Use cases
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-exploring-time-series-ndvi-time-series-in-a-specific-point" class="md-nav__link">
+    How Exploring time series. NDVI time series in a specific point
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-and-filter-on-a-vector-layers-attribute-table" class="md-nav__link">
+    Select and filter on a vector layer&apos;s attribute table
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zonal-statistics-of-a-raster-time-series-on-a-vector-feature" class="md-nav__link">
+    Zonal statistics of a raster time series on a vector feature
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-draw-a-new-polygon-and-calculate-its-area" class="md-nav__link">
+    How to draw a new polygon and calculate its area
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualization-and-selective-data-download" class="md-nav__link">
+    Visualization and selective data download
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-exploring-time-series-ndvi-time-series-in-a-specific-point" class="md-nav__link">
+    How Exploring time series. NDVI time series in a specific point
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-and-filter-on-a-vector-layers-attribute-table" class="md-nav__link">
+    Select and filter on a vector layer&apos;s attribute table
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zonal-statistics-of-a-raster-time-series-on-a-vector-feature" class="md-nav__link">
+    Zonal statistics of a raster time series on a vector feature
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-draw-a-new-polygon-and-calculate-its-area" class="md-nav__link">
+    How to draw a new polygon and calculate its area
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualization-and-selective-data-download" class="md-nav__link">
+    Visualization and selective data download
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  <h1>Use cases</h1>
+
+<p>In the following chapters we reported a series of use cases very useful to comprehend the application, beyond the simple listed tools explaination. This allows to show you the real MTE potential and to enhance the richfulness of information that the user can obtain exploring data using the available tools and plugins on this application.</p>
+<h2 id="how-exploring-time-series-ndvi-time-series-in-a-specific-point">How Exploring time series. NDVI time series in a specific point</h2>
+<p>The MTE WebGIS main function, which distinguishes it from the other GIS platforms not specialized in agriculture and territorial scopes management, is the time series exploration. MTE stores entire raster time series: it does not store just a single raster from a single satellite acquisition or a single elaboration, but it stores a sequence of maps which in different temporal moment represent the evolution of the same territorial area. This is the typical example of satellite acquisitions and elaborated indices maps (LAI, NDVI, ecc…): for these maps, other then the value that an index acquires in a certain point in a certain moment, it is important to analyze the time trend and to relate different trends in different points of space. Thus, from a graph as the one in Figure 8, a lot of information can be obtained.</p>
+<figure>
+<p><img alt="figura8" src="../images/fig8.png" /> 
+    <figcation><em>Fig. 8 - Time series</em></figcaption> </p>
+</figure>
+<p>t is to be noted that, when time series are available for a certain layer, this latter is represented in the layers tree by the icon <img alt="" src="../images/icons/timeseries.png" width="32" />.</p>
+<p>Instructions to obtain the above-mentioned graph are listed below:</p>
+<ul>
+<li>Activate the temporal NDVI layer, then select it (it will be highlighted in blue as in Figure 9). <br/> <figure markdown> <img alt="" src="../images/fig3b.png" /> <figcation><em>Fig. 9 - Temporal layer activation</em></figcaption> </figure> </li>
+<li>Choose the Time series tool from the Toolbar <img alt="" src="../images/icons/stn.png" />. Once it has been selected, the button will appear in blue <img alt="" src="../images/icons/sts.png" />.</li>
+<li>Click on the map on the interested point. After a few moments the graph related to the NDVI index time trend in the required point, will appear below. The point will be represented on the map by a number and a color, just as in Figure 11 (0 and red, in this case). <br/> <figure markdown> <img alt="figura11" src="../images/fig11.png" /> <figcation><em>Fig. 11 - Time graph example</em></figcaption> </figure></li>
+<li>Clicking on any spot of the graph, on the mapviewer you will visualize the map corresponding to that specific date. At the same time the indicated date near the NDVI layer name will be updated. For istance, in the following Figure 12, the map related to the 27th December 2019 has been requested. <br/> <figure markdown> <img alt="figura12" src="../images/fig12.png" /> <figcation><em>Fig. 12 - Map visualization from time graph example</em></figcaption> </figure></li>
+<li>Clicking, on the left of the graph, on the legend names (NDVI 0, NDVI 1), the time trend of selected spots can be switched off and switched on (Figure 13).
+ <br/> <figure markdown> <img alt="figura13" src="../images/fig13.png" /> <figcation><em>Fig. 13 - Time graph example in two spots</em></figcaption> </figure></li>
+<li>In some platform, a special graph is enabled for time series. It allows to choose the time interval you are interested in, in a faster way: in the graph area (Chart Viewer) some buttons let you select the time interval you want to visualize the time series (in Figure 14 they are highlighted in blue). It will be possible to select the time frame of 3 months (3m), 6 months (6m), one year (1 year), or the entire time series (All). Another way to do this is to specify the required date as shown in the red box in Figure 14. In the lower part of the graph, letting the bar slide (as in the green box of Figure 14), it will be possible to change the graph view with time. <br/> <figure markdown> <img alt="figura14" src="../images/fig14.png" /> <figcation><em>Fig. 14 - Selection example of the time interval for a time series</em></figcaption> </figure></li>
+<li>Both the graph and data can easily be exported in several formats (Figure 15). <br/> <figure markdown> <img alt="figura15" src="../images/fig15.png" /> <figcation><em>Fig. 15 - Data Download</em></figcaption> </figure></li>
+</ul>
+<h2 id="select-and-filter-on-a-vector-layers-attribute-table">Select and filter on a vector layer&apos;s attribute table</h2>
+<p>ust as in any GIS environment, it is possible to consult the vector layer&apos;s attribute table. All of the table&apos;s fields can be ordered in an ascending or discending order, and they can be filtered in different ways basing on the nature of the field (numeric or string). Moreover, if you double-click on a table&apos;s raw, the system will show you the corresponding parcel on the map. Conversely, it is possible to click on a feature on the map and the system will show you the corresponding record of the attribute table.</p>
+<p>Instructions to look at, order and filter elements in the attribute table, are shown as follow:</p>
+<ul>
+<li>In the Layer Tab, activate one of the listed vector layer (for example “Distretti”) and select it. Then click on the Zoom to layer button in the toolbar. The mapviewer will show you the activated and selected layer (Figure 16). <br/> <figure markdown> <img alt="figura16" src="../images/fig16.png" /> <figcation><em>Fig. 16 - Zoom to layer</em></figcaption> </figure></li>
+<li>Click on the Attribute Table button <img alt="" src="../images/icons/tabattbtn.png" /> on the toolbar. The related table will appear below the mapviewer. </li>
+<li>From the header of a table&apos;s column, it is possible to order (in an increasing or decreasing order) or to filter values. Besides, the Column button allows to show or to hide fields in the table visualization. </li>
+<li>Above the table&apos;s header, there are several tools useful to select all of the records together, to deselect the selected ones by double-clicking on it, to zoom the map to the extent of the selected records and to export the table (see Figure 17). <br/> <figure markdown> <img alt="figura17" src="../images/fig17.png" /> <figcation><em>Fig. 17 - Attribute table, ordering, filtering.</em></figcaption> </figure></li>
+<li>By double-clicking you will select a table&apos;s raw, then the system will show you the related parcel. It is possible, in reverse, to click on the map and the system will show you the record corresponding to the selected parcel.</li>
+</ul>
+<h2 id="zonal-statistics-of-a-raster-time-series-on-a-vector-feature">Zonal statistics of a raster time series on a vector feature</h2>
+<p>In some MTE platforms, dedicated to clients who requested this function, the zonal statistics tool is enabled.</p>
+<p>Instructions to run the zonal statistics of a raster using a polygon of a vector layer are shown as follow:</p>
+<ul>
+<li>In the <em>Layers Tab</em>, activate one of the listed vector layer (for example Distretti) and select it turning its name in a blue color. In the toolbar, click on the Zoom to layers button; the mapviewer will show you the selected layer.</li>
+<li>Open the vectoral&apos;s attributes table, clicking on the apposite button. The related table will appear beneath the mapviewer.</li>
+<li>Since the zonal statistics tool for this app will be enabled, on the top of the table&apos;s header there will be two more tools. In the table you need to select one or more features. In the field Raster for zonal statistic choose for example Monthly ETp (All time series) as in Figure 18. <br/> <figure markdown> <img alt="figura18" src="../images/fig18.png" /> <figcation><em>Fig. 18 - Temporal Zonal Statistics</em></figcaption> </figure> </li>
+<li>Click on  <em><strong>Zonal Statistic</strong></em> button (Figure 19). <br/> <figure markdown> <img alt="figura19" src="../images/fig19.png" /> <figcation><em>Fig. 19 - Temporal Zonal Statistics run</em></figcaption> </figure> </li>
+<li>After a few moments, the table, with the extracted statistics, will appear. Since you chose to analyse the multitemporal series, for each date you will see a record showing you the miminum, maximum, mean and standard deviation of the pixels values which are included in the selected parcel (feature), (Figure 20). <br/> <figure markdown> <img alt="figura20" src="../images/fig20.png" /> <figcation><em>Fig. 20 - Temporal zonal statistics for a parcel, results table.</em></figcaption> </figure></li>
+<li>Clicking on the blue <em><strong>Show graph</strong></em> button (Figure 20), the temporal trend of the mean (AVG) will appear. Clicking on a spot of the graph, the map will be updated to the related date (Figure 21).. <br/> <figure markdown> <img alt="figura21" src="../images/fig21.png" /> <figcation><em>Fig. 21 - Temporal zonal statistics for a parcel, graph</em></figcaption> </figure></li>
+</ul>
+<h2 id="how-to-draw-a-new-polygon-and-calculate-its-area">How to draw a new polygon and calculate its area</h2>
+<p>MTE allows to draw new polygons, useful for fast analysis. These new polygons are temporary features, that the system saves until you click on the browser&apos;s refresh button   or until you login again into the platform.</p>
+<p>On the toolbar, activate the Draw tool . The icon will automatically change and you will see the Save tool instead . Now it will be possible to start drawing the new polygon and to close it by double-clicking on the last spot: a new form to fill will appear, in which you will be able to insert the attribute&apos;s name and value; then you&apos;ll need to click on Send button (Figure 22).</p>
+<p>If you want to generate new polygons, the attribute&apos;s name will be already set, so you will be able just to assign another value to the generated attribute. </p>
+<figure>
+<p><img alt="figura22" src="../images/fig22.png" /> 
+    <figcation><em>Fig. 22 - Insert a new polygon</em></figcaption></p>
+</figure>
+<p>Once the polygons drawing part is completed, you can click on Save  and you can assign a name to the new generated layer. The new layer will appear on the bottom of the layer&apos;s list in the Layer Tab (Figure 23). </p>
+<figure>
+<p><img alt="figura23" src="../images/fig23.png" /> 
+    <figcation><em>Fig. 23 - New Layer</em></figcaption></p>
+</figure>
+<p>If you click on the new layer, which will turn in a blue color, you will be able to calculate its extention or to calculate zonal statistics, by combining the new layer with any raster or time series, just as we explained in the previous example.</p>
+<p>To calculate the extention, you need to click on the <em><strong>Measure</strong></em> icon <img alt="Measure" src="../images/icons/misura.png" width="24" /> and you need to choose Area in the related drop-menu. Then you can trace the polygon of interest and you can double-click to close the polygon. The extention value will appear in the middle of the polygon. Obviously, the area&apos;s measure or the distance measure cannot be applied to a polygon which has just been drawn, but it can be applied to any feature already existing on the map (Figure 24).</p>
+<figure>
+<p><img alt="figura24" src="../images/fig24.png" /> 
+    <figcation><em>Fig. 24 - Polygon area computing</em></figcaption></p>
+</figure>
+<h2 id="visualization-and-selective-data-download">Visualization and selective data download</h2>
+<p>All of the data (vectorial and tabular data) will be accessible to the user, depending on the enablings given by the administrator setting of their profiling.</p>
+<p>In the tree layer you will be able to see just data related to the user&apos;s profiling (for example just the institution&apos;s area), and in the panels you will be able to see just the enabled tools required in the user&apos;s profiling. For example: if the user can only get access to the read-only data, the tool useful to modify data will not appear.</p>
+<p>Hence, for authorised users, tools for a direct download of data (both tabular and in the most common geographical formats) will be enabled (.csv, .xls for tables; .shp, kml, geojason for vectorial data).</p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.220ee61c.min.js"></script>
+      
+    
+  </body>
+</html>

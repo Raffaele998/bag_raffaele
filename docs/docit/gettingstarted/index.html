@@ -1,0 +1,610 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../esempi/">
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.1, mkdocs-material-9.1.21">
+    
+    
+      
+        <title>Getting started - MTE Essential</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.eebd395e.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#login" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MTE Essential" class="md-header__button md-logo" aria-label="MTE Essential" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MTE Essential
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Getting started
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MTE Essential" class="md-nav__button md-logo" aria-label="MTE Essential" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    MTE Essential
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Introduzione
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Getting started
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Getting started
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#login" class="md-nav__link">
+    Login
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaccia-utente" class="md-nav__link">
+    Interfaccia utente
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolbar" class="md-nav__link">
+    Toolbar
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-panel" class="md-nav__link">
+    Left Panel
+  </a>
+  
+    <nav class="md-nav" aria-label="Left Panel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tab-layers" class="md-nav__link">
+    Tab Layers
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-legenda" class="md-nav__link">
+    Tab Legenda
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-preferenze" class="md-nav__link">
+    Tab Preferenze
+  </a>
+  
+    <nav class="md-nav" aria-label="Tab Preferenze">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preferenze-generali" class="md-nav__link">
+    Preferenze generali
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestione-layers" class="md-nav__link">
+    Gestione layers
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../esempi/" class="md-nav__link">
+        Esempi di utilizzo
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#login" class="md-nav__link">
+    Login
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaccia-utente" class="md-nav__link">
+    Interfaccia utente
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolbar" class="md-nav__link">
+    Toolbar
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-panel" class="md-nav__link">
+    Left Panel
+  </a>
+  
+    <nav class="md-nav" aria-label="Left Panel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tab-layers" class="md-nav__link">
+    Tab Layers
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-legenda" class="md-nav__link">
+    Tab Legenda
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-preferenze" class="md-nav__link">
+    Tab Preferenze
+  </a>
+  
+    <nav class="md-nav" aria-label="Tab Preferenze">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preferenze-generali" class="md-nav__link">
+    Preferenze generali
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestione-layers" class="md-nav__link">
+    Gestione layers
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  <h1>Getting started</h1>
+
+<p>In questa sezione sono disponibili le informazioni necessarie per utilizzare il map viewer della piattaforma.</p>
+<h2 id="login">Login</h2>
+<p>Collegarsi alla pagina di login ed inserire i dati di Login forniti (Utente, Password). È possibile scegliere anche la lingua dell’applicazione.</p>
+<figure>
+<p><img alt="figura1" src="../images/fig1.png" /> 
+    <figcation><em>Fig. 1 - Pagina di login</em></figcaption></p>
+</figure>
+<h2 id="interfaccia-utente">Interfaccia utente</h2>
+<p>Dopo aver effettuato il login l’applicazione si presenta come in figura seguente.</p>
+<figure>
+<p><img alt="figura2" src="../images/fig2.png" /> 
+    <figcation><em>Fig. 2 - Interfaccia utente</em></figcaption></p>
+</figure>
+<p>L&apos;applicazione &egrave; suddivisa in quattro aree:</p>
+<ol>
+<li>Map viewer, dove sono visualizzati I diversi tematismi raster e vettoriali;</li>
+<li>Toolbar, insieme di strumenti per la navigazione e l&egrave;esplorazione dei dati;</li>
+<li>Left Panel, &egrave; un pannello diviso in diversi TAB:<ul>
+<li>Layers, &egrave; la TOC (table of Content) del Web GIS dove sono elencati I diversi strati informativi raster e vettoriali</li>
+<li>Legenda, dove compaiono le legende dei Layers attivati;</li>
+<li>Preferenze, si tratta di un pannello da cui &egrave; possibile definire i principali setting.</li>
+</ul>
+</li>
+<li>Table/Chart viewer, inizialmente spento, &egrave; l&apos;area dove compaiono i dati in forma tabellare e grafica.</li>
+</ol>
+<h2 id="toolbar">Toolbar</h2>
+<p>Nella toolbar sono presenti I seguenti comandi:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Bottone</th>
+<th align="center">Nome</th>
+<th align="left">Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><img alt="ZoomAll" src="../images/icons/zooma.png" /></td>
+<td align="center">Zoom tutto</td>
+<td align="left">Effettua lo Zoom sulla massima estensione geografica del progetto</td>
+</tr>
+<tr>
+<td align="center"><img alt="ZoomLayer" src="../images/icons/zooml.png" /></td>
+<td align="center">Zoom sul layer</td>
+<td align="left">Per utilizzarlo occorre selezionare un Layer dal tab dei Layers. Il nome del layers selezionato diventa di colore azzurro. Quindi premere il bottone ed il map viewer si porta all&egrave;estensione del layer selezionato</td>
+</tr>
+<tr>
+<td align="center"><img alt="Measure" src="../images/icons/misura.png" /></td>
+<td align="center">Misura</td>
+<td align="left">Attiva e disattiva lo strumento di misurazione per le distanze <img alt="Length" src="../images/icons/lenght.png" /> e per le aree <img alt="Area" src="../images/icons/area.png" />. La scelta tra la misura di distanze   o di aree  può essere scelta dal menu a tendina.</td>
+</tr>
+<tr>
+<td align="center"><img alt="Draw" src="../images/icons/disegna.png" /></td>
+<td align="center">Disegna</td>
+<td align="left">Strumento disegna. Permette di disegnare dei poligoni utente da utilizzare per l&egrave;estrazione dele statistiche. Una volta attivato il disegno si può disegnare deirrettamente sulla mappa. Per completare il disegno occorre effettuare un doppio click sul punto finale. A questo punto il sistema richiede di inserire il nome di un attributo e il valore corrispondente. Premendo il tasto modifica <img alt="Modify" src="../images/icons/modify.png" /> presente nel menù a tendina &egrave; possibile modificare la geometria del poligono disegnato. Premendo il tasto salva <img alt="Save" src="../images/icons/save.png" /> il sistema richiede il nome del nuovo strato. Tutti gli strati creati spariscono quando si esce dalla sessione (log out/esci).</td>
+</tr>
+<tr>
+<td align="center"><img alt="Info" src="../images/icons/info.png" /></td>
+<td align="center">Info</td>
+<td align="left">Strumento per richiedere le informazioni sul layer selezionato (sia vettoriale che raster). Per utilizzarlo occorre selezionare, dal tab dei Layer, il layer di cui si vogliono richiedere le informazioni. Il nome del layer diventa azzurro, quindi si preme il pulsante info   e si clicca sulla mappa in corrispondenza di un punto (strato raster) o di una feature (strato vettoriale). Le informazioni appaiono nell&egrave;area tabella in basso. Per i raster temporali viene restituito il valore corrispondente alla data del raster attivo.</td>
+</tr>
+<tr>
+<td align="center"><img alt="AttributeTable" src="../images/icons/tabatt.png" /></td>
+<td align="center">Tabella degli attributi</td>
+<td align="left">Attivo solo sui layer vettoriali. Permette di visualizzare la tabella degli attributi dello strato vettoriale selezionato. Per utilizzare lo strumento occorre selezionare lo strato vettoriale di cui si richiede la tabella degli attributi. La tabella corrispondente compare al di sotto del map viewer.</td>
+</tr>
+<tr>
+<td align="center"><img alt="TimeSeries" src="../images/icons/timeseries.png" /></td>
+<td align="center">Serie Temporale</td>
+<td align="left">Attivo solo sugli strati raster Temporali. Permette di visualizzare l&egrave;andamento temporale dello strato raster temporale selezionato. Per utilizzare lo strumento occorre selezionare lo strato raster temporale (i raster temporali sono quelli indicati con l&egrave;icona  nel tab dei Layer). Il grafico corrispondente compare al di sotto del map viewer. Cliccando sul grafico &egrave; possibile aggiornare la mappa alla data corrispondente.</td>
+</tr>
+<tr>
+<td align="center"><img alt="Slider" src="../images/icons/slider.png" /></td>
+<td align="center">Time slider</td>
+<td align="left">Attivo solo sugli strati Raster Temporali. Permette di cambiare la data della mappa selezionata. Per utilizzare lo strumento occorre selezionare lo strato raster temporale (i raster temporali sono quelli indicati con l&egrave;icona <img alt="Timeseries" src="../images/icons/timeseries.png" /> nel tab dei Layer) e quindi spostare il selezionatore..</td>
+</tr>
+<tr>
+<td align="center"><img alt="Print" src="../images/icons/print.png" /></td>
+<td align="center">Stampa</td>
+<td align="left">Permette di effettuare la stampa dell&egrave;area visualizzata nel map viewer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="left-panel">Left Panel</h2>
+<h3 id="tab-layers">Tab Layers</h3>
+<p>Nella Left Panel, premendo sul tab Layers comapiono tutti i layer disponibili per essere visualizzati su mappa. Per visualizzare un Layer occorre cliccare sul check box corrispondente. &Egrave; possibile anche solo selezionare un layer cliccando sul nome corrispondente. Il nome del layer viene evidenziato in azzurro. A questo punto sono disponibili i soli comandi della toolbar attivi per il Layer selezionato.</p>
+<table>
+<thead>
+<tr>
+<th align="center"><figure markdown> <img alt="figura3a" src="../images/fig3a.png" /> <figcation><em>Layer attivo ma non selezionato</em></figcaption> </figure></th>
+<th align="center"><figure markdown> <img alt="figura3b" src="../images/fig3b.png" /> <figcation><em>Layer selezionato</em></figcaption> </figure></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><em>Fig. 3 - Attivazione e selezione di un layer</em></td>
+<td align="center"></td>
+</tr>
+</tbody>
+</table>
+<p>Ad esempio in figura a sinistra il Raster Temporale NDVI risulta attivo sulla mappa (chek box selezionato), mentre il Raster Temporale KC non risulta attivo. Per attivare anche i comandi relativi al layer NDVI (come ad esempio le serie multitemporali), occorre selezionarlo evidenziandolo (dare click sul nome del Layer). Il nome del layer diventa evidenziato in azzurro (figura a destra).</p>
+<h3 id="tab-legenda">Tab Legenda</h3>
+<p>Nel tab delle legende compaiono le legende dei layer  attivi.</p>
+<figure>
+<p><img alt="figura4" src="../images/fig4.png" /> 
+    <figcation><em>Fig. 4 - Tab legenda</em></figcaption> </p>
+</figure>
+<h3 id="tab-preferenze">Tab Preferenze</h3>
+<p>Nel tab delle preferenze &egrave; possibile settare le preferenze  globali di utilizzo.</p>
+<figure>
+<p><img alt="figura5" src="../images/fig5.png" /> 
+    <figcation><em>Fig. 5 - Tab preferenze</em></figcaption> </p>
+</figure>
+<h4 id="preferenze-generali">Preferenze generali</h4>
+<ul>
+<li><strong>Temi</strong>: permette di scegliere tra i temi disponibili per la versione desktop o touch (tablet)</li>
+<li><strong>Lingua</strong>: permette di passare ad un&apos;altra delle lingue disponibili</li>
+<li><strong>Pixels</strong> usati nel raster sampling: permette di settare il numero di pixels utilizzati quando si chiedono le informazioni di un raster. Ad esempio scegliendo la finestra 3x3 cliccando in un pixel viene restituita la media dei valori della finestra 3x3 di cui il pixel richiesto rappresenta il centro.</li>
+<li><strong>Risoluzione di stampa</strong>: definisce la risoluzione in DPI della stampa</li>
+<li><strong>Impaginazione</strong>: permette di scegliere l’impaginazione di stampa.</li>
+</ul>
+<h4 id="gestione-layers">Gestione layers</h4>
+<p>In questa area sono presenti tutti gli strati informativi presenti nel database. Per ciascuno di essi è possibile rimuovere o aggiungerli nel tab layers e modificarne la trasparenza.</p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.220ee61c.min.js"></script>
+      
+    
+  </body>
+</html>
