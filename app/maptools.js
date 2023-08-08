@@ -10785,7 +10785,7 @@ function MapManager()
                     return;
                 } else if(subtype=='imagemosaic'){
                     url=this._downloadLayerUrl('wcs',lay);
-                    url+='&TIME='+dateToRas(lay.getProperties().MTConfig.date);
+                    url+='&SUBSET=time("'+dateToRas(lay.getProperties().MTConfig.date)+'T00:00:00.000Z")';
                 }
                 else {
                     url=this._downloadLayerUrl('wcs',lay);

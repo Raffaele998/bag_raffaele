@@ -236,3 +236,5 @@ changeLOG:
         Aggiornata la documentazione di configurazione
     20230803
         Aggiunti i manuali con mkdocs
+    20230808
+        Corretto baco sulle serie temporali
