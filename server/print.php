@@ -266,9 +266,10 @@ else
 			if ($dsref['type']=='postgis') {
 				$userlayervp = "date%3A$date";
 			}
-            else if ($dsref['type']=='imagemosaic') {    // TBI supporto per le serie temporali "imagemosaic"
+            else if ($dsref['type']=='imagemosaic') {    // supporto per le serie temporali "imagemosaic"
 				$userlayervp = '';
-//				$userlayer .= "_$date";
+				$xdate = substr($date,0,4) . "-" . substr($date,4,2) . "-" . substr($date,6,2); 
+				$userlayer .= "&TIME=$xdate";
             } 
 			else {
 				$userlayervp = '';

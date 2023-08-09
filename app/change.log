@@ -239,3 +239,5 @@ changeLOG:
     20230808
         Corretto baco sulle serie temporali
         Version 2.12.4
+    20230809
+        Correzione baco stampa

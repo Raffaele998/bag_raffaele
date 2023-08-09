@@ -1,0 +1,44 @@
+#!/bin/bash
+if [ "$1" = "" ] || [ "$2" = "" ] || [ "$1" = "-h" ]
+then
+    echo 'Usage: mteupdate.sh update_mte_directory bag2_repository_clone  (absolut path),'
+    echo 'or mteupdate.sh -a update_mtes_main_directory bag2_repository_clone'
+elif [[ "$1" = /* ]] && [[ "$2" = /* ]]
+then
+    if [ ! -d "$1" ]
+    then
+        echo "Directory $1 does not exist!"
+    else
+        if [ -d "$2" ]
+        then
+            cp -rv $2/server $1/
+            echo "Done"
+        else
+            echo "$2 does not exist!"
+        fi
+    fi
+elif [ "$1" = "-a" ] && [[ "$2" = /* ]] && [[ "$3" = /* ]]
+then
+    if [ ! -e "$2/mtes.txt" ]
+    then
+        echo "File mtes does not exixt!"
+    else 
+        if [ ! -d "$2" ]
+        then
+            echo "Directory $2 does not exist!"
+        else
+            if [ -d "$2" ]
+            then
+                while read -r line; 
+                do 
+                    cp -rv $3/server $2/$line
+                    echo -e "$2/$line done"
+                done < "$2/mtes.txt"
+            else
+            echo "$2 does not exist!"
+            fi
+        fi
+    fi
+else
+    echo "$1 and $2 must be absolute path"
+fi
