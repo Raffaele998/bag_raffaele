@@ -12,6 +12,8 @@
         <link rel="prev" href="../tsraster_davettoriali/">
       
       
+        <link rel="next" href="../scripts/">
+      
       <link rel="icon" href="../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.5.1, mkdocs-material-9.1.21">
     
@@ -81,9 +83,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Intestazione">
     <a href=".." title="MTEDoc" class="md-header__button md-logo" aria-label="MTEDoc" data-md-component="logo">
       
@@ -192,6 +192,73 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+
+
+  <li class="md-tabs__item">
+    <a href=".." class="md-tabs__link">
+      MTEDoc
+    </a>
+  </li>
+
+      
+        
+  
+  
+
+
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../projectinfo/" class="md-tabs__link">
+        Configurazioni client
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+
+
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tsraster_imagemosaic_postgis/" class="md-tabs__link md-tabs__link--active">
+        Altre Configurazioni lato server
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+
+
+  <li class="md-tabs__item">
+    <a href="../scripts/" class="md-tabs__link">
+      Scripts
+    </a>
+  </li>
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -204,8 +271,10 @@
                   <div class="md-sidebar__inner">
                     
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="MTEDoc" class="md-nav__button md-logo" aria-label="MTEDoc" data-md-component="logo">
       
@@ -227,7 +296,7 @@
   
     <li class="md-nav__item">
       <a href=".." class="md-nav__link">
-        Home
+        MTEDoc
       </a>
     </li>
   
@@ -246,9 +315,7 @@
       
       
       
-        
-      
-      <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
       
       
       
@@ -496,6 +563,21 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripts/" class="md-nav__link">
+        Scripts
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -646,8 +728,8 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>NOTE:</strong></p>
-<ul>
+<div class="admonition note annotate">
+<p class="admonition-title">NOTE:<ul>
 <li><code>"type": "tsraster"</code>: &egrave; una serie temporale di rasters; </li>
 <li><code>"geoserver": "meteo:volumi"</code>: questa &egrave; la definizione "standard" per le serie temporali, notare che esiste un unico layer pubblicato a quel nome:</li>
 <li><code>"type": "postgis"</code>: va usato <code>"postgis"</code> come subtype del dato in modo che MTE riconosce la particolarit&agrave; del layer:</li>
@@ -662,6 +744,8 @@
 <li><code>"datumdb": "meteo"</code>: il database in cui sono storati i dati</li>
 <li><code>"fidfield": "gid"</code> e <code>"idfield": "gid"</code>: sono analoghi agli equivalenti nei layer vector (gid as myid ....)       </li>
 </ul>
+</p>
+</div>
 
 
 
@@ -683,7 +767,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy;Ariespace s.r.l.
+      Copyright <a href="https://www.ariespace.com" target="_blank">&copy;Ariespace s.r.l.</a>
     </div>
   
   
@@ -746,7 +830,7 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "content.code.select", "navigation.instant", "navigation.instant.prefetch", "navigation.path", "navigation.expand"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}}</script>
+    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "content.code.select", "navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.path"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}}</script>
     
     
       <script src="../assets/javascripts/bundle.220ee61c.min.js"></script>

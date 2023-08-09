@@ -21,6 +21,6 @@ Segue il caricamento di un imagemosaic "serie temporale", per cui va fatto:
 
 cfr. <a href="https://docs.geoserver.org/latest/en/user/tutorials/imagemosaic_timeseries/imagemosaic_timeseries.html" target="_blank">https://docs.geoserver.org/latest/en/user/tutorials/imagemosaic_timeseries/imagemosaic_timeseries.html</a>
 
-** Setup del datasets.json
+##Setup del datasets.json
 
 Nel blocco `references`: il valore `type` va settato ad `"imagemosaic" `, tutto il resto va configurato come un tsraster standard.

@@ -67,19 +67,19 @@ Dal punto di vista dell'MTE e' comunque un layer raster e la sua definizione __d
 }
 ```
 
-**NOTE:**
+!!! note annotate "NOTE:"
 
-* `"type": "tsraster"`: &egrave; una serie temporale di rasters; 
-* `"geoserver": "meteo:volumi"`: questa &egrave; la definizione "standard" per le serie temporali, notare che esiste un unico layer pubblicato a quel nome:
-* `"type": "postgis"`: va usato `"postgis"` come subtype del dato in modo che MTE riconosce la particolarit&agrave; del layer:
-* `"datum": "SELECT to_char(basedate,'YYYYMMDD') as date,volume as v FROM volumidata INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))"`: il `datum`, usato dalla parte server per estrarre la serie temporale per il grafico va scritto ad "arte", deve tornare 2 colonne **"date"** e **"v"** con le coppie **"data/valore"**. Deve avere nella parte where il filtro **"spaziale"**. Il pezzo `%pp%` &egrave; necessario e sar&agrave; cura del server sostituirlo con un POINT ricevuto dal client poich&egrave; il client passa le coordinate del punto in 3857 probabilmente &egrave; necessario la funzione `st_transform(....)`; nel nostro caso sia ha:
-```sql
-SELECT 
-        to_char(basedate,'YYYYMMDD') as date,                                  -- LE DUE COLONNE CON DATA E VALORE
-        volume as v 
-FROM volumidata                                                                -- LA TABELLA CON I DATI 
-INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid                         -- JOIN CON LA TABELLA DELLE GEOMETRIE    
-WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))   -- FILTRO SPAZIALE ( %pp% E' PASSATO DAL CLIENT AL SERVER )
-```
-* `"datumdb": "meteo"`: il database in cui sono storati i dati
-* `"fidfield": "gid"` e `"idfield": "gid"`: sono analoghi agli equivalenti nei layer vector (gid as myid ....)       
+        * `"type": "tsraster"`: &egrave; una serie temporale di rasters; 
+        * `"geoserver": "meteo:volumi"`: questa &egrave; la definizione "standard" per le serie temporali, notare che esiste un unico layer pubblicato a quel nome:
+        * `"type": "postgis"`: va usato `"postgis"` come subtype del dato in modo che MTE riconosce la particolarit&agrave; del layer:
+        * `"datum": "SELECT to_char(basedate,'YYYYMMDD') as date,volume as v FROM volumidata INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))"`: il `datum`, usato dalla parte server per estrarre la serie temporale per il grafico va scritto ad "arte", deve tornare 2 colonne **"date"** e **"v"** con le coppie **"data/valore"**. Deve avere nella parte where il filtro **"spaziale"**. Il pezzo `%pp%` &egrave; necessario e sar&agrave; cura del server sostituirlo con un POINT ricevuto dal client poich&egrave; il client passa le coordinate del punto in 3857 probabilmente &egrave; necessario la funzione `st_transform(....)`; nel nostro caso sia ha:
+        ```sql
+        SELECT 
+                to_char(basedate,'YYYYMMDD') as date,                                  -- LE DUE COLONNE CON DATA E VALORE
+                volume as v 
+        FROM volumidata                                                                -- LA TABELLA CON I DATI 
+        INNER JOIN volumigrid ON volumigrid.gid=volumidata.gid                         -- JOIN CON LA TABELLA DELLE GEOMETRIE    
+        WHERE st_intersects(volumigrid.the_geom,st_transform(st_setsrid(%pp%,32632))   -- FILTRO SPAZIALE ( %pp% E' PASSATO DAL CLIENT AL SERVER )
+        ```
+        * `"datumdb": "meteo"`: il database in cui sono storati i dati
+        * `"fidfield": "gid"` e `"idfield": "gid"`: sono analoghi agli equivalenti nei layer vector (gid as myid ....)       

@@ -21,7 +21,7 @@ elif [ "$1" = "-a" ] && [[ "$2" = /* ]] && [[ "$3" = /* ]]
 then
     if [ ! -e "$2/mtes.txt" ]
     then
-        echo "File mtes does not exixt!"
+        echo "File mtes does not exist!"
     else 
         if [ ! -d "$2" ]
         then
