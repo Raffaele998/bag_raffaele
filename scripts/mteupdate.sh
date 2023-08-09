@@ -31,7 +31,7 @@ then
             then
                 while read -r line; 
                 do 
-                    if [ ! -d $2/$line ]
+                    if [ ! -d "$2/$line" ]
                     then
                         echo "Directory $2/$line does not exist!"
                         echo "---------------------------------------------------------------------------------"
