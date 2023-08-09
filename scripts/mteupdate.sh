@@ -1,7 +1,8 @@
 #!/bin/bash
 if [ "$1" = "" ] || [ "$2" = "" ] || [ "$1" = "-h" ]
 then
-    echo 'Usage: mteupdate.sh update_mte_directory bag2_repository_clone  (absolut path)'
+    echo 'Usage: mteupdate.sh update_mte_directory bag2_repository_clone  (absolut path),'
+    echo 'or mteupdate.sh -a update_mtes_main_directory bag2_repository_clone'
 elif [[ "$1" = /* ]] && [[ "$2" = /* ]]
 then
     if [ ! -d "$1" ]
@@ -14,6 +15,37 @@ then
             echo "Done"
         else
             echo "$2 does not exist!"
+        fi
+    fi
+elif [ "$1" = "-a" ] && [[ "$2" = /* ]] && [[ "$3" = /* ]]
+then
+    if [ ! -e "$2/mtes.txt" ]
+    then
+        echo "File mtes does not exixt!"
+    else 
+        if [ ! -d "$2" ]
+        then
+            echo "Directory $2 does not exist!"
+        else
+            if [ -d "$2" ]
+            then
+                while read -r line; 
+                do 
+                    if [ ! -d $2/$line ]
+                    then
+                        echo "Directory $2/$line does not exist!"
+                        echo "---------------------------------------------------------------------------------"
+                        echo " "
+                    else
+                        cp -rv $3/server $2/$line
+                        echo -e "$2/$line done"
+                        echo "---------------------------------------------------------------------------------"
+                        echo " "
+                    fi
+                done < "$2/mtes.txt"
+            else
+            echo "$2 does not exist!"
+            fi
         fi
     fi
 else

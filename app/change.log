@@ -241,3 +241,4 @@ changeLOG:
         Version 2.12.4
     20230809
         Correzione baco stampa
+        Migliorato lo script mteupdate.sh

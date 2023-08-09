@@ -38,6 +38,12 @@ Quindi nella directory di mteupdate.sh digitare:
 ./mteupdate.sh /path/to/the/mte/to/update /path/to/the/local/repository/bag2
 ```
 
+Oppure, se c&apos;&egrave; pi&ugrave; di un&apos;istanza di MTE nella stessa directory creare un file chiamato **mtes.txt** che contenga, per ogni riga, il nome della dirctory MTE e quindi digitare:
+
+```bash
+./mteupdate.sh -a /path/to/the/mtes/directory /path/to/the/local/repository/bag2
+```
+
 Anche mteupdate.sh deve avere i permessi per essere eseguito.
 
 ```bash
