@@ -243,3 +243,6 @@ changeLOG:
         Correzione baco stampa
         Migliorato lo script mteupdate.sh
         Aggiornata la doucmentazione
+    20230908
+        Aggiunta la possibilità di modificare, al volo, la posizione della legenda
+        Eliminati i gruppi temporali se non presenti

@@ -354,8 +354,12 @@ function appInit() {
                             if(config.timeNavigator==undefined){
                                 config.timeNavigator=false;
                             }
-                            if(config.tabLegend==undefined){
-                                config.tabLegend=true;
+                            //tablegend in coockies
+                            if(localStore.getItem('tabLegend') == null){
+                                if(config.tabLegend==undefined){
+                                    config.tabLegend = true;
+                                }
+                                localStore.setItem('tabLegend',config.tabLegend);
                             }
                             //if(config.dirictOrderLayer==undefined){
                             config.dirictOrderLayer = true

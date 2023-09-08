@@ -563,7 +563,7 @@ function MapManager()
 
         //add layer panel to layout
         //add legend panel to layout
-        if(config.tabLegend){
+        if(localStore.getItem('tabLegend')=='true'){
             Ext.getCmp('west').add(MM.layerPanel({title:true}));
             Ext.getCmp('west').add(MM.legendPanel());
         } else {
@@ -3844,6 +3844,10 @@ function MapManager()
         var layersGrid = this._layersManagerGrid(); //griglia gestione layer superata con i pulsanti aggiungi e rimuovi layer sulla toolbar dell'albero dei layer
         var timeGroupGrid= this._timeGroupManager();
 
+        var items=[generalPanel];
+        if (this._timeGroupStore.getCount() > 0){
+            items.push(timeGroupGrid);
+        }
         var pP= Ext.create("Ext.form.Panel", {
             id: 'preferencesPanel',
             title: locale.preferences,
@@ -3855,7 +3859,7 @@ function MapManager()
                 align: 'stretch'
             },
             bodyPadding: 10,
-            items: [/*envPanel,*/ generalPanel,timeGroupGrid,/*layersGrid*/],
+            items:  items, //[envPanel, generalPanel,timeGroupGrid,layersGrid],
             listeners: {
                 activate: function(panel, eOpts ){
                     if(panel.ownerCt.getWidth() < MM.prefWidth){
@@ -4533,6 +4537,29 @@ function MapManager()
                     MM.changeLang(record.get('id'));
                 }
             }
+        });
+
+        var legendTab = Ext.create('Ext.form.RadioGroup',{
+            fieldLabel: locale.legendLocation,
+            locales: ['legendLocation'],
+            cls: 'x-check-group-alt',
+            name: 'legendLocation',
+            items: [
+                {   boxLabel: locale.legendTab,  
+                    locales: ['legendTab'], inputValue: 2, checked: localStore.getItem('tabLegend') == 'true' ? true: false,
+                    listeners:{
+                        change: function( radio, newValue, oldValue, eOpts){
+                            localStore.setItem('tabLegend', newValue ? 'true' : 'false');
+                            window.location.reload();
+                        }
+                    }
+                },
+                {   boxLabel: locale.layersTab, 
+                    locales: ['layersTab'], 
+                    inputValue: 1, 
+                    checked: localStore.getItem('tabLegend') == 'true' ? false: true,
+                }
+            ]
         })
 
         //pixels for raster samplig
@@ -4703,7 +4730,7 @@ function MapManager()
             }
         })
 
-        var panelItems=[themeCombo,langCombo,pixelsCombo];
+        var panelItems=[themeCombo,langCombo,pixelsCombo,legendTab];
         if(MM.firstDate!=null){
             panelItems.push(LHCheck);
             panelItems.push(from);
