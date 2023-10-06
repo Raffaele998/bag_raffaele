@@ -399,7 +399,7 @@ function appInit() {
                     //Listen when an address is chosen
                     geocoder.on('addresschosen', function (evt) {
                         console.info(evt);
-                        MM.map.getView().fit(evt.bbox, { size: MM.map.getSize() });
+                        MM.map.getView().fit(evt.bbox, { size: MM.map.getSize(), maxZoom:17 });
                     });
 
                     Ext.getBody().unmask();
