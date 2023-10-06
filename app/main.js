@@ -390,7 +390,9 @@ function appInit() {
                         limit: 5,
                         debug: false,
                         autoComplete: true,
-                        keepOpen: true
+                        keepOpen: true,
+                        preventPanning:true,
+                        debug:true
                     });
                     MM.map.addControl(geocoder);
 
@@ -398,11 +400,6 @@ function appInit() {
                     geocoder.on('addresschosen', function (evt) {
                         console.info(evt);
                         MM.map.getView().fit(evt.bbox, { size: MM.map.getSize() });
-                        /*window.setTimeout(function () {
-                            popup.setPosition(evt.coordinate);
-                            MM.map.addOverlay(popup);
-                        //popup.show(evt.coordinate, evt.address.formatted);
-                            }, 3000);*/
                     });
 
                     Ext.getBody().unmask();

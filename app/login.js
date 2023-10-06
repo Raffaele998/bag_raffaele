@@ -132,6 +132,14 @@ Ext.application({
 		}
 
 		var loginItems=[];
+		/*loginItems.push({
+			xtype: 'image',
+			height: 150,
+			//width: 10,
+			margin: '0 0 0 0',
+			src: 'resources/logos/logo_aries.svg'
+			//src: Ext.theme.name === "Aria" ? 'resources/images/SenchaLogoWht.svg' : 'resources/images/SenchaLogoLg.svg'
+		});*/
 		if(!config.noLogin){
 			loginItems.push({	fieldLabel: locale.userName,
 				allowBlank: false,
