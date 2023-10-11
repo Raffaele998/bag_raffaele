@@ -15,11 +15,15 @@
     "baseLayers": "Capas base",
 
     "cancel": "Cancelar",
+    "changPassword": "Change Password",
     "close": "Close",
     "collapseAll": "Collapse all",
+    "confirm": "Confirm",
+    "confirmPassword": "Confirm Password",
     "continueLineMsg": "Click para continuar dibujando la linea",
     "continuePolygonMsg": "Click para continuar dibujando el poligono",
     "controlPanel": "Control Panel",
+    "currentPassword": "Current Password",
 
     "date": "Fecha",
     "data_graph": "Graficos y Fecha",
@@ -82,8 +86,10 @@
     "modify": "Modificar",
 
     "name":"name",
+    "newPassword": "New Password",
     "noGeometry": "No Geometry",
     "noLayerSelected": "Ninguna capa seleccionada",
+    "noMatchingPasswords": "Passwords do not match",
     "noValueForPoint": "Ningun valor para esta posicion",
     "notValid": "No valido",
     "notValidPeriod": "Start date must be smaller then end date! **",
@@ -95,6 +101,7 @@
     "0pacity": "Transparencia",
 
     "password": "Contrase\xF1a",
+    "paswordRegex": "The password must contain minimum eight characters, at least one uppercase letter, one lowercase letter, one number and one special character: @$!%*?&",
     "path": "Path***",
     "plugins": "Plugins",
     "pointLeft": "point left",
@@ -150,10 +157,12 @@
 
     "uncheckAll":"Uncheck all",
     "undeletableGeometry": "Selected element is undelatable because it is linked to existing data",
-    "userLayers": "Capas del Usuario",
-    "userName": "Nombre del Usuario",
+    "undo": "Cancel",
     "usePoint": "Usa Point",
     "usePolygon": "Usa Polygon",
+    "userLayers": "Capas del Usuario",
+    "userName": "Nombre del Usuario",
+    "userProfile": "User Profile",
     "useSelectedPoint": "Use selected point",
 
 	"vectorForIntersection" : "Data vector for intersection",

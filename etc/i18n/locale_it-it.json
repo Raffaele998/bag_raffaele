@@ -15,11 +15,15 @@
     "baseLayers": "Base Layers",
 
     "cancel": "Cancella",
+    "changPassword": "Modifica la Password",
     "close": "Chiudi",
     "collapseAll": "Chiudi tutto",
+    "confirm": "Conferma",
+    "confirmPassword": "Conferma Password",
     "continueLineMsg": "Click per continuare a disegnare la linea",
     "continuePolygonMsg": "Click per continuare a disegnare il poligono",
     "controlPanel": "Control Panel",
+    "currentPassword": "Passord Corrente",
 
     "date": "Data",
     "data_graph": "Grafici e dati",
@@ -82,8 +86,10 @@
     "modify": "Modifica",
 
     "name":"nome",
+    "newPassword": "Nuova Password",
     "noGeometry": "Non &egrave; presente alcuna geometria",
     "noLayerSelected": "Nessun layer selezionato",
+    "noMatchingPasswords": "Le password non corrispondono",
     "noValueForPoint": "Nessun valore per questo punto",
     "notValid": "Non valido",
     "notValidPeriod": "La data iniziale deve essere pi&ugrave; piccola di quella finale!",
@@ -95,6 +101,7 @@
     "opacity": "Opacit&agrave;",
 
     "password": "Password",
+    "paswordRegex": "La password deve avere almeno 8 caratteri di cui almeno una maiuscola; una minuscola; un numero ed uno dei seguienti caratteri speciali: @$!%*?&",
     "path": "Path",
     "pixelsInSampling": "Pixels usati nel raster sampling",
     "plugins": "Plugins",
@@ -150,10 +157,12 @@
 
     "uncheckAll":"Spegni tutto",
     "undeletableGeometry": "L&apos;elemento selezionato non pu&ograve; essere cancellato poich&egrave; ha dati associati",
-    "userLayers": "Layers utente",
-    "userName": "Utente",
+    "undo": "Annulla",
     "usePoint": "Usa Punto",
     "usePolygon": "Usa Poligono",
+    "userLayers": "Layers utente",
+    "userName": "Utente",
+    "userProfile": "Profilo Utente",
     "useSelectedPoint": "Usa i punti selezionati",
 
 	"vectorForIntersection" : "Vettoriale di dati per l&apos;intersezione",

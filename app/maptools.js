@@ -851,20 +851,20 @@ function MapManager()
     {
         if(boolean){
             if(!geolocation.getTracking()){
-            trackVector=new ol.layer.Vector({
-                map: map,
-                source: new ol.source.Vector({
-                features: [accuracyFeature, trackPositionFeature]
-                })
-            });
-            geolocation.setTracking(true);
+                trackVector=new ol.layer.Vector({
+                    map: MM.map,
+                    source: new ol.source.Vector({
+                        features: [accuracyFeature, trackPositionFeature]
+                    })
+                });
+                geolocation.setTracking(true);
             }
         }
         else{
             if(geolocation.getTracking()){
-            geolocation.setTracking(false);
-            lastTrack=null;
-            trackVector.getSource().clear();
+                geolocation.setTracking(false);
+                lastTrack=null;
+                trackVector.getSource().clear();
             }
         }
     }
@@ -3840,6 +3840,7 @@ function MapManager()
     this.prefPanel = function()
     {
         var generalPanel = this._generalPreferences();
+        var userProfile = this._userProfile();
         //var envPanel=this._envPanel();
         var layersGrid = this._layersManagerGrid(); //griglia gestione layer superata con i pulsanti aggiungi e rimuovi layer sulla toolbar dell'albero dei layer
         var timeGroupGrid= this._timeGroupManager();
@@ -3848,6 +3849,9 @@ function MapManager()
         if (this._timeGroupStore.getCount() > 0){
             items.push(timeGroupGrid);
         }
+
+        items.push(userProfile);
+
         var pP= Ext.create("Ext.form.Panel", {
             id: 'preferencesPanel',
             title: locale.preferences,
@@ -4756,6 +4760,160 @@ function MapManager()
         })
 
         return panel;
+    }
+
+    this._userProfile= function()
+    {
+        var profileItems=[];
+
+        var changPassword= Ext.create('Ext.Button',{
+            text: locale.changPassword,
+            tooltip: locale.changPassword,
+            iconCls: 'fa-duotone fa-key fa-fade',
+            locales:['changPassword','changPassword'],
+            handler: function(){
+                MM._chantePasswordWin();
+            }
+        })
+
+        profileItems.push(changPassword);
+
+        var panel= Ext.create("Ext.form.Panel", {
+            id: 'userProfile',
+            title: locale.userProfile,
+            locales: ['userProfile'], 
+            autoDestroy: true,
+            flex: 0,
+            minHeight: 45,
+            collapsible: true,
+            forceFit: true,
+            scrillable: true,
+            items: profileItems
+        });
+
+        return panel;
+    }
+
+    this._chantePasswordWin = function()
+    {
+        var changePassowrdForm= Ext.create('Ext.form.Panel',{
+            frame: true,
+            bodyPadding: 10,
+            scrollable:true,
+
+            url:"server/loginupd.php",
+
+            defaultType: 'textfield',
+
+            defaults: {
+                anchor: '100%',
+                labelWidth: 120,
+                msgTarget: 'under',
+            },
+
+            items: [
+                {   fieldLabel: locale.currentPassword,
+                    locales: ['locale.currentPassword'],
+                    allowBlank: false,
+                    name: 'oldpass',
+                    emptyText: locale.currentPassword,
+                    inputType: 'password'
+                },
+                {   fieldLabel: locale.newPassword,
+                    locales: ['newPassword'],
+                    allowBlank: false,
+                    msgTarget: 'under',
+                    name: 'newpass',
+                    id:'changePass-newPass',
+                    emptyText: locale.newPassword,
+                    inputType: 'password',
+                    listeners:{
+                        change: function(txtField, newValue, oldValue, eOpts){
+                            Ext.getCmp('changePass-chkPass').setDisabled(false);
+                            if(newValue == ''){
+                                Ext.getCmp('changePass-chkPass').reset();
+                                Ext.getCmp('changePass-chkPass').setDisabled(true);
+                            }
+                            if(newValue != oldValue){
+                                Ext.getCmp('changePass-chkPass').reset();
+                            }
+                        }
+                    },
+                    regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                    regexText: locale.paswordRegex
+                },
+                {   fieldLabel: locale.confirmPassword,
+                    locales: ['confirmPassword'],
+                    allowBlank: false,
+                    msgTarget: 'under',
+                    disabled:true,
+                    name: 'chknewpass',
+                    id:'changePass-chkPass',
+                    emptyText: locale.confirmPassword,
+                    inputType: 'password',
+                    validator: function(val){
+                        var np=Ext.getCmp('changePass-newPass').getValue();
+                        if(val == np){
+                            return true;
+                        }
+                        else{
+                            return locale.noMatchingPasswords;
+                        }
+                    }
+                }
+            ],
+
+            buttons: [
+                {   text: locale.confirm,
+                    locales: ['confirm'],
+                    formBind: true, //only enabled once the form is valid
+                    disabled: true,
+                    handler: function() {
+                        var form = this.up('form').getForm();
+                        if (form.isValid()) {
+                            form.submit({
+                                success: function (form, response) {
+                                    var result=Ext.JSON.decode(response.response.responseText);
+                                    if(result.success){
+                                        Ext.Msg.alert('Success', locale.success);
+                                        Ext.getCmp('changePasswordWin').close();
+                                    }
+                                    else{
+                                        Ext.Msg.alert(locale.alert,result.errors.reason);
+                                    }
+                                },
+                                failure: function (form, response) {
+                                    var result=Ext.JSON.decode(response.response.responseText);
+                                    Ext.Msg.alert(locale.alert,result.errors.reason);
+                                }
+                            });
+                        }
+                    },
+                    style: "background-color: green"
+                },
+                {   text: locale.undo,
+                    locales: ['undo'],
+                    handler: function(){
+                        this.up('window').close();
+                    },
+                    style: "background-color: #b30000"
+                }
+            ],
+
+        });
+
+        Ext.create('Ext.window.Window',{
+            title: locale.changPassword,
+            iconCls: 'fa-duotone fa-key fa-fade',
+            id:'changePasswordWin',
+            locales:['changPassword'],
+            modal: true,
+            scrollabel: true,
+            width: 420,
+            height: 300,
+            layout: 'fit',
+            items: changePassowrdForm
+        }).show();
     }
 
     this._disabledDates= function(validDatesString)

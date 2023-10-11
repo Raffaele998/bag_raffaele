@@ -385,8 +385,8 @@ function appInit() {
                     //Instantiate with some options and add the Control
                     var geocoder = new Geocoder('nominatim', {
                         provider: 'osm',
-                        lang: 'en',
-                        placeholder: 'Search for ...',
+                        lang: language,
+                        placeholder: locale.search,
                         limit: 5,
                         debug: false,
                         autoComplete: true,
