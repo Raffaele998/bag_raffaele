@@ -248,3 +248,5 @@ changeLOG:
         Eliminati i gruppi temporali se non presenti
     20231006
         Aggiornata la libreria geocoder
+    20231012
+        Aggiunta la password criptata md5 e la possibilità di modificarla (user.json deve avere i permessi 766).

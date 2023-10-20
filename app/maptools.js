@@ -8722,13 +8722,14 @@ function MapManager()
             tbar:[{
                 text:locale.stopModify,
                 tooltip:locale.stopModify,
+                layerID:layerID,
                 locales:['stopModify','stopModify'],
                 handler:function(btn,eOpts){
                     try{
                         var features=editableVector.getSource().getFeatures();
                         var writer = new ol.format.GeoJSON();
                         var geoJsonStr = writer.writeFeatures(features);
-                        var layerName=MM._getLayerByIdx(Ext.getCmp('infoGrid2zs8').layerID).getProperties().MTConfig.name;
+                        var layerName=MM._getLayerByIdx(btn.layerID).getProperties().MTConfig.name;
                         
                         var params={
                             mode:'vectorupdatemulti',
