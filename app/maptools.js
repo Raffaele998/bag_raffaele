@@ -3334,6 +3334,13 @@ function MapManager()
                     dock: 'bottom',
                     scrollable:true,
                     items:[
+                        {   text:locale.upload,
+                            tooltip:locale.upload,
+                            locales:["upload","upload"],
+                            iconCls: 'fas fa-upload',
+                            disabled:false,
+                            handler:MM.uploadUserLayer
+                        },
                         {   text:locale.dynamicStyle,
                             tooltip: locale.dynamicStyle,
                             locales: ["dynamicStyle","dynamicStyle"],
@@ -3633,6 +3640,53 @@ function MapManager()
 
         return panel;
     };
+
+    this.uploadUserLayer=function(btn, eOpts)
+    {
+        var form=Ext.create('Ext.form.Panel', {
+            bodyPadding: 10,
+            frame: true,
+            items: [{
+                xtype: 'filefield',
+                name: 'file',
+                fieldLabel: locale.selectFile,
+                locales:["selectFile"],
+                labelWidth: 120,
+                msgTarget: 'under',
+                allowBlank: false,
+                anchor: '100%',
+                accept:'*.kml',
+                buttonText: locale.selectFile+'...'
+            }],
+        
+            buttons: [{
+                text: locale.upload,
+                locales: ["upload"],
+                handler: function() {
+                    var form = this.up('form').getForm();
+                    if(form.isValid()) {
+                        form.submit({
+                            url: 'photo-upload.php',
+                            waitMsg: 'Uploading your photo...',
+                            success: function(fp, o) {
+                                Ext.Msg.alert('Success', 'Your file "' + o.result.file +
+                                                         '" has been uploaded.');
+                            }
+                        });
+                    }
+                }
+            }]
+        });
+
+        Ext.create('Ext.window.Window', {
+            title: locale.upload,
+            locales: ["upload"],
+            height: 150,
+            width: 450,
+            layout: 'fit',
+            items: form
+        }).show();
+    }
 
     this._dynamicStyle=function(layer)
     {
@@ -6435,6 +6489,7 @@ function MapManager()
                                 proxy: {
                                     type: 'ajax',
                                     url: 'server/req.php',
+                                    timeout:timeout,
                                     extraParams: {
                                         coor:JSON.stringify(coor),mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams),
                                         env:localStore.getItem('env')
@@ -6460,6 +6515,7 @@ function MapManager()
                                 proxy: {
                                     type: 'ajax',
                                     url: 'server/req.php',
+                                    timeout:timeout,
                                     extraParams: {
                                         mode:'build_store', layer_type: layerType, params: JSON.stringify(requestParams),env:localStore.getItem('env')
                                     },
@@ -6988,6 +7044,7 @@ function MapManager()
                         }],
                         listeners: {
                             close: function (panel, eOpts) {
+                                MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
                                 MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
                             },
                             resize: function(panel, eOpts){
@@ -7200,6 +7257,7 @@ function MapManager()
                         }],
                         listeners: {
                             close: function (panel, eOpts) {
+                                MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
                                 MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
                             },
                             resize: function(panel, eOpts){
@@ -7444,6 +7502,7 @@ function MapManager()
                 }],
                 listeners: {
                     close: function (panel, eOpts) {
+                        MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
                         MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
                     },
                     resize: function(panel, eOpts){
@@ -10020,6 +10079,7 @@ function MapManager()
                 html: '<div id="graph'+id+'"></div>',
                 listeners:{
                     close: function(panel,eOpts){
+                        MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + id);
                         MM.markerRemoveFeaturesBy('layerId','graphPoint'+id);
                     },
                     afterlayout: function(thisComponent, layout, eOpts){

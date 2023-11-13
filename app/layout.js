@@ -53,6 +53,7 @@ function layoutInit()
                 border: false,
                 height:config.layout.north.height,
                 hidden:(config.layout.north.hidden==undefined)?true:config.layout.north.hidden,
+                html: (config.layout.north.html==undefined) ? null : config.layout.north.html
             },
             {   region: 'west',
                 id:'outerwest',

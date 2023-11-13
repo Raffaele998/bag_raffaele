@@ -104,7 +104,7 @@ Ext.application({
     name: 'BAG v2.0',
 
     launch: function () {
-
+        Ext.Ajax.setTimeout(timeout);
         Ext.Ajax.request({
             async: false,
             timeout: timeout,

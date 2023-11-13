@@ -252,3 +252,5 @@ changeLOG:
         Aggiunta la password criptata md5 e la possibilità di modificarla (user.json deve avere i permessi 766).
     20231106
         Version 2.13.0
+    20231113
+        Corretto problema sulla layer marker
