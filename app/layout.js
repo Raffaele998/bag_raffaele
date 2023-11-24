@@ -41,6 +41,10 @@ function layoutInit()
         }
     }
 
+    var westTitle=(config.layout.west.title!=undefined)?config.layout.west.title+" ("+MM.Version+")": "MapTime Explorer ("+MM.Version+")"
+    if(config.layout.showMTEVersion!=undefined){
+        westTitle=(config.layout.west.title!=undefined)?config.layout.west.title: "MapTime Explorer";    
+    }
 
     Ext.create('Ext.container.Viewport', {
         layout: 'border',
@@ -64,7 +68,7 @@ function layoutInit()
                 xtype:'panel',
                 layout:'fit',
                 header : {
-                    title: (config.layout.west.title!=undefined)?config.layout.west.title+" ("+MM.Version+")": "MapTime Explorer ("+MM.Version+")",
+                    title: westTitle,
                     icon : (config.layout.west.icon!=undefined)?config.layout.west.icon: "resources/logos/irrisatth.png",
                     iconCls: (config.layout.west.icon!=undefined)?config.layout.west.iconCls: null
                 },

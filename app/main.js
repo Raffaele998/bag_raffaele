@@ -43,7 +43,8 @@ var themesData = [
     { "uri": "lib/ext/build/classic/theme-triton-touch/resources/theme-triton-touch-all.css", "name": "Triton Touch" },
     { "uri": "lib/ext/build/classic/theme-neptune/resources/theme-neptune-all.css", "name": "Neptune" },
     { "uri": "lib/ext/build/classic/theme-neptune-touch/resources/theme-neptune-touch-all.css", "name": "Neptune Touch" },
-    { "uri": "lib/ext/build/classic/theme-material/resources/theme-material-all.css", "name": "Material" }
+    { "uri": "lib/ext/build/classic/theme-material/resources/theme-material-all.css", "name": "Material" },
+    { "uri": "lib/ext/build/classic/theme-aria/resources/theme-aria-all.css", "name": "Aria"}
 ];
 var registerLayerMove=true;
 
@@ -364,6 +365,14 @@ function appInit() {
                             //if(config.dirictOrderLayer==undefined){
                             config.dirictOrderLayer = true
                             //}
+                            if(getCookie('themes')==null){
+                                if(config.layout.mainTheme!=undefined){
+                                    var href=getThemeUri(config.layout.mainTheme);
+                                    if(href!=null){
+                                        setCookie('themes',href);
+                                    }
+                                }
+                            }
                         },
                         failure: function (response, opts) {
                             Ext.getBody().unmask();

@@ -5804,7 +5804,7 @@ function MapManager()
             scrollable: true,
             dock: 'top',
             items:mapToolBarItems,
-            height: 50,
+            height: (config.layout.mapToolBarHeight!=undefined)?config.layout.mapToolBarHeight:55,
             listeners:{
                 afterrender(tbar,eOpts){
                     for(var i in plugins.plugins){
