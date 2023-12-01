@@ -43,7 +43,8 @@ function layoutInit()
 
     var westTitle=(config.layout.west.title!=undefined)?config.layout.west.title+" ("+MM.Version+")": "MapTime Explorer ("+MM.Version+")"
     if(config.layout.showMTEVersion!=undefined){
-        westTitle=(config.layout.west.title!=undefined)?config.layout.west.title: "MapTime Explorer";    
+        if(!config.layout.showMTEVersion)
+            westTitle=(config.layout.west.title!=undefined)?config.layout.west.title: "MapTime Explorer";    
     }
 
     Ext.create('Ext.container.Viewport', {

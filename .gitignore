@@ -2,3 +2,4 @@ raster/**/*
 vector/**/*
 etc/
 plugins/
+userlayers/**/*

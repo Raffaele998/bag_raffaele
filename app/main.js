@@ -35,6 +35,10 @@ if(localStore.getItem('userLayers')===null){
     localStore.setItem('userLayers','[]');
 }
 
+if(localStore.getItem('userLoadedLayers')===null){
+    localStore.setItem('userLoadedLayers','[]');
+}
+
 var timeout = 10 * 60 * 1000; //timeout in milliseconds for request
 var themesData = [
     { "uri": "lib/ext/build/classic/theme-crisp/resources/theme-crisp-all.css", "name": "Crisp" },
@@ -424,6 +428,16 @@ function appInit() {
             console.error('server-side failure with status code ' + response.status);
         }
     });
+}
+
+function getThemeUri(themeName){
+    themeUri=null;
+    for(var i in themesData){
+        if(themesData[i].name==themeName){
+            themeUri=themesData[i].uri;
+        }
+    }
+    return themeUri;
 }
 
 function myProvider(options) {

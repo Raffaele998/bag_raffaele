@@ -258,3 +258,5 @@ changeLOG:
         Aggiunta la possibilità di definire un thema (extjs) nel custom.json (layout.mainTeme::string)
         Aggiunta la possibilità di non mostrare la version nel template configurgabile nel custom.json (layout.showMTEVersio::boolean)
         Aggiunta la possibilità di definire l'altezza della toolbar della mappa nel custom.json (layout.mapToolBarHeight::integer)
+    20231201
+        Aggiunta la possiblità di far caricare layer utenti.

@@ -362,7 +362,6 @@ session_start();
 require_once('../etc/dbconfig.php');
 require_once('find_layer.php');
 
-
 global $connection;
 
 if(file_exists('../etc/blddatasets.php')){

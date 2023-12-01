@@ -19,6 +19,10 @@ then
             mkdir $1/etc
             ln -sv $2/etc/i18n $1/etc/
             cp -rv $2/server $1/
+            mkdir $1/raster
+            mkdir $1/vector
+            mkdir $1/userlayers
+            chmod 777 $1/userlayers
             echo "Done"
         else
             echo "$2 does not exist!"

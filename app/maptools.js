@@ -437,7 +437,7 @@ function MapManager()
             target: 'map',
             renderer: 'canvas',
             view: view,
-            controls: ol.control.defaults({
+            controls: ol.control.defaults.defaults({
                 attributionOptions: /** @type {olx.control.AttributionOptions} */ ({
                     collapsible: false
                 })
@@ -3655,7 +3655,7 @@ function MapManager()
                 msgTarget: 'under',
                 allowBlank: false,
                 anchor: '100%',
-                accept:'*.kml',
+                accept:".kml, .geoJson, .geojson, application/geo+json",
                 buttonText: locale.selectFile+'...'
             }],
         
@@ -3666,11 +3666,24 @@ function MapManager()
                     var form = this.up('form').getForm();
                     if(form.isValid()) {
                         form.submit({
-                            url: 'photo-upload.php',
-                            waitMsg: 'Uploading your photo...',
-                            success: function(fp, o) {
-                                Ext.Msg.alert('Success', 'Your file "' + o.result.file +
-                                                         '" has been uploaded.');
+                            url: 'server/userlayer.php',
+                            waitMsg: 'Uploading your data...',
+                            success: function (form, response) {
+                                var result=Ext.JSON.decode(response.response.responseText);
+                                if(result.success){
+                                    Ext.Msg.alert('Success', locale.success);
+                                    Ext.getCmp('userLayerUploadWin').close();
+                                    console.log(result);
+                                    LP.addUserLoadedLayers({name:result.fname,url:result.url});
+                                    MM._userKMLAdd(result.fname,result.url);
+                                }
+                                else{
+                                    Ext.Msg.alert(locale.alert,result.errors.reason);
+                                }
+                            },
+                            failure: function (form, response) {
+                                var result=Ext.JSON.decode(response.response.responseText);
+                                Ext.Msg.alert(locale.alert,result.errors.reason);
                             }
                         });
                     }
@@ -3681,11 +3694,56 @@ function MapManager()
         Ext.create('Ext.window.Window', {
             title: locale.upload,
             locales: ["upload"],
+            id:"userLayerUploadWin",
             height: 150,
             width: 450,
             layout: 'fit',
             items: form
         }).show();
+    }
+
+    this._userKMLAdd=function(name,url)
+    {
+        var source=new ol.source.Vector({
+            url: url,
+            format: new ol.format.KML()
+        });
+
+        var zI= MM.HzIndex++
+
+        kmlConfig={
+            source: source,
+            zIndex: zI,
+            MTConfig:{
+                zIndex:zI,
+                group: "user",
+                groupTitle: locale.userLayers,
+                type: 'GeoJSON',
+                subType: "kml",
+                name: url,
+                title: name,
+                tools: ["info","attributesT","ZSVector","downloadlayer"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
+                //idfield: 'gid'
+            }
+        }
+
+        source.on('featuresloadend',function(event){
+            var src=event.target;
+            MM.bboxes.push({
+                name: kmlConfig.MTConfig.name,
+                epsg: MM.map.getView().getProjection().getCode(),
+                bbox: src.getExtent() //this.measureLayer.getSource().getExtent()
+            });
+        })
+
+
+        this.addLayerContainer({
+            title: locale.userLayers,
+            name: "user",
+            expanded: true
+        });
+
+        this.addLayer(0,kmlConfig,"user");
     }
 
     this._dynamicStyle=function(layer)
@@ -3707,15 +3765,16 @@ function MapManager()
 
         var legendabaseurl=this._legendURL(layer);
         console.log(legendabaseurl);
-        if(layer.getProperties().MTConfig.references.styleUrl != undefined){
+        if(layer.getProperties().MTConfig.references != undefined){
+            if(layer.getProperties().MTConfig.references.styleUrl != undefined){
 
-        }
-        else{
-            if(legendabaseurl.split('STYLE=')[1]!=""){
-                legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
+            }
+            else{
+                if(legendabaseurl.split('STYLE=')[1]!=""){
+                    legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
+                }
             }
         }
-
         if(details!=null && details.references!=null){
             if(details.references.extraStyles!=undefined){
                 //look for default style
@@ -11193,9 +11252,11 @@ function layersPosition()
 {
     this.position=Ext.JSON.decode(localStore.getItem('layersPosition'));
     this.userLayers=Ext.JSON.decode(localStore.getItem('userLayers'));
+    this.userLoadedLayers=Ext.JSON.decode(localStore.getItem('userLoadedLayers'));
     this.save=function(){
         localStore.setItem('layersPosition',Ext.JSON.encode(this.position));
         localStore.setItem('userLayers',Ext.JSON.encode(this.userLayers));
+        localStore.setItem('userLoadedLayers',Ext.JSON.encode(this.userLoadedLayers));
     }
     this.push=function(config){
         this.position.push(config);
@@ -11203,6 +11264,10 @@ function layersPosition()
     }
     this.addUserLayers=function(config){
         this.userLayers.push(config);
+        this.save();
+    }
+    this.addUserLoadedLayers=function(config){
+        this.userLoadedLayers.push(config);
         this.save();
     }
     this.removeUserLayers=function(config){
@@ -11217,7 +11282,6 @@ function layersPosition()
         registerLayerMove=false;
         var datasetChanged=false;
         for(var i in this.position){
-
             if(this.position[i].action=='moved'){
                 var node;
                 if(this.position[i].newParent=='root'){
@@ -11259,7 +11323,6 @@ function layersPosition()
                     datasetChanged=true;
                 }
             }
-
             else if(this.position[i].action=='removed'){
                 if(MM.layerStore.findNode('id',this.position[i].node)!=undefined){
                     var layer=MM.layerStore.findNode('id',this.position[i].node);
@@ -11272,7 +11335,6 @@ function layersPosition()
                     datasetChanged=true;
                 }
             }
-
             else if(this.position[i].action=='added'){
                 if(MM.allLayersStore.findExact('name',this.position[i].node)!=-1){
                     MM._addHiddenLayer(this.position[i].node);
@@ -11286,6 +11348,7 @@ function layersPosition()
 
         }
         this.reloadUserLayers();
+        this.reloadUserLoadedLayers();
         registerLayerMove=true;
         if(datasetChanged){
             Ext.Msg.alert(locale.alert,locale.someChangeInDataset);
@@ -11294,6 +11357,11 @@ function layersPosition()
     this.reloadUserLayers=function(){
         for(var i in this.userLayers){
             MM._geoJSONAdd(this.userLayers[i].name,this.userLayers[i].geoJson,this.userLayers[i].title);
+        }
+    }
+    this.reloadUserLoadedLayers=function(){
+        for(var i in this.userLoadedLayers){
+            MM._userKMLAdd(this.userLoadedLayers[i].name, this.userLoadedLayers[i].url);
         }
     }
 }
