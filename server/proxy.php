@@ -44,6 +44,13 @@ function xvar_dump($title,$data) {
  
 $url=$_REQUEST["url"];
 
+$arrContextOptions= [
+    'ssl' => [
+       'verify_peer' => false,
+       'verify_peer_name' => false,
+    ]
+]; 
+
 /*----log	
 	flog_text('-----START-----');
 	flog_text(date('dd/mm/aaaa'));
@@ -51,7 +58,6 @@ $url=$_REQUEST["url"];
 	flog_text("Response: ".file_get_contents($url));
 	flog_text('-----END-----');
 */
-echo file_get_contents($url);
-    
+echo file_get_contents($url,false, stream_context_create($arrContextOptions));
     
 ?>

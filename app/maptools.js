@@ -3218,6 +3218,74 @@ function MapManager()
     this.layerPanel = function(lconfig)
     {
         var store=this.layerStore;
+        var search={   //fieldLabel: locale.search,
+            //labelAlign:'top',
+            //labelWidth: 50,
+            disabled:false,
+            xtype: 'textfield', //'triggerfield',
+            locales:["search"],
+            id:'search',
+            emptyText: locale.search,
+            triggerCls: 'x-form-clear-trigger',
+            onTriggerClick: function() {
+                // Will trigger the change listener
+                this.reset();
+                this.up('treepanel'),store.clearFilter();
+            },
+            flex:1,
+            listeners: {
+                change: function() {
+                    var tree = this.up('treepanel'),
+                        v,
+                        matches = 0;
+                    if(this.getValue().length==0){
+                        tree.store.clearFilter();
+                    }
+                    else{
+                        try {
+                            v = new RegExp(this.getValue(), 'i');
+                            Ext.suspendLayouts();
+                            tree.store.filter({
+                                filterFn: function(node) {
+                                    var children = node.childNodes,
+                                        len = children && children.length,
+
+                                        // Visibility of leaf nodes is whether they pass the test.
+                                        // Visibility of branch nodes depends on them having visible children.
+                                        //visible = node.isLeaf() ? v.test(node.get('title')) : false,
+                                        visible=v.test(node.get('text')),
+                                        i;
+
+                                    // We're visible if one of our child nodes is visible.
+                                    // No loop body here. We are looping only while the visible flag remains false.
+                                    // Child nodes are filtered before parents, so we can check them here.
+                                    // As soon as we find a visible child, this branch node must be visible.
+                                    for (i = 0; i < len && !(visible = children[i].get('visible')); i++);
+
+                                    if (visible){//} && node.isLeaf()) {
+                                        matches++;
+                                    }
+                                    return visible;
+                                },
+                                id: 'titleFilter'
+                            });
+                            //tree.down('#matches').setValue(matches);
+                            Ext.resumeLayouts(true);
+                        } catch (e) {
+                            this.markInvalid('Invalid regular expression');
+                        }
+                    }
+                },
+                buffer: 250
+            }
+        };
+        var fileupload={   //text:locale.upload,
+            tooltip:locale.upload,
+            locales:["upload","upload"],
+            iconCls: 'fas fa-upload layerTreeBlue',
+            disabled:false,
+            handler:MM.uploadUserLayer
+        }
 
         var layersConfig={
             layout:'fit',
@@ -3232,11 +3300,19 @@ function MapManager()
             store: store,
             animate: true,
             dockedItems:[
+                {   xtype: 'toolbar',
+                    dock: 'top',
+                    scrollable: true,
+                    items:[
+                        this._envCombo()
+                    ]
+                },
                 {   xtype:'toolbar',
                     dock: 'top',
                     scrollable:true,
                     items:[
-                        {   text:locale.addLayer,
+                        search,
+                        {   //text:locale.addLayer,
                             tooltip:locale.addLayer,
                             iconAlign:'bottom',
                             locales:['addLayer'],
@@ -3245,7 +3321,7 @@ function MapManager()
                                 MM._layerSelector(true);
                             }
                         },
-                        {   text:locale.removeLayer,
+                        {   //text:locale.removeLayer,
                             tooltip:locale.removeLayer,
                             iconAlign:'bottom',
                             locales:['removeLayer'],
@@ -3278,8 +3354,8 @@ function MapManager()
                                     Ext.Msg.alert(locale.info,locale.selectLayer);
                                 }
                             }
-                        },
-                        this._envCombo(),
+                        },                        
+                        fileupload,
                         "->",
                         {   tooltip: locale.expandAll,
                             //locales: ["expandAll"],
@@ -3334,81 +3410,42 @@ function MapManager()
                     dock: 'bottom',
                     scrollable:true,
                     items:[
-                        {   text:locale.upload,
-                            tooltip:locale.upload,
-                            locales:["upload","upload"],
-                            iconCls: 'fas fa-upload',
-                            disabled:false,
-                            handler:MM.uploadUserLayer
-                        },
-                        {   text:locale.dynamicStyle,
-                            tooltip: locale.dynamicStyle,
-                            locales: ["dynamicStyle","dynamicStyle"],
-                            id:'dynamicStyle',
-                            iconCls: 'fas fa-vest',
+                        {   fieldLabel:locale.opacity,
+                            locales:['opacity'],
+                            xtype: 'slider',
+                            id:'MTEMainSliderOpacity',
+                            labelWidth: 50,
+                            minValue: 0,
+                            maxValue: 1,
+                            increment:0.01,
                             disabled:true,
-                            handler:function(btn, eOpts){
-                                var lay=MM.selectedLayer;
-                                MM._dynamicStyle(lay);
+                            animate:false,
+                            decimalPrecision: 2,
+                            //value: 1,
+                            flex:10,
+                            listeners: {
+                                change: function(slider, value) {
+                                    var lay=MM.selectedLayer;
+                                    //if(lay.getProperties().MTConfig.group!='baselayer'){}
+                                    if(lay != null){
+                                        lay.setOpacity(value);
+                                    }
+                                }
                             }
                         },
-                        {   fieldLabel: locale.search,
-                            labelWidth: 50,
-                            disabled:false,
-                            xtype: 'triggerfield',
-                            locales:["search"],
-                            id:'search',
-                            triggerCls: 'x-form-clear-trigger',
-                            onTriggerClick: function() {
-                                // Will trigger the change listener
-                                this.reset();
-                                this.up('treepanel'),store.clearFilter();
-                            },
-                            flex:1,
-                            listeners: {
-                                change: function() {
-                                    var tree = this.up('treepanel'),
-                                        v,
-                                        matches = 0;
-                                    if(this.getValue().length==0){
-                                        tree.store.clearFilter();
-                                    }
-                                    else{
-                                        try {
-                                            v = new RegExp(this.getValue(), 'i');
-                                            Ext.suspendLayouts();
-                                            tree.store.filter({
-                                                filterFn: function(node) {
-                                                    var children = node.childNodes,
-                                                        len = children && children.length,
-
-                                                        // Visibility of leaf nodes is whether they pass the test.
-                                                        // Visibility of branch nodes depends on them having visible children.
-                                                        //visible = node.isLeaf() ? v.test(node.get('title')) : false,
-                                                        visible=v.test(node.get('text')),
-                                                        i;
-
-                                                    // We're visible if one of our child nodes is visible.
-                                                    // No loop body here. We are looping only while the visible flag remains false.
-                                                    // Child nodes are filtered before parents, so we can check them here.
-                                                    // As soon as we find a visible child, this branch node must be visible.
-                                                    for (i = 0; i < len && !(visible = children[i].get('visible')); i++);
-
-                                                    if (visible){//} && node.isLeaf()) {
-                                                        matches++;
-                                                    }
-                                                    return visible;
-                                                },
-                                                id: 'titleFilter'
-                                            });
-                                            //tree.down('#matches').setValue(matches);
-                                            Ext.resumeLayouts(true);
-                                        } catch (e) {
-                                            this.markInvalid('Invalid regular expression');
-                                        }
-                                    }
-                                },
-                                buffer: 250
+                        "-",
+                        "->",
+                        {   tooltip: locale.metadata,
+                            locales: ['metadata'],
+                            iconCls: 'fas fa-memo-circle-info layerTreeBlue',
+                            textAlign: config.button.textAlign,
+                            tooltip: 'MetaData',
+                            disabled: true,
+                            id: 'MTEMetaDataButton',
+                            hidden: (config.mapToolBar!=undefined&&config.mapToolBar.metadata!=undefined)? config.mapToolBar.metadata.hidden: false,
+                            handler: function(b,e){
+                                var lay=MM.selectedLayer;
+                                MM._metaDataWindow(lay);
                             }
                         }
                     ]
@@ -3454,27 +3491,15 @@ function MapManager()
                         }
                     }
                 },
-                {   fieldLabel:locale.opacity,
-                    locales:['opacity'],
-                    xtype: 'slider',
-                    id:'MTEMainSliderOpacity',
-                    labelWidth: 50,
-                    minValue: 0,
-                    maxValue: 1,
-                    increment:0.01,
+                {   //text:locale.dynamicStyle,
+                    tooltip: locale.dynamicStyle,
+                    locales: ["dynamicStyle"],
+                    id:'dynamicStyle',
+                    iconCls: 'fas fa-vest layerTreeBlue',
                     disabled:true,
-                    animate:false,
-                    decimalPrecision: 2,
-                    //value: 1,
-                    flex:1,
-                    listeners: {
-                        change: function(slider, value) {
-                            var lay=MM.selectedLayer;
-                            //if(lay.getProperties().MTConfig.group!='baselayer'){}
-                            if(lay != null){
-                                lay.setOpacity(value);
-                            }
-                        }
+                    handler:function(btn, eOpts){
+                        var lay=MM.selectedLayer;
+                        MM._dynamicStyle(lay);
                     }
                 }
             ],
@@ -3508,6 +3533,7 @@ function MapManager()
                         //var tb = Ext.getCmp('mapToolBar');
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(false);
                         Ext.getCmp('MTEMainSliderOpacity').setValue(layer.getOpacity());
+                        Ext.getCmp('MTEMetaDataButton').setDisabled(false);
                         if(record.get('group')!='baselayer'){
                             var type = layer.getProperties().MTConfig.type;
                             var layerNAME;
@@ -3577,6 +3603,7 @@ function MapManager()
                     }
                     else{
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(true);
+                        Ext.getCmp('MTEMetaDataButton').setDisabled(true);
                         MM.selectedLayer = null;
                         Ext.getCmp('mapToolBar').getComponent('ZoomToLayerExtent').setDisabled(true);
                         Ext.getCmp('dynamicStyle').setDisabled(true);
@@ -3640,6 +3667,73 @@ function MapManager()
 
         return panel;
     };
+
+    this._metaDataWindow=function(lay)
+    {
+        if(typeof lay.getSource().getParams != 'undefined'){
+            if(lay.getSource().getParams().LAYERS!=undefined){
+                layerName = lay.getSource().getParams().LAYERS;
+                var meta=MM._getMeta(layerName);
+                var CRSBB=[];
+                if(meta.BoundingBox.length<=1){
+                    CRSBB.push(meta.BoundingBox[0])
+                }
+                else{
+                    for(var i in meta.BoundingBox){
+                        if(meta.BoundingBox[i].CRS!="CRS:84"){
+                            CRSBB.push(meta.BoundingBox[i]);
+                        }
+                    }
+                }
+                var items=[
+                    {   title: "Resource name",
+                        html: "<div>"+meta.Name+"</div>",
+                        xtype: "panel"
+                    },
+                    {   title: "Abstract",
+                        html: "<div>"+meta.Abstract+"</div>",
+                        xtype: "panel"
+                    },
+                    {   title: "CRS",
+                        html: "<div>"+JSON.stringify(CRSBB,undefined,4)+"</div>",
+                        xtype: "panel"
+                    }
+                ];
+                if (meta.Dimension!=undefined){
+                    items.push({
+                        title: "Date available",
+                        html: "<div>"+meta.Dimension+"</div>"
+                    })
+                }
+                var metaWin=new Ext.window.Window({
+                    title: lay.getProperties().MTConfig.title+' Meta Data',
+                    width:640,
+                    height:480,
+                    scrollable:true,
+                    //bodyPadding:5,
+                    constrain:true,
+                    layout: {
+                        type: 'table',
+                        columns: 1,
+                        tdAttrs: { style: 'padding: 10px; vertical-align: top;' }
+                    },
+                    defaults:{
+                        bodyPadding: 10,
+                        cls: Ext.baseCSSPrefix + 'shadow'
+                    },
+                    //html: '<div><p><pre>'+JSON.stringify(meta,undefined,4)+'</pre></p></div>'
+                    items:items
+                });
+                metaWin.show();
+            }
+            else{
+                Ext.Msg.alert(locale.warning, 'Metadata not available!');
+            }
+        }
+        else{
+            Ext.Msg.alert(locale.warning, 'Metadata not available!');
+        }
+    }
 
     this.uploadUserLayer=function(btn, eOpts)
     {
@@ -3765,54 +3859,63 @@ function MapManager()
 
         var legendabaseurl=this._legendURL(layer);
         console.log(legendabaseurl);
-        if(layer.getProperties().MTConfig.references != undefined){
-            if(layer.getProperties().MTConfig.references.styleUrl != undefined){
+        if(layer!=null){
 
-            }
-            else{
-                if(legendabaseurl.split('STYLE=')[1]!=""){
-                    legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
-                }
-            }
-        }
-        if(details!=null && details.references!=null){
-            if(details.references.extraStyles!=undefined){
-                //look for default style
-                params=layer.getSource().getParams();
-                if(layer.getProperties().MTConfig.references.defaultStyle == undefined){
-                    defaultStyle=((params.STYLES==undefined)||(params.STYLES==""))?'noname':params.STYLES;
-                    usedStyle=defaultStyle;
-                    layer.getProperties().MTConfig.references.defaultStyle=defaultStyle;
+            if(layer.getProperties().MTConfig.references != undefined){
+                if(layer.getProperties().MTConfig.references.styleUrl != undefined){
+
                 }
                 else{
-                    usedStyle=((params.STYLES==undefined)||(params.STYLES==""))?'noname':params.STYLES;
-                    defaultStyle=layer.getProperties().MTConfig.references.defaultStyle;
+                    if(legendabaseurl.split('STYLE=')[1]!=""){
+                        legendabaseurl=legendabaseurl.split('STYLE=')[0]+'STYLE=';
+                    }
                 }
-                //and create datastore
-                legendaurl=(defaultStyle=='noname') ? legendabaseurl : legendabaseurl+defaultStyle;
-
-                allStyles.push({"name":"default",'id':defaultStyle,'legendaurl':legendaurl});
-                for(var i in details.references.extraStyles){
-                    if(typeof details.references.extraStyles[i] == "string"){
-
-                        legendaurl=legendabaseurl+details.references.extraStyles[i];
-                        
-                        allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i],'legendaurl':legendaurl})
+            }
+            if(details!=null && details.references!=null){
+                if(details.references.extraStyles!=undefined){
+                    //look for default style
+                    params=layer.getSource().getParams();
+                    if(layer.getProperties().MTConfig.references.defaultStyle == undefined){
+                        defaultStyle=((params.STYLES==undefined)||(params.STYLES==""))?'noname':params.STYLES;
+                        usedStyle=defaultStyle;
+                        layer.getProperties().MTConfig.references.defaultStyle=defaultStyle;
                     }
                     else{
-                        if(details.references.extraStyles[i].url != undefined){
-                            legendaurl=details.references.extraStyles[i].url;
+                        usedStyle=((params.STYLES==undefined)||(params.STYLES==""))?'noname':params.STYLES;
+                        defaultStyle=layer.getProperties().MTConfig.references.defaultStyle;
+                    }
+                    //and create datastore
+                    legendaurl=(defaultStyle=='noname') ? legendabaseurl : legendabaseurl+defaultStyle;
+
+                    allStyles.push({"name":"default",'id':defaultStyle,'legendaurl':legendaurl});
+                    for(var i in details.references.extraStyles){
+                        if(typeof details.references.extraStyles[i] == "string"){
+
+                            legendaurl=legendabaseurl+details.references.extraStyles[i];
+                            
+                            allStyles.push({"name":details.references.extraStyles[i],"id":details.references.extraStyles[i],'legendaurl':legendaurl})
                         }
                         else{
-                            legendaurl=legendabaseurl+details.references.extraStyles[i].style;
+                            if(details.references.extraStyles[i].url != undefined){
+                                legendaurl=details.references.extraStyles[i].url;
+                            }
+                            else{
+                                legendaurl=legendabaseurl+details.references.extraStyles[i].style;
+                            }
+                            allStyles.push({"name":details.references.extraStyles[i].name,"id":details.references.extraStyles[i].style,'legendaurl':legendaurl});
                         }
-                        allStyles.push({"name":details.references.extraStyles[i].name,"id":details.references.extraStyles[i].style,'legendaurl':legendaurl});
                     }
+                    //MM.extraStylesStore
+                    MM.extraStylesStore.setData(allStyles);
+                    Ext.getCmp('extraStylesCombo').setDisabled(false);
+                    Ext.getCmp('extraStylesCombo').select(usedStyle);
                 }
-                //MM.extraStylesStore
-                MM.extraStylesStore.setData(allStyles);
-                Ext.getCmp('extraStylesCombo').setDisabled(false);
-                Ext.getCmp('extraStylesCombo').select(usedStyle);
+                else{
+                    legendaurl=legendabaseurl;
+                    MM.extraStylesStore.setData([{name:'default',id:'noname','legendaurl':legendaurl}]);
+                    Ext.getCmp('extraStylesCombo').setValue('noname');
+                    Ext.getCmp('extraStylesCombo').setDisabled(true);
+                }
             }
             else{
                 legendaurl=legendabaseurl;
@@ -3820,12 +3923,7 @@ function MapManager()
                 Ext.getCmp('extraStylesCombo').setValue('noname');
                 Ext.getCmp('extraStylesCombo').setDisabled(true);
             }
-        }
-        else{
-            legendaurl=legendabaseurl;
-            MM.extraStylesStore.setData([{name:'default',id:'noname','legendaurl':legendaurl}]);
-            Ext.getCmp('extraStylesCombo').setValue('noname');
-            Ext.getCmp('extraStylesCombo').setDisabled(true);
+
         }
     }
 
@@ -3954,6 +4052,7 @@ function MapManager()
     {
         var generalPanel = this._generalPreferences();
         var userProfile = this._userProfile();
+        var infos=this._infoPanel();
         //var envPanel=this._envPanel();
         var layersGrid = this._layersManagerGrid(); //griglia gestione layer superata con i pulsanti aggiungi e rimuovi layer sulla toolbar dell'albero dei layer
         var timeGroupGrid= this._timeGroupManager();
@@ -3964,6 +4063,7 @@ function MapManager()
         }
 
         items.push(userProfile);
+        items.push(infos);
 
         var pP= Ext.create("Ext.form.Panel", {
             id: 'preferencesPanel',
@@ -4095,38 +4195,6 @@ function MapManager()
                 }
 
             },
-            /*
-            {
-                text: locale.opacity,
-                tooltip: locale.opacity,
-                locales:['opacity'],
-                xtype: 'widgetcolumn',
-                width: 120,
-                dataIndex: 'opacity',
-                widget: {
-                    xtype: 'sliderwidget',
-                    minValue: 0,
-                    maxValue: 1,
-                    decimalPrecision: 2,
-                    listeners: {
-                        change: function(slider, value) {
-                            if (slider.getWidgetRecord) {
-                                var rec = slider.getWidgetRecord();
-                                if (rec) {
-                                    rec.set('opacity', value);
-                                    var name=rec.get('name');
-                                    var pos= MM.layerStore.findExact('name',name);
-                                    if(pos>-1){
-                                        var lay = MM.layerStore.getAt(pos).get('layer');
-                                        lay.setOpacity(value);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            */
             {
                 text: locale.metadata,
                 tooltip: locale.metadata,
@@ -4547,7 +4615,7 @@ function MapManager()
 
     this._envCombo= function()
     {
-        var labelWidth = 185;
+        var labelWidth = 75;
         var labelAlign = 'left';
 
         var envStore= Ext.create('Ext.data.Store',{
@@ -4566,9 +4634,10 @@ function MapManager()
 
         var envCombo = Ext.create('Ext.form.ComboBox', {
             id:'envcombo',
-            labelAlign: 'top',
-            labelWidth: 125,
-            maxWidth: 125,
+            labelAlign: labelAlign,
+            labelWidth: labelWidth,
+            //maxWidth: 125,
+            flex: 1,
             fieldLabel: locale.envPanel,
             locales: ['envPanel'],
             store: envStore,
@@ -4902,6 +4971,36 @@ function MapManager()
             forceFit: true,
             scrillable: true,
             items: profileItems
+        });
+
+        return panel;
+    }
+
+    this._infoPanel= function()
+    {
+        var infoItems=[];
+        var wmsUrl="<a href="+config.geoserver.url+" target='_blank'>"+config.geoserver.url+"</a>";
+        var GCUrl="<a href="+config.geoserver.url+"&request=GetCapabilities target='_blank'>"+config.geoserver.url+"&request=GetCapabilities</a>";
+
+        var wmsUrl= Ext.create('Ext.panel.Panel',{
+            title: 'WMS',
+            iconCls: 'fa-duotone fa-map',
+            html:"<b>Service</b>: "+wmsUrl+"<br/><br/><b>GetCapabilities: </b>"+GCUrl
+        })
+
+        infoItems.push(wmsUrl);
+
+        var panel= Ext.create("Ext.form.Panel", {
+            id: 'infoPanel',
+            title: locale.info,
+            locales: ['info'], 
+            autoDestroy: true,
+            flex: 0,
+            minHeight: 45,
+            collapsible: true,
+            forceFit: true,
+            scrillable: true,
+            items: infoItems
         });
 
         return panel;
@@ -6201,8 +6300,10 @@ function MapManager()
                 if(this.toolBarSpecialEl[i]=='info'){
                     if(config.infoMultiLayer!=undefined){
                         if(config.infoMultiLayer){
-                            Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(false);
+                            Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(true);
                         }
+                    } else {
+                        Ext.getCmp(this.toolBarSpecialEl[i]).setDisabled(true)
                     }
                 }
             }
@@ -6284,6 +6385,7 @@ function MapManager()
                         }
                         MM.bboxes[bboxId].epsg=s1;
                         MM.bboxes[bboxId].bbox=s2;
+                        MM.bboxes[bboxId].meta=layers[i]; //it stores getCapabilities info in MM.bboxess
                         MM.bboxesMissed--;
                     }
                 }
@@ -6294,6 +6396,24 @@ function MapManager()
         //this.bboxes = this.bboxes.concat(data);
         console.groupEnd('Seting Bounding Boxes Set');
         Ext.getBody().unmask();
+    };
+
+
+    this._getMeta = function(layerName)
+    {
+        var meta = null;
+        for(var i = 0; i < this.bboxes.length; i++){
+            if(this.bboxes[i].name == layerName){
+                meta = this.bboxes[i].meta;
+                return meta;
+            }
+            else if(this.bboxes[i].name==layerName.substring(0,this.bboxes[i].name.length)){
+                meta = this.bboxes[i].meta;
+                return bbox;
+            }
+        };
+
+        return meta;
     };
 
     this._getBbox = function(layerName)

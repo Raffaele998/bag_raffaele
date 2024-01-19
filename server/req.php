@@ -370,6 +370,17 @@ function udt2js_type($s) {
 	}
 }
 
+// versione estesa che spegne gli errori SSL
+function file_get_contents_ex($url) {
+	$arrContextOptions= [
+    	'ssl' => [
+       		'verify_peer' => false,
+       		'verify_peer_name' => false,
+    	]
+	]; 
+	return file_get_contents($url,false, stream_context_create($arrContextOptions));
+}
+
 /********** MAIN **********/
 
 session_start();
@@ -816,7 +827,7 @@ switch($mode){
 					$url .= $gfi_buffer;
 				if($dbg) debugging('<b>url</b>', $url);
 				$url=str_replace(' ','%20',$url);
-				$res = json_decode(file_get_contents($url),true);
+				$res = json_decode(file_get_contents_ex($url),true);
 				$response = request_parser($res);
 				$response['mymode'] = "raster2 $layer_type";
 			}
@@ -866,7 +877,7 @@ switch($mode){
 			if ($dbg) {
 				echo "<b>URL</b> $url<br>";
 			}
-			$res = json_decode(file_get_contents($url), true);
+			$res = json_decode(file_get_contents_ex($url), true);
 			if ($dbg) {
 				echo "<b>RESP</b> ";var_dump($res);echo "<br>";
 			}

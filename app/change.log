@@ -260,3 +260,6 @@ changeLOG:
         Aggiunta la possibilità di definire l'altezza della toolbar della mappa nel custom.json (layout.mapToolBarHeight::integer)
     20231201
         Aggiunta la possiblità di far caricare layer utenti.
+    20240119
+        Aggiunta l'estrazione dei metadati dal getCapabilities.
+        Versione 2.14.0
