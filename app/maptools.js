@@ -6409,7 +6409,7 @@ function MapManager()
             }
             else if(this.bboxes[i].name==layerName.substring(0,this.bboxes[i].name.length)){
                 meta = this.bboxes[i].meta;
-                return bbox;
+                return meta;
             }
         };
 
