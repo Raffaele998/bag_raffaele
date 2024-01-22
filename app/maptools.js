@@ -6403,13 +6403,15 @@ function MapManager()
     {
         var meta = null;
         for(var i = 0; i < this.bboxes.length; i++){
-            if(this.bboxes[i].name == layerName){
-                meta = this.bboxes[i].meta;
-                return meta;
-            }
-            else if(this.bboxes[i].name==layerName.substring(0,this.bboxes[i].name.length)){
-                meta = this.bboxes[i].meta;
-                return meta;
+            if(this.bboxes[i].name != ''){
+                if(this.bboxes[i].name == layerName){
+                    meta = this.bboxes[i].meta;
+                    return meta;
+                }
+                else if(this.bboxes[i].name==layerName.substring(0,this.bboxes[i].name.length)){
+                    meta = this.bboxes[i].meta;
+                    return meta;
+                }
             }
         };
 
