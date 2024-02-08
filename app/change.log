@@ -263,3 +263,6 @@ changeLOG:
     20240119
         Aggiunta l'estrazione dei metadati dal getCapabilities.
         Versione 2.14.0
+    20240208
+        Migliorata l'interfaccia di download
+        Versione 1.14.1

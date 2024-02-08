@@ -15,12 +15,14 @@ then
             ln -sv $2/* $1/
             rm -r $1/etc
             rm -r $1/server
-            rm -r $/plugins
+            rm -r $1/plugins
+            rm -r $1/userlayers
             mkdir $1/etc
             ln -sv $2/etc/i18n $1/etc/
             cp -rv $2/server $1/
             mkdir $1/raster
             mkdir $1/vector
+            mkdir $1/plugins
             mkdir $1/userlayers
             chmod 777 $1/userlayers
             echo "Done"

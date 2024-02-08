@@ -12,6 +12,19 @@ then
         if [ -d "$2" ]
         then
             cp -rv $2/server $1/
+            if [ ! -d "$1/userlayer"]
+            then
+                echo "Creating user uploaded layers direcotry"
+                mkdir $1/userlayers
+                chmod 777 $1/userlayers
+                echo "done"
+            fi
+            if [ ! -d "$1/plugins"]
+            then
+                echo "Creating plugins directory"
+                mkdir $1/plugins
+                echo "done"
+            fi
             echo "Done"
         else
             echo "$2 does not exist!"
@@ -47,13 +60,6 @@ then
             echo "$2 does not exist!"
             fi
         fi
-    fi
-    if [ ! -d "$1/userlayer"]
-    then
-        echo "Creating user uploaded layers direcotry"
-        mkdir $1/userlayers
-        chmod 777 $1/userlayers
-        echo "done"
     fi
 else
     echo "$1 and $2 must be absolute path"

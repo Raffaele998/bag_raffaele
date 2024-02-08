@@ -11218,11 +11218,15 @@ function MapManager()
                     url=this._downloadLayerUrl('wcs',lay);
                 }
 
-                window.open(url,"_blank");
+                //window.open(url,"_blank,width=200,height=100");
+                Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                location.href=url;
                 break;
             case "raster":
                 url=this._downloadLayerUrl('wcs',lay);
-                window.open(url,"_blank");
+                //window.open(url,"_blank,width=200,height=100");
+                Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                location.href=url;
                 break;
             case "GeoJSON":
                 var geom=[];
@@ -11271,7 +11275,12 @@ function MapManager()
             break;
             case 'wcs':
                 var typeName = lay.getSource().getParams().LAYERS;
-                url= baseUrl + 'service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName;
+                var names=typeName.split(':');
+                var name=names[names.length-1];
+                var time='';
+                if(lay.getSource().getParams().TIME != undefined)
+                    time='_'+lay.getSource().getParams().TIME;
+                url= baseUrl + 'service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName + '&filename=' + name+time+'.tif';
             break;
         }
         return url;
