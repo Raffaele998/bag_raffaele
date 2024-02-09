@@ -266,3 +266,6 @@ changeLOG:
     20240208
         Migliorata l'interfaccia di download
         Versione 2.14.1
+    20240209
+        Aggiunta la possibilità di scaricare i raster locali e il subset rispetto alla visualizzazione
+        Versione 2.15.0

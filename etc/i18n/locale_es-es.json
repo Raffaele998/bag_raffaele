@@ -30,9 +30,10 @@
     "datasets": "Datasets",
     "delete": "Borrar",
     "deleteUL": "Delete user layer",
-    "download": "Download",
     "deselect": "Deseleccionar",
     "destroyConfirm": "Confirm to delete element",
+    "displayedArea": "Area visualizzata",
+    "download": "Download",
     "draw": "Dibujar",
     "drawWorning":"Please, draw another polygon/point or save the layer",
     "dynamicStyle":"Dynamic style",
@@ -46,6 +47,7 @@
     "filters":"Filters",
     "from": "From **",
     "format": "Format",
+    "fullDatum": "Full datum",
 
     "generalPreferences": "Preferencias generales",
     "genericError":"Generic Error!",
@@ -97,8 +99,8 @@
     "noTimeGroup": "No Time Group",
     "noTimeSeriesSelected": "Ninguna serie temporal seleccionada",
 
-    "0n": "On",
-    "0pacity": "Transparencia",
+    "on": "On",
+    "opacity": "Transparencia",
 
     "password": "Contrase\xF1a",
     "paswordRegex": "The password must contain minimum eight characters, at least one uppercase letter, one lowercase letter, one number and one special character: @$!%*?&",

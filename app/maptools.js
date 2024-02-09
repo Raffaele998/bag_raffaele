@@ -1622,6 +1622,10 @@ function MapManager()
                 if(typeof items.references.projection=='undefined'){
                     items.references.projection=null;
                 }
+
+                if(typeof items.references.download=='undefined'){
+                    items.references.download='service';
+                }
                 switch (items.type) {
                     case 'raster':
                     case 'vector':
@@ -11204,6 +11208,7 @@ function MapManager()
                 break;
             case "tsraster":
                 var subtype=lay.getProperties().MTConfig.references.type;
+                var dltype=lay.getProperties().MTConfig.references.download;
                 if(subtype=='postgis'){
                     url=this._downloadLayerUrl('wfs',lay);
                 }
@@ -11212,21 +11217,26 @@ function MapManager()
                     return;
                 } else if(subtype=='imagemosaic'){
                     url=this._downloadLayerUrl('wcs',lay);
-                    url+='&SUBSET=time("'+dateToRas(lay.getProperties().MTConfig.date)+'T00:00:00.000Z")';
+                    if(dltype=='local'){
+                        url+='&date='+lay.getProperties().MTConfig.date;
+                    }else
+                        url+='&SUBSET=time("'+dateToRas(lay.getProperties().MTConfig.date)+'T00:00:00.000Z")';
                 }
                 else {
                     url=this._downloadLayerUrl('wcs',lay);
                 }
 
                 //window.open(url,"_blank,width=200,height=100");
-                Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
-                location.href=url;
+                this.downloadRasterWindow(lay,url);
+                /*Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                location.href=url;*/
                 break;
             case "raster":
                 url=this._downloadLayerUrl('wcs',lay);
                 //window.open(url,"_blank,width=200,height=100");
-                Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
-                location.href=url;
+                this.downloadRasterWindow(lay,url);
+                /*Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                location.href=url;*/
                 break;
             case "GeoJSON":
                 var geom=[];
@@ -11243,6 +11253,132 @@ function MapManager()
                 Ext.Msg.alert(locale.info,"Not implemented yet!");
             break;
         }
+    }
+
+    this.downloadRasterWindow=function(lay,url)
+    {
+        var MapExt=MM.map.getView().calculateExtent(MM.map.getSize());
+        var newbox=MapExt;
+        var layerName = MM.selectedLayer.getSource().getParams().LAYERS;
+        var tbbox = MM._getBbox(layerName);
+        var disabled=false;
+        var fullChecked=false;
+        var displayChecked=true;
+
+        if(tbbox!=null){
+            var lbbox=ol.proj.transformExtent(tbbox.bbox, tbbox.epsg, MM.map.getView().getProjection().getCode())
+
+            console.log(MapExt);
+            console.log(lbbox);
+
+            newbox=[
+                Math.max(MapExt[0],lbbox[0]),
+                Math.max(MapExt[1],lbbox[1]),
+                Math.min(MapExt[2],lbbox[2]),
+                Math.min(MapExt[3],lbbox[3]),
+            ];
+
+            console.log(newbox);
+
+            if(newbox[0]>newbox[2] || newbox[1] > newbox[3]){
+                newbox=null;
+                disabled=true;
+                displayChecked=false;
+                fullChecked=true;
+            }
+        }
+
+        var item={
+            xtype:'form',
+            items:[
+                {   xtype:'fieldcontainer',
+                    fieldLabel: locale.format,
+                    locales: ['format'],
+                    layout: 'vbox',
+                    items:[
+                        {   xtype:'radiofield',
+                            boxLabel: locale.fullDatum,
+                            locales:['fullDatum'],
+                            id:'mte-downlod-fullraster',
+                            name:'outformat',
+                            inputValue:'full',
+                            checked:fullChecked
+                        },
+                        {   xtype:'radiofield',
+                            boxLabel: locale.displayedArea,
+                            locales:['displayedArea'],
+                            id:'mte-downlod-displayedArea',
+                            name:'outformat',
+                            inputValue:'application/json',
+                            checked:displayChecked,
+                            disabled:disabled
+                        }
+                    ]
+                }
+            ],
+            buttons:[
+                ,
+                {   text: locale.cancel,
+                    locales: ['cancel'],
+                    iconCls: 'fas fa-window-close',
+                    style: {
+                        backgroundColor: 'red'
+                    },
+                    handler: function(btn,eOpts){
+                        var window=btn.up('window');
+                        window.close();
+                    }
+                },
+                {   text: locale.download,
+                    locales: ['download'],
+                    iconCls: 'fas fa-download',
+                    lay:lay,
+                    rUrl:url,
+                    newbox:newbox,
+                    handler:function(btn,eOpts){
+                        var form=btn.up('form');
+                        var lay=btn.lay;
+                        var url=btn.rUrl;
+                        var dltype=lay.getProperties().MTConfig.references.download;
+                        var newbox=btn.newbox;
+
+                        if(form.getValues().outformat=='full'){
+                            Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                            location.href=url;
+                        }
+                        else{
+                            var prj=MM.map.getView().getProjection().getCode().split(':')[1];
+                            if(newbox != null){
+                                if(dltype=='local'){
+                                        url+='&bb='+newbox+'&bbprj='+prj;
+                                }else{
+                                    var x='('+newbox[0]+','+newbox[2]+')';
+                                    var y='('+newbox[1]+','+newbox[3]+')';
+                                    url=url+'&SUBSET=X'+x+'&SUBSET=Y'+y+'&SUBSETTINGCRS=http://www.opengis.net/def/crs/EPSG/0/'+prj;
+                                }
+                            }
+                            console.log(url);
+                            Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                            location.href=url;
+                        }
+                        btn.up('window').close();
+                    }
+                }
+            ]
+        };
+
+        Ext.create('Ext.window.Window',{
+            title: locale.download,
+            locales: ['download'],
+            iconCls: 'fas fa-download',
+            modal:true,
+            height: 200,
+            width: 300,
+            layout: 'fit',
+            scrollabel:true,
+            modal:true,
+            items:item
+        }).show();
     }
 
     this._downloadLayerUrl=function(type,lay)
@@ -11274,13 +11410,20 @@ function MapManager()
                 url+='&outputFormat=shape-zip';
             break;
             case 'wcs':
+                var downloadType= lay.getProperties().MTConfig.references.download;
+                var layerName= lay.getProperties().MTConfig.name
                 var typeName = lay.getSource().getParams().LAYERS;
                 var names=typeName.split(':');
                 var name=names[names.length-1];
                 var time='';
                 if(lay.getSource().getParams().TIME != undefined)
-                    time='_'+lay.getSource().getParams().TIME;
-                url= baseUrl + 'service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName + '&filename=' + name+time+'.tif';
+                        time='_'+lay.getSource().getParams().TIME;
+                if(downloadType=='local'){
+                    url='server/download.php?layer='+layerName+ '&filename=' + name+time+'.tif';
+                }
+                else{
+                    url= baseUrl + 'service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName + '&filename=' + name+time+'.tif';
+                }
             break;
         }
         return url;
