@@ -817,7 +817,7 @@ switch($mode){
 					debugging('<b>datas</b>',$datas);
 				//var_dump($data);echo "<br>";
 				$datum = $datas['references']['datum'];
-				$datum_data = $datas['references']['datumdata'];
+				//$datum_data = $datas['references']['datumdata']; // NON USATO!!!
 				$idfield = ( isset($datas['references']['idfield']) ? $datas['references']['idfield'] : 'gid' );
 				if ($sort=='') {
 					$sort = $idfield;

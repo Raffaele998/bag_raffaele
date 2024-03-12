@@ -825,8 +825,10 @@ function MapManager()
             var visibleLayers=[];
             for(var i in allLayers){
                 if(allLayers[i].getVisible()){
-                    if(allLayers[i].getProperties().MTConfig.group!='special' && allLayers[i].getProperties().MTConfig.group!='baselayer'){
-                        visibleLayers.push(allLayers[i]);
+                    if(allLayers[i].getProperties().MTConfig!=undefined){
+                        if(allLayers[i].getProperties().MTConfig.group!='special' && allLayers[i].getProperties().MTConfig.group!='baselayer'){
+                            visibleLayers.push(allLayers[i]);
+                        }
                     }
                 }
             }
@@ -3771,7 +3773,6 @@ function MapManager()
                                 if(result.success){
                                     Ext.Msg.alert('Success', locale.success);
                                     Ext.getCmp('userLayerUploadWin').close();
-                                    console.log(result);
                                     LP.addUserLoadedLayers({name:result.fname,url:result.url});
                                     MM._userKMLAdd(result.fname,result.url);
                                 }
@@ -3850,8 +3851,8 @@ function MapManager()
             var pid=layer.getProperties().MTConfig.references.dynamicStyle;
             plugins_dispatcher(pid,layer,null,null);
         } catch(error) {
-            console.log('Dynamic Style:');
-            console.log(error);
+            console.error('Dynamic Style:');
+            console.error(error);
         }
     }
 
@@ -3862,7 +3863,6 @@ function MapManager()
         var details=(layer==null) ? null : layer.getProperties().MTConfig;
 
         var legendabaseurl=this._legendURL(layer);
-        console.log(legendabaseurl);
         if(layer!=null){
 
             if(layer.getProperties().MTConfig.references != undefined){
@@ -9098,7 +9098,7 @@ function MapManager()
             }            
         }
         catch(error){
-            console.log(error);
+            console.error(error);
         }
     }
 
@@ -9571,10 +9571,22 @@ function MapManager()
     {
         var geometryExist=true;
         var srs = MM.map.getView().getProjection().getCode();
-        if (typeof record.get('geometry') != 'undefined') {
-            var coor = record.get('geometry').coordinates;
-            var geometryType = record.get('geometry').type;
-            var srs = record.get('srs');
+        if(record!=null){
+            if (typeof record.get('geometry') != 'undefined') {
+                var coor = record.get('geometry').coordinates;
+                var geometryType = record.get('geometry').type;
+                var srs = record.get('srs');
+            }
+            else {
+                if(pixelCoor!=null){
+                    var coor = pixelCoor;
+                    var geometryType = 'Point';
+                    var srs = MM.map.getView().getProjection().getCode();
+                }
+                else{
+                    geometryExist=false;
+                } //possibili record senza geometrie
+            }
         }
         else {
             if(pixelCoor!=null){
@@ -9601,7 +9613,7 @@ function MapManager()
             color = config.graph.colors[featLength % colorLength];
         }
 
-        if(geometryExist){
+        if(geometryExist & record !=null){
             var featIdValue;
             try{
                 var layerIdfld=lay.getProperties().MTConfig.references.idfield;
@@ -9614,7 +9626,7 @@ function MapManager()
             MM.setMarker(geometryType, coor, srs, featLength, color, 'gridPoint' + lay.getProperties().MTConfig.idx,'infoGrid',undefined,featIdValue);
         }
         else{
-            Ext.Msg.alert(locale.alert, locale.noGeometry);
+            //Ext.Msg.alert(locale.alert, locale.noGeometry);
         }
 
         return {color:color,number:featLength, coor, srs, geometryType};
@@ -9822,7 +9834,7 @@ function MapManager()
     {
         var columns= new Array();
         var hidden=false;
-        if(gridOptions==null){
+        if(type=='zSResult' || gridOptions==null){
             for (var i = 0; i < fields.length; i++){
                 if((fields[i].name != 'geometry') && (fields[i].name!='_new_geom') && (fields[i].name != 'srs') && (fields[i].name != 'fidx') && (typeof fields[i].name != 'undifined')) {
                     if(type == 'zSResult') {
@@ -11268,17 +11280,12 @@ function MapManager()
         if(tbbox!=null){
             var lbbox=ol.proj.transformExtent(tbbox.bbox, tbbox.epsg, MM.map.getView().getProjection().getCode())
 
-            console.log(MapExt);
-            console.log(lbbox);
-
             newbox=[
                 Math.max(MapExt[0],lbbox[0]),
                 Math.max(MapExt[1],lbbox[1]),
                 Math.min(MapExt[2],lbbox[2]),
                 Math.min(MapExt[3],lbbox[3]),
             ];
-
-            console.log(newbox);
 
             if(newbox[0]>newbox[2] || newbox[1] > newbox[3]){
                 newbox=null;
@@ -11357,7 +11364,6 @@ function MapManager()
                                     url=url+'&SUBSET=X'+x+'&SUBSET=Y'+y+'&SUBSETTINGCRS=http://www.opengis.net/def/crs/EPSG/0/'+prj;
                                 }
                             }
-                            console.log(url);
                             Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
                             location.href=url;
                         }

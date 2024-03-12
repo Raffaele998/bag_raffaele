@@ -269,3 +269,7 @@ changeLOG:
     20240209
         Aggiunta la possibilità di scaricare i raster locali e il subset rispetto alla visualizzazione
         Versione 2.15.0
+    20240304
+        Corretto problema con info.
+    20240312
+        Aggiornato OpenLayers alla versione 9.0.0

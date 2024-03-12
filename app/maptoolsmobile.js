@@ -468,7 +468,7 @@ function MapManagerMobile()
             target: 'map',
             renderer: 'canvas',
             view: view,
-            controls: ol.control.defaults({
+            controls: ol.control.defaults.defaults({
                 attributionOptions: /** @type {olx.control.AttributionOptions} */ ({
                     collapsible: false
                 })
