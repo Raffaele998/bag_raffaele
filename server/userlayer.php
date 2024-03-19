@@ -21,8 +21,27 @@ $ext = strtolower($pi['extension']);
 //echo "URL " : echo "$urldir/$fname <br>";
 
 if ($ext=='kml') {
+	$ofn = "$datadir/0_$fname.log";
+	$of = fopen($ofn,"w");
 	$fnamegg = 'N/A';
-	$rc = move_uploaded_file($_FILES['file']['tmp_name'], "$datadir/$fname");
+	if (true) {
+		$rc = move_uploaded_file($_FILES['file']['tmp_name'], "$datadir/0_$fname");
+		$cmd = "ogrinfo -q $datadir/0_$fname";
+		fwrite($of,"$cmd\n");
+		$res = [];
+		exec($cmd,$res);
+		fwrite($of,count($res) ."\n");
+		fwrite($of,"$res[0]\n");
+		$ll = explode(' ',$res[0]);
+		$layname = $ll[1];
+		$cmd = "ogr2ogr -f LibKML -sql 'SELECT FID AS id,* FROM \"$layname\"' $datadir/$fname $datadir/0_$fname";
+		fwrite($of,"$cmd\n");
+		$res = [];
+		exec($cmd,$res);
+	}
+	else {
+		$rc = move_uploaded_file($_FILES['file']['tmp_name'], "$datadir/$fname");
+	}
 	$rcs = ($rc ? 'T' : 'F');
 }
 else if ($ext=='geojson') {

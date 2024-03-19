@@ -430,7 +430,7 @@ if($dbg) {
 	debugging("<b>_REQUEST</b>",$_REQUEST);
 }
 
-$params = json_decode($_REQUEST['params'],true);
+$params = (isset($_REQUEST['params']) ? json_decode($_REQUEST['params'],true) : null);
 if (true) {
 	$extraparams = array();
 	if (isset($params)) {
@@ -466,15 +466,14 @@ else {	// NON USABILE
 
 if($dbg) debugging("<b>params</b>",$params);
 
-$layer_type = $_REQUEST['layer_type'];
+$layer_type = (isset($_REQUEST['layer_type']) ? $_REQUEST['layer_type'] : '');
 
 if ($dbg) {
 	debugging('<b>layer_type</b>',$layer_type);
 	debugging('<b>layer_name</b>',$params['layer_name']);
 }
 
-$base = $params['url'];
-
+$base = (isset($params['url']) ? $params['url'] : '');
 
 switch($mode){
 	case 'update':

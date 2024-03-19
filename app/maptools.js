@@ -708,7 +708,9 @@ function MapManager()
                             MM._requestParse('wfs-reverse', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.table, {coor:coor}, ctrlKey);
                         }
                         else{
-                            MM._requestParse('GeoJSONTReverse',null,lay, lay.getProperties().MTConfig.title + ' - ' + locale.table, {coor:coor}, ctrlKey);
+                            var fid=lay.getProperties().MTConfig.references.idfield;
+                            var gid=lay.getSource().getFeaturesAtCoordinate(coor)[0].values_[fid];
+                            MM._requestParse('GeoJSONTReverse',null,lay, lay.getProperties().MTConfig.title + ' - ' + locale.table, {coor:coor,gid:gid}, ctrlKey);
                         }
                     }
                     else if((zSTEnabled)){
@@ -717,7 +719,9 @@ function MapManager()
                             MM._requestParse('wfs-reverse2zs', url, lay, lay.getProperties().MTConfig.titlePrefix + ' - ' + locale.table, {coor:coor}, ctrlKey);
                         }
                         else{
-                            MM._requestParse('GeoJSONTReverse2zs',null,lay, lay.getProperties().MTConfig.title + ' - ' + locale.table, {coor:coor}, ctrlKey);
+                            var fid=lay.getProperties().MTConfig.references.idfield;
+                            var gid=lay.getSource().getFeaturesAtCoordinate(coor)[0].values_[fid];
+                            MM._requestParse('GeoJSONTReverse2zs',null,lay, lay.getProperties().MTConfig.title + ' - ' + locale.table, {coor:coor,gid:gid}, ctrlKey);
                         }
                     }
                 }
@@ -2594,7 +2598,7 @@ function MapManager()
                 name: name,
                 title: title==undefined ? name: title,
                 tools: ["info","attributesT","ZSVector","downloadlayer","deleteUL"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
-                idfield: 'gid'
+                references:{idfield: 'gid'}
             }
         };
 
@@ -3821,8 +3825,10 @@ function MapManager()
                 subType: "kml",
                 name: url,
                 title: name,
-                tools: ["info","attributesT","ZSVector","downloadlayer"],//"SBMaster","SBSlave"],//ATTENZIONE adottare
-                //idfield: 'gid'
+                tools: ["info","attributesT","ZSVector","downloadlayer"],//"SBMaster","SBSlave"],
+                references:{
+                    idfield: 'id'
+                }
             }
         }
 
@@ -6860,6 +6866,14 @@ function MapManager()
                         grid.getSelectionModel().select(position);
                         grid.getView().focusRow(grid.getStore().getAt(position));
                     break;
+                    case 'GeoJSONTReverse2zs':
+                        var fid=lay.getProperties().MTConfig.references.idfield;
+                        //var gid = propertiesStore.getAt(0).get(fid);
+                        var grid = Ext.getCmp('infoGrid2zs'+lay.getProperties().MTConfig.idx);
+                        var position = grid.getStore().findExact(fid,gid);
+                        grid.getSelectionModel().select(position);
+                        grid.getView().focusRow(grid.getStore().getAt(position));
+                    break;
                     case 'GeoJSON2zs':
                         MM._infoGrid(propertiesStore, title, lay, 'infoGrid2zs');
                     break;
@@ -8163,7 +8177,7 @@ function MapManager()
                 //Ext.Msg.alert(locale.alert,'Work in Progress!');
                 var selectedGeometries = Ext.getCmp(type+layerID).getSelection();
                 if(selectedGeometries.length>0){
-                    var idF= lay.getProperties().MTConfig.idfield;
+                    var idF= lay.getProperties().MTConfig.references.idfield;
                     var ids='';
                     for (var i in selectedGeometries){
                         ids += (i==0)? selectedGeometries[i].get(idF) : ','+selectedGeometries[i].get(idF);
@@ -8182,7 +8196,7 @@ function MapManager()
                     }
 
                     if(lay.getProperties().MTConfig.type == 'GeoJSON'){
-                        params.mastergeom= Ext.JSON.encode(MM._propertiesStoreData2GeoJSON(selectedGeometries));
+                        params.mastergeom= Ext.JSON.encode(MM._propertiesStoreData2GeoJSON(selectedGeometries,idF));
                     }
 
                     var slave= MM._getLayerByName(slaveName);
@@ -8402,7 +8416,7 @@ function MapManager()
                 var vectorsData = Ext.create('Ext.data.Store',{
                     fields: ['date', 'name', 'title'],
                     data:vecData
-                });length
+                });
 
                 if(Ext.ClassManager.isCreated('comboINTData'+layerID) || (typeof Ext.getCmp('comboINTData'+layerID)!='undefined')){
                     Ext.getCmp('comboINTData'+layerID).destroy();
@@ -8440,7 +8454,7 @@ function MapManager()
                             Ext.Msg.alert(locale.alert,locale.selectVector);
                         }
                         else{
-                            var idfield = lay.getProperties().MTConfig.idfield;
+                            var idfield = lay.getProperties().MTConfig.references.idfield;
                             var layer = selectedVector.get('name');
                             var date = selectedVector.get('date');
                             var titlePrefix = selectedVector.get('title');
@@ -8477,7 +8491,7 @@ function MapManager()
                                     date: date,
                                     shp: '',
                                     feat: feat,
-                                    geom: Ext.JSON.encode(MM._propertiesStoreData2GeoJSON(selectedGeometries)),
+                                    geom: Ext.JSON.encode(MM._propertiesStoreData2GeoJSON(selectedGeometries,idfield)),
                                     idfield: idfield,
                                     srs:store.getAt(0).get('srs'),
                                     start: (getCookie('from') == null) ? '' : dateToString(new Date(getCookie('from'))),
@@ -8517,10 +8531,12 @@ function MapManager()
                     textAlign:config.button.textAlign,
                     iconAlign: config.button.iconAlign,
                     tooltip: locale.zonalStatistics,
+                    idfield:idfield,
                     locales: ['zonalStatistics','zonalStatistics'],
                     handler: function(button) {
                         var selectedGeometries = Ext.getCmp(type+lay.getProperties().MTConfig.idx).getSelection();
                         var selectedRaster = Ext.getCmp('comboRaster'+layerID).getSelection();
+                        idfield=button.idfield;
                         if(selectedGeometries.length == 0){
                             Ext.Msg.alert(locale.alert,locale.selectPolygons);
                         }
@@ -8528,7 +8544,8 @@ function MapManager()
                             Ext.Msg.alert(locale.alert,locale.selectRaster);
                         }
                         else{
-                            var idfield = lay.getProperties().MTConfig.idfield;
+                            if(idfield==undefined) 
+                                idfield = lay.getProperties().MTConfig.references.idfield;
                             var layer = selectedRaster.get('name');
                             var date = selectedRaster.get('date');
                             var titlePrefix = selectedRaster.get('title');
@@ -8565,7 +8582,7 @@ function MapManager()
                                     date: date,
                                     shp: '',
                                     feat: feat,
-                                    geom: Ext.JSON.encode(MM._propertiesStoreData2GeoJSON(selectedGeometries)),
+                                    geom: Ext.JSON.encode(MM._propertiesStoreData2GeoJSON(selectedGeometries,idfield)),
                                     idfield: idfield,
                                     srs:store.getAt(0).get('srs'),
                                     start: (getCookie('from') == null) ? '' : dateToString(new Date(getCookie('from'))),
@@ -9010,7 +9027,6 @@ function MapManager()
                                         failure: function (response, opts) {
                                             success=true;
                                             error='server-side failure with status code ' + response.status;
-                                            debugger;
                                         }
                                     });
 
@@ -9342,7 +9358,7 @@ function MapManager()
                 if(gridOptions.fields[i].editable!=undefined){
                     if(gridOptions.fields[i].editable){
                         for(var j in fields){
-                            if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
+                            if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.references.idfield){
                                 if(gridOptions.fields[i].dataIndex==fields[j].name){
                                     var editMode = (gridOptions.fields[i].editMode!=undefined)? editMode=gridOptions.fields[i].editMode : null;
                                     var extras= (gridOptions.fields[i].extras!=undefined)? extras=gridOptions.fields[i].extras : null;
@@ -9371,7 +9387,7 @@ function MapManager()
                 if(gridOptions.fields[i].delfield!=undefined){
                     if(gridOptions.fields[i].delfield){
                         for(var j in fields){
-                            if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.idfield){
+                            if(gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.fidfield && gridOptions.fields[i].dataIndex!=lay.getProperties().MTConfig.references.idfield){
                                 if(gridOptions.fields[i].dataIndex==fields[j].name){
                                     data.push({text:gridOptions.fields[i].text,dataIndex:gridOptions.fields[i].dataIndex,type:fields[j].type});
                                 }
@@ -10086,19 +10102,22 @@ function MapManager()
         }
     }
 
-    this._propertiesStoreData2GeoJSON = function(data)
+    this._propertiesStoreData2GeoJSON = function(data,idfield)
     {
         var features= new Array();
         var srs;
 
         for(var idx in data){
             srs= data[idx].data.srs;
+            var properties={};
+            properties[idfield]=data[idx].data[idfield];
             var feature={
                 "type":"Feature",
                 "geometry": data[idx].data.geometry,
-                "properties": {
+                "properties":properties
+                /*"properties": {
                     "gid": data[idx].data.gid,
-                }
+                }*/
             }
             features.push(feature)
         }

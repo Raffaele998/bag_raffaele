@@ -496,14 +496,14 @@ else {	// NON USABILE
 
 if($dbg) debugging("<b>params</b>",$params);
 
-$layer_type = $_REQUEST['layer_type'];
+$layer_type = (isset($_REQUEST['layer_type']) ? $_REQUEST['layer_type'] : '');
 
 if ($dbg) {
 	debugging('<b>layer_type</b>',$layer_type);
 	debugging('<b>layer_name</b>',$params['layer_name']);
 }
 
-$base = $params['url'];
+$base = (isset($params['url']) ? $params['url'] : '');
 $start = ( isset($_REQUEST['start']) ? $_REQUEST['start'] : 0 );
 $limit = ( isset($_REQUEST['limit']) ? $_REQUEST['limit'] : 0 );
 //FILTERING
@@ -1448,7 +1448,7 @@ switch($mode){
 		$layer_name = $params['layer_name'];
 		$datas = find('datasets','layer_name',$layer_name);
 		$table = $datas['references']['datum'];
-		$table_data = $datas['references']['datumdata'];
+		$table_data = (isset($datas['references']['datumdata']) ? $datas['references']['datumdata'] : '');
 
 		// recupera colonne e tipi dalla tabella nel DB
 		$sql = "select column_name,data_type,udt_name from information_schema.columns where table_name='$table'";

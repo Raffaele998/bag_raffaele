@@ -19,8 +19,6 @@ require_once('find_layer.php');
 require_once('gdal.php');
 require_once('debug.php');
 
-
-
 /*
 verifica della incoerenza della geometria dei raster
 
@@ -122,13 +120,17 @@ $codepath = "/opt/gdalx";
 $at = '-at';		// enable all-touched mode
 
 $zatable = "zaresults";
-
 	$act = ( isset($_REQUEST['act']) ? $_REQUEST['act'] : '' );
 	$dbg = ( isset($_REQUEST['debug']) ? $_REQUEST['debug'] : false );
+	$timing = ( isset($_REQUEST['timing']) ? $_REQUEST['timing'] : false );
 	$stop = ( isset($_REQUEST['stop']) ? $_REQUEST['stop'] : false );
 
+	$time0 = time();
+	if ($timing || $dbg) {
+		echo "<b>START TIME </b> $time0<br>";
+	}
 	if ($dbg)
-		echo "<b>ZATABLE</b> '$zatbl' '$zatable'<br>";
+		echo "<b>ZATABLE</b> '$zatable'<br>";
 
 	if (isset($_REQUEST['start'])) {			// supporto per data iniziale/data finale
 		if ($_REQUEST['start']=='') {
@@ -162,8 +164,8 @@ $zatable = "zaresults";
 	$jj = time();
 	$ii = 0;
 
-	$layer = $_REQUEST['layer']; 										// il raster o la time series su cui calcolare lo ZA
-	$datein = ( isset($_REQUEST['date']) ?  $_REQUEST['date'] : '' );		// la data su cui calcolare, se vuota per tutte le date
+$layer = $_REQUEST['layer']; 							// il raster o la time series su cui calcolare lo ZA
+	$datein = ( isset($_REQUEST['date']) ?  $_REQUEST['date'] : '' );	// la data su cui calcolare, se vuota per tutte le date
 	$shp = ( isset ($_REQUEST['shp']) ? $_REQUEST['shp'] : '' );		// lo shape su cui calcolare lo ZA
 	$feat = ( isset($_REQUEST['feat']) ?  $_REQUEST['feat'] : '' );		// il/i poligoni su cui calcolare lo ZA, se vuoto per tutti i poligoni
 	$featv = explode(',',$feat);
@@ -179,6 +181,9 @@ $zatable = "zaresults";
 	$dslayer = $rc[1];
 
 	if ($geom!='') {
+		if ($dbg) {
+			echo "<b>SAVE_GEOM</b><br>";
+		}
 		$i = time();
 		$geomlayer = "ZG$i";
 		$geomshp = "/tmp/ZG$i.json";
@@ -186,6 +191,11 @@ $zatable = "zaresults";
 		$f = fopen($geomfname,"w");
 		fwrite($f,$geom);
 		fclose($f);
+		if ($dbg) {
+		@$f = fopen("/home/luigi/ttt/xxx.json","w");
+		@fwrite($f,$geom);
+		@fclose($f);
+		}
 	}
 	if ($dbg)
 		echo "<b>SHP</b> $shp<br>";
@@ -201,7 +211,7 @@ $zatable = "zaresults";
 		$zaontbl = false;
 	}
 	if ($dbg)
-		echo "<b>DSSHP</b> $dsshp<br>";
+		echo "<b>DSSHP</b> " . (isset($dsshp) ? $dsshp : '<MISSING>' ) . "<br>";
 	if ($dslayer['type']=='tsraster') {
 		if ($datein=='') {
 			foreach($dslayer['date'] as $dt) {
@@ -244,16 +254,19 @@ $zatable = "zaresults";
 // 		-sql $sql
 // 		-l $layername
 // 		-where $where
-	$OType = "Int32";												// tipo di dato per il raster di mascheratura
+	$OType = "Int32";							// tipo di dato per il raster di mascheratura
 	$sql = '';
-	if ($geom!='') {								// e' usato ????
+	if ($geom!='') {							// e' usato da i poligoni temporanei ( disegnati o caricati )
 		$mode = 'json';
 		$layername = $geomlayer;
-		$srcfld = 'gid';
+		$srcfld = $_REQUEST['idfield'];
+		$xsrcfld = $_REQUEST['idfield'];
 		//$where = ( $feat=='' ? '' : "-where '$srcfld in ($feat)'" );
 		$where = '';
 		$OGRsrc = $geomfname;
 		$srclayer = '';
+		$srclayerx = '';
+		$ssrs = ''; // -s_srs ' . $_REQUEST['srs'];
 	}
 	else {
 		$mode = 'shape';
@@ -281,6 +294,7 @@ $zatable = "zaresults";
 	}
 
 	if ($dbg) {
+			echo "<b>DSSHP</b> $mode<br>";
 			echo "<b>DSSHP</b> $layername<br>";
 			echo "<b>DSSHP</b> $srcfld<br>";
 			echo "<b>DSSHP</b> $xsrcfld<br>";
@@ -346,7 +360,7 @@ $zatable = "zaresults";
 //			$cmd = "ogr2ogr -f GeoJSON -a_srs EPSG:3857 -t_srs EPSG:3857 $where /vsistdout $tmpshp $OGRsrc $srclayer";
 			$cmd = "ogr2ogr -f GeoJSON -a_srs EPSG:3857 -t_srs EPSG:3857 $ogrsql /vsistdout $tmpshp $OGRsrc";
 			if ($dbg) 
-				echo "$cmd<br>";
+				echo "<b>OGR2OGR_A</b> $cmd<br>";
 			$res = [];
 			exec($cmd,$res);
 			$geojsonx = '';
@@ -423,8 +437,8 @@ $zatable = "zaresults";
 				$srcinfo_old = array();
 				foreach($datex as $date) {										// per tutte le date ...
 					$nn++;
-					if ($dbg)
-						echo "<b>PROCESSING $date</b><br>";
+					if ($timing||$dbg)
+						echo "<b>PROCESSING (" . $nn . ") " . $date . "</b> " . (time()-$time0) . "<br>";
 					$srcraster = "../$datapath/" . $dslayer['references']['datum'] . $date . '.tif' ;
 					if($dbg) echo "SOURCE: $srcraster<br/>";
 					$srcinfo = gdalinfo($srcraster);
@@ -470,7 +484,7 @@ $zatable = "zaresults";
 								echo "NOMATCH<br>";
 							$nr++;
 							$srcinfo_old = $srcinfo;
-							// $i = time();
+							$i = time();
 							$tmplayer = "ZSH_" . $jj . "_$i";
 							$tmpshp = "/tmp/$tmplayer.shp";
 							$i++;
@@ -478,14 +492,14 @@ $zatable = "zaresults";
 							// riproietta lo shape nell proiezione del raster
 							$cmd = "ogr2ogr -a_srs EPSG:$SRID -t_srs EPSG:$SRID $ssrs $tmpshp $OGRsrc $srclayerx";
 							if ($dbg)
-								echo "OGR2OGR CMD: $cmd<br>";
+								echo "OGR2OGR_B CMD: $cmd<br>";
 							$rrx = array();
 							exec($cmd,$rrx);
 							if ($dbg) {
-								echo "OGR2OGR OUT: ";var_dump($rrx);echo "<br>";
+								echo "OGR2OGR_B OUT: ";var_dump($rrx);echo "<br>";
 							}
 							// rasterizza lo shape 
-							$xsrcfld = txlsrcfld($srcfld);
+							//NON PIU' FATTO SOPRA $xsrcfld = txlsrcfld($srcfld);
 							$cmd = "gdal_rasterize $at -a $xsrcfld $where -l $tmplayer -a_srs EPSG:$SRID -a_nodata -99999 -init -99999 -tr $pxsz -ot $OType $tmpshp $tmpdst";	
 							if ($dbg)
 								echo "GDAL_RASTERIZE CMD: $cmd<br>";
@@ -586,7 +600,7 @@ $zatable = "zaresults";
 					// riproietta lo shape nell proiezione del raster
 					$cmd = "ogr2ogr -a_srs EPSG:$SRID -t_srs EPSG:$SRID $ssrs $tmpshp $OGRsrc $srclayerx";
 					if ($dbg)
-						echo "OGR2OGR CMD: $cmd<br>";
+						echo "OGR2OGR_C CMD: $cmd<br>";
 					exec($cmd);
 					// rasterizza lo shape 
 					$cmd = "gdal_rasterize $at -a $srcfld $where -l $tmplayer -a_srs EPSG:$SRID -a_nodata -99999 -init -99999 -tr $pxsz -ot $OType $tmpshp $tmpdst";	
@@ -624,6 +638,8 @@ $zatable = "zaresults";
 			}
 		}
 	}
+	if ($timing||$dbg)
+		echo "<b>END TIME</b> ". (time()-$time0) . "<br>";
 	if ($dbg)
 		var_dump($outputv);
 	$outputv['rasters'] = $nn;
