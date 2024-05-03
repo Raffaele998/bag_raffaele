@@ -187,9 +187,9 @@
 	background-image: url("icone_attive/16x16_tool-temp.png");
 }
 .mainIcon{
-	background-image: url("../logos/Iride_PATCH_64.png");
+	background-image: url("../logos/logo_ARIES_MTEs.png") !important;
 	width: 64px !important;
-  	height: 64px !important;
+  	height: 37px !important;
   	font-size: 64px !important;
   	/*color: #157fcc !important;*/
   	background-position: center center;

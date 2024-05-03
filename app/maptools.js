@@ -12,6 +12,23 @@ var __pendingTiles=0;
 var __maxPendigTiles=0;
 var geolocation,accuracyFeature,trackPositionFeature,trackVector,lastTrack=null;
 
+Ext.define('yearModelSeries',{
+    extend: 'Ext.data.Model',
+    fields:[
+        {name:'id', type:'int'},
+        {name:'year',type:'string'}
+    ]
+});
+
+Ext.create('Ext.data.ArrayStore', {
+    model: 'yearModelSeries',
+    id: 'yearStoreSeries',
+    autoLoad:false,
+    data: [
+       [1, 'none']
+    ]
+})
+
 function serializer(config){
     return {value:config.value,property:config.property,operator:this.getOperator()}
 }
@@ -372,6 +389,100 @@ function MapManager()
     {
         setCookie('layersHooked',value);
         this.layersHooked = value;
+    }
+
+    this.setFirstDate = function(fdate)
+    {
+        this.firstDate=fdate;
+        var year = fdate.getFullYear();
+        var yid=Ext.StoreManager.lookup('yearStoreSeries').findExact('year',year);
+        if(yid==-1){
+            var record=Ext.create('yearModelSeries',{
+                id: year,
+                year: year
+            });
+            Ext.StoreManager.lookup('yearStoreSeries').add(record);
+            //Ext.StoreManager.lookup('yearStoreSeries').update();
+        }
+        if(Ext.getCmp('MTE_startDate')!=undefined){
+            Ext.getCmp('MTE_startDate').setMinValue(fdate);
+            Ext.getCmp('MTE_startDate').setValue(fdate);
+            setCookie('from',fdate);
+            this.chkDefaultPeriod('start',fdate);
+        }
+    }
+
+    this.getFirstDate = function()
+    {
+        return this.firstDate;
+    } 
+
+    this.setLastDate = function(ldate)
+    {
+        this.lastDate=ldate;
+        var year = ldate.getFullYear();
+        var yid=Ext.StoreManager.lookup('yearStoreSeries').findExact('year',year);
+        if(yid==-1){
+            var record=Ext.create('yearModelSeries',{
+                id: year,
+                year: year
+            });
+            Ext.StoreManager.lookup('yearStoreSeries').add(record);
+            //Ext.StoreManager.lookup('yearStoreSeries').update();
+        }
+        if(Ext.getCmp('MTE_endDate')!=undefined){
+            Ext.getCmp('MTE_endDate').setMaxValue(ldate);
+            Ext.getCmp('MTE_endDate').setValue(ldate);
+            setCookie('to',ldate);
+            this.chkDefaultPeriod('end',ldate);
+        }
+    }
+
+    this.chkDefaultPeriod = function(type, value){
+        //debugger;
+        if(config.timeSeries != undefined && config.timeSeries.customPeriod == true){
+            if(config.timeSeries.defaultPeriod != undefined && config.timeSeries.defaultPeriod != false){
+                var period=config.timeSeries.defaultPeriod.split(' ');
+                switch(type){
+                    case 'start':
+                        if(getCookie('to')!=null){
+                            var s=Ext.Date.subtract(new Date(getCookie('to')),Ext.Date[period[1].toUpperCase()],period[0]);
+                            if(s > value){
+                                Ext.getCmp('MTE_startDate').setValue(s);
+                                setCookie('from',s);
+                            }
+                        }
+                        break;
+                    case 'end':
+                        var s=Ext.Date.subtract(value,Ext.Date[period[1].toUpperCase()],period[0]);
+                        if(s > new Date(getCookie('from'))){
+                            Ext.getCmp('MTE_startDate').setValue(s);
+                            setCookie('from',s);
+                        }
+                        break;
+                    case 'default':
+                        var s = Ext.Date.subtract(MM.lastDate,Ext.Date[period[1].toUpperCase()],period[0]);
+                        Ext.getCmp('MTE_endDate').setValue(MM.lastDate);
+                        setCookie('to',MM.lastDate);
+                        if(s > MM.firstDate){
+                            Ext.getCmp('MTE_startDate').setValue(s);
+                            setCookie('from',s);
+                        } else {
+                            Ext.getCmp('MTE_startDate').setValue(MM.firstDate);
+                            setCookie('from',MM.firstDate);
+                        }
+                    break;
+                    default:
+                        console.error('*** INVALID VALUE FOR TYPE: '+type+' ***');
+                        break;
+                }
+            }
+        }
+    }
+
+    this.getLastDate = function()
+    {
+        return this.lastDate;
     }
 
     /**mapInit
@@ -1851,20 +1962,20 @@ function MapManager()
                     if(__pendingTiles>0){
                         __pendingTiles--;
                         var perc=(__maxPendigTiles- __pendingTiles)/__maxPendigTiles;
-                        p.updateProgress(perc,Math.round(perc*100)+'%',true)
+                        p.updateProgress(perc,Math.round(perc*100)+'% loading...',true)
                     }
                     if(__pendingTiles==0){
-                        p.updateProgress(0,'Ready...');
+                        p.updateProgress(0,'Ready!');
                     }
                 });
                 myConfig.source.on('tileloaderror', function(){
                     if(__pendingTiles>0){
                         __pendingTiles--;
                         var perc=(__maxPendigTiles- __pendingTiles)/__maxPendigTiles;
-                        p.updateProgress(perc,Math.round(perc*100)+'%',true)
+                        p.updateProgress(perc,Math.round(perc*100)+'% loading...',true)
                     }
                     if(__pendingTiles==0){
-                        p.updateProgress(0,'Ready...');
+                        p.updateProgress(0,'Ready!');
                     }
                 });
 
@@ -1963,11 +2074,13 @@ function MapManager()
             if(myConfig.MTConfig.allDate.length>0){
                 var a= new Date(dateFromString(myConfig.MTConfig.allDate[0]));
                 var b= new Date(dateFromString(myConfig.MTConfig.allDate[myConfig.MTConfig.allDate.length-1]))
-                if((this.firstDate==null)||(a<this.firstDate)){
-                    this.firstDate=a;
-                }
-                if((this.lastDate==null)||(b>this.lastDate)){
-                    this.lastDate=b;
+                if(config.timeSeries != undefined && config.timeSeries.customPeriod == true){
+                    if((this.getFirstDate()==null)||(a<this.getFirstDate())){
+                        this.setFirstDate(a);
+                    }
+                    if((this.getLastDate()==null)||(b>this.getLastDate())){
+                        this.setLastDate(b);
+                    }
                 }
             }
 
@@ -3225,6 +3338,8 @@ function MapManager()
         }
     };
 
+    this.comboPeriod = false;
+
     this.layerPanel = function(lconfig)
     {
         var store=this.layerStore;
@@ -3297,6 +3412,127 @@ function MapManager()
             handler:MM.uploadUserLayer
         }
 
+        var startCalendar={
+            xtype : 'datefield',
+            id : 'MTE_startDate',
+            fieldLabel: "Start", /*locale.start,
+            locales:['start'],
+            labelAlign: 'top',*/
+            labelWidth: 30,
+            width: 137,
+            minValue: MM.getFirstDate(),
+            value: MM.getFirstDate(),
+            listeners:{
+                change: function(field,newValue,oldValue,eOpts){
+                    setCookie('from',newValue);
+                    if(MM.comboPeriod){
+                        MM.comboPeriod=false;
+                    } else {
+                        Ext.getCmp('MTE_yearComboSeries').setValue(Ext.getCmp('MTE_yearComboSeries').getStore().getAt(0));
+                    }
+                }               
+            }
+        }
+
+        var endCalendar={
+            xtype : 'datefield',
+            id : 'MTE_endDate',
+            fieldLabel: "End", /*locale.end,
+            locales:['end'],
+            labelAlign: 'top',*/
+            labelWidth: 30,
+            width: 137,
+            maxValue: MM.getLastDate(),
+            value: MM.getLastDate(),
+            listeners:{
+                change: function(field,newValue,oldValue,eOpts){
+                    setCookie('to',newValue);
+                    if(MM.comboPeriod){
+                        MM.comboPeriod=false;
+                    } else {
+                        Ext.getCmp('MTE_yearComboSeries').setValue(Ext.getCmp('MTE_yearComboSeries').getStore().getAt(0));
+                    }
+                }
+            }
+        }
+
+        var yearCombo={
+            xtype: "combo",
+            fieldLabel: "Year", /*locale.year,
+            locales:["year"],
+            labelAlign: 'top',*/
+            labelWidth: 30,
+            id:'MTE_yearComboSeries',
+            store: Ext.StoreManager.lookup('yearStoreSeries'),
+            autoLoad: false,
+            displayField:'year',
+            width: 100,
+            valueField: 'id',
+            queryMode: 'local',
+            listeners:{
+                afterrender: function(combo, eOpts ){
+                    combo.select(combo.getStore().getAt(0));
+                },
+                select: function(combo, record, eOpts){
+                    if(record.get('id')==1){
+                        Ext.getCmp('MTE_startDate').setValue(new Date(getCookie('from')));
+                        Ext.getCmp('MTE_endDate').setValue(new Date(getCookie('to')));
+                    } else {
+                        var start=new Date(record.get('year')+'-01-01');
+                        var end=new Date(record.get('year')+'-12-31');
+
+                        if(start>=MM.firstDate){
+                            MM.comboPeriod=true;
+                            Ext.getCmp('MTE_startDate').setValue(start);
+                        } else {
+                            MM.comboPeriod=true;
+                            Ext.getCmp('MTE_startDate').setValue(MM.firstDate);
+                        }
+
+                        if(end<=MM.lastDate){
+                            MM.comboPeriod=true;
+                            Ext.getCmp('MTE_endDate').setValue(end);
+                        } else {
+                            MM.comboPeriod=true;
+                            Ext.getCmp('MTE_endDate').setValue(MM.lastDate);
+                        }
+                    }
+                }
+            }
+        }
+
+        var defaultPeriod={
+            xtype: 'button',
+            id:'MTE_defaultPeriod',
+            tooltip: locale.default,
+            /*text: locale.default,
+            textAlign: 'top',
+            iconAlign: 'bottom',*/
+            locales:['default'],
+            iconCls:'fas fa-calendar-range layerTreeBlue',
+            handler: function(button, eOpts){
+                MM.chkDefaultPeriod('default',null);
+                Ext.getCmp('MTE_yearComboSeries').setValue(Ext.getCmp('MTE_yearComboSeries').getStore().getAt(0));
+            }
+        }
+
+        var periodToolbar=null
+        
+        if(config.timeSeries != undefined && config.timeSeries.customPeriod == true){
+            periodToolbar={   
+                xtype: 'toolbar',
+                dock: 'top',
+                scrollable: true,
+                items:[
+                    defaultPeriod,
+                    startCalendar,
+                    endCalendar,
+                    "->",
+                    yearCombo
+                ]
+            }
+        }
+
         var layersConfig={
             layout:'fit',
             id: 'layerpanel',
@@ -3314,9 +3550,10 @@ function MapManager()
                     dock: 'top',
                     scrollable: true,
                     items:[
-                        this._envCombo()
+                        this._envCombo(),
                     ]
                 },
+                periodToolbar,
                 {   xtype:'toolbar',
                     dock: 'top',
                     scrollable:true,
@@ -4068,7 +4305,10 @@ function MapManager()
         var timeGroupGrid= this._timeGroupManager();
 
         var items=[generalPanel];
-        if (this._timeGroupStore.getCount() > 0){
+        /*if (config.timeGroupGrid != null && config.timeGroupGrid === true) {
+            items.push(timeGroupGrid);
+        }*/
+        if(config.timeSeries == undefined || config.timeSeries.customPeriod === false){
             items.push(timeGroupGrid);
         }
 
@@ -4092,18 +4332,18 @@ function MapManager()
                     if(panel.ownerCt.getWidth() < MM.prefWidth){
                         panel.ownerCt.setWidth(MM.prefWidth);
                     }
-                    if(MM.firstDate!=null){
+                    if(MM.getFirstDate()!=null){
                         var from= Ext.getCmp('from');
                         var to= Ext.getCmp('to');
-                        from.setMinValue(MM.firstDate);
-                        from.setMaxValue(MM.lastDate);
-                        to.setMinValue(MM.firstDate);
-                        to.setMaxValue(MM.lastDate);
+                        from.setMinValue(MM.getFirstDate());
+                        from.setMaxValue(MM.getLastDate());
+                        to.setMinValue(MM.getFirstDate());
+                        to.setMaxValue(MM.getLastDate());
                         if(getCookie('from')==null){
-                            from.setValue(MM.firstDate);
+                            from.setValue(MM.getFirstDate());
                         }
                         if(getCookie('to')==null){
-                            to.setValue(MM.lastDate);
+                            to.setValue(MM.getLastDate());
                         }
                     }
                 },
@@ -4900,6 +5140,7 @@ function MapManager()
                         thisField.setValue(oldDate);
                     }else{
                         setCookie('from',newDate);
+                        Ext.getCmp('MTE_startDate').setValue(newDate);
                     }
 
                 }
@@ -4921,13 +5162,14 @@ function MapManager()
                         thisField.setValue(oldDate);
                     }else{
                         setCookie('to',newDate);
+                        Ext.getCmp('MTE_endDate').setValue(newDate);
                     }
                 }
             }
         })
 
         var panelItems=[themeCombo,langCombo,pixelsCombo,legendTab];
-        if(MM.firstDate!=null){
+        if(MM.getFirstDate()!=null){
             panelItems.push(LHCheck);
             panelItems.push(from);
             panelItems.push(to);
@@ -6950,7 +7192,10 @@ function MapManager()
 
         var start=(getCookie('from') == null) ? '' : dateToString(new Date(getCookie('from')));
         var end=(getCookie('to') == null) ? '' : dateToString(new Date(getCookie('to')));
+        //debugger;
         var store=this._timeGroupStore;
+
+        /*
         if(lay.getProperties().MTConfig.timeGroup!==null){
             var timeGroup=lay.getProperties().MTConfig.timeGroup;
             var position=store.findExact('timeGroup',timeGroup);
@@ -6963,6 +7208,7 @@ function MapManager()
                 console.info('no time group found '+ timeGroup);
             }
         }
+        */
 
         MM.totalPoint++;
         var idcontainer='graphContainer'+lay.getProperties().MTConfig.idx;

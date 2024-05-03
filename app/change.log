@@ -273,3 +273,7 @@ changeLOG:
         Corretto problema con info.
     20240312
         Aggiornato OpenLayers alla versione 9.0.0
+    20240503
+        Corretto baco sulla grid dei gruppi temporali
+        Aggiunta la toolbar della scelta del periodo per i grafici delle serie temporali.
+        Versione 2.16.0

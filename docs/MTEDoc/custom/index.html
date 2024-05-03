@@ -1074,6 +1074,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#timeseries-object" class="md-nav__link">
+    timeSeries: object
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1902,6 +1909,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#timeseries-object" class="md-nav__link">
+    timeSeries: object
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2089,6 +2103,7 @@
 <li><a href="#enabled-boolean"><code>infoMultiLayer</code>: boolean</a></li>
 <li><a href="#enabled-boolean"><code>timeNavigator</code>: boolean or object</a></li>
 <li><a href="#enabled-boolean"><code>tabLegend</code>: boolean</a></li>
+<li><a href="#timeseris-object"><code>timeSeries</code>: object</a></li>
 </ul>
 </li>
 </ul>
@@ -2943,6 +2958,21 @@ es.:
 <h3 id="tablegend-boolean"><code>tabLegend</code>: boolean</h3>
 <p>Se settato <em>false</em> le leggende non vengono visualizzate nel <em>tab</em> delle leggende ma in un pannello al disotto dell&apos;albero dei <em>layers</em>.
 Valore di default: <strong><em>true</em></strong>.</p>
+</li>
+<li>
+<h3 id="timeseries-object"><code>timeSeries</code>: object</h3>
+<p>Questo oggetto ha due proprieta:
+<strong>customPeriod</strong>: boolean obbligatorio se settato come <strong><em>true</em></strong> mostra la toolbar con la selezione del periodo rispetto al quale tutte le serie temporale vengono graficate; se settato come <strong><em>false</em></strong> la toolbar non viene mostrato e viene mostratto il gruppo delle serie temporale nel tab <strong><em>preferenze</em></strong>.
+<strong>defaultPeriod</strong>: stringa (intero + unità di tempo, i valori possibili per l'unità di tempo sono: year e month) se settato viene impostato come periodo di default per i grafici delle serie temporali il numero di mesi o anni indicati (es. defaultPeriod: "1 YEAR" un anno a partire dalla data disponibile più recente).
+Se l'oggetto <strong><em>customPeriod</em></strong> non è settato la toolbar della selezione dell'intervallo di tempo per i grafici delle serie temporali non vienemostrata e viene mostrata la griglia dei gruppo temporali.</p>
+<p><strong>NB.:
+Toolbar per la selezione dell'intervallo di tmepo per i grafici delle serie temporali e griglia dei gruppi temporali sono mutualmente esclusivi.</strong></p>
+<p>es.:
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;timeSeries&quot;</span><span class="p">:{</span>
+<span class="w">    </span><span class="nt">&quot;customPeriod&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;defaultPeriod&quot;</span><span class="p">:</span><span class="s2">&quot;1 YEAR&quot;</span>
+<span class="p">}</span>
+</code></pre></div></p>
 </li>
 </ul>
 

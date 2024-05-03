@@ -28,6 +28,7 @@
     "date": "Data",
     "data_graph": "Grafici e dati",
     "datasets": "Datasets",
+    "default": "Default",
     "delete": "Elimina",
     "deleteUL": "Elimina layer utente",
     "deselect": "Deseleziona",
@@ -39,6 +40,7 @@
     "dynamicStyle":"Stile dinamico",
 
     "editGeometry": "Edita la geometria",
+    "end": "Fine",
     "envPanel": "Datasets",
     "expandAll": "Espandi tutto",
     "exportData": "Esporta",
@@ -141,6 +143,7 @@
     "showGraph": "Mostra il grafico",
     "someChangeInDataset": "C&apos;&egrave; un&apos;inconguenza nelle modifiche registrate a l&apos;attuale dataset.",
     "special": "Speciale",
+    "start": "Inizio",
     "startDrawing": "Click per iniziare a disegnare",
     "stopModify": "Fine modifica",
     "style": "Stile",
@@ -176,6 +179,8 @@
     "warning":"Attenzione",
     "waitDownloadFile":"Per favore, attendere lo scaricamento del file!",
     "workspace": "Workspace",
+
+    "year": "Anno",
 
     "zonalStatistics": "Zonal statistics",
     "zoomToPoints": "Zoom sui punti",

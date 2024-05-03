@@ -142,7 +142,7 @@ MTConfig = {
     configDefaults: {
         date: null, tools: [], Actioncolumn: [], tsactioncolumn: [], toolbar: [], tstoolbar: [], allDate: [],
         titlePrefix: null, default: false, type: 'raster', icon: null, references: null, timeGroup: null, edit: null,
-        grid: null, MMHidden: false, geoserverurlsrv: null
+        grid: null, MMHidden: false, geoserverurlsrv: null, timeGroupGrid: null
     },
     isConfigured: function () {
         return (this.dataset === null) ? false : true;
