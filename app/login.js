@@ -2,7 +2,8 @@
 var timeout = 10*60*1000;
 var config;
 var _MTEVersion_
-var isMobile=false;
+var isMobile=true;
+var langStore;
 
 Ext.application({
     name   : 'MTE',
@@ -98,147 +99,206 @@ Ext.application({
 
 	    langLoad();
 
-        if(typeof locale=='undefined'){
-        	fieldLabel = 'Language';
-        }
-        else {
-        	fieldLabel = locale.language;
-        }
-
-        var langCombo = Ext.create('Ext.form.ComboBox',{
-            id: 'languagescombo',
-            fieldLabel: fieldLabel,
-            locales: ['language'],
-            store: langStore,
-            queryMode: 'local',
-            displayField: 'lang',
-            valueField: 'id',
-            value: getCookie('langId'),
-            listeners:{
-                'select': function(combo,record,eOpts){
-                    changeLang(record.get('id'));
-                }
-            }
-        })
-		var loginWidth=400;
-		var mobile='';
-		var labelAlign='left'
-		var style="margin: 200px auto 0px auto;";
-		if(isMobile){
-			mobile+=' mobile';
-			loginWidth= 300;
-			labelAlign='top';
-			var style="margin: 70px auto 0px auto;";
-		}
-
-		var loginItems=[];
-		/*loginItems.push({
-			xtype: 'image',
-			height: 150,
-			//width: 10,
-			margin: '0 0 0 0',
-			src: 'resources/logos/logo_aries.svg'
-			//src: Ext.theme.name === "Aria" ? 'resources/images/SenchaLogoWht.svg' : 'resources/images/SenchaLogoLg.svg'
-		});*/
-		if(!config.noLogin){
-			loginItems.push({	fieldLabel: locale.userName,
-				allowBlank: false,
-				locales:['userName'],
-				name: 'un',
-				//emptyText: 'Type demo for demo version',
-				listeners: {
-					specialkey: function(field, e){
-						if (e.getKey() == e.ENTER) {
-							var form = field.up('form').getForm();
-							submitForm(form);
-						}
-					}
-				}
-			});
-			loginItems.push({	fieldLabel: locale.password,
-				allowBlank: false,
-				locales:['password'],
-				name: 'pswd',
-				//emptyText: 'Type demo for demo version',
-				inputType: 'password',
-				listeners: {
-					specialkey: function(field, e){
-						// e.HOME, e.END, e.PAGE_UP, e.PAGE_DOWN,
-						// e.TAB, e.ESC, arrow keys: e.LEFT, e.RIGHT, e.UP, e.DOWN
-						if (e.getKey() == e.ENTER) {
-							var form = field.up('form').getForm();
-							submitForm(form);
-						}
-					}
-				}
-			});
-		}
-		loginItems.push({	fieldLabel: locale.license2,
-			xtype:'checkbox',
-			locales:['license2'],
-			id:'licenseagreement',
-			labelWidth:loginWidth/1.15
-		});
-		loginItems.push({	fieldLabel: locale.privacy,
-			xtype:'checkbox',
-			locales:['privacy'],
-			id:'privacypolicy',
-			labelWidth:loginWidth/1.15
-		});
-		loginItems.push(langCombo);
-
-        Ext.create('Ext.form.Panel', {
-
-			title: (config.layout.title==undefined)? 'MTE Login V.'+_MTEVersion_: config.layout.title+ ' Login V.'+_MTEVersion_+mobile,
-		    url: 'server/login.php',
-		    method: 'POST',
-		    frame:true,
-		    width: loginWidth,
-		    bodyPadding: 10,
-
-		    defaultType: 'textfield',
-		    renderTo: Ext.getBody(),
-		    layout: 'anchor',
-		    defaults: {
-		        anchor: '100%',
-				labelAlign: labelAlign
-		    },
-		    style: style,
-
-		    items: loginItems,
-
-		    buttons: [
-				{	text:locale.resetPassword,
-					locales:['resetPassword'],
-					hidden: !config.user.resetPassword,
-					handler: function(btn,eopt){
-						console.log(window.location.href);
-					}
-				},
-		        {	text:locale.login,
-		        	locales:['login'],
-		        	formBind: true, //only enabled once the form is valid
-			        disabled: true,
-			        handler: function() {
-			            var form = this.up('form').getForm();
-			            submitForm(form);
-			        }
-		        }
-		    ]
-		});
-
+		login();
     }
 });
 
+function login()
+{
+	var container=Ext.create('Ext.Container',{
+		autoSize: true,
+		fullscreen: true,
+		centered: true,
+        shadow:true,
+		profiles: {
+			defaults: {
+				width: 340,
+				height: 544
+			},
+			phone: {
+				defaults: {
+					// reset the properties for phone
+					height: undefined,
+					margin: undefined,
+					padding: undefined,
+					shadow: undefined,
+					width: undefined
+				}
+			}
+		},
+		width: 340,
+		height: 544,
+		layout: {
+			type: 'vbox',
+			pack: Ext.platformTags.phone && window.orientation === 0 ? 'center' : undefined,
+			align: 'middle'
+		},
+		scrollable: 'y',
+		otherContent: [
+			{
+				type: 'Controller',
+				path: 'modern/src/view/templates/LoginController.js'
+			}
+		],
+		// setting the background of the container
+		style: 'background-color: var(--base-color)',
+
+		items: [
+			{	reference: 'formLogin',
+				xtype: 'formpanel',
+				url: 'server/login.php',
+				height: 544,
+				width: 340,
+				layout: {
+					type: 'vbox',
+					align: 'middle'
+				},
+				bodyPadding: 30,
+				items: [
+					{	xtype: 'image',
+						height: 90,
+						width: 280,
+						alt: 'sencha-logo-image',
+						src: 'resources/logos/logo_ARIES_MTE.png',
+					},
+					{	html: locale.login,
+						xtype: 'component',
+						width: 280,
+						height: 27,
+						style: {
+							'font-size': '20px',
+							'text-align': 'center',
+							'margin': 'auto'
+						}
+					},
+					{	xtype: 'component',
+						reference: 'formLoginFailure',
+						tpl: '<tpl if="errors.length">' +
+							'<span class="x-fa fa-exclamation-circle" style="color: red;">' +
+							' Login Failure</span>' +
+							'</tpl>',
+						height: 26,
+						width: 280,
+						style: {
+							'font-size': '20px',
+							'text-align': 'center',
+							'margin': 'auto'
+						}
+					},
+					{	label: locale.userName,
+						locales:['userName'],
+						xtype: 'textfield',
+						allowBlank: false,
+						required: true,
+						width: 280,
+						name: 'un',
+						placeholder: locale.userName,
+						errorTarget: 'qtip',
+						style: {
+							'margin': 'auto'
+						},
+						responsiveConfig: {
+							'desktop': {
+								errorTarget: 'side'
+							}
+						}
+					},
+					{	label: locale.password,
+						locales:['password'],
+						xtype: 'passwordfield',
+						allowBlank: false,
+						required: true,
+						width: 280,
+						name: 'pswd',
+						placeholder: locale.userName,
+						errorTarget: 'qtip',
+						style: {
+							'margin': 'auto'
+						},
+						responsiveConfig: {
+							'desktop': {
+								errorTarget: 'side'
+							}
+						}
+					},
+					{	label: locale.language,
+						id: 'languagescombo',
+						xtype:'combobox',
+						width: 280,
+						locales: ['language'],
+						store: langStore,
+						queryMode: 'local',
+						displayField: 'lang',
+						valueField: 'id',
+						value: getCookie('langId'),
+						listeners:{
+							'select': function(combo,record,eOpts){
+								changeLang(record.get('id'));
+							}
+						}
+					},
+					{	boxLabel: locale.license3,
+						locales:['license3'],
+						id:'licenseagreement',
+						xtype: 'checkbox',
+						width: 280,
+						bodyAlign: 'left',
+						name: 'remember',
+						style: {
+							'font-size': '16px',
+							'letter-spacing': '1.25px',
+							'color': 'rgba(17, 17, 17, 0.54)',
+							'margin': 'auto'
+						}
+					},
+					{	boxLabel: locale.privacy2,
+						locales:['privacy2'],
+						xtype: 'checkbox',
+						id:'privacypolicy',
+						width: 280,
+						bodyAlign: 'left',
+						name: 'remember',
+						style: {
+							'font-size': '16px',
+							'letter-spacing': '1.25px',
+							'color': 'rgba(17, 17, 17, 0.54)',
+							'margin': 'auto'
+						}
+					},
+					{
+						xtype: 'button',
+						text: locale.login,
+						locales:['login'],
+						autoSize: true,
+						handler: function(){
+							var form = this.up('panel');
+							submitForm(form);
+						},
+						width: 280,
+						ui: 'action',
+						style: {
+							'text-align': 'center',
+							'letter-spacing': '1.25px',
+							'font-size': '14px',
+							'margin': 'auto'
+						}
+					}
+				]
+			}
+		]
+	});
+
+	container.show();
+}
+
 function submitForm(form)
 {
-	if (Ext.getCmp('licenseagreement').getValue() && Ext.getCmp('privacypolicy').getValue()){
-		if (form.isValid()) {
+	if (Ext.getCmp('licenseagreement').getChecked() && Ext.getCmp('privacypolicy').getChecked()){
+		if (form.validate()) {
 			form.submit({
 				success: function(form, action) {
 					setCookie('logged',true,10000);
 					setCookie('isMobile',isMobile,10000);
-					Ext.getBody().mask('Starting ....');
 					if(isMobile){
 						window.location.assign("templatemobile.html");
 					}
@@ -300,11 +360,15 @@ function changeLang(langId)
                 case 'combo':
                 case 'combobox':
                 case 'radio':
-                case 'checkbox':
                 case 'slider':
                 case 'sliderfield':
-                    v.setFieldLabel(locale[v.locales[0]]);
+				case 'passwordfield':
+                    v.setLabel(locale[v.locales[0]]);
+					v.setPlaceholder(locale[v.locales[0]]);
                 break;
+                case 'checkbox':
+					v.setBoxLabel(locale[v.locales[0]]);
+				break;
                 case 'window':
                 case 'treepanel':
                 case 'panel':

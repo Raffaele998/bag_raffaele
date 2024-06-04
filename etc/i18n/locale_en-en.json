@@ -75,6 +75,7 @@
     "length": "Length",
     "license":"License agreement",
     "license2":"I read and I accept the <a href='eula.pdf' target='_blank'>disclaimer</a>",
+    "license3":"I read and I accept<br/>the <a href='eula.pdf' target='_blank'>disclaimer</a>",
     "loading": "Loading",
     "locate": "Locate",
     "login": "Login",
@@ -118,6 +119,7 @@
     "printLayout": "Layout",
     "printResolution": "Print resolution",
     "privacy":"I read and I accept the <a href='Privacy-irrisat.html' target='_blank'>privacy policy</a>",
+    "privacy2":"I read and I accept<br/>the <a href='Privacy-irrisat.html' target='_blank'>privacy policy</a>",
     "publicationPanel": "Publication Panel",
     "publish": "Publish",
 

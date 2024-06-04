@@ -243,6 +243,7 @@ else
 		echo "<b>B </b> " . sprintf("%016x %016x",$trbg,$xrbg) . "<br>";
 	}
 
+	$wmsurls = [];
 	$lays = $params['layers'];
 //	for($i=0;$i<count($lays);$i++) {
 	for($i=count($lays)-1;$i>=0;$i--) {
