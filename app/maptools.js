@@ -23,6 +23,7 @@ Ext.define('yearModelSeries',{
 Ext.create('Ext.data.ArrayStore', {
     model: 'yearModelSeries',
     id: 'yearStoreSeries',
+    sorters: 'id',
     autoLoad:false,
     data: [
        [1, 'none']
@@ -391,9 +392,8 @@ function MapManager()
         this.layersHooked = value;
     }
 
-    this.setFirstDate = function(fdate)
+    this.setYearStore= function(fdate)
     {
-        this.firstDate=fdate;
         var year = fdate.getFullYear();
         var yid=Ext.StoreManager.lookup('yearStoreSeries').findExact('year',year);
         if(yid==-1){
@@ -401,9 +401,13 @@ function MapManager()
                 id: year,
                 year: year
             });
-            Ext.StoreManager.lookup('yearStoreSeries').add(record);
-            //Ext.StoreManager.lookup('yearStoreSeries').update();
+            Ext.StoreManager.lookup('yearStoreSeries').addSorted(record);
         }
+    }
+
+    this.setFirstDate = function(fdate)
+    {
+        this.firstDate=fdate;
         if(Ext.getCmp('MTE_startDate')!=undefined){
             Ext.getCmp('MTE_startDate').setMinValue(fdate);
             Ext.getCmp('MTE_startDate').setValue(fdate);
@@ -420,16 +424,6 @@ function MapManager()
     this.setLastDate = function(ldate)
     {
         this.lastDate=ldate;
-        var year = ldate.getFullYear();
-        var yid=Ext.StoreManager.lookup('yearStoreSeries').findExact('year',year);
-        if(yid==-1){
-            var record=Ext.create('yearModelSeries',{
-                id: year,
-                year: year
-            });
-            Ext.StoreManager.lookup('yearStoreSeries').add(record);
-            //Ext.StoreManager.lookup('yearStoreSeries').update();
-        }
         if(Ext.getCmp('MTE_endDate')!=undefined){
             Ext.getCmp('MTE_endDate').setMaxValue(ldate);
             Ext.getCmp('MTE_endDate').setValue(ldate);
@@ -4023,7 +4017,14 @@ function MapManager()
                             },
                             failure: function (form, response) {
                                 var result=Ext.JSON.decode(response.response.responseText);
-                                Ext.Msg.alert(locale.alert,result.errors.reason);
+                                var result=Ext.JSON.decode(response.response.responseText);
+                                if(result.message!=undefined){
+                                    Ext.Msg.alert(locale.alert,result.message); 
+                                } else if (result.errors!=undefined) {
+                                    Ext.Msg.alert(locale.alert,result.errors.reason);
+                                } else {
+                                    Ext.Msg.alert(locale.alert,response.response.responseText);
+                                }
                             }
                         });
                     }
@@ -6202,9 +6203,7 @@ function MapManager()
                 id: 'logout',
                 disabled: false,
                 handler: function(){
-                    removeAllCookie();
-                    localStorage.clear();
-                    window.location.assign("index.html");
+                    MM.logout();
                 }
             }
         ]);
@@ -6227,6 +6226,13 @@ function MapManager()
         });
         return tb;
     };
+
+    this.logout = function()
+    {
+        removeAllCookie();
+        localStorage.clear();
+        window.location.assign("index.html");
+    }
 
     this.timeNavigator= function()
     {

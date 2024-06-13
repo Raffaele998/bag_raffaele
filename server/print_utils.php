@@ -53,7 +53,10 @@ function osmurl($w,$h,$srid,$bb) {
 }
 
 function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp,$sty='') {
-   if (strpos($gshost,'?')===false)
+global $debug;
+	if ($debug) 
+		echo "<b>wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp,$sty)<b><br>";
+    if (strpos($gshost,'?')===false)
 	    $br = '?';
 	else
 	    $br = '&';
@@ -69,6 +72,8 @@ function wmsurl($w,$h,$srid,$bb,$gshost,$userlayer,$userlayervp,$sty='') {
 		else
 			$url = "$gshost?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=$userlayer&TILED=true&viewparams=$userlayervp&WIDTH=$w&HEIGHT=$h&CRS=EPSG%3A$srid&STYLES=$sty&BBOX=$bb";
 	}
+	if ($debug) 
+		echo "<b>wmsurl.return '$url'</b><br>";
 	return $url;
 }
 

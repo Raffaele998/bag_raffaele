@@ -70,8 +70,8 @@
 
 .map {
   width: 100%;
-  height: 100%;
-  padding-bottom: 20px !important;
+  height: 880px; /*100%;*/
+  /*padding-bottom: 20px !important;*/
 }
 
 /* css list with numeber circle background -------------- */
@@ -174,6 +174,52 @@
 }
 .bw {
   filter: grayscale(100%);
+}
+
+/* END css INFO TABLE*/
+
+/* css INFO TABLE mobile*/
+
+.info-table-m {
+  border-collapse: collapse;
+  margin: 5px 0;
+  font-size: 0.9em;
+  font-family: sans-serif;
+  width: 300px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.info-table-m thead tr {
+  background-color: #3892d4;
+  color: #ffffff;
+  text-align: center;
+/*font-weight: bold;*/
+font-size: 1.3em;
+}
+
+.info-table-m th,
+.info-table-m td {
+  padding: 12px 15px;
+}
+
+.info-table-m tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.info-table-mtbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.info-table-m tbody tr:last-of-type {
+  border-bottom: 2px solid #3892d4;
+}
+
+.info-table-m tbody tr.active-row {
+  font-weight: bold;
+  color: #3892d4;
+}
+.bw {
+filter: grayscale(100%);
 }
 
 /* END css INFO TABLE*/

@@ -6,6 +6,29 @@ var __maxPendigTiles=0;
 
 var p;
 
+Ext.define('comboModel', {
+    extend: 'Ext.data.Model',
+    fields: [
+        {name: 'name',   type:'string'},
+        {name: 'id',     type: 'int'}
+    ]
+});
+
+var envStore= Ext.create('Ext.data.Store',{
+    model:'comboModel',
+    storeId:'envStore',
+    filterer:'bottomup',
+    autoLoad:true,
+    proxy:{
+        type:'ajax',
+        url: "server/env.php",
+        reader: {
+            type: 'json',
+            rootProperty:'data'
+        }
+    }
+});
+
 function MapManagerMobile()
 {
     this.bboxes= []; //boundigboxes container
@@ -15,12 +38,11 @@ function MapManagerMobile()
     this.activeTimeSeries=0;
 
     this.setActiveTimeSeries=function(){
-        //debugger;
         var layers=MMM.map.getLayers().getArray();
         MMM.activeTimeSeries=0;
         for (var i in layers){
             if(layers[i].getProperties().MTConfig != undefined){
-                if(layers[i].getProperties().MTConfig.date != undefined){
+                if(layers[i].getProperties().MTConfig.type == 'tsraster'){
                     if(layers[i].getVisible()){
                         MMM.activeTimeSeries++;
                     }
@@ -40,11 +62,26 @@ function MapManagerMobile()
         proxy:{
             url: 'server/layer_tree_store.php',
             type:'ajax',
+            extraParams:{
+                env:localStore.getItem('env')
+            },
             reader:{
                 type:'json',
                 rootProperty:'data'
             }
         },
+        filters:[
+            function(item){
+                if(item.data.dataset!=undefined){
+                    var def= item.data.dataset.default == undefined ? true : item.data.dataset.default;
+                    if(def){
+                        return item;
+                    }
+                } else {
+                    return item;
+                }
+            }
+        ],
         root: {
             text: 'Home',
             expanded: true,
@@ -68,25 +105,14 @@ function MapManagerMobile()
         }
     });
 
-    this.layerTreePanel=Ext.create(Ext.tree.Panel, {
-        title: 'Layers',
+    this.layerTreePanel=Ext.create(Ext.grid.Tree, {
         store: this.layerStore,
-        rootVisible:true,
-        autoLoad:true,
-        /*tbar:[
-            {   text:locale.zoomToExtent,
-                iconCls:'fas fa-brackets-square',
-                iconAlign: 'top',
-                handler: function(btn,eOpts){
-                    MMM.map.getView().fit(MMM.extent, {size: MMM.map.getSize()});
-                }
-            }
-        ],*/
         listeners:{
-            checkchange: function( record, checked, eOpts ){
+            checkchange: function( cell, checked, record, e, eOpts ){
                 MMM.treeRecourse(record,checked);
             },
-            itemlongpress: function(view, record, item, index, e, eOpts){
+            childlongpress: function(list, location,eOpts){
+                var record=location.cell.getRecord();
                 if(record.isRoot()){
                     MMM.map.getView().fit(MMM.extent, {size: MMM.map.getSize()});
                 }
@@ -121,14 +147,6 @@ function MapManagerMobile()
         if(layer!=-1){
             layer.setVisible(visible);
             if(MMM.checkTimeSeries(layer)){
-                /*if(visible){
-                    MMM.activeTimeSeries++;
-                }
-                else{
-                    MMM.activeTimeSeries--;
-                }*/
-                //MMM.setActiveTimeSeries();
-                //debugger;
                 MMM.showSouth(layer.getProperties().MTConfig.data);
             }
         }
@@ -144,6 +162,7 @@ function MapManagerMobile()
             hidden=false;
             Ext.getCmp('timeNavigatorButton1').setHtml(date);
         }
+        Ext.getCmp('mapPanel').getTbar().setHidden(hidden);
         for(var i=0;i<3;i++){
             var id='timeNavigatorButton'+i;
             Ext.getCmp(id).setHidden(hidden);
@@ -432,6 +451,7 @@ function MapManagerMobile()
             className: 'mouse_position',
             coordinateFormat: function(coord){ //ol.coordinate.createStringXY(4),
                 var template='<span>&nbsp;&nbsp;Long.:{x}, Lat.:{y} (WGS84 EPSG:4326)&nbsp;&nbsp;</span>';
+                //todo infowin
                 return ol.coordinate.format(coord,template,4);
             },
             projection: 'EPSG:4326',
@@ -488,13 +508,13 @@ function MapManagerMobile()
 
         MMM.setMap(map);
 
-        p = Ext.create('Ext.ProgressBar', {
+        p = Ext.create('Ext.Progress', {
             renderTo: 'progressbar',
             text:'Ready',
             id:'pbar',
             cls:'left-align'
         });
-        p.updateProgress(1,'Ready');
+        //p.updateProgress(1,'Ready');
 
         MMM.addMarkerLayer();
     };
@@ -508,14 +528,16 @@ function MapManagerMobile()
         var visibles=MMM.visibleLayers();
         MMM.setWinPos(0,0);
         if(visibles!=-1){
+            Ext.getCmp('MAINPanel').setMasked(true);
             for(var i in visibles){
                 if(visibles[i].getProperties().MTConfig.group!=undefined && visibles[i].getProperties().MTConfig.group=='special'){
                     //nulla;
                 }
                 else{
-                    //debugger;
                     if(Ext.getCmp('infopanel')!=undefined){
-                        Ext.getCmp('infopanel').removeAll();
+                        if(!MMM.dialog.isHidden()){
+                            MMM.dialog.hide();
+                        }
                     }
                     var url= visibles[i].getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
                     if(visibles[i].getProperties().MTConfig.type=='tsraster'){
@@ -528,6 +550,29 @@ function MapManagerMobile()
             }
         }
     }
+
+    this.dialog=Ext.create({
+        xtype: 'dialog',
+        maximizable:true,
+        maxHeight: 500,
+        scrollable:true,
+        buttons: {   
+            ok:function(){
+                    this.up('dialog').hide();
+            }
+        },
+        listeners:{
+            close: function(panel, eOpts){
+                MMM.markerRemoveFeatures();
+            },
+            hide: function(panel, eOpts){
+                MMM.markerRemoveFeatures();
+            },
+            destroy: function(panel, eOpts){
+                MMM.markerRemoveFeatures();
+            } 
+        }
+    });
 
     this.bldLayer=function(dataset){
         var myConfig, timeGroup, date, params, visible=false, def=true, layer;
@@ -660,7 +705,7 @@ function MapManagerMobile()
         //tile load monitorig
         source.on('tileloadstart', function(){
             if(__pendingTiles==0){
-                p.updateProgress(0,'Layer starts loading...');
+                //p.updateProgress(0,'Layer starts loading...');
             }
             __pendingTiles++;
             if(__pendingTiles>__maxPendigTiles){
@@ -671,20 +716,20 @@ function MapManagerMobile()
             if(__pendingTiles>0){
                 __pendingTiles--;
                 var perc=(__maxPendigTiles- __pendingTiles)/__maxPendigTiles;
-                p.updateProgress(perc,Math.round(perc*100)+'%',true)
+                //p.updateProgress(perc,Math.round(perc*100)+'%',true)
             }
             if(__pendingTiles==0){
-                p.updateProgress(0,'Ready...');
+                //p.updateProgress(0,'Ready...');
             }
         });
         source.on('tileloaderror', function(){
             if(__pendingTiles>0){
                 __pendingTiles--;
                 var perc=(__maxPendigTiles- __pendingTiles)/__maxPendigTiles;
-                p.updateProgress(perc,Math.round(perc*100)+'%',true)
+                //p.updateProgress(perc,Math.round(perc*100)+'%',true)
             }
             if(__pendingTiles==0){
-                p.updateProgress(0,'Ready...');
+                //p.updateProgress(0,'Ready...');
             }
         });
 
@@ -758,7 +803,6 @@ function MapManagerMobile()
         var wmsServers = new Array;
         this.layerStore.each(function(record){
             var tmp, nameSpace, uri=null, present;
-            //debugger;
             if(record.get('leaf') && (record.get('group') != 'baselayer') && (record.get('dataset')!=undefined)){
                 var urlsrv=(record.get('dataset').geoserverurlsrv==undefined)?config.geoserver.urlsrv: record.get('dataset').geoserverurlsrv;
                 if(urlsrv.indexOf('?')==-1){
@@ -790,7 +834,6 @@ function MapManagerMobile()
                 }
             }
         }, this, {filtered:true, collapsed:true});
-        //debugger;
         if(!config.skipGetCapabilities){
             for(var i = 0; i < wmsServers.length; i++){
                 var url = wmsServers[i];
@@ -814,7 +857,6 @@ function MapManagerMobile()
 
     this._setBbox = function(response)
     {
-        Ext.getBody().mask('Loading data ...');
         var s0,s1,s2, data = new Array(),attr;
         var xmlJSON=null;
         try{
@@ -896,7 +938,6 @@ function MapManagerMobile()
         console.groupCollapsed('Seting Bounding Boxes Set');
         //this.bboxes = this.bboxes.concat(data);
         console.groupEnd('Seting Bounding Boxes Set');
-        Ext.getBody().unmask();
     };
 
     this._getBbox = function(layerName)
@@ -998,58 +1039,41 @@ function MapManagerMobile()
     }
 
     this.infoWindow=function(store){
+        Ext.getCmp('MAINPanel').setMasked(false);
         var lay=store.lay;
         var coor=store.coor;
         var newTitle=store.lay.getProperties().MTConfig.title;
         var name=store.lay.getProperties().MTConfig.name;
-        var html='<table class="info-table">';
+        var html='<table class="info-table-m">';
         if(store.getCount()>0){
             for(var i=0; i<store.getCount(); i++){
                 var record=store.getAt(i).data;
                 if(lay.getProperties().MTConfig.type=='tsraster'){
-                    //debugger;
                     newTitle=lay.getProperties().MTConfig.titlePrefix+' ('+lay.getProperties().MTConfig.data+')';
                 }
-                //html+="<thead><tr style='background-color:"+/*infoMarker.color+*/" !important;'><th colspan='2'>"+/*infoMarker.number+*/"Info - "+newTitle+"</th></tr></thead>";
-                html+="<tbody>";
+                html+="<thead><tr style='background-color:"+/*infoMarker.color+*/" !important;'><th colspan='2'>"+/*infoMarker.number+"Info - "+*/newTitle+"</th></tr></thead>";
                 for(var j in record){
                     if(j!='geometry'){
-                        html+='<tr><td><b>'+j+'</b></td><td>'+record[j]+'</td></tr>';
+                        if(j=='id' && record[j].indexOf('extModel')!=-1){
+                            
+                        } else if(j=="GRAY_INDEX"){
+                            html+='<tr><td><b>Pixel value</b></td><td>'+record[j]+'</td></tr>';
+                        } else{
+                            html+='<tr><td><b>'+j+'</b></td><td>'+record[j]+'</td></tr>';
+                        }
                     }
                 }
             }
-            html+='</tbody></table>';
-
-            var winConfig={
-                height: 300,
-                width: 420,
-                id:name,
-                title: "<h6><b>Info "+newTitle+'</b></h6>',
-                layout: 'fit',
-                scrollable:true,
-                html:html,
-                xtype:'panel',
-                flex:1,
-                closable:true,
-                listeners:{
-                    afterlayout: function(panel, layout, eOpts){
-                        //MMM.setWinPos(win.getX(), win.getY());
-                    },
-                    close: function(panel, eOpts){
-                        MMM.markerRemoveFeaturesBy('layerId',name);
-                    },
-                    destroy: function(panel, eOpts){
-                        MMM.markerRemoveFeaturesBy('layerId',name);
-                    } 
-                }
-            };
+            html+='</tbody></table></div>';
 
             MMM.setMarker('Point', coor, MMM.map.getView().getProjection().getCode(), name, undefined, name, 'info', undefined)
 
-            Ext.getCmp('infopanel').setDisabled(false);
-            //Ext.getCmp('infopanel').add(winConfig);
-            Ext.getCmp('infopanel').insert(0,winConfig);
-            Ext.getCmp('mainTabPanel').setActiveTab(1);
+
+            if(!MMM.dialog.isHidden()){
+                html=MMM.dialog.getHtml(html)+html;
+            }
+            MMM.dialog.setHtml(html);
+            MMM.dialog.show();
 
         }
     }
@@ -1062,7 +1086,6 @@ function MapManagerMobile()
         var baseUrl = lay.getSource().getUrls()[0].replace('ows','wms');
         var typeName = lay.getSource().getParams().LAYERS;
         var viewParams= (lay.getSource().getParams().viewparams!=undefined)? lay.getSource().getParams().viewparams: '';
-        //var gid=(coorObj!=null) ? coorObj.gid: null;
 
         if(layerType != 'GeoJSON'){
             var requestParams;
@@ -1100,8 +1123,6 @@ function MapManagerMobile()
             if(lay.getProperties().MTConfig.references.pvconversion!=undefined){
                 requestParams.pvconversion=lay.getProperties().MTConfig.references.pvconversion;
             }
-
-            Ext.getBody().mask(locale.loading + '....');
             Ext.Ajax.request({
                 url: 'server/req.php',
                 timeout : timeout,
@@ -1109,9 +1130,7 @@ function MapManagerMobile()
                 params: {
                     mode:'fields', layer_type: layerType, params: JSON.stringify(requestParams)
                 },
-                callback: function(){
-                    Ext.getBody().unmask();
-                },
+                callback: function(){},
                 success: function (response, eOpts) {
                     var resp=Ext.JSON.decode(response.responseText);
                     var lay=eOpts.lay;
@@ -1139,6 +1158,7 @@ function MapManagerMobile()
                         listeners:{
                             load:function(store, records, successful, operation, eOpts){
                                 MMM.infoWindow(store);
+
                             }
                         }
                     });
@@ -1279,24 +1299,45 @@ function MapManagerMobile()
             return -1;
         }
     }
+
+    this.logout=function()
+    {
+        removeAllCookie();
+        localStorage.clear();
+        window.location.assign("mobile.html");
+    }
 }
 
 function layoutInit()
 {
-    Ext.create('Ext.container.Viewport', {
-        layout: 'border',
-        id : 'main',
-        items: [
-            {   region: 'north',
-                collapsible:false,
-                header:false,
+    var panel=Ext.create('Ext.Panel',{
+        autoSize: true,
+        id:'MAINPanel',
+		fullscreen: true,
+        shadow: true,
+        margin: 10,
+        title: ((config.layout.title!=undefined)?config.layout.title: "MTE")+" (V"+_MTEVersion_+")",
+        tools: [
+            {   type: 'menu', 
+                handler: function(){
+                    var treeVisible=Ext.getCmp('layerTreePanel').isVisible();
+                    if(treeVisible){
+                        Ext.getCmp('layerTreePanel').hide();
+                    } else {
+                        Ext.getCmp('layerTreePanel').show();
+                    }
+                }
+            }
+        ],
+        layout: {
+            type: 'vbox',
+            align: 'stretch'
+        },
+        items:[
+            {   xtype:'panel',
+                html: '<div id="progressbar" class="progressbar"></div><div id="map" style="width: 100%; height: 880px"></div>',
+                id:'mapPanel',
                 tbar:[
-                    {   iconCls:'fas fa-bars',
-                        handler:function(btn,eOpts){
-                            Ext.getCmp('outerwest').setCollapsed(!Ext.getCmp('outerwest').getCollapsed());
-                        }
-                    },
-                    "->",
                     {   iconCls: 'fas fa-caret-left',
                         id:'timeNavigatorButton0',
                         hidden:true,
@@ -1321,7 +1362,7 @@ function layoutInit()
                         }
                     },
                     "->",
-                    {   xtype:'tbtext',
+                    {   xtype:'container',
                         id:'timeNavigatorButton1',
                         hidden:true,
                         html:'', 
@@ -1351,114 +1392,76 @@ function layoutInit()
                             }
                         }
                     }
-                ],
-            },
-            {   region: 'west',
-                id:'outerwest',
-                split: true,
-                collapsible: true,
-                collapsed: true,
-                collapseMode:'mini',
-                hideCollapseTool: true,
-                width: '50%',
-                maxWidth:500,
-                xtype:'panel',
-                layout:'fit',
-                /*header : {
-                    title: "MapTime Explorer Mobile",
-                },*/
-                header:false,
-                items : [{
-                    id:'west',
-                    xtype : 'tabpanel',
-                    activeTab : 0,
-                    items:[MMM.layerTreePanel]
-                }]
-            },
-            {   region: 'center',
-                layout: {
-                    type: 'vbox',
-                    pack: 'start',
-                    align: 'stretch'
-                },
-                defaults: {
-                    frame: true
-                },
-                items:[
-                    {   xtype:'tabpanel',
-                        /*layout: {
-                            type: 'vbox',
-                            pack: 'start',
-                            align: 'stretch'
-                        },*/
-                        layout:'fit',
-                        id:'mainTabPanel',
-                        height: '100%',
-                        items:[
-                            {   id:'mapPanel',
-                                title:'Map',
-                                iconCls:'fas fa-map',
-                                xtype:'panel',
-                                height: '100%',
-                                header : (config.layout.center!=undefined)?{
-                                    title : (config.layout.center.title!=undefined)?config.layout.center.title: null,
-                                    icon : (config.layout.center.icon!=undefined)?config.layout.center.icon: null
-                                }:null,
-                                html: '<div id="progressbar" class="progressbar"></div><div id="map" class="map"></div>',
-                                listeners: {
-                                    afterrender: MMM.mapInit,
-                                    resize: function () {
-                                        var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight];
-                                        MMM.map.setSize(size);
-                                    }
-                                }/*,
-                                flex:2*/
-                            },
-                            {   id:'infopanel',
-                                title:'Info',
-                                iconCls: 'fas fa-info',
-                                disabled: true,
-                                /*layout: {
-                                    type: 'vbox',
-                                    pack: 'start',
-                                    align: 'stretch'
-                                },*/
-                                layout: {
-                                    type: 'accordion',
-                                    animate: false
-                                },
-                                items:[],
-                                listeners:{
-                                    remove:function(panel, component, eOpts){
-                                        if(panel.items.items.length==0){
-                                            panel.up('tabpanel').setActiveTab(0);
-                                            panel.setDisabled(true);
-                                        }
-                                    }
-                                }
-                            }
-                        ]
-                    }
                 ]
             },
-            {   region: 'south',
-                id:'south',
-                hidden:true,
-                items:[]
+            {   xtype:'panel',
+                title: locale.layers,
+                locales:["layers"],
+                tools:[
+                    {   iconCls:'fas fa-right-from-bracket',
+                        handler: function(){
+                            MMM.logout();
+                        }
+        
+                    }
+                ],
+                id:'layerTreePanel',
+                docked: 'left',
+                minWidth: 350,
+                layout: 'fit',
+                hidden: true,
+                tbar:[
+                    {   id:'envcombo',
+                        xtype:'combobox',
+                        flex: 1,
+                        label: locale.envPanel,
+                        locales: ['envPanel'],
+                        store: envStore,
+                        queryMode: 'local',
+                        displayField: 'name',
+                        editable:false,
+                        valueField: 'id',
+                        value: localStore.getItem('env'),
+                        listeners:{
+                            select: function(combo, record, eOpts){
+                                var newEnv = record.get('id');
+                                if(Number(localStore.getItem('env')) != newEnv){
+                                    localStore.setItem('env',newEnv);
+                                    location.reload();
+                                }
+                            },
+                            render:function( combo, eOpts ){
+                            }
+                        }
+                    }
+                ],
+                items: [MMM.layerTreePanel],
+                resizable: {
+                    split: true,
+                    edges: 'east'
+                },
             }
+
         ],
         listeners:{
-            afterlayout: function( container, layout, eOpts ){
+            resize: function () {
+                var size = [document.getElementById(this.getId()).offsetWidth, document.getElementById(this.getId()).offsetHeight];
+                $('#map').attr('style', 'width: 100%;height: ' + (size[1] - 65) + 'px;');
+                MMM.map.setSize(size);
+                console.log(size);
+            },
+            show: function(sender, eOpts){
+                Ext.getCmp('mapPanel').getTbar().setHidden(true);
+                MMM.mapInit();
                 if(firstLayout){
                     MMM.map.getView().fit(MMM.extent, MMM.map.getSize());
                     firstLayout=false;
                 }
-            },
-            afterrender: function( container, eOpts ){
-
             }
         }
     });
+    panel.show();
+
 }
 
 function rasCheck(url)

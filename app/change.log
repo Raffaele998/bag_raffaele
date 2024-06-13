@@ -277,3 +277,5 @@ changeLOG:
         Corretto baco sulla grid dei gruppi temporali
         Aggiunta la toolbar della scelta del periodo per i grafici delle serie temporali.
         Versione 2.16.0
+    20240613
+        Riscritta la parte mobile usando le Ext-modern

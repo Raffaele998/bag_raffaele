@@ -4,6 +4,8 @@ session_start();
 $idc=1;
 $datatreestoreData=array();
 
+$env=$_REQUEST['env'];
+
 function get_userid($un) {
     global $users_from_db;
     if($users_from_db){
@@ -132,7 +134,7 @@ $extras = (isset($_REQUEST['extras']) ? $_REQUEST['extras'] : '');
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 
 if ($mode) {
-	$dataset=blddatasets($user_id);
+	$dataset=blddatasets($user_id, $env);
 }
 else {
 	if(file_exists('../etc/users.json')){

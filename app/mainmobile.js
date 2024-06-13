@@ -1,10 +1,14 @@
-localStore = new Ext.util.LocalStorage({ id: 'MTE' });
+localStore = new Ext.util.LocalStorage({ id: 'MTEmobile' });
 if(localStore.getItem('layersPosition')===null){
     localStore.setItem('layersPosition','[]');
 }
 
 if(localStore.getItem('userLayers')===null){
     localStore.setItem('userLayers','[]');
+}
+
+if(localStore.getItem('env')===null){
+    localStore.setItem('env','0');
 }
 
 var firstLayout=true;
@@ -102,7 +106,6 @@ function langLoad() {
             }
         },
         failure: function (response, opts) {
-            Ext.getBody().unmask();
             console.timeEnd(timeLabel);
             console.warn('etc/i18n/' + localfile + ' no found');
         }
@@ -137,7 +140,6 @@ function langLoad() {
             }
         },
         failure: function (response, opts) {
-            Ext.getBody().unmask();
             console.timeEnd(timeLabel);
             console.warn('etc/i18n/' + localfile + ' no found');
         }
@@ -148,15 +150,12 @@ function appInit()
 {
     console.info('loading start');
     console.time(timeLabel);
-    Ext.getBody().mask('Initializing ....');
 
     langLoad();
 
     Ext.Loader.loadScript({
         url: "app/maptoolsmobile.js",
         onLoad: function () {
-            Ext.getBody().unmask();
-            Ext.getBody().mask('Loading configuration ....')
 
             MMM = new MapManagerMobile();
 
@@ -164,6 +163,9 @@ function appInit()
                 async: false,
                 timeout: timeout,
                 url: "server/custom.php",//"etc/custom.json",
+                params: {
+                    env: localStore.getItem('env')
+                },
                 success: function (response, opts) {
                     config = Ext.decode(response.responseText);
                     //var lsId=config.MTEId==undefined ? config.layout.title : config.MTEId;
@@ -189,20 +191,15 @@ function appInit()
                     if(config.tabLegend==undefined){
                         config.tabLegend=true;
                     }
-                    config.dirictOrderLayer = true
+                    config.dirictOrderLayer = true;
                     layoutInit();
                     userSRS();
                 },
                 failure: function (response, opts) {
-                    Ext.getBody().unmask();
                     console.timeEnd(timeLabel);
                     console.error('server-side failure with status code ' + response.status);
                 }
             });
-            
-            Ext.getBody().unmask();
-
-            Ext.getBody().unmask();
             console.timeEnd(timeLabel);
         }
     });
