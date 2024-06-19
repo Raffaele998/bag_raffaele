@@ -26,7 +26,8 @@ Ext.create('Ext.data.ArrayStore', {
     sorters: 'id',
     autoLoad:false,
     data: [
-       [1, 'none']
+       [1, 'none'],
+       [10000, locale.allPeriod]
     ]
 })
 
@@ -2067,14 +2068,16 @@ function MapManager()
             /***********************Attenzione quando verrà sostituito con l'oggetto MTConfig**************************************/
             if(myConfig.MTConfig.allDate.length>0){
                 var a= new Date(dateFromString(myConfig.MTConfig.allDate[0]));
-                var b= new Date(dateFromString(myConfig.MTConfig.allDate[myConfig.MTConfig.allDate.length-1]))
-                if(config.timeSeries != undefined && config.timeSeries.customPeriod == true){
-                    if((this.getFirstDate()==null)||(a<this.getFirstDate())){
-                        this.setFirstDate(a);
-                    }
-                    if((this.getLastDate()==null)||(b>this.getLastDate())){
-                        this.setLastDate(b);
-                    }
+                var b= new Date(dateFromString(myConfig.MTConfig.allDate[myConfig.MTConfig.allDate.length-1]));
+                if((this.getFirstDate()==null)||(a<this.getFirstDate())){
+                    this.setFirstDate(a);
+                }
+                if((this.getLastDate()==null)||(b>this.getLastDate())){
+                    this.setLastDate(b);
+                }
+                for(var i in myConfig.MTConfig.allDate){
+                    var d= new Date(dateFromString(myConfig.MTConfig.allDate[i]));
+                    this.setYearStore(d);
                 }
             }
 
@@ -3456,6 +3459,7 @@ function MapManager()
             locales:["year"],
             labelAlign: 'top',*/
             labelWidth: 30,
+            editable:false,
             id:'MTE_yearComboSeries',
             store: Ext.StoreManager.lookup('yearStoreSeries'),
             autoLoad: false,
@@ -3471,6 +3475,12 @@ function MapManager()
                     if(record.get('id')==1){
                         Ext.getCmp('MTE_startDate').setValue(new Date(getCookie('from')));
                         Ext.getCmp('MTE_endDate').setValue(new Date(getCookie('to')));
+                    } else if(record.get('id')==10000){
+                        MM.comboPeriod=true;
+                        Ext.getCmp('MTE_startDate').setValue(MM.firstDate);
+                        MM.comboPeriod=true;
+                        Ext.getCmp('MTE_endDate').setValue(MM.lastDate);
+                        MM.comboPeriod=false;
                     } else {
                         var start=new Date(record.get('year')+'-01-01');
                         var end=new Date(record.get('year')+'-12-31');
@@ -7307,243 +7317,247 @@ function MapManager()
         var lay=gconfig.layer;
         var color=gconfig.color;
 
-        if (lay.getProperties().MTConfig.graphParams!=undefined){
-            var graphParams=lay.getProperties().MTConfig.graphParams;
-            var testo='';
-            for (var i in graphParams){
-                testo+=graphParams[i].title+" - ";
+        if(data.length == 0){
+            Ext.Msg.alert(locale.info,"Unable to retrieve data for the selected interval")
+        } else {
+            if (lay.getProperties().MTConfig.graphParams!=undefined){
+                var graphParams=lay.getProperties().MTConfig.graphParams;
+                var testo='';
+                for (var i in graphParams){
+                    testo+=graphParams[i].title+" - ";
+                }
+                this._multi_graph_hc(gconfig)
             }
-            this._multi_graph_hc(gconfig)
-        }
-        else
-        {
-            var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
-            var layerID = lay.getProperties().MTConfig.idx;
-            var iconCls = 'graph';
-            if (this.dataContainer != null) {
+            else
+            {
+                var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
+                var layerID = lay.getProperties().MTConfig.idx;
+                var iconCls = 'graph';
+                if (this.dataContainer != null) {
 
-                if (MM.dataContainer.up('panel').collapsed) {
-                    MM.dataContainer.up('panel').expand();
-                }
-
-                var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
-
-                var fData = new Array();
-                for (var i = 0; i < data.length; i++) {
-                    var v = data[i].value;
-                    var vv = (v==null) ? v : Number(v.toFixed(precision));
-                    fData[i] = {
-                        time: this._strToDate(data[i].date),
-                        value: vv,
-                        lDate: data[i].date
-                    };
-                }
-
-                hsStore = Ext.create('Ext.data.Store', {
-                    // store configs
-                    storeId: 'hsstore'+index,
-                    // reader configs
-                    fields: [
-                        { name : 'time', type:'int'},
-                        { name : 'value', type:'number', allowNull:true }
-                    ],
-                    data:fData
-                });
-                if(!graphShow) {
-                    var um = '';
-                    if (lay.getProperties().MTConfig.um != null){
-                        um = " ["+lay.getProperties().MTConfig.um+"]";
+                    if (MM.dataContainer.up('panel').collapsed) {
+                        MM.dataContainer.up('panel').expand();
                     }
 
-                    var timeLen=fData[fData.length - 1].time-fData[0].time;
-                    var tickInterval= (24 * 3600 * 1000) * 7;
-                    var step=this._getChartStep(timeLen, tickInterval);
-                    var xAxis = {
-                        plotLines: [{ // mark the weekend
-                            color: 'red',
-                            width: 2,
-                            value: MM._strToDate(lay.getProperties().MTConfig.date),
-                            dashStyle: 'dot'
-                        }],
-                        type: 'datetime'
-                    };
-                    var yAxis = {
-                        labels: {
-                            format: '{value} '+um,
-                            style: {
-                                color: Highcharts.getOptions().colors[0]
-                            }
-                        },
-                        title: {
-                            text: title+um,
-                            style: {
-                                color: Highcharts.getOptions().colors[0]
-                            }
+                    var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
+
+                    var fData = new Array();
+                    for (var i = 0; i < data.length; i++) {
+                        var v = data[i].value;
+                        var vv = (v==null) ? v : Number(v.toFixed(precision));
+                        fData[i] = {
+                            time: this._strToDate(data[i].date),
+                            value: vv,
+                            lDate: data[i].date
+                        };
+                    }
+
+                    hsStore = Ext.create('Ext.data.Store', {
+                        // store configs
+                        storeId: 'hsstore'+index,
+                        // reader configs
+                        fields: [
+                            { name : 'time', type:'int'},
+                            { name : 'value', type:'number', allowNull:true }
+                        ],
+                        data:fData
+                    });
+                    if(!graphShow) {
+                        var um = '';
+                        if (lay.getProperties().MTConfig.um != null){
+                            um = " ["+lay.getProperties().MTConfig.um+"]";
                         }
-                    };
 
-                    if (lay.getProperties().MTConfig.bounds != null){
-                        yAxis.min = lay.getProperties().MTConfig.bounds[0];
-                        yAxis.max = lay.getProperties().MTConfig.bounds[1];
-                    }
-
-                    var tbar=[
-                        //"->",
-                        {   tooltip: locale.useSelectedPoint,
-                            locales:['useSelectedPoint'],
-                            iconCls: 'fas fa-map-marked-alt',
-                            handler: MM.reusePoint
-                        },
-                        {   tooltip: locale.zoomToPoints,
-                            locales: ['zoomToPoints'],
-                            iconCls:'fas fa-search-location',
-                            handler: MM.zoomToPoints
-                        }
-                    ];
-
-                    var scrollbar={enabled:true};
-                    if(lay.getProperties().MTConfig.chartNavigator){
-                        scrollbar.enabled=false;
-                    }
-                    var rangeSelected=lay.getProperties().MTConfig.rangeSelected==undefined?4:lay.getProperties().MTConfig.rangeSelected;
-
-                    var container = new Ext.create('Ext.panel.Panel', {
-                        title: title + ' - ' + locale.graph,
-                        id: 'graphContainer' + layerID,
-                        layout: 'fit',
-                        closable: true,
-                        timeLen:timeLen,
-                        tickInterval:tickInterval,
-                        idChart:'graph' + layerID,
-                        //tbar:tbar,
-                        dockedItems:[{
-                            xtype:'toolbar',
-                            dock:'right',
-                            items:tbar
-                        }],
-                        items: [{
-                            xtype: 'highstock',
-                            id:'graph' + layerID,
-                            series: [{
-                                name: title + ' ' + index,
-                                dataIndex: 'value',
-                                yField: 'value',
-                                showInNavigator:true,
-                                marker:{
-                                    enabled: true,
-                                    radius: 4
-                                },
-                                plot: chartType,
-                                color: color, //config.graph.colors[index%config.graph.colors.length],
-                                getData: function(record) {
-                                    return [ record.data.time, record.data.value];
-                                }
+                        var timeLen=fData[fData.length - 1].time-fData[0].time;
+                        var tickInterval= (24 * 3600 * 1000) * 7;
+                        var step=this._getChartStep(timeLen, tickInterval);
+                        var xAxis = {
+                            plotLines: [{ // mark the weekend
+                                color: 'red',
+                                width: 2,
+                                value: MM._strToDate(lay.getProperties().MTConfig.date),
+                                dashStyle: 'dot'
                             }],
-                            store: hsStore,
-                            //xField: 'time',
-                            chartConfig: {
-                                legend: {
-                                    enabled:true,
-                                    align: 'left',
-                                    verticalAlign: 'top',
-                                    y: 25,
-                                    layout: 'vertical'
-                                },
-                                navigator: {
-                                    enabled: lay.getProperties().MTConfig.chartNavigator,
-                                    margin: 2,
-                                    height: 20
-                                },
-                                scrollbar:scrollbar,
-                                chart: {
-                                    type: chartType,
-                                    //zoomType: 'xy'
-                                    marginLeft : 15,
-                                    marginRight : 15
-                                },
-                                title: {
-                                    text: ''
-                                },
-                                xAxis: xAxis,
-                                yAxis: yAxis,
-                                tooltip: {
-                                    shared: true,
-                                    useHTML: true,
-                                    headerFormat: '<small>{point.key}</small><table>',
-                                    pointFormat: '<tr><td style="color: {series.color}">{series.name}: </td>' +
-                                        '<td style="text-align: right"><b>{point.y}'+um+'</b></td></tr>',
-                                    footerFormat: '</table>'
-                                },
-                                rangeSelector : {
-                                    selected : rangeSelected,
-                                    inputDateFormat: "%d-%m-%Y"
-                                    //inputEditDateFormat: "%d-%m-%Y"
-                                },
-                                plotOptions: {
-                                    series: {
-                                        turboThreshold: 0,
-                                        point: {
-                                            events: {
-                                                click: function(e) {
-                                                    MM._hchart_click_hs(e,lay);
+                            type: 'datetime'
+                        };
+                        var yAxis = {
+                            labels: {
+                                format: '{value} '+um,
+                                style: {
+                                    color: Highcharts.getOptions().colors[0]
+                                }
+                            },
+                            title: {
+                                text: title+um,
+                                style: {
+                                    color: Highcharts.getOptions().colors[0]
+                                }
+                            }
+                        };
+
+                        if (lay.getProperties().MTConfig.bounds != null){
+                            yAxis.min = lay.getProperties().MTConfig.bounds[0];
+                            yAxis.max = lay.getProperties().MTConfig.bounds[1];
+                        }
+
+                        var tbar=[
+                            //"->",
+                            {   tooltip: locale.useSelectedPoint,
+                                locales:['useSelectedPoint'],
+                                iconCls: 'fas fa-map-marked-alt',
+                                handler: MM.reusePoint
+                            },
+                            {   tooltip: locale.zoomToPoints,
+                                locales: ['zoomToPoints'],
+                                iconCls:'fas fa-search-location',
+                                handler: MM.zoomToPoints
+                            }
+                        ];
+
+                        var scrollbar={enabled:true};
+                        if(lay.getProperties().MTConfig.chartNavigator){
+                            scrollbar.enabled=false;
+                        }
+                        var rangeSelected=lay.getProperties().MTConfig.rangeSelected==undefined?4:lay.getProperties().MTConfig.rangeSelected;
+
+                        var container = new Ext.create('Ext.panel.Panel', {
+                            title: title + ' - ' + locale.graph,
+                            id: 'graphContainer' + layerID,
+                            layout: 'fit',
+                            closable: true,
+                            timeLen:timeLen,
+                            tickInterval:tickInterval,
+                            idChart:'graph' + layerID,
+                            //tbar:tbar,
+                            dockedItems:[{
+                                xtype:'toolbar',
+                                dock:'right',
+                                items:tbar
+                            }],
+                            items: [{
+                                xtype: 'highstock',
+                                id:'graph' + layerID,
+                                series: [{
+                                    name: title + ' ' + index,
+                                    dataIndex: 'value',
+                                    yField: 'value',
+                                    showInNavigator:true,
+                                    marker:{
+                                        enabled: true,
+                                        radius: 4
+                                    },
+                                    plot: chartType,
+                                    color: color, //config.graph.colors[index%config.graph.colors.length],
+                                    getData: function(record) {
+                                        return [ record.data.time, record.data.value];
+                                    }
+                                }],
+                                store: hsStore,
+                                //xField: 'time',
+                                chartConfig: {
+                                    legend: {
+                                        enabled:true,
+                                        align: 'left',
+                                        verticalAlign: 'top',
+                                        y: 25,
+                                        layout: 'vertical'
+                                    },
+                                    navigator: {
+                                        enabled: lay.getProperties().MTConfig.chartNavigator,
+                                        margin: 2,
+                                        height: 20
+                                    },
+                                    scrollbar:scrollbar,
+                                    chart: {
+                                        type: chartType,
+                                        //zoomType: 'xy'
+                                        marginLeft : 15,
+                                        marginRight : 15
+                                    },
+                                    title: {
+                                        text: ''
+                                    },
+                                    xAxis: xAxis,
+                                    yAxis: yAxis,
+                                    tooltip: {
+                                        shared: true,
+                                        useHTML: true,
+                                        headerFormat: '<small>{point.key}</small><table>',
+                                        pointFormat: '<tr><td style="color: {series.color}">{series.name}: </td>' +
+                                            '<td style="text-align: right"><b>{point.y}'+um+'</b></td></tr>',
+                                        footerFormat: '</table>'
+                                    },
+                                    rangeSelector : {
+                                        selected : rangeSelected,
+                                        inputDateFormat: "%d-%m-%Y"
+                                        //inputEditDateFormat: "%d-%m-%Y"
+                                    },
+                                    plotOptions: {
+                                        series: {
+                                            turboThreshold: 0,
+                                            point: {
+                                                events: {
+                                                    click: function(e) {
+                                                        MM._hchart_click_hs(e,lay);
+                                                    }
                                                 }
                                             }
                                         }
                                     }
                                 }
-                            }
-                        }],
-                        listeners: {
-                            close: function (panel, eOpts) {
-                                MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
-                                MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
-                            },
-                            resize: function(panel, eOpts){
-                                /*var h = Ext.getCmp(panel.idChart);
-                                if(typeof h.chart != 'undefined'){
-                                    var step=MM._getChartStep(panel.timeLen, panel.tickInterval);
-                                    h.chart.update({
-                                        xAxis:{
-                                            labels:{
-                                                step:step
+                            }],
+                            listeners: {
+                                close: function (panel, eOpts) {
+                                    MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
+                                    MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
+                                },
+                                resize: function(panel, eOpts){
+                                    /*var h = Ext.getCmp(panel.idChart);
+                                    if(typeof h.chart != 'undefined'){
+                                        var step=MM._getChartStep(panel.timeLen, panel.tickInterval);
+                                        h.chart.update({
+                                            xAxis:{
+                                                labels:{
+                                                    step:step
+                                                }
                                             }
-                                        }
-                                    });
-                                }*/
+                                        });
+                                    }*/
+                                }
                             }
-                        }
-                    });
+                        });
 
-                    container.setIconCls(iconCls);
+                        container.setIconCls(iconCls);
 
-                    MM.dataContainer.add(container);
+                        MM.dataContainer.add(container);
 
-                    MM.dataContainer.setActiveTab(container);
+                        MM.dataContainer.setActiveTab(container);
+                    }
+                    else {
+                        var h = Ext.getCmp('graph' + layerID);
+                        var rS=h.chart.rangeSelector.selected;
+                        var extremes=h.chart.xAxis[0].getExtremes();
+                        h.stores.push(hsStore);
+                        h.addSeries([{
+                            name: title + ' ' + index,
+                            marker:{
+                                enabled: true,
+                                radius: 4
+                            },
+                            plot: chartType,
+                            showInNavigator:true,
+                            color: color, //config.graph.colors[index%config.graph.colors.length],
+                            getData: function(record) {
+                                return [ record.data.time, record.data.value];
+                            }
+                        }],true);
+                        h.chart.update({rangeSelector:{selected:rS}});
+                        h.chart.xAxis[0].setExtremes(extremes.min,extremes.max);
+                        var container = h.ownerCt;
+                        MM.dataContainer.setActiveTab(container);
+                    }
+
                 }
-                else {
-                    var h = Ext.getCmp('graph' + layerID);
-                    var rS=h.chart.rangeSelector.selected;
-                    var extremes=h.chart.xAxis[0].getExtremes();
-                    h.stores.push(hsStore);
-                    h.addSeries([{
-                        name: title + ' ' + index,
-                        marker:{
-                            enabled: true,
-                            radius: 4
-                        },
-                        plot: chartType,
-                        showInNavigator:true,
-                        color: color, //config.graph.colors[index%config.graph.colors.length],
-                        getData: function(record) {
-                            return [ record.data.time, record.data.value];
-                        }
-                    }],true);
-                    h.chart.update({rangeSelector:{selected:rS}});
-                    h.chart.xAxis[0].setExtremes(extremes.min,extremes.max);
-                    var container = h.ownerCt;
-                    MM.dataContainer.setActiveTab(container);
-                }
-
             }
         }
     };
@@ -7557,209 +7571,213 @@ function MapManager()
         var lay=gconfig.layer;
         var color=gconfig.color;
 
-        if (lay.getProperties().MTConfig.graphParams!=undefined){
-            var graphParams=lay.getProperties().MTConfig.graphParams;
-            var testo='';
-            for (var i in graphParams){
-                testo+=graphParams[i].title+" - ";
-            }
-            this._multi_graph_hc(gconfig)
-        }
-        else{
-            var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
-            var layerID = lay.getProperties().MTConfig.idx;
-            var iconCls = 'graph';
-            if (this.dataContainer != null) {
-
-                if (MM.dataContainer.up('panel').collapsed) {
-                    MM.dataContainer.up('panel').expand();
+        if(data.length == 0){
+            Ext.Msg.alert(locale.info,"Unable to retrieve data for the selected interval")
+        } else {
+            if (lay.getProperties().MTConfig.graphParams!=undefined){
+                var graphParams=lay.getProperties().MTConfig.graphParams;
+                var testo='';
+                for (var i in graphParams){
+                    testo+=graphParams[i].title+" - ";
                 }
+                this._multi_graph_hc(gconfig)
+            }
+            else{
+                var chartType = (lay.getProperties().MTConfig.chart == null) ? 'line' : lay.getProperties().MTConfig.chart;
+                var layerID = lay.getProperties().MTConfig.idx;
+                var iconCls = 'graph';
+                if (this.dataContainer != null) {
 
-                var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
-
-                var fData = new Array();
-                for (var i = 0; i < data.length; i++) {
-                    var v = data[i].value;
-                    var vv = (v==null) ? v : Number(v.toFixed(precision));
-                    fData[i] = {
-                        x: this._strToDate(data[i].date),
-                        y: vv,
-                        lDate: data[i].date
-                    };
-                };
-
-                var timeLen=fData[fData.length - 1].x-fData[0].x;
-                var tickInterval=this._getChartTickInterval(timeLen);
-                var step=this._getChartStep(timeLen, tickInterval)
-
-
-                if(!graphShow) {
-                    var um = '';
-                    if (lay.getProperties().MTConfig.um != null){
-                        um = " ["+lay.getProperties().MTConfig.um+"]";
-                    }
-                    var xAxis = {
-                        plotLines: [{ // mark the weekend
-                            color: 'red',
-                            width: 2,
-                            value: MM._strToDate(lay.getProperties().MTConfig.date),
-                            dashStyle: 'dot'
-                        }],
-                        type: 'datetime'
-                    };
-                    var yAxis = {
-                        labels: {
-                            format: '{value} '+um,
-                            style: {
-                                color: Highcharts.getOptions().colors[0]
-                            }
-                        },
-                        title: {
-                            text: title+um,
-                            style: {
-                                color: Highcharts.getOptions().colors[0]
-                            }
-                        }
-                    };
-
-                    if (lay.getProperties().MTConfig.bounds != null){
-                        yAxis.min = lay.getProperties().MTConfig.bounds[0];
-                        yAxis.max = lay.getProperties().MTConfig.bounds[1];
+                    if (MM.dataContainer.up('panel').collapsed) {
+                        MM.dataContainer.up('panel').expand();
                     }
 
-                    var tbar=[
-                        //"->",
-                        {   tooltip: locale.useSelectedPoint,
-                            locales:['useSelectedPoint'],
-                            iconCls: 'fas fa-map-marked-alt',
-                            handler: MM.reusePoint
-                        },
-                        {   tooltip: locale.zoomToPoints,
-                            locales: ['zoomToPoints'],
-                            iconCls:'fas fa-search-location',
-                            handler: MM.zoomToPoints
-                        }
-                    ];
+                    var graphShow = (typeof Ext.getCmp('graphContainer'+layerID) == 'undefined')? false:true;
 
-                    var container = new Ext.create('Ext.panel.Panel', {
-                        title: title + ' - ' + locale.graph,
-                        id: 'graphContainer' + layerID,
-                        layout: 'fit',
-                        closable: true,
-                        timeLen:timeLen,
-                        tickInterval:tickInterval,
-                        idChart:'graph' + layerID,
-                         //tbar:tbar,
-                         dockedItems:[{
-                            xtype:'toolbar',
-                            dock:'right',
-                            items:tbar
-                        }],
-                        items: [{
-                            xtype: 'highchart',
-                            id:'graph' + layerID,
-                            initAnimAfterLoad: false,
-                            series: [{
-                                name: title + ' ' + index,
-                                dataIndex: 'y',
-                                yField: 'y',
-                                type: chartType,
-                                color: color, //config.graph.colors[index%config.graph.colors.length],
-                                data: fData
+                    var fData = new Array();
+                    for (var i = 0; i < data.length; i++) {
+                        var v = data[i].value;
+                        var vv = (v==null) ? v : Number(v.toFixed(precision));
+                        fData[i] = {
+                            x: this._strToDate(data[i].date),
+                            y: vv,
+                            lDate: data[i].date
+                        };
+                    };
+
+                    var timeLen=fData[fData.length - 1].x-fData[0].x;
+                    var tickInterval=this._getChartTickInterval(timeLen);
+                    var step=this._getChartStep(timeLen, tickInterval)
+
+
+                    if(!graphShow) {
+                        var um = '';
+                        if (lay.getProperties().MTConfig.um != null){
+                            um = " ["+lay.getProperties().MTConfig.um+"]";
+                        }
+                        var xAxis = {
+                            plotLines: [{ // mark the weekend
+                                color: 'red',
+                                width: 2,
+                                value: MM._strToDate(lay.getProperties().MTConfig.date),
+                                dashStyle: 'dot'
                             }],
-                            xField: 'x',
-                            chartConfig: {
-                                legend: {
-                                    align: 'left',
-                                    verticalAlign: 'top',
-                                    y: 25,
-                                    layout: 'vertical'
-                                },
-                                chart: {
+                            type: 'datetime'
+                        };
+                        var yAxis = {
+                            labels: {
+                                format: '{value} '+um,
+                                style: {
+                                    color: Highcharts.getOptions().colors[0]
+                                }
+                            },
+                            title: {
+                                text: title+um,
+                                style: {
+                                    color: Highcharts.getOptions().colors[0]
+                                }
+                            }
+                        };
+
+                        if (lay.getProperties().MTConfig.bounds != null){
+                            yAxis.min = lay.getProperties().MTConfig.bounds[0];
+                            yAxis.max = lay.getProperties().MTConfig.bounds[1];
+                        }
+
+                        var tbar=[
+                            //"->",
+                            {   tooltip: locale.useSelectedPoint,
+                                locales:['useSelectedPoint'],
+                                iconCls: 'fas fa-map-marked-alt',
+                                handler: MM.reusePoint
+                            },
+                            {   tooltip: locale.zoomToPoints,
+                                locales: ['zoomToPoints'],
+                                iconCls:'fas fa-search-location',
+                                handler: MM.zoomToPoints
+                            }
+                        ];
+
+                        var container = new Ext.create('Ext.panel.Panel', {
+                            title: title + ' - ' + locale.graph,
+                            id: 'graphContainer' + layerID,
+                            layout: 'fit',
+                            closable: true,
+                            timeLen:timeLen,
+                            tickInterval:tickInterval,
+                            idChart:'graph' + layerID,
+                            //tbar:tbar,
+                            dockedItems:[{
+                                xtype:'toolbar',
+                                dock:'right',
+                                items:tbar
+                            }],
+                            items: [{
+                                xtype: 'highchart',
+                                id:'graph' + layerID,
+                                initAnimAfterLoad: false,
+                                series: [{
+                                    name: title + ' ' + index,
+                                    dataIndex: 'y',
+                                    yField: 'y',
                                     type: chartType,
-                                    zoomType: 'xy'
-                                },
-                                title: {
-                                    text: ''
-                                },
-                                xAxis: xAxis,
-                                yAxis: yAxis,
-                                tooltip: {
-                                    shared: true,
-                                    useHTML: true,
-                                    headerFormat: '<small>{point.key}</small><table>',
-                                    pointFormat: '<tr><td style="color: {series.color}">{series.name}: </td>' +
-                                        '<td style="text-align: right"><b>{point.y}'+um+'</b></td></tr>',
-                                    footerFormat: '</table>'
-                                },
-                                plotOptions: {
-                                    series: {
-                                        turboThreshold: 0,
-                                        point: {
-                                            events: {
-                                                click: function(e) {
-                                                    MM._hchart_click_hc(e,lay);
+                                    color: color, //config.graph.colors[index%config.graph.colors.length],
+                                    data: fData
+                                }],
+                                xField: 'x',
+                                chartConfig: {
+                                    legend: {
+                                        align: 'left',
+                                        verticalAlign: 'top',
+                                        y: 25,
+                                        layout: 'vertical'
+                                    },
+                                    chart: {
+                                        type: chartType,
+                                        zoomType: 'xy'
+                                    },
+                                    title: {
+                                        text: ''
+                                    },
+                                    xAxis: xAxis,
+                                    yAxis: yAxis,
+                                    tooltip: {
+                                        shared: true,
+                                        useHTML: true,
+                                        headerFormat: '<small>{point.key}</small><table>',
+                                        pointFormat: '<tr><td style="color: {series.color}">{series.name}: </td>' +
+                                            '<td style="text-align: right"><b>{point.y}'+um+'</b></td></tr>',
+                                        footerFormat: '</table>'
+                                    },
+                                    plotOptions: {
+                                        series: {
+                                            turboThreshold: 0,
+                                            point: {
+                                                events: {
+                                                    click: function(e) {
+                                                        MM._hchart_click_hc(e,lay);
+                                                    }
                                                 }
                                             }
                                         }
                                     }
                                 }
-                            }
-                        }],
-                        listeners: {
-                            close: function (panel, eOpts) {
-                                MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
-                                MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
-                            },
-                            resize: function(panel, eOpts){
-                                var h = Ext.getCmp(panel.idChart);
-                                if(typeof h.chart.xAxis != 'undefined'){
-                                    var step=MM._getChartStep(panel.timeLen, panel.tickInterval);
-                                    h.chart.update({
-                                        xAxis:{
-                                            labels:{
-                                                step:step
+                            }],
+                            listeners: {
+                                close: function (panel, eOpts) {
+                                    MM.markerRemoveFeaturesBy('layerId', 'graphPointZS' + layerID);
+                                    MM.markerRemoveFeaturesBy('layerId', 'graphPoint' + layerID);
+                                },
+                                resize: function(panel, eOpts){
+                                    var h = Ext.getCmp(panel.idChart);
+                                    if(typeof h.chart.xAxis != 'undefined'){
+                                        var step=MM._getChartStep(panel.timeLen, panel.tickInterval);
+                                        h.chart.update({
+                                            xAxis:{
+                                                labels:{
+                                                    step:step
+                                                }
                                             }
-                                        }
-                                    });
+                                        });
+                                    }
                                 }
                             }
+                        });
+
+                        container.setIconCls(iconCls);
+
+                        MM.dataContainer.add(container);
+
+                        MM.dataContainer.setActiveTab(container);
+                    }
+                    else {
+                        var h = Ext.getCmp('graph' + layerID);
+
+                        if(index == 1){
+                            h.addSeries([{
+                                name: ' ',
+                                type:chartType,
+                                visible: false,
+                                updateNoRecord: true,
+                                data: null,
+                                color: color,//config.graph.colors[index%config.graph.colors.length]
+                            }], true);
                         }
-                    });
 
-                    container.setIconCls(iconCls);
-
-                    MM.dataContainer.add(container);
-
-                    MM.dataContainer.setActiveTab(container);
-                }
-                else {
-                    var h = Ext.getCmp('graph' + layerID);
-
-                    if(index == 1){
                         h.addSeries([{
-                            name: ' ',
+                            name: title + ' ' + index,
+                            dataIndex: 'y',
+                            yField: 'y',
                             type:chartType,
-                            visible: false,
-                            updateNoRecord: true,
-                            data: null,
-                            color: color,//config.graph.colors[index%config.graph.colors.length]
+                            data: fData,
+                            color: color, //config.graph.colors[index%config.graph.colors.length]
                         }], true);
+
+                        var container = h.ownerCt;
+                        MM.dataContainer.setActiveTab(container);
                     }
 
-                    h.addSeries([{
-                        name: title + ' ' + index,
-                        dataIndex: 'y',
-                        yField: 'y',
-                        type:chartType,
-                        data: fData,
-                        color: color, //config.graph.colors[index%config.graph.colors.length]
-                    }], true);
-
-                    var container = h.ownerCt;
-                    MM.dataContainer.setActiveTab(container);
                 }
-
             }
         }
     };

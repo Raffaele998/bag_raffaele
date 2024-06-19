@@ -279,3 +279,7 @@ changeLOG:
         Versione 2.16.0
     20240613
         Riscritta la parte mobile usando le Ext-modern
+    20240619
+        Corretto baco sulla scelta del periodo per i grafici
+        Aggiunta la possibilità di far selezionare tutto il periodo
+        Versione 2.16.1
