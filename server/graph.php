@@ -127,7 +127,7 @@ $datasets_err = json_last_error();
 $extraparm = ''; // "[-l_srs srs_def] [-geoloc] [-wgs84]";
 
 $def_highspeed = true;
-//$show_time = true;
+$show_time = false;
 
 	if (isset($_REQUEST['act']))
 		$act = $_REQUEST['act'];

@@ -78,16 +78,15 @@ function bld_datatreestore($items, $parent_id)
                 'dataset'=>$items[$i]
             );
 
-            if(isset($items[$i]["visibility"])){
-                $array['checked']=$items[$i]["visibility"];
-            }
-
             switch ($items[$i]['type']) {
                 case 'raster':
                     $array['iconCls']='fas fa-image';
                     break;
                 case 'vector':
                 case 'tsvector':
+                    if(isset($items[$i]["visibility"])){
+                        $array['checked']=$items[$i]["visibility"];
+                    }        
                     $array['iconCls']='fas fa-vector-polygon';
                     break;
                 case 'tsraster':

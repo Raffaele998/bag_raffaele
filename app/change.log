@@ -283,3 +283,9 @@ changeLOG:
         Corretto baco sulla scelta del periodo per i grafici
         Aggiunta la possibilità di far selezionare tutto il periodo
         Versione 2.16.1
+    20240701
+        Aggiunta la possibilitò di poter includere, nel datasets.json pezzi scritti in altri file json. All'interno degli items possono essere agginti un nuovo tipo di elemento:
+            { "INCLUDE":"nomefile.json"} ed il contenuto del nomefile.json (il file deve essere nella directori etc), viene incluso nel datasets. L'elementeo deve essere un oggetto
+            ossia una intera foglia o un intero ramo.
+    20240704
+        Migliorata la versione "mobile". Aggiunti i grafici alla versione "mobile"

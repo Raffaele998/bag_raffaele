@@ -11566,7 +11566,7 @@ function MapManager()
         var fullChecked=false;
         var displayChecked=true;
 
-        if(tbbox!=null){
+        if(tbbox!=null && tbbox.epsg!=null){
             var lbbox=ol.proj.transformExtent(tbbox.bbox, tbbox.epsg, MM.map.getView().getProjection().getCode())
 
             newbox=[
