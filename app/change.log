@@ -289,3 +289,4 @@ changeLOG:
             ossia una intera foglia o un intero ramo.
     20240704
         Migliorata la versione "mobile". Aggiunti i grafici alla versione "mobile"
+        Migliorato il settaggio del bbox dal getCapabilities

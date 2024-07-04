@@ -311,6 +311,17 @@ function MapManager()
     this.toolBarSpecialEl= ['info','tS','aT','timetools','downloadlayer','deleteUL'];//['info','tS','aT','timetools','DrawTools','downloadlayer','deleteUL'];
     this.bboxes= []; //boundigboxes container
     this.bboxesMissed=0;
+    this.setBboxes= function(bbox){
+        this.bboxes.push(bbox);
+    }
+    this.getBboxes= function(key, value){
+        var idx=this.bboxes.findIndex(function(bbox, index, arr){
+            if(bbox[this.key]==this.value){
+                return index;
+            }
+        }, {key:key,value:value});
+        return idx;
+    }
     //var layerType = lay.getProperties().MTConfig.type;
 
     this.selectedFeatures= [];
@@ -1938,8 +1949,12 @@ function MapManager()
                 if(typeof items.toolActions != 'undefined'){
                     myConfig.MTConfig.toolActions=items.toolActions;
                 }
-                MM.bboxes.push({name:items.references.geoserver});
-                MM.bboxesMissed++;
+
+                //MM.bboxes.push({name:items.references.geoserver});
+                if(MM.getBboxes('name',items.references.geoserver)==-1){
+                    MM.setBboxes({name:items.references.geoserver});
+                    MM.bboxesMissed++;
+                }
                 if(typeof items.titleSuffix!='undefined'){
                     myConfig.MTConfig.titleSuffix=items.titleSuffix;
                 }
@@ -2713,7 +2728,7 @@ function MapManager()
         };
 
         //var userLayer = new ol.layer.Vector(vectroConfig);
-        this.bboxes.push({
+        this.setBboxes({
             name: uConfig.MTConfig.name,
             epsg: MM.map.getView().getProjection().getCode(),
             bbox: uSource.getExtent() //this.measureLayer.getSource().getExtent()
@@ -3791,10 +3806,9 @@ function MapManager()
                             if(layer.getProperties().MTConfig.type == 'GeoJSON'){
                                 layerNAME = layer.getProperties().MTConfig.name;
                             } else {
-                                //layerNAME = layer.getSource().getParams().LAYERS;
                                 layerNAME = layer.getProperties().MTConfig.references.geoserver;
                             }
-                            if(MM._getBbox(layerNAME) != null){
+                            if(MM.getBboxes(layerNAME) != -1){
                                 Ext.getCmp('ZoomToLayerExtent').setDisabled(false);
                             }
                             else{
@@ -4082,7 +4096,7 @@ function MapManager()
 
         source.on('featuresloadend',function(event){
             var src=event.target;
-            MM.bboxes.push({
+            MM.setBboxes({
                 name: kmlConfig.MTConfig.name,
                 epsg: MM.map.getView().getProjection().getCode(),
                 bbox: src.getExtent() //this.measureLayer.getSource().getExtent()
@@ -5525,7 +5539,7 @@ function MapManager()
                         var layerName,bbox,extention;
                         if(MM.selectedLayer.getProperties().MTConfig.type == 'GeoJSON'){
                             layerName = MM.selectedLayer.getProperties().MTConfig.name;
-                            bbox = MM._getBbox(layerName);
+                            bbox = MM.bboxes[MM.getBboxes(layerName)];
                         }
                         else if((MM.selectedLayer.getProperties().MTConfig.references.extraParams!=undefined)&&(MM.selectedLayer.getProperties().MTConfig.references.extraParams.viewparams!=undefined)){
                             var name=MM.selectedLayer.getProperties().MTConfig.name;
@@ -5556,7 +5570,7 @@ function MapManager()
                         }
                         else {
                             layerName = MM.selectedLayer.getSource().getParams().LAYERS;
-                            bbox = MM._getBbox(layerName);
+                            bbox = MM.bboxes[MM.getBboxes(layerName)];
                         }
                         extention = (bbox != null) ? ol.proj.transformExtent(bbox.bbox, bbox.epsg, MM.map.getView().getProjection().getCode()) : MM.extent;
                         MM.map.getView().fit(extention, {size: MM.map.getSize()});
@@ -6700,6 +6714,8 @@ function MapManager()
             }
         };
 
+        idx=MM.getBboxes('name',layerName)
+
         return bbox;
     };
 
@@ -6725,24 +6741,6 @@ function MapManager()
         }
         return idx;
     }
-
-    this.addToBbox=function(config)
-    {
-        var chk=MM._getBbox(config.name);
-        if(chk==null){
-            MM.bboxes.push({
-                name: config.name,
-                epsg: config.epsg,
-                bbox: config.bbox
-            });
-        }
-        else {
-            console.groupCollapsed(config.name+' bbox is already registred.');
-            console.table(chk.bbox);
-            console.info(chk.epsg);
-            console.groupEnd(config.name+' bbox is already registred.');
-        }
-    };
 
     this.removeFromBbox=function(layerName)
     {
@@ -11561,7 +11559,12 @@ function MapManager()
         var MapExt=MM.map.getView().calculateExtent(MM.map.getSize());
         var newbox=MapExt;
         var layerName = MM.selectedLayer.getSource().getParams().LAYERS;
-        var tbbox = MM._getBbox(layerName);
+        var bbidx= MM.getBboxes('name',layerName);
+        if(bbidx==-1){
+            tbbox=null;
+        } else {
+            tbbox=MM.bboxes[bbidx];
+        }
         var disabled=false;
         var fullChecked=false;
         var displayChecked=true;
