@@ -290,3 +290,6 @@ changeLOG:
     20240704
         Migliorata la versione "mobile". Aggiunti i grafici alla versione "mobile"
         Migliorato il settaggio del bbox dal getCapabilities
+    20240705
+        Aggiornato ExtJS alla versione 7.8.0.
+        Implementata l'autoselezione del mobile.

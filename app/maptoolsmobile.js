@@ -1482,7 +1482,7 @@ function MapManagerMobile()
     {
         removeAllCookie();
         localStorage.clear();
-        window.location.assign("mobile.html");
+        window.location.assign("index.html");
     }
 }
 

@@ -315,11 +315,19 @@ function MapManager()
         this.bboxes.push(bbox);
     }
     this.getBboxes= function(key, value){
+        //var reg=new RegExp(value);
         var idx=this.bboxes.findIndex(function(bbox, index, arr){
             if(bbox[this.key]==this.value){
                 return index;
             }
-        }, {key:key,value:value});
+            /*if(bbox.epsg!=undefined)
+                debugger;
+            if(this.reg.test(bbox[this.key])){
+                console.log(index);
+                return index;
+            }*/
+
+        }, {key:key,value:value/*,reg:reg*/});
         return idx;
     }
     //var layerType = lay.getProperties().MTConfig.type;
@@ -6698,25 +6706,6 @@ function MapManager()
         };
 
         return meta;
-    };
-
-    this._getBbox = function(layerName)
-    {
-        var bbox = null;
-        for(var i = 0; i < this.bboxes.length; i++){
-            if(this.bboxes[i].name == layerName){
-                bbox = {epsg: this.bboxes[i].epsg, bbox: this.bboxes[i].bbox};
-                return bbox;
-            }
-            else if(this.bboxes[i].name==layerName.substring(0,this.bboxes[i].name.length)){
-                bbox = {epsg: this.bboxes[i].epsg, bbox: this.bboxes[i].bbox};
-                return bbox;
-            }
-        };
-
-        idx=MM.getBboxes('name',layerName)
-
-        return bbox;
     };
 
     this._bboxToSet = function(name)

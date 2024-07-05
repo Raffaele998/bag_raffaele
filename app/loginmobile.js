@@ -114,7 +114,7 @@ function login()
 		profiles: {
 			defaults: {
 				width: 340,
-				height: 544
+				height: height
 			},
 			phone: {
 				defaults: {
@@ -148,7 +148,7 @@ function login()
 			{	reference: 'formLogin',
 				xtype: 'formpanel',
 				url: 'server/login.php',
-				height: height,
+				height: height - 30,
 				width: 340,
 				layout: {
 					type: 'vbox',
@@ -157,20 +157,10 @@ function login()
 				bodyPadding: 30,
 				items: [
 					{	xtype: 'image',
-						height: 90,
-						width: 280,
+						height: 80,
+						width: 275,
 						alt: 'sencha-logo-image',
 						src: 'resources/logos/logo_ARIES_MTE.png',
-					},
-					{	html: locale.login,
-						xtype: 'component',
-						width: 280,
-						height: 27,
-						style: {
-							'font-size': '20px',
-							'text-align': 'center',
-							'margin': 'auto'
-						}
 					},
 					{	xtype: 'component',
 						reference: 'formLoginFailure',
@@ -179,7 +169,7 @@ function login()
 							' Login Failure</span>' +
 							'</tpl>',
 						height: 26,
-						width: 280,
+						width: 275,
 						style: {
 							'font-size': '20px',
 							'text-align': 'center',
@@ -191,7 +181,7 @@ function login()
 						xtype: 'textfield',
 						allowBlank: false,
 						required: true,
-						width: 280,
+						width: 275,
 						name: 'un',
 						placeholder: locale.userName,
 						errorTarget: 'qtip',
@@ -209,7 +199,7 @@ function login()
 						xtype: 'passwordfield',
 						allowBlank: false,
 						required: true,
-						width: 280,
+						width: 275,
 						name: 'pswd',
 						placeholder: locale.userName,
 						errorTarget: 'qtip',
@@ -225,7 +215,7 @@ function login()
 					{	label: locale.language,
 						id: 'languagescombo',
 						xtype:'combobox',
-						width: 280,
+						width: 275,
 						editable:false,
 						locales: ['language'],
 						store: langStore,
@@ -243,7 +233,7 @@ function login()
 						locales:['license3'],
 						id:'licenseagreement',
 						xtype: 'checkbox',
-						width: 280,
+						width: 275,
 						bodyAlign: 'left',
 						name: 'remember',
 						style: {
@@ -257,7 +247,7 @@ function login()
 						locales:['privacy2'],
 						xtype: 'checkbox',
 						id:'privacypolicy',
-						width: 280,
+						width: 275,
 						bodyAlign: 'left',
 						name: 'remember',
 						style: {
@@ -276,7 +266,7 @@ function login()
 							var form = this.up('panel');
 							submitForm(form);
 						},
-						width: 280,
+						width: 275,
 						ui: 'action',
 						style: {
 							'text-align': 'center',
@@ -286,6 +276,23 @@ function login()
 						}
 					}
 				]
+			},
+			{
+				xtype: 'component',
+				margin: '4 0 0 0',
+				width: 275,
+				style: {
+					'font-size': '16px',
+					'text-align': 'center',
+					'color': 'var(--base-foreground-color)',
+					'letter-spacing': '1.25px'
+				},
+				html: "<a style='font-weight:bold;color:var(--base-foreground-color);text-decoration: none;' href='login.html'>Desktop Version</a>",
+				responsiveConfig: {
+					'phone': {
+						margin: '13 0 0 0'
+					}
+				}
 			}
 		]
 	});
