@@ -80,6 +80,7 @@ require_once('find_layer.php');
 
 global $connection;
 
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
@@ -131,7 +132,7 @@ $datasets_errmsg = json_last_error_msg();
 //if ($dbg) debugging('datasets',array($dataset_f, $dataset_s, $datasets_err, $datasets_errmsg, $datasets));
 
 // lettura del datasets.json dei plugin ( opzionale )
-$datasets_n="datasets.json";
+$datasets_n = "datasets.json";
 $dataset_f = "../plugins/$datasets_n";
 if (file_exists($dataset_f)) {
 	$dataset_plugin_s = file_get_contents($dataset_f);

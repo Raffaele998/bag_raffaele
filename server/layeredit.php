@@ -31,6 +31,7 @@ $etcpath = '../etc/';
 
 require_once($etcpath . 'dbconfig.php');
 include_once($etcpath . 'builduser.php');
+require_once('build_lib.php');
 if(file_exists($etcpath . 'blddatasets.php')){
    	include($etcpath . 'blddatasets.php');
 }

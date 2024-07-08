@@ -106,6 +106,7 @@ function bld_datatreestore($items, $parent_id)
 }
 
 require_once('../etc/dbconfig.php');
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
     include('../etc/blddatasets.php');
 }

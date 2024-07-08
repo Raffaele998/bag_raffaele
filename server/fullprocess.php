@@ -187,6 +187,7 @@ $user_id=$_SESSION['id'];
 if (!isset($user_id))
 	$user_id = '0';
 
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }

@@ -364,6 +364,7 @@ require_once('find_layer.php');
 
 global $connection;
 
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }

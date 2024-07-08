@@ -3,12 +3,14 @@ require_once('../etc/dbconfig.php');
 require_once('gdal.php');
 require_once('find_layer.php');
 
+
 if ($argv<=1) {
 	echo "USAGE: zabuildersh.php CMD [PARMS]\n";
 	exit(0);
 }
 
 	$user_id = '0';
+	require_once('build_lib.php');
 	if(file_exists('../etc/blddatasets.php')){
     	include('../etc/blddatasets.php');
 	}

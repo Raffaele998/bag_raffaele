@@ -7,6 +7,18 @@ var isMobile=false;
 Ext.application({
     name   : 'MTE',
 
+    /**
+     * Initializes the application by performing the following steps:
+     * 1. Retrieves the version information from the server.
+     * 2. Clears the local storage.
+     * 3. Clears the 'logged' and 'logid' cookies.
+     * 4. Retrieves the project information from the server.
+     * 5. Retrieves the language information from the server.
+     * 6. Creates a combo box for selecting the language.
+     * 7. Creates a form panel for the login form.
+     *
+     * @return {void}
+     */
     launch : function() {
 		Ext.Ajax.request({
             async: false,
@@ -230,6 +242,12 @@ Ext.application({
     }
 });
 
+/**
+ * Submits the form if the license agreement and privacy policy checkboxes are checked.
+ *
+ * @param {Ext.form.Panel} form - The form to be submitted.
+ * @return {void} This function does not return anything.
+ */
 function submitForm(form)
 {
 	if (Ext.getCmp('licenseagreement').getValue() && Ext.getCmp('privacypolicy').getValue()){
@@ -260,6 +278,11 @@ function submitForm(form)
 	}
 }
 
+/**
+ * Loads the language file based on the 'langId' cookie and decodes the response into the 'locale' variable.
+ *
+ * @return {void} This function does not return anything.
+ */
 function langLoad(){
 	langFile = langStore.getAt(langStore.findExact('id',getCookie('langId'))).get('file');
 	
@@ -277,6 +300,12 @@ function langLoad(){
 	});
 }
 
+/**
+ * Change the language and update the components based on the selected language.
+ *
+ * @param {type} langId - The ID of the selected language
+ * @return {type} This function does not return anything.
+ */
 function changeLang(langId)
 {
     setCookie('langId',langId);

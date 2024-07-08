@@ -108,6 +108,11 @@ Ext.create('Ext.data.Store', {
 Ext.application({
     name: 'BAG v2.0',
 
+    /**
+     * Launch function to initialize the application.
+     *
+     * @return {void} 
+     */
     launch: function () {
         Ext.Ajax.setTimeout(timeout);
         Ext.Ajax.request({
@@ -215,6 +220,11 @@ MTConfig = {
 }
 
 timeLabel = 'loading time';
+/**
+ * Function to load language data from the server and handle success and failure cases.
+ *
+ * @return {void} 
+ */
 function langLoad() {
     Ext.ariaWarn = Ext.emptyFn; //compatibility with aria warn (ExtJs 6);
     Ext.Ajax.request({
@@ -275,6 +285,11 @@ function langLoad() {
 }
 
 var plugins;
+/**
+ * Initializes the application by loading necessary plugins, layout, map tools, and configurations.
+ *
+ * @return {void} 
+ */
 function appInit() {
     console.info('loading start');
     console.time(timeLabel);
@@ -430,6 +445,12 @@ function appInit() {
     });
 }
 
+/**
+ * Retrieves the URI of a theme based on its name.
+ *
+ * @param {string} themeName - The name of the theme.
+ * @return {string|null} The URI of the theme, or null if not found.
+ */
 function getThemeUri(themeName){
     themeUri=null;
     for(var i in themesData){
@@ -440,6 +461,13 @@ function getThemeUri(themeName){
     return themeUri;
 }
 
+/**
+ * A provider function that includes methods to get parameters for a search request
+ * and handle the response by mapping the features.
+ *
+ * @param {object} options Options object with query, key, lang, countrycodes, and limit properties
+ * @return {object} An object containing methods for search request parameters and handling the response
+ */
 function myProvider(options) {
     var url = options.url;
     return {
@@ -492,6 +520,12 @@ function myProvider(options) {
     };
 }
 
+/**
+ * Checks if any of the layers in the given datasets are editable.
+ *
+ * @param {Array} datasets - An array of datasets containing layers.
+ * @return {void} This function does not return anything.
+ */
 function chkEditableLayers(datasets) {
     for (var i = 0; i < datasets.length; i++) {
         for (var j = 0; j < datasets[i].items.length; j++) {
@@ -506,6 +540,11 @@ function chkEditableLayers(datasets) {
     }
 }
 
+/**
+ * Adds user-defined projections to the 'projstore' store.
+ *
+ * @return {void}
+ */
 function userSRS() {
     var store = Ext.StoreMgr.get('projstore');
     console.group('User Projections');
@@ -532,6 +571,11 @@ function userSRS() {
     console.groupEnd('User Projections');
 }
 
+/**
+ * Determines if the current device is a mobile device.
+ *
+ * @return {boolean} Returns true if the device is a mobile device, false otherwise.
+ */
 function isMobile() {
     if(localStore.getItem('isMobile')=='true'){
         return true;

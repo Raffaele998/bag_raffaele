@@ -293,3 +293,7 @@ changeLOG:
     20240705
         Aggiornato ExtJS alla versione 7.8.0.
         Implementata l'autoselezione del mobile.
+    20240708
+        Aggiunta la possibilità di fare incluede con replace per il datasets.json
+        Aggiornata la documentazione.
+        Versione 2.17.0

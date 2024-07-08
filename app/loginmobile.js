@@ -8,6 +8,11 @@ var langStore;
 Ext.application({
     name   : 'MTE',
 
+/**
+ * Launches the application by performing a series of asynchronous requests.
+ *
+ * @return {void}
+ */
     launch : function() {
 		Ext.Ajax.request({
             async: false,
@@ -103,6 +108,11 @@ Ext.application({
     }
 });
 
+/**
+ * Initializes the login form and displays it on the screen.
+ *
+ * @return {void}
+ */
 function login()
 {
 	var height=650;
@@ -300,6 +310,12 @@ function login()
 	container.show();
 }
 
+/**
+ * Submits a form if the license agreement and privacy policy checkboxes are checked.
+ *
+ * @param {Object} form - The form to be submitted.
+ * @return {void}
+ */
 function submitForm(form)
 {
 	if (Ext.getCmp('licenseagreement').getChecked() && Ext.getCmp('privacypolicy').getChecked()){
@@ -329,6 +345,11 @@ function submitForm(form)
 	}
 }
 
+/**
+ * Loads the language file based on the language ID stored in a cookie.
+ *
+ * @return {void} This function does not return a value.
+ */
 function langLoad(){
 	langFile = langStore.getAt(langStore.findExact('id',getCookie('langId'))).get('file');
 	
@@ -346,6 +367,12 @@ function langLoad(){
 	});
 }
 
+/**
+ * Changes the language settings based on the provided language ID.
+ *
+ * @param {type} langId - The ID of the language to be set
+ * @return {type} This function does not return a value
+ */
 function changeLang(langId)
 {
     setCookie('langId',langId);

@@ -57,6 +57,7 @@ function match_srcinfo($old,$new) {
 	return true;	
 }
 
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
