@@ -1954,6 +1954,7 @@ function MapManager()
                         };
                     break;
                 }
+                myConfig.MTConfig.qtip = (items.qtip === undefined) ? items.title : items.qtip;
                 if(typeof items.toolActions != 'undefined'){
                     myConfig.MTConfig.toolActions=items.toolActions;
                 }
@@ -2042,6 +2043,7 @@ function MapManager()
             myConfig.MTConfig.idx = MM.maxIdx; //this.map.getLayers().getArray().length;
             myConfig.MTConfig.name = ((typeof myConfig.MTConfig.name != 'undefined') && (myConfig.MTConfig.name!=null)) ? myConfig.MTConfig.name : myConfig.MTConfig.group + myConfig.MTConfig.id;
             myConfig.MTConfig.title = ((typeof myConfig.MTConfig.title != 'undefined') && (myConfig.MTConfig.title!=null)) ? myConfig.MTConfig.title : myConfig.MTConfig.group + myConfig.MTConfig.id;
+            
             myConfig.MTConfig.date = (typeof myConfig.MTConfig.date != 'undefined') ? myConfig.MTConfig.date : null;
             myConfig.MTConfig.tools = (typeof myConfig.MTConfig.tools != 'undefined') ? myConfig.MTConfig.tools : [];
             myConfig.MTConfig.toolActions = (typeof myConfig.MTConfig.toolActions != 'undefined') ? myConfig.MTConfig.toolActions: {};
@@ -2157,6 +2159,7 @@ function MapManager()
                 var ccConfig={
                     name : myConfig.MTConfig.name,
                     text : myConfig.MTConfig.title,
+                    qtip: myConfig.MTConfig.qtip,
                     idx : Number(myConfig.MTConfig.idx),
                     id: myConfig.MTConfig.name,
                     group : myConfig.MTConfig.group,
@@ -2244,6 +2247,7 @@ function MapManager()
 
             node.appendChild({
                 text: Config.title,
+                qtip: Config.qtip === undefined ? Config.title : Config.qtip,
                 iconCls: "fas fa-folders layerTreeBlue",
                 //idx: count,
                 id: Config.name,
@@ -6157,6 +6161,85 @@ function MapManager()
             });
         }
 
+        var manual={   
+            text: (config.button.text) ? locale.manual : '',
+            iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+            textAlign:config.button.textAlign,
+            iconAlign:config.button.iconAlign,
+            tooltip: locale.manual,
+            locales: ['manual','manual'],
+            id: 'manual',
+            disabled: false,
+            hidden: false,
+            handler: function(btn,eOpts){
+                if(getCookie('langId')=='it'){
+                    //window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                    window.open('docs/docit/', '_blank');
+                }
+                else{
+                    //window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                    window.open('docs/docen/', '_blank');
+                }
+            }
+        }
+
+        if(localStore.getItem('role') == '-1'){
+            manual={   
+                text: (config.button.text) ? locale.manual : '',
+                iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+                textAlign:config.button.textAlign,
+                iconAlign:config.button.iconAlign,
+                tooltip: locale.manual,
+                locales: ['manual','manual'],
+                disabled: false,
+                hidden: false,
+                menu:[
+                    {
+                        text: (config.button.text) ? locale.userManual : '',
+                        iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+                        tooltip: locale.userManual,
+                        locales: ['userManual','userManual'],
+                        handler: function(btn,eOpts){
+                            if(getCookie('langId')=='it'){
+                                //window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                                window.open('docs/docit/', '_blank');
+                            }
+                            else{
+                                //window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                                window.open('docs/docen/', '_blank');
+                            }
+                        }
+                    },
+                    {
+                        text: (config.button.text) ? locale.configurationManual : '',
+                        iconCls: (config.button.icon) ? 'fas fa-books layerTreeBlue' : '',
+                        tooltip: locale.configurationManual,
+                        locales: ['configurationManual','configurationManual'],
+                        handler: function(btn,eOpts){
+                            window.open('docs/MTEDoc/', '_blank');
+                        }
+                    },
+                    {   text: (config.button.text) ? locale.changeLog : '',
+                        iconCls: (config.button.icon) ? 'fas fa-list-timeline layerTreeBlue' : '',
+                        tooltip: locale.changeLog,
+                        locales: ['changeLog','changeLog'],
+                        handler: function(btn,eOpts){
+                            Ext.Ajax.request({
+                                url: 'app/change.md',                   
+                                success: function(response, opts) {
+                                    MM.changeLog(response.responseText);
+                                },                   
+                                failure: function(response, opts) {
+                                    console.log('server-side failure with status code ' + response.status);
+                                }
+                            });
+                        }
+                    },
+                ]
+                
+            }
+        }
+
         mapToolBarItems=mapToolBarItems.concat([
             "-",
             {   text: (config.button.text) ? locale.download: '',
@@ -6205,26 +6288,7 @@ function MapManager()
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.print.hidden: false,
                 handler: MM.print
             },
-            {   text: (config.button.text) ? locale.manual : '',
-                iconCls: (config.button.icon) ? 'leaf' : '',
-                textAlign:config.button.textAlign,
-                iconAlign:config.button.iconAlign,
-                tooltip: locale.print,
-                locales: ['manual','manual'],
-                id: 'manual',
-                disabled: false,
-                hidden: false,
-                handler: function(btn,eOpts){
-                    if(getCookie('langId')=='it'){
-                        //window.open('docs/MTE_essential_guide_it.pdf','_blank');
-                        window.open('docs/docit/', '_blank');
-                    }
-                    else{
-                        //window.open('docs/MTE_essential_guide_en.pdf','_blank');
-                        window.open('docs/docen/', '_blank');
-                    }
-                }
-            },
+            manual,
             "-",
             {   text: (config.button.text) ? locale.logout : '',
                 iconCls: (config.button.icon) ? 'logout' : '',
@@ -6258,6 +6322,25 @@ function MapManager()
         });
         return tb;
     };
+
+    this.changeLog= function(logs)
+    {
+        //var logs=marked.parse('# Marked in browser\n\n * Rendered by\n* marked.');
+
+        var changeLogPanel=Ext.create('Ext.panel.Panel', {
+            scrollable:true,
+            html: marked.parse(logs)
+        });
+
+        Ext.create('Ext.window.Window', {
+            title: locale.changeLog,
+            locales:['changeLog'],
+            height: 600,
+            width: 800,
+            layout: 'fit',
+            items: changeLogPanel
+        }).show();
+    }
 
     this.logout = function()
     {

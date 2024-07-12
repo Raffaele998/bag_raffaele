@@ -40,13 +40,13 @@ Ext.application({
 			success:function(response, opts) {
 				config = Ext.decode(response.responseText);
 				if(config.footer.left[0]!=undefined){
-					document.getElementById('left').innerHTML=config.footer.left[0];
+					//document.getElementById('left').innerHTML=config.footer.left[0];
 				};
 				if(config.footer.right[0]!=undefined){
-					document.getElementById('right').innerHTML=config.footer.right[0];
+					//document.getElementById('right').innerHTML=config.footer.right[0];
 				}
 				if(config.footer.address[0]!=undefined){
-					document.getElementById('address').innerHTML=config.footer.address[0];
+					//document.getElementById('address').innerHTML=config.footer.address[0];
 				}
 				if(config.noLogin == undefined){
 					config.noLogin = false;
@@ -190,9 +190,11 @@ function login()
 						locales:['userName'],
 						xtype: 'textfield',
 						allowBlank: false,
-						required: true,
+						required: !config.noLogin,
 						width: 275,
 						name: 'un',
+						hidden: config.noLogin,
+						value: config.noLogin ? 'noname': '',
 						placeholder: locale.userName,
 						errorTarget: 'qtip',
 						style: {
@@ -208,9 +210,11 @@ function login()
 						locales:['password'],
 						xtype: 'passwordfield',
 						allowBlank: false,
-						required: true,
+						required: !config.noLogin,
 						width: 275,
 						name: 'pswd',
+						value: config.noLogin ? 'nopassword': '',
+						hidden: config.noLogin,
 						placeholder: locale.userName,
 						errorTarget: 'qtip',
 						style: {

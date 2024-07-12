@@ -254,8 +254,10 @@ function submitForm(form)
 		if (form.isValid()) {
 			form.submit({
 				success: function(form, action) {
+					//var resp=Ext.JSON.decode(action.response.responseText);
 					setCookie('logged',true,10000);
 					setCookie('isMobile',isMobile,10000);
+					localStore.setItem('role',action.result.role);
 					Ext.getBody().mask('Starting ....');
 					if(isMobile){
 						window.location.assign("templatemobile.html");

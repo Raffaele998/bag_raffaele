@@ -297,3 +297,7 @@ changeLOG:
         Aggiunta la possibilità di fare incluede con replace per il datasets.json
         Aggiornata la documentazione.
         Versione 2.17.0
+    20240712
+        Aggiunto l'attributo "role" (un intero), per gli utenti il valore -1 è riservato ad un utente con un ruolo di massimo livello; 0 è il valore di default per gli utenti normali.
+        Aggiunta il manuale di configurazione e la lista dei "changelog" per gli utenti con "role" = -1.
+        Aggironate le fontawesome alla versione 6.5.2
