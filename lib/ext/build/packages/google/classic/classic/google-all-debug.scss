@@ -1,4 +1,4 @@
-$image-search-path: '/home/teamcity/buildAgent/work/7c43d2df43071e14/sencha/ext/build/packages/google/classic/classic/resources' !default;
+$image-search-path: '/home/teamcity/buildAgent/work/780e0679d11ca7ca/sencha/ext/build/packages/google/classic/classic/resources' !default;
 $theme-name:  'theme-classic' !default;
 $include-ext-abstractcomponent: dynamic(false);;
 $include-ext-abstractcontainer: dynamic(false);;
@@ -1113,6 +1113,7 @@ $current-package: 'theme-classic';
 $current-resource-root: $theme-classic-resource-root;
 $relative-image-path-for-uis: $theme-classic-resource-path;
 @import '../../../../../classic/theme-classic/sass/var/Component';
+@import '../../../../../classic/theme-classic/sass/var/list/TreeItem';
 @import '../../../../../classic/theme-classic/sass/var/LoadMask';
 @import '../../../../../classic/theme-classic/sass/var/ProgressBar';
 @import '../../../../../classic/theme-classic/sass/var/button/Button';

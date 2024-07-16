@@ -9,6 +9,7 @@ require_once('print_utils.php');
 require_once('fpdf/fpdf.php');
 require_once('fpdf/memimage.php');
 
+require_once('build_lib.php');
 if(file_exists('../etc/buildcustom.php')){
    	include('../etc/buildcustom.php');
 }

@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 function get_userid($un) {
@@ -33,6 +34,7 @@ function get_userid($un) {
 	return $uid;
 }
 
+require_once('build_lib.php');
 require_once('../etc/dbconfig.php');
 if(file_exists('../etc/blddatasets.php')){
 	include('../etc/blddatasets.php');

@@ -127,6 +127,7 @@ function process($item,$parent,$datasetsName,$datasetsTitle,$node)
 
 /** MAIN **/
 
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
 	include('../etc/blddatasets.php');
 }

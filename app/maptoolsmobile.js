@@ -14,6 +14,26 @@ Ext.define('comboModel', {
     ]
 });
 
+Ext.define('chartModel', {
+    extend: 'Ext.data.Model',
+    fields: [
+        {name: 'date', type: 'date', dateFormat:'Ymd'},
+        {name: 'value',   type: 'number', allowNull: true},
+        {   name: 'time',
+            type: 'integer',
+            calculate: function(data) {
+                return data.date.getTime();
+            }
+        },
+        {   name: 'date2',   
+            type: 'string',
+            calculate: function(data) {
+                return Ext.Date.format(data.date,"d/M\nY");
+            }
+        },
+    ]
+});
+
 var envStore= Ext.create('Ext.data.Store',{
     model:'comboModel',
     storeId:'envStore',
@@ -96,14 +116,27 @@ function MapManagerMobile()
                         if(record.get('dataset')!=undefined){
                             var zIndex=MMM.topLayersZIndex - record.get('iIndex');
                             record.get('dataset').zIndex=zIndex;
-                            MMM.bldLayer(record.get('dataset'));
+                            MMM.bldLayer(record.get('dataset'), record.get('id'));
                         }
                     },this,{filtered:true,collapsed:true});
                     MMM.getCapabilities();
+                    MMM.setFirstDate();
                 }
             }
         }
     });
+
+    this.setFirstDate=function(){
+        MMM.layerStore.each(function(record){
+            if(record.isLeaf()){
+                if(record.get('dataset').type=='tsraster' || record.get('dataset').type=='tsvector'){
+                    if(record.get('checked')){
+                        MMM.showSouth(record.get('data'));
+                    }
+                }
+            }
+        },this,{filtered:true,collapsed:true});
+    }
 
     this.layerTreePanel=Ext.create(Ext.grid.Tree, {
         store: this.layerStore,
@@ -128,6 +161,9 @@ function MapManagerMobile()
 
     this.treeRecourse=function(node,checked){
         if(node.isLeaf()){
+            if(node.get('dataset').type=='tsraster' || node.get('dataset').type=='raster'){
+                MMM._uncheckTSRastr(node.get('id'));
+            }
             var layer=MMM.findLayerByName(node.get('id'));
             MMM.showMap(layer,checked);
         }
@@ -143,9 +179,45 @@ function MapManagerMobile()
         }
     }
 
-    this.showMap=function(layer, visible){    
+    this._uncheckTSRastr=function(id){
+        this.layerStore.each(function(record){
+            if(record.isLeaf()){
+                if((record.get('dataset').type=='tsraster' || record.get('dataset').type=='raster') && record.get('id')!=id){
+                    var layer=MMM.findLayerByName(record.get('id'));
+                    MMM.showMap(layer,false);
+                    record.set('checked',false);
+                }
+            }
+        },this,{filtered:true,collapsed:true});
+    }
+
+    this.showMap=function(layer, visible){
+        var type;
         if(layer!=-1){
+            type=layer.getProperties().MTConfig.type;
+            if(type=='raster' || type=='tsraster'){
+                if(visible){
+                    var layereconfig=layer.getProperties().MTConfig;
+                    var layerTitle=layereconfig.title;
+                    var geoserverUrl=layereconfig.references.geoserverurl!=undefined ? layereconfig.references.geoserverurl : config.geoserver.url;
+                    if(geoserverUrl.indexOf('?')==-1){
+                        geoserverUrl+='?';
+                    }
+                    else{
+                        geoserverUrl+='&';
+                    }
+                    var geoserverLayer=layereconfig.references.geoserver;
+                    var styleUrl=layereconfig.references.styleurl;
+                    var legendUrl=styleUrl==undefined?geoserverUrl+'REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER='+geoserverLayer : styleUrl;
+
+                    var HTML="<h6>"+layerTitle.replaceAll(' ','\n')+"</h6><img src='"+legendUrl+"'>";
+                    $('#raster-legend').html(HTML);
+                } else {
+                    $('#raster-legend').html('');
+                }
+            }
             layer.setVisible(visible);
+            Ext.getCmp('layerTreePanel').hide();
             if(MMM.checkTimeSeries(layer)){
                 MMM.showSouth(layer.getProperties().MTConfig.data);
             }
@@ -153,19 +225,21 @@ function MapManagerMobile()
     }
 
     this.showSouth=function(date){
-        MMM.setActiveTimeSeries();
-        var hidden=true;
-        if(MMM.activeTimeSeries<=0){
-            hidden=true;
-        }
-        else {
-            hidden=false;
-            Ext.getCmp('timeNavigatorButton1').setHtml(date);
-        }
-        Ext.getCmp('mapPanel').getTbar().setHidden(hidden);
-        for(var i=0;i<3;i++){
-            var id='timeNavigatorButton'+i;
-            Ext.getCmp(id).setHidden(hidden);
+        if(date!=undefined){
+            MMM.setActiveTimeSeries();
+            var hidden=true;
+            if(MMM.activeTimeSeries<=0){
+                hidden=true;
+            }
+            else {
+                hidden=false;
+                Ext.getCmp('timeNavigatorButton1').setHtml(date);
+            }
+            Ext.getCmp('mapPanel').getTbar().setHidden(hidden);
+            for(var i=0;i<3;i++){
+                var id='timeNavigatorButton'+i;
+                Ext.getCmp(id).setHidden(hidden);
+            }   
         }
     }
 
@@ -512,9 +586,11 @@ function MapManagerMobile()
             renderTo: 'progressbar',
             text:'Ready',
             id:'pbar',
-            cls:'left-align'
+            cls:'left-align',
+            value: 0
         });
-        //p.updateProgress(1,'Ready');
+        p.setValue(1);
+        p.setText('Ready');
 
         MMM.addMarkerLayer();
     };
@@ -529,6 +605,9 @@ function MapManagerMobile()
         MMM.setWinPos(0,0);
         if(visibles!=-1){
             Ext.getCmp('MAINPanel').setMasked(true);
+            if(Ext.getCmp('infoPanel')!=undefined){
+                MMM.infoPanelClear();
+            }
             for(var i in visibles){
                 if(visibles[i].getProperties().MTConfig.group!=undefined && visibles[i].getProperties().MTConfig.group=='special'){
                     //nulla;
@@ -549,6 +628,15 @@ function MapManagerMobile()
                 }
             }
         }
+    }
+
+    this.infoPanelClear=function(){
+        Ext.getCmp('infoPanel').setHtml('');
+        nInfoBadge=0;
+        Ext.getCmp('infoPanel').tab.setBadgeText('')
+        Ext.getCmp('chartPanel').removeAt(1);
+        Ext.getCmp('chartPanel').tab.setBadgeText('')
+        MMM.markerRemoveFeatures();
     }
 
     this.dialog=Ext.create({
@@ -574,7 +662,7 @@ function MapManagerMobile()
         }
     });
 
-    this.bldLayer=function(dataset){
+    this.bldLayer=function(dataset,id){
         var myConfig, timeGroup, date, params, visible=false, def=true, layer;
         if (typeof dataset.visibility != 'undefined') {
             visible = dataset.visibility;
@@ -706,6 +794,8 @@ function MapManagerMobile()
         source.on('tileloadstart', function(){
             if(__pendingTiles==0){
                 //p.updateProgress(0,'Layer starts loading...');
+                p.setValue(0);
+                p.setText('Layer starts loading...');
             }
             __pendingTiles++;
             if(__pendingTiles>__maxPendigTiles){
@@ -717,9 +807,13 @@ function MapManagerMobile()
                 __pendingTiles--;
                 var perc=(__maxPendigTiles- __pendingTiles)/__maxPendigTiles;
                 //p.updateProgress(perc,Math.round(perc*100)+'%',true)
+                p.setValue(perc);
+                p.setText(Math.round(perc*100)+'%');
             }
             if(__pendingTiles==0){
                 //p.updateProgress(0,'Ready...');
+                p.setValue(1);
+                p.setText('Ready');
             }
         });
         source.on('tileloaderror', function(){
@@ -727,9 +821,13 @@ function MapManagerMobile()
                 __pendingTiles--;
                 var perc=(__maxPendigTiles- __pendingTiles)/__maxPendigTiles;
                 //p.updateProgress(perc,Math.round(perc*100)+'%',true)
+                p.setValue(perc);
+                p.setText(Math.round(perc*100)+'%');
             }
             if(__pendingTiles==0){
                 //p.updateProgress(0,'Ready...');
+                p.setValue(1);
+                p.setText('Ready');
             }
         });
 
@@ -755,9 +853,13 @@ function MapManagerMobile()
         }
         this.map.addLayer(layer);
         this.bboxes.push({name:dataset.references.geoserver});
+        if(dataset.type=='tsraster' || dataset.type=='raster'){            
+            MMM._uncheckTSRastr(id);
+        }
         if(MMM.checkTimeSeries(layer)){
             if(layer.getVisible()){
                 //MMM.activeTimeSeries++;
+                //debugger;
                 MMM.setActiveTimeSeries();
                 MMM.showSouth();
             }
@@ -774,7 +876,7 @@ function MapManagerMobile()
                 }
             }
         }
-        console.error('Layer: '+name+' not found!')
+        //console.error('Layer: '+name+' not found!')
         return -1;
     }
 
@@ -1038,6 +1140,7 @@ function MapManagerMobile()
         this.winY=y;
     }
 
+    var nInfoBadge=0;
     this.infoWindow=function(store){
         Ext.getCmp('MAINPanel').setMasked(false);
         var lay=store.lay;
@@ -1068,12 +1171,19 @@ function MapManagerMobile()
 
             MMM.setMarker('Point', coor, MMM.map.getView().getProjection().getCode(), name, undefined, name, 'info', undefined)
 
-
-            if(!MMM.dialog.isHidden()){
-                html=MMM.dialog.getHtml(html)+html;
+            if(Ext.getCmp('infoPanel')!=undefined){
+                html=Ext.getCmp('infoPanel').getHtml(html)+html;
+                Ext.getCmp('infoPanel').setHtml(html);
+                Ext.getCmp('infoPanel').tab.setBadgeText(++nInfoBadge);
+                Ext.getCmp('MainTabPanel').setActiveItem(1);
             }
-            MMM.dialog.setHtml(html);
-            MMM.dialog.show();
+            else{                
+                if(!MMM.dialog.isHidden()){
+                    html=MMM.dialog.getHtml(html)+html;
+                }
+                MMM.dialog.setHtml(html);
+                MMM.dialog.show();
+            }
 
         }
     }
@@ -1158,7 +1268,6 @@ function MapManagerMobile()
                         listeners:{
                             load:function(store, records, successful, operation, eOpts){
                                 MMM.infoWindow(store);
-
                             }
                         }
                     });
@@ -1173,6 +1282,75 @@ function MapManagerMobile()
 
     this.showTimeSeries=function(lay, url, coor){
         MMM.showLayerInfo(lay,url,coor);
+        var layerName = lay.getProperties().MTConfig.name;
+        var env=localStore.getItem('env');
+        var x=coor[0];
+        var y=coor[1];
+        var srs= MMM.map.getView().getProjection().getCode();
+        var url="server/graph.php";
+        var chartType=lay.getProperties().MTConfig.chart;
+        if(chartType != null && chartType  == 'column'){
+            chartType = 'bar';
+            xAxisType = 'category';
+            xAxisFields='date2';
+        } else {
+            chartType = 'line';
+            xAxisType='time';
+            xAxisFields='time';
+        }
+
+        var store=Ext.create('Ext.data.Store', {
+            model: 'chartModel',
+            autoLoad:true,
+            proxy: {
+                type: 'ajax',
+                url: url,
+                startParam:'',
+                limitParam:'',
+                extraParams: {
+                    env:env,
+                    layer:layerName,
+                    x:x,
+                    y:y,
+                    srs:srs
+                },
+                reader: {
+                    type: 'json',
+                    rootProperty: 'data'
+                }
+            }
+        });
+
+        var chart=Ext.create('Ext.chart.CartesianChart', {
+            store: store,
+            reference: 'chart',
+            minWidth: 300,
+            fullscreen:true,
+            insetPadding: '20 20 10 10',
+            axes:[
+                {   title: layerName,
+                    type: 'numeric',
+                    position: 'left',
+                    fields: 'value'
+                },
+                {   title: 'Date',
+                    type: xAxisType,
+                    dateFormat: 'd/M\nY',
+                    position: 'bottom',
+                    fields: xAxisFields
+                }
+            ],
+            series: [
+                {   type: chartType,
+                    xField: xAxisFields,
+                    yField: 'value'
+                }
+            ]
+        });
+
+        Ext.getCmp('chartPanel').add(chart);
+
+        Ext.getCmp('chartPanel').tab.setBadgeText('1')
     }
 
     this.moveTimeSeries= function(layer,dir){
@@ -1192,8 +1370,6 @@ function MapManagerMobile()
                 }
             break;
         }
-        console.log(layer.getProperties().MTConfig.name)
-        console.log(nextDate);
         if(nextDate!=null){
             //MMM.setTimeSeriesDate(layer,nextDate);
             Ext.getCmp('timeNavigatorButton1').setHtml(nextDate);
@@ -1238,6 +1414,8 @@ function MapManagerMobile()
         layer.getProperties().MTConfig.data=newDate;
 
         layerStoreEl.set('text',title+' ('+newDate+')');
+
+
     }
 
     this.alignTimeSeries=function(data){
@@ -1304,21 +1482,26 @@ function MapManagerMobile()
     {
         removeAllCookie();
         localStorage.clear();
-        window.location.assign("mobile.html");
+        window.location.assign("index.html");
     }
 }
 
 function layoutInit()
 {
+
     var panel=Ext.create('Ext.Panel',{
         autoSize: true,
         id:'MAINPanel',
 		fullscreen: true,
         shadow: true,
         margin: 10,
-        title: ((config.layout.title!=undefined)?config.layout.title: "MTE")+" (V"+_MTEVersion_+")",
+        header:{
+            title: ((config.layout.title!=undefined)?config.layout.title: "MTE")+" (V"+_MTEVersion_+")",
+            titleAlign:'center'
+        },
         tools: [
-            {   type: 'menu', 
+            {   iconCls:'fas fa-bars',
+                docked:'left', 
                 handler: function(){
                     var treeVisible=Ext.getCmp('layerTreePanel').isVisible();
                     if(treeVisible){
@@ -1327,84 +1510,132 @@ function layoutInit()
                         Ext.getCmp('layerTreePanel').show();
                     }
                 }
-            }
+            },
+            {   iconCls:'fas fa-person-to-door',
+                text: 'Logout',
+                handler: function(){
+                    MMM.logout();
+                }
+
+            },
+            "-"
         ],
         layout: {
             type: 'vbox',
             align: 'stretch'
         },
         items:[
-            {   xtype:'panel',
-                html: '<div id="progressbar" class="progressbar"></div><div id="map" style="width: 100%; height: 880px"></div>',
-                id:'mapPanel',
-                tbar:[
-                    {   iconCls: 'fas fa-caret-left',
-                        id:'timeNavigatorButton0',
-                        hidden:true,
-                        handler: function(btn, eOpts){
-                            var layer=MMM.visibleLayers();
-                            var layerToMove=-1;
-                            var z=-1;
-                            for(var i in layer){
-                                if(layer[i].getZIndex()>z){
-                                    if(layer[i].getProperties().MTConfig.group!=undefined && layer[i].getProperties().MTConfig.group=='special'){
+            {   xtype:'tabpanel',
+                id:'MainTabPanel',
+                fullscreen:true,
+                tabBar: {
+                    docked: 'bottom',
+                    defaults: {
+                        iconAlign: 'top'
+                    }
+                },
+                defaults: {
+                    //scrollable: true,
+                    //userSelectable: {
+                    //    bodyElement: true
+                    //}
+                },
+                items:[
+                    {   html: '<div id="progressbar" class="progressbar"></div><div id="map" style="width: 100%; height: 880px"></div><div id="raster-legend" class="legend"></div>',
+                        title: 'Map',
+                        xtype:'panel',
+                        id:'mapPanel',
+                        cls:'card',
+                        tbar:[
+                            {   iconCls: 'fas fa-caret-left',
+                                id:'timeNavigatorButton0',
+                                hidden:true,
+                                handler: function(btn, eOpts){
+                                    var layer=MMM.visibleLayers();
+                                    var layerToMove=-1;
+                                    var z=-1;
+                                    for(var i in layer){
+                                        if(layer[i].getZIndex()>z){
+                                            if(layer[i].getProperties().MTConfig.group!=undefined && layer[i].getProperties().MTConfig.group=='special'){
 
+                                            }
+                                            else if(layer[i].getProperties().MTConfig.type=='tsraster'){
+                                                layerToMove=layer[i];
+                                                z=layer[i].getZIndex();
+                                            }
+                                        }
                                     }
-                                    else if(layer[i].getProperties().MTConfig.type=='tsraster'){
-                                        layerToMove=layer[i];
-                                        z=layer[i].getZIndex();
+                                    if(layerToMove!=-1){
+                                        MMM.moveTimeSeries(layerToMove,'backward');
+                                    }
+                                }
+                            },
+                            "->",
+                            {   xtype:'container',
+                                id:'timeNavigatorButton1',
+                                hidden:true,
+                                html:'', 
+                                flex:1
+                            },
+                            "->",
+                            {   iconCls:'fas fa-caret-right',
+                                id:'timeNavigatorButton2',
+                                hidden:true,
+                                handler: function(btn, eOpts){
+                                    var layer=MMM.visibleLayers();
+                                    var layerToMove=-1;
+                                    var z=-1;
+                                    for(var i in layer){
+                                        if(layer[i].getZIndex()>z){
+                                            if(layer[i].getProperties().MTConfig.group!=undefined && layer[i].getProperties().MTConfig.group=='special'){
+
+                                            }
+                                            else if(layer[i].getProperties().MTConfig.type=='tsraster'){
+                                                layerToMove=layer[i];
+                                                z=layer[i].getZIndex();
+                                            }
+                                        }
+                                    }
+                                    if(layerToMove!=-1){
+                                        MMM.moveTimeSeries(layerToMove,'forward');
                                     }
                                 }
                             }
-                            if(layerToMove!=-1){
-                                MMM.moveTimeSeries(layerToMove,'backward');
-                            }
-                        }
+                        ]
                     },
-                    "->",
-                    {   xtype:'container',
-                        id:'timeNavigatorButton1',
-                        hidden:true,
-                        html:'', 
-                        flex:1
-                    },
-                    "->",
-                    {   iconCls:'fas fa-caret-right',
-                        id:'timeNavigatorButton2',
-                        hidden:true,
-                        handler: function(btn, eOpts){
-                            var layer=MMM.visibleLayers();
-                            var layerToMove=-1;
-                            var z=-1;
-                            for(var i in layer){
-                                if(layer[i].getZIndex()>z){
-                                    if(layer[i].getProperties().MTConfig.group!=undefined && layer[i].getProperties().MTConfig.group=='special'){
-
-                                    }
-                                    else if(layer[i].getProperties().MTConfig.type=='tsraster'){
-                                        layerToMove=layer[i];
-                                        z=layer[i].getZIndex();
-                                    }
+                    {   title:'Info',
+                        xtype:'panel',
+                        id:'infoPanel',
+                        cls:'card',
+                        layout:'center',
+                        tbar:[
+                            "->",
+                            {   text: "Svuota Info",
+                                handler: function(){
+                                    MMM.infoPanelClear();
                                 }
                             }
-                            if(layerToMove!=-1){
-                                MMM.moveTimeSeries(layerToMove,'forward');
+                        ]
+                    },
+                    {   title:'Grafici',
+                        xtype:'panel',
+                        id:'chartPanel',
+                        cls:'card',
+                        layout:'fit',
+                        tbar:[
+                            "->",
+                            {   text: "Svuota Info",
+                                handler: function(){
+                                    MMM.infoPanelClear();
+                                }
                             }
-                        }
+                        ]
                     }
                 ]
             },
             {   xtype:'panel',
                 title: locale.layers,
                 locales:["layers"],
-                tools:[
-                    {   iconCls:'fas fa-right-from-bracket',
-                        handler: function(){
-                            MMM.logout();
-                        }
-        
-                    }
-                ],
                 id:'layerTreePanel',
                 docked: 'left',
                 minWidth: 350,
@@ -1446,9 +1677,10 @@ function layoutInit()
         listeners:{
             resize: function () {
                 var size = [document.getElementById(this.getId()).offsetWidth, document.getElementById(this.getId()).offsetHeight];
+                //debugger;
                 $('#map').attr('style', 'width: 100%;height: ' + (size[1] - 65) + 'px;');
                 MMM.map.setSize(size);
-                console.log(size);
+                MMM.map.updateSize();
             },
             show: function(sender, eOpts){
                 Ext.getCmp('mapPanel').getTbar().setHidden(true);

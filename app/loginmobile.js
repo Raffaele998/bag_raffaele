@@ -8,6 +8,11 @@ var langStore;
 Ext.application({
     name   : 'MTE',
 
+/**
+ * Launches the application by performing a series of asynchronous requests.
+ *
+ * @return {void}
+ */
     launch : function() {
 		Ext.Ajax.request({
             async: false,
@@ -35,13 +40,13 @@ Ext.application({
 			success:function(response, opts) {
 				config = Ext.decode(response.responseText);
 				if(config.footer.left[0]!=undefined){
-					document.getElementById('left').innerHTML=config.footer.left[0];
+					//document.getElementById('left').innerHTML=config.footer.left[0];
 				};
 				if(config.footer.right[0]!=undefined){
-					document.getElementById('right').innerHTML=config.footer.right[0];
+					//document.getElementById('right').innerHTML=config.footer.right[0];
 				}
 				if(config.footer.address[0]!=undefined){
-					document.getElementById('address').innerHTML=config.footer.address[0];
+					//document.getElementById('address').innerHTML=config.footer.address[0];
 				}
 				if(config.noLogin == undefined){
 					config.noLogin = false;
@@ -103,6 +108,11 @@ Ext.application({
     }
 });
 
+/**
+ * Initializes the login form and displays it on the screen.
+ *
+ * @return {void}
+ */
 function login()
 {
 	var height=650;
@@ -114,7 +124,7 @@ function login()
 		profiles: {
 			defaults: {
 				width: 340,
-				height: 544
+				height: height
 			},
 			phone: {
 				defaults: {
@@ -148,7 +158,7 @@ function login()
 			{	reference: 'formLogin',
 				xtype: 'formpanel',
 				url: 'server/login.php',
-				height: height,
+				height: height - 30,
 				width: 340,
 				layout: {
 					type: 'vbox',
@@ -157,20 +167,10 @@ function login()
 				bodyPadding: 30,
 				items: [
 					{	xtype: 'image',
-						height: 90,
-						width: 280,
+						height: 80,
+						width: 275,
 						alt: 'sencha-logo-image',
 						src: 'resources/logos/logo_ARIES_MTE.png',
-					},
-					{	html: locale.login,
-						xtype: 'component',
-						width: 280,
-						height: 27,
-						style: {
-							'font-size': '20px',
-							'text-align': 'center',
-							'margin': 'auto'
-						}
 					},
 					{	xtype: 'component',
 						reference: 'formLoginFailure',
@@ -179,7 +179,7 @@ function login()
 							' Login Failure</span>' +
 							'</tpl>',
 						height: 26,
-						width: 280,
+						width: 275,
 						style: {
 							'font-size': '20px',
 							'text-align': 'center',
@@ -191,7 +191,7 @@ function login()
 						xtype: 'textfield',
 						allowBlank: false,
 						required: true,
-						width: 280,
+						width: 275,
 						name: 'un',
 						placeholder: locale.userName,
 						errorTarget: 'qtip',
@@ -209,7 +209,7 @@ function login()
 						xtype: 'passwordfield',
 						allowBlank: false,
 						required: true,
-						width: 280,
+						width: 275,
 						name: 'pswd',
 						placeholder: locale.userName,
 						errorTarget: 'qtip',
@@ -225,7 +225,7 @@ function login()
 					{	label: locale.language,
 						id: 'languagescombo',
 						xtype:'combobox',
-						width: 280,
+						width: 275,
 						editable:false,
 						locales: ['language'],
 						store: langStore,
@@ -243,7 +243,7 @@ function login()
 						locales:['license3'],
 						id:'licenseagreement',
 						xtype: 'checkbox',
-						width: 280,
+						width: 275,
 						bodyAlign: 'left',
 						name: 'remember',
 						style: {
@@ -257,7 +257,7 @@ function login()
 						locales:['privacy2'],
 						xtype: 'checkbox',
 						id:'privacypolicy',
-						width: 280,
+						width: 275,
 						bodyAlign: 'left',
 						name: 'remember',
 						style: {
@@ -276,7 +276,7 @@ function login()
 							var form = this.up('panel');
 							submitForm(form);
 						},
-						width: 280,
+						width: 275,
 						ui: 'action',
 						style: {
 							'text-align': 'center',
@@ -286,6 +286,23 @@ function login()
 						}
 					}
 				]
+			},
+			{
+				xtype: 'component',
+				margin: '4 0 0 0',
+				width: 275,
+				style: {
+					'font-size': '16px',
+					'text-align': 'center',
+					'color': 'var(--base-foreground-color)',
+					'letter-spacing': '1.25px'
+				},
+				html: "<a style='font-weight:bold;color:var(--base-foreground-color);text-decoration: none;' href='login.html'>Desktop Version</a>",
+				responsiveConfig: {
+					'phone': {
+						margin: '13 0 0 0'
+					}
+				}
 			}
 		]
 	});
@@ -293,6 +310,12 @@ function login()
 	container.show();
 }
 
+/**
+ * Submits a form if the license agreement and privacy policy checkboxes are checked.
+ *
+ * @param {Object} form - The form to be submitted.
+ * @return {void}
+ */
 function submitForm(form)
 {
 	if (Ext.getCmp('licenseagreement').getChecked() && Ext.getCmp('privacypolicy').getChecked()){
@@ -322,6 +345,11 @@ function submitForm(form)
 	}
 }
 
+/**
+ * Loads the language file based on the language ID stored in a cookie.
+ *
+ * @return {void} This function does not return a value.
+ */
 function langLoad(){
 	langFile = langStore.getAt(langStore.findExact('id',getCookie('langId'))).get('file');
 	
@@ -339,6 +367,12 @@ function langLoad(){
 	});
 }
 
+/**
+ * Changes the language settings based on the provided language ID.
+ *
+ * @param {type} langId - The ID of the language to be set
+ * @return {type} This function does not return a value
+ */
 function changeLang(langId)
 {
     setCookie('langId',langId);

@@ -25,6 +25,11 @@ function updateLayout()
 var firstLayout=true;
 var outersouthIds;
 var outersouthIds_
+/**
+ * Initializes the layout of the application.
+ *
+ * @return {void}
+ */
 function layoutInit()
 {
     /********** MAIN LAYOUT **********/
@@ -253,6 +258,13 @@ Ext.create('Ext.window.Window', {
     items: []
 });
 
+/**
+ * Detaches or attaches the panel based on the button state.
+ *
+ * @param {Object} btn - The button object triggering the detachment/attachment.
+ * @param {Object} event - The event object associated with the button click.
+ * @return {void} No return value.
+ */
 function layoutDetach(btn, event) {
     var mainPanel = Ext.getCmp('outersouth');
     var panel = Ext.getCmp('south');
@@ -401,6 +413,13 @@ function LayoutAdminInit()
     });
 }
 
+/**
+ * Builds a string containing HTML elements based on the configuration and position.
+ *
+ * @param {Array} cfg - The configuration array containing image information.
+ * @param {string} position - The position of the HTML elements.
+ * @return {string} The constructed HTML string.
+ */
 function build(cfg,position)
 {
     var img;

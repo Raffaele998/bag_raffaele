@@ -296,6 +296,7 @@ global $datasets;
 	session_start();
 
 $user_id=$_SESSION['id'];
+require_once('build_lib.php');
 if (!isset($user_id))
 	$user_id = '0';
 

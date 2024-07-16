@@ -47,6 +47,7 @@ require_once('debug.php');
 
 global $connection;
 
+require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
@@ -102,6 +103,7 @@ else {
 $env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
+	$dataset_f = "<BLDDATASETS>";
 	$dataset_s= blddatasets($user_id,$env);
 }
 else {
@@ -127,7 +129,7 @@ $datasets_err = json_last_error();
 $extraparm = ''; // "[-l_srs srs_def] [-geoloc] [-wgs84]";
 
 $def_highspeed = true;
-//$show_time = true;
+$show_time = false;
 
 	if (isset($_REQUEST['act']))
 		$act = $_REQUEST['act'];
@@ -809,6 +811,7 @@ $def_highspeed = true;
 				if ($dbg) { echo "--- CMD '$cmd'<br>";echo "--- CMDRC '$cmdrc'<br>--- CMDREPLY '$cmdreply'<br>";echo "--- RESDUMP " . count($res) . "<br>";var_dump($res);echo "<br>";}
 				$result = '[';
 				$comma = '';
+				if ($dbg) { echo "---C_XDATES " . count($xdates) . "<br>";}
 				for($i=0;$i<count($xdates);$i++) {
 					$dt = $xdates[$i];
 					if ($res[$i]=='')

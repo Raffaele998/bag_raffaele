@@ -33,6 +33,21 @@ localStore.setItem('isMobile',getCookie('isMobile'));
 Ext.application({
     name: 'BAG v2.0',
 
+    /**
+     * Launch function to initialize the application.
+     *
+     * This function makes an AJAX request to retrieve the version information from the "app/version.json" file.
+     * If the request is successful, the version information is stored in the global variable "_MTEVersion_".
+     * If the request fails, an error message is logged to the console.
+     *
+     * If the user is logged in, the function calls the "sessionKeepAlive" function to keep the session alive,
+     * and then calls the "appInit" function to initialize the application.
+     * It also sets up an interval to periodically call the "sessionKeepAlive" function.
+     *
+     * If the user is not logged in, the function removes all cookies and redirects the user to the "index.html" page.
+     *
+     * @return {void}
+     */
     launch: function () {
 
         Ext.Ajax.request({
@@ -55,12 +70,20 @@ Ext.application({
         }
         else {
             removeAllCookie();
-            window.location.assign('mobile.html');
+            window.location.assign('index.html');
         }
         
     }
 });
 
+/**
+ * Sends an asynchronous request to the server to check if the user session is still active.
+ * If the session is active, sets a cookie named 'logged' to true with an expiration time of 10,000 seconds.
+ * If the session is not active, removes all cookies and redirects the user to the 'index.html' page.
+ *
+ * @param {boolean} [async=true] - Whether the request should be sent asynchronously.
+ * @return {void}
+ */
 function sessionKeepAlive(async) {
     async = (async == undefined) ? true : async;
     Ext.Ajax.request({
@@ -78,7 +101,7 @@ function sessionKeepAlive(async) {
             }
             else {
                 removeAllCookie();
-                window.location.assign("mobile.html");
+                window.location.assign("index.html");
             }
 
         },
@@ -89,6 +112,11 @@ function sessionKeepAlive(async) {
 }
 
 timeLabel = 'loading time';
+/**
+ * Loads the language data from the server and sets the language store and locale.
+ *
+ * @return {void}
+ */
 function langLoad() {
     Ext.ariaWarn = Ext.emptyFn; //compatibility with aria warn (ExtJs 6);
     Ext.Ajax.request({
@@ -127,6 +155,13 @@ function langLoad() {
         async: false,
         timeout: timeout,
         url: languagesPath + language,
+        /**
+         * Success callback function for an AJAX request. Decodes the response text and sets the locale object.
+         *
+         * @param {Object} response - The response object containing the decoded response text.
+         * @param {Object} opts - The options object for the AJAX request.
+         * @return {void} This function does not return anything.
+         */
         success: function (response, opts) {
             locale = Ext.decode(response.responseText);
 
@@ -139,6 +174,13 @@ function langLoad() {
                 }
             }
         },
+        /**
+         * Handles the failure case for retrieving language data.
+         *
+         * @param {Object} response - The response object from the request
+         * @param {Object} opts - The options object for the request
+         * @return {void}
+         */
         failure: function (response, opts) {
             console.timeEnd(timeLabel);
             console.warn('etc/i18n/' + localfile + ' no found');
@@ -146,6 +188,11 @@ function langLoad() {
     });
 }
 
+/**
+ * Initialize the application by loading necessary resources and making Ajax requests.
+ *
+ * @return {void} No return value
+ */
 function appInit()
 {
     console.info('loading start');
@@ -155,6 +202,11 @@ function appInit()
 
     Ext.Loader.loadScript({
         url: "app/maptoolsmobile.js",
+        /**
+         * Function called when something is loaded.
+         *
+         * @return {void} 
+         */
         onLoad: function () {
 
             MMM = new MapManagerMobile();
@@ -166,6 +218,13 @@ function appInit()
                 params: {
                     env: localStore.getItem('env')
                 },
+                /**
+                 * Handles the success callback of an AJAX request.
+                 *
+                 * @param {Object} response - The response object.
+                 * @param {Object} opts - The options object.
+                 * @return {void}
+                 */
                 success: function (response, opts) {
                     config = Ext.decode(response.responseText);
                     //var lsId=config.MTEId==undefined ? config.layout.title : config.MTEId;
@@ -195,6 +254,13 @@ function appInit()
                     layoutInit();
                     userSRS();
                 },
+                /**
+                 * Handles the failure callback of an AJAX request.
+                 *
+                 * @param {Object} response - The response object.
+                 * @param {Object} opts - The options object.
+                 * @return {void}
+                 */
                 failure: function (response, opts) {
                     console.timeEnd(timeLabel);
                     console.error('server-side failure with status code ' + response.status);
@@ -205,6 +271,11 @@ function appInit()
     });
 }
 
+/**
+ * Registers user-defined projections and adds them to the 'projstore' store.
+ *
+ * @return {void}
+ */
 function userSRS() {
     //var store = Ext.StoreMgr.get('projstore');
     console.group('User Projections');
