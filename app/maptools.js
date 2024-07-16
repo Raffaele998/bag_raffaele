@@ -6697,70 +6697,12 @@ function MapManager()
         if(xmlJSON!=null){
             if(xmlJSON.Capability != undefined){
                 var layers = xmlJSON.Capability.Layer.Layer;
-                for (var i = 0; i < layers.length; i++) {
-                    s0 = layers[i].Name; //WMS layer name
-                    attr = layers[i].BoundingBox;
-                    var bboxId=MM._bboxToSet(s0);
-                    if((bboxId!=null)&&(MM.bboxesMissed!=0)){
-                        if(Array.isArray(attr)){
-                            for (var j = 0; j < attr.length; j++) {
-                                if(attr[j].CRS.split(':')[0] == 'EPSG'){
-                                    s1 = attr[j].CRS;
-                                    if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
-                                        s2 = [
-                                            Number(attr[j].miny),
-                                            Number(attr[j].minx),
-                                            Number(attr[j].maxy),
-                                            Number(attr[j].maxx)
-                                        ];
-                                    }
-                                    else{
-                                        s2 = [
-                                            Number(attr[j].minx),
-                                            Number(attr[j].miny),
-                                            Number(attr[j].maxx),
-                                            Number(attr[j].maxy)
-                                        ];
-                                    }
-                                    //data.push({name: s0, epsg: s1, bbox: s2});
-                                    console.groupCollapsed('layerName: '+s0+' set!');
-                                    console.table(s2);
-                                    console.info('epsg: '+s1);
-                                    console.groupEnd('layerName: '+s0+' set!');
-                                }
-                            }
-                        }
-                        else{
-                            if(attr.CRS.split(':')[0] == 'EPSG'){
-                                s1 = attr.CRS;
-                                if(attr.CRS.split(':')[1] == '4326'){
-                                    s2 = [
-                                        Number(attr.miny),
-                                        Number(attr.minx),
-                                        Number(attr.maxy),
-                                        Number(attr.maxx)
-                                    ];
-                                }
-                                else{
-                                    s2 = [
-                                        Number(attr.minx),
-                                        Number(attr.miny),
-                                        Number(attr.maxx),
-                                        Number(attr.maxy)
-                                    ];
-                                }
-                                //data.push({name: s0, epsg: s1, bbox: s2});
-                                console.groupCollapsed('layerName: '+s0+' set!');
-                                console.table(s2);
-                                console.info('epsg: '+s1);
-                                console.groupEnd('layerName: '+s0+' set!');
-                            }
-                        }
-                        MM.bboxes[bboxId].epsg=s1;
-                        MM.bboxes[bboxId].bbox=s2;
-                        MM.bboxes[bboxId].meta=layers[i]; //it stores getCapabilities info in MM.bboxess
-                        MM.bboxesMissed--;
+                if(Array.isArray(layers)){
+                    for (var i = 0; i < layers.length; i++) {
+                        this._bboxFill(layers[i]);
                     }
+                } else {
+                    this._bboxFill(layers);
                 }
                 console.time(layers.length+' layers in ');
             }
@@ -6771,6 +6713,72 @@ function MapManager()
         Ext.getBody().unmask();
     };
 
+
+    this._bboxFill=function(layer){
+        s0 = layer.Name; //WMS layer name
+        attr = layer.BoundingBox;
+        var bboxId=MM._bboxToSet(s0);
+        if((bboxId!=null)&&(MM.bboxesMissed!=0)){
+            if(Array.isArray(attr)){
+                for (var j = 0; j < attr.length; j++) {
+                    if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                        s1 = attr[j].CRS;
+                        if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+                            s2 = [
+                                Number(attr[j].miny),
+                                Number(attr[j].minx),
+                                Number(attr[j].maxy),
+                                Number(attr[j].maxx)
+                            ];
+                        }
+                        else{
+                            s2 = [
+                                Number(attr[j].minx),
+                                Number(attr[j].miny),
+                                Number(attr[j].maxx),
+                                Number(attr[j].maxy)
+                            ];
+                        }
+                        //data.push({name: s0, epsg: s1, bbox: s2});
+                        console.groupCollapsed('layerName: '+s0+' set!');
+                        console.table(s2);
+                        console.info('epsg: '+s1);
+                        console.groupEnd('layerName: '+s0+' set!');
+                    }
+                }
+            }
+            else{
+                if(attr.CRS.split(':')[0] == 'EPSG'){
+                    s1 = attr.CRS;
+                    if(attr.CRS.split(':')[1] == '4326'){
+                        s2 = [
+                            Number(attr.miny),
+                            Number(attr.minx),
+                            Number(attr.maxy),
+                            Number(attr.maxx)
+                        ];
+                    }
+                    else{
+                        s2 = [
+                            Number(attr.minx),
+                            Number(attr.miny),
+                            Number(attr.maxx),
+                            Number(attr.maxy)
+                        ];
+                    }
+                    //data.push({name: s0, epsg: s1, bbox: s2});
+                    console.groupCollapsed('layerName: '+s0+' set!');
+                    console.table(s2);
+                    console.info('epsg: '+s1);
+                    console.groupEnd('layerName: '+s0+' set!');
+                }
+            }
+            MM.bboxes[bboxId].epsg=s1;
+            MM.bboxes[bboxId].bbox=s2;
+            MM.bboxes[bboxId].meta=layer; //it stores getCapabilities info in MM.bboxess
+            MM.bboxesMissed--;
+        }
+    }
 
     this._getMeta = function(layerName)
     {
