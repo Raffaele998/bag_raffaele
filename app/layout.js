@@ -163,6 +163,7 @@ function layoutInit()
                                     resize: function () {
                                         var size = [document.getElementById(this.id + "-body").offsetWidth, document.getElementById(this.id + "-body").offsetHeight];
                                         MM.map.setSize(size);
+                                        MM.map.updateSize();
                                     }
                                 },
                                 flex:2
