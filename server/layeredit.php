@@ -84,12 +84,19 @@ else {
 //	echo "USER_ID $user_id<br>\n";
 //	exit(0);
 }
-$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+
+$dbg = ( isset($_REQUEST['debug']) ? true : false );
+
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
+	if ($dbg) 
+		echo "<b>MODE true</b> $user_id,$env<br>";
 	$dataset_s= blddatasets($user_id,$env);
 }
 else {
+	if ($dbg) 
+		echo "<b>MODE false</b><br>";
 	if(file_exists($etcpath . 'users.json')){
 		$users_s = file_get_contents($etcpath . 'users.json');
 		$users=json_decode($users_s,true);
@@ -195,6 +202,7 @@ $layersx = [
 
 $act = $_REQUEST['act'];
 $sub = $_REQUEST['sub'];
+$table = (isset($_REQUEST['table']) ? $_REQUEST['table'] : '' ); 
 
 switch($act) {
 case 'usergeom':
@@ -206,69 +214,137 @@ case 'usergeom':
 	break;
 	case 'create':
 		$geojson = json_decode($_REQUEST['geojson'],true);
+		$feat = $geojson['features'];
 		$ln = $_REQUEST['layername'];
 		$lnx = pg_escape_string($ln);
 		$ss = $geojson['crs']['properties']['name'];
 		$ss1 = explode(':',$ss);
 		$srcsrid = $ss1[1];
-		$lay = $layers[$ln];
-		
-//		echo "<b>LN</b> $ln<br>";
-//		echo "<b>LAY</b> " .json_encode($lay) . "<br>";
-//		exit(0);
-
-		$feat = $geojson['features'];
 		$success = true;
 		$ree = '';
-		for($i=0;$i<count($feat);$i++) {
-			$geom = $feat[$i]['geometry'];
-			$geoms = json_encode($geom);
-			$prop = $feat[$i]['properties'];
-//			unset($prop['gid']);
-			$props = json_encode($prop);
-//			var_dump($prop);echo "<br>";
-			$flds = "$lay[geomfld]";
+		if ($table=='') {
+			$lay = $layers[$ln];
+//			echo "<b>LN</b> $ln<br>";
+//			echo "<b>LAY</b> " .json_encode($lay) . "<br>";
+//			exit(0);
+			for($i=0;$i<count($feat);$i++) {
+				$geom = $feat[$i]['geometry'];
+				$geoms = json_encode($geom);
+				$prop = $feat[$i]['properties'];
+//				unset($prop['gid']);
+				$props = json_encode($prop);
+//				var_dump($prop);echo "<br>";
+				$flds = "$lay[geomfld]";
 
-			$values = "st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])";
-			if (true) {
-				$flds .= ',"' . $lay['namefld'] . '"';
-				$values .= ",'" . pg_escape_string($prop['name']) . "'";
-			}
-			else {
-				for($j=0;$j<count($dataflds);$j++) {
-					$flds .= ',"' . $dataflds[$j][0] . '"';
-					if ($dataflds[$j][2]=='!') {
-						$values .= "," . $dataflds[$j][1];
-					}
-					else if ($dataflds[$j][2]=='S') {
-						$values .= ",'" . pg_escape_string($prop[$dataflds[$j][1]]) . "'";
-					}
-					else if ($dataflds[$j][2]=='D') {
-						$values .= ",'" . pg_escape_string($prop[$dataflds[$j][1]]) . "'";
-					}
-					else if ($dataflds[$j][2]=='N') {
-						$values .= "," . $prop[$dataflds[$j][1]];
-					}
-					else if ($dataflds[$j][2]=='B') {
-						$values .= "," . $prop[$dataflds[$j][1]];
-					}
-				}		
-			}
-//			if ($prequery!='') {
-//				$preq = $prequery;
-//				$res = pg_query($conn,$preq);
-//			}
-			$sqlt = "SELECT st_isvalid(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as isvalid,st_isvalidreason(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as reason";
-			$sql = "INSERT INTO $lay[tbl]($flds) VALUES ($values) RETURNING $lay[idfld]";
-			$sqls[] = $sql;
-//			echo "<b>SQL</b> $sql<br>";
-			$rest = pg_query($conn,$sqlt);
-			$rt = pg_fetch_assoc($rest);
-			if ($rt['isvalid']!='t') {
-				$success = false;
-				$err .= " '$prop[name]' Geometry error: $rt[reason]";
+				$values = "st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])";
+				if (true) {
+					$flds .= ',"' . $lay['namefld'] . '"';
+					$values .= ",'" . pg_escape_string($prop['name']) . "'";
+				}
+				else {
+					for($j=0;$j<count($dataflds);$j++) {
+						$flds .= ',"' . $dataflds[$j][0] . '"';
+						if ($dataflds[$j][2]=='!') {
+							$values .= "," . $dataflds[$j][1];
+						}
+						else if ($dataflds[$j][2]=='S') {
+							$values .= ",'" . pg_escape_string($prop[$dataflds[$j][1]]) . "'";
+						}
+						else if ($dataflds[$j][2]=='D') {
+							$values .= ",'" . pg_escape_string($prop[$dataflds[$j][1]]) . "'";
+						}
+						else if ($dataflds[$j][2]=='N') {
+							$values .= "," . $prop[$dataflds[$j][1]];
+						}
+						else if ($dataflds[$j][2]=='B') {
+							$values .= "," . $prop[$dataflds[$j][1]];
+						}
+					}		
+				}
+//	 			if ($prequery!='') {
+//					$preq = $prequery;
+//					$res = pg_query($conn,$preq);
+//				}
+				$sqlt = "SELECT st_isvalid(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as isvalid,st_isvalidreason(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as reason";
+				$sql = "INSERT INTO $lay[tbl]($flds) VALUES ($values) RETURNING $lay[idfld]";
+				$sqls[] = $sql;
+				if (true || $dbg) {
+					echo "<b>SQLT</b> $sqlt<br>";
+					echo "<b>SQL</b> $sql<br>";
+				}
+				$rest = pg_query($conn,$sqlt);
+				$rt = pg_fetch_assoc($rest);
+				if ($rt['isvalid']!='t') {
+					$success = false;
+					$err .= " '$prop[name]' Geometry error: $rt[reason]";
+				}
 			}
 		}
+		else {
+			$lay = [
+				'namefld' => 'name',
+				'layfld' => 'layername'
+				'tbl' => $table,
+				'idfld' => 'gid',
+				'geomfld' => 'the_geom',
+				'dstsrid' => '32633',
+			];
+//			echo "<b>LN</b> $ln<br>";
+//			echo "<b>LAY</b> " .json_encode($lay) . "<br>";
+//			exit(0);
+			for($i=0;$i<count($feat);$i++) {
+				$geom = $feat[$i]['geometry'];
+				$geoms = json_encode($geom);
+				$prop = $feat[$i]['properties'];
+//				unset($prop['gid']);
+				$props = json_encode($prop);
+//				var_dump($prop);echo "<br>";
+				$flds = "$lay[geomfld]";
+
+				$values = "st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])";
+				if (true) {
+					$flds .= ',"' . $lay['namefld'] . '"';
+					$flds .= ',"' . $lay['layfld'] . '"'; 
+					$values .= ",'" . pg_escape_string($prop['name']) . "'";
+					$values .= ",'" . pg_escape_string($ln) . "'";
+				}
+				else {
+					for($j=0;$j<count($dataflds);$j++) {
+						$flds .= ',"' . $dataflds[$j][0] . '"';
+						if ($dataflds[$j][2]=='!') {
+							$values .= "," . $dataflds[$j][1];
+						}
+						else if ($dataflds[$j][2]=='S') {
+							$values .= ",'" . pg_escape_string($prop[$dataflds[$j][1]]) . "'";
+						}
+						else if ($dataflds[$j][2]=='D') {
+							$values .= ",'" . pg_escape_string($prop[$dataflds[$j][1]]) . "'";
+						}
+						else if ($dataflds[$j][2]=='N') {
+							$values .= "," . $prop[$dataflds[$j][1]];
+						}
+						else if ($dataflds[$j][2]=='B') {
+							$values .= "," . $prop[$dataflds[$j][1]];
+						}
+					}		
+				}
+//	 			if ($prequery!='') {
+//					$preq = $prequery;
+//					$res = pg_query($conn,$preq);
+//				}
+				$sqlt = "SELECT st_isvalid(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as isvalid,st_isvalidreason(st_transform(st_setsrid(st_geomfromgeojson('$geoms'),$srcsrid),$lay[dstsrid])) as reason";
+				$sql = "INSERT INTO $lay[tbl]($flds) VALUES ($values) RETURNING $lay[idfld]";
+				$sqls[] = $sql;
+//				echo "<b>SQL</b> $sql<br>";
+				$rest = pg_query($conn,$sqlt);
+				$rt = pg_fetch_assoc($rest);
+				if ($rt['isvalid']!='t') {
+					$success = false;
+					$err .= " '$prop[name]' Geometry error: $rt[reason]";
+				}
+			}
+		}
+
 		if ($success) {
 			for($i=0;$i<count($sqls);$i++) {
 				$sql = $sqls[$i];

@@ -169,6 +169,7 @@
     "undeletableGeometry": "Selected element is undelatable because it is linked to existing data",
     "undo": "Cancel",
     "upload": "Upload",
+    "undoZoom": "Elimina lo zoom",
     "usePoint": "Usa Point",
     "usePolygon": "Usa Polygon",
     "userLayers": "User layers",

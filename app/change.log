@@ -303,3 +303,7 @@ changeLOG:
         Aggironate le fontawesome alla versione 6.5.2
     20240716
         Corretto un baco nell'estrazione del bounding box e la proiezione del getCapabilities in caso di un unico layer.
+    20240722
+        Corretto un problema alla versione mobiel per il quale non scorrevano le info.
+    20240724
+        Aggiunto grafici con zoom e marker

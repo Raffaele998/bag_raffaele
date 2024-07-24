@@ -170,6 +170,7 @@
     "uncheckAll":"Uncheck all",
     "undeletableGeometry": "Selected element is undelatable because it is linked to existing data",
     "undo": "Cancel",
+    "undoZoom": "Undo zoom",
     "upload": "Upload",
     "usePoint": "Usa Point",
     "usePolygon": "Usa Polygon",
