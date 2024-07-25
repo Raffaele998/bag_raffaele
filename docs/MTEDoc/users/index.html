@@ -544,17 +544,23 @@ Esso è un vettore di oggetti del tipo:
 <span class="w">    </span><span class="nt">&quot;env&quot;</span><span class="p">:[</span><span class="s2">&quot;primo&quot;</span><span class="p">,</span><span class="s2">&quot;secondo&quot;</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">&quot;datasets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;datasets1.json&quot;</span><span class="p">,</span><span class="s2">&quot;datasets2.json&quot;</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">&quot;custom&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;custom1.json&quot;</span><span class="p">,</span><span class="s2">&quot;custom2.json&quot;</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;plugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;plugins1.json&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;plugins2.json&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">&quot;plugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;plugins1.json&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;plugins2.json&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">-1</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <p>In cui:</p>
 <ul>
-<li><strong>name</strong> è la username dell&apos;utente;</li>
-<li><strong>password</strong> è la password;</li>
-<li><strong>env</strong> è un vettore i cui elemente sono i nomi degli <em>ambienti</em> (tripletta <em>datasets</em>, <em>custom</em> e <em>plugins</em>), associata all&apos;utente;</li>
-<li><strong>datasets</strong> è un vettore di <em>datasets.json</em>;</li>
-<li><strong>custom</strong> è un vettore di <em>custom.json</em>;</li>
-<li><strong>plugins</strong> è un vettore di <em>plugins.json</em> (opzionale).</li>
+<li><strong>name</strong> &egrave; la username dell&apos;utente;</li>
+<li><strong>password</strong> &egrave; la password;</li>
+<li><strong>env</strong> &egrave; un vettore i cui elemente sono i nomi degli <em>ambienti</em> (tripletta <em>datasets</em>, <em>custom</em> e <em>plugins</em>), associata all&apos;utente;</li>
+<li><strong>datasets</strong> &egrave; un vettore di <em>datasets.json</em>;</li>
+<li><strong>custom</strong> &egrave; un vettore di <em>custom.json</em>;</li>
+<li><strong>plugins</strong> &egrave; un vettore di <em>plugins.json</em> (opzionale).</li>
+<li><strong>role</strong> &egrave; definisce il ruolo dell&apos;utente (opzionle):<ul>
+<li>-1 amministratore (vede i change log e manuale di configurazione);</li>
+<li>0 utente normale (valore di default)</li>
+</ul>
+</li>
 </ul>
 <p>La lunghezza degli utlimi 4 elementi (vettori), deve essere la stessa e gli elementi avranno una corrispondenza per indice:
 la tripletta del primo elemento del vettore <strong>datasets</strong>, del vettore <strong>custom</strong> e del vettore <strong>plugins</strong> costituiranno la tripletta corrispondente al primo elemento del vettore <strong>env</strong>. Nell&apos;esempio: l&apos;<em>ambiente</em> denominato <em>primo</em> avr&agrave; la tripeletta "datasets1.json", "cusom1.json" e "plugins1.json".</p>
