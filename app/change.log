@@ -307,3 +307,5 @@ changeLOG:
         Corretto un problema alla versione mobiel per il quale non scorrevano le info.
     20240724
         Aggiunto grafici con zoom e marker
+    20240725
+        Aggiunte alcune correzioni e miglioramenti sul layer editabile
