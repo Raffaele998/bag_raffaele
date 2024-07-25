@@ -1,6 +1,14 @@
 # Changelog
 
-<br/> 
+* ##### 20240725
+    Aggiunto l'attributo "role" (un intero), per gli utenti il valore -1 è riservato ad un utente con un ruolo di massimo livello; 0 è il valore di default per gli utenti normali.<br/>
+    Aggiunta il manuale di configurazione e la lista dei "changelog" per gli utenti con "role" = -1.<br/>
+    Aggironate le fontawesome alla versione 6.5.2.<br/>
+    Corretto un baco nell'estrazione del bounding box e la proiezione del getCapabilities in caso di un unico layer.<br/>
+    Corretto un problema alla versione mobiel per il quale non scorrevano le info.<br/>
+    Aggiunto grafici con zoom e marker.<br/>
+    Aggiunte alcune correzioni e miglioramenti sul layer editabile.<br/>
+    <h6>Versione 2.17.1</h6><br/>
 
 * ##### 20240708
     Aggiunta la possibilitò di poter includere, nel datasets.json pezzi scritti in altri file json. All'interno degli items possono essere agginti un nuovo tipo di elemento:
