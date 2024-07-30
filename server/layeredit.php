@@ -84,12 +84,19 @@ else {
 //	echo "USER_ID $user_id<br>\n";
 //	exit(0);
 }
-$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '' );
+
+$dbg = ( isset($_REQUEST['debug']) ? true : false );
+
+$env = ( isset($_REQUEST['env']) ? $_REQUEST['env'] : '0' );
 $mode = ( isset($dinamic_setup) ? $dinamic_setup : false );
 if ($mode) {
+	if ($dbg) 
+		echo "<b>MODE true</b> $user_id,$env<br>";
 	$dataset_s= blddatasets($user_id,$env);
 }
 else {
+	if ($dbg) 
+		echo "<b>MODE false</b><br>";
 	if(file_exists($etcpath . 'users.json')){
 		$users_s = file_get_contents($etcpath . 'users.json');
 		$users=json_decode($users_s,true);
@@ -195,6 +202,7 @@ $layersx = [
 
 $act = $_REQUEST['act'];
 $sub = $_REQUEST['sub'];
+$table = (isset($_REQUEST['table']) ? $_REQUEST['table'] : '' ); 
 
 switch($act) {
 case 'usergeom':

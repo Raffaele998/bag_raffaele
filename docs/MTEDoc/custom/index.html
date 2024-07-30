@@ -1081,6 +1081,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#datasetchange-object" class="md-nav__link">
+    datasetChange: object
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1930,6 +1937,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#datasetchange-object" class="md-nav__link">
+    datasetChange: object
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2118,6 +2132,7 @@
 <li><a href="#enabled-boolean"><code>timeNavigator</code>: boolean or object</a></li>
 <li><a href="#enabled-boolean"><code>tabLegend</code>: boolean</a></li>
 <li><a href="#timeseris-object"><code>timeSeries</code>: object</a></li>
+<li><a href="#datasetchange-object"><code>datasetChange</code>: object</a></li>
 </ul>
 </li>
 </ul>
@@ -2985,6 +3000,16 @@ Toolbar per la selezione dell'intervallo di tmepo per i grafici delle serie temp
 <div class="highlight"><pre><span></span><code><span class="nt">&quot;timeSeries&quot;</span><span class="p">:{</span>
 <span class="w">    </span><span class="nt">&quot;customPeriod&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;defaultPeriod&quot;</span><span class="p">:</span><span class="s2">&quot;1 YEAR&quot;</span>
+<span class="p">}</span>
+</code></pre></div></p>
+</li>
+<li>
+<h3 id="datasetchange-object"><code>datasetChange</code>: object</h3>
+<p>Questo oggetto ha un solo parametro <strong>alert</strong> (boolean), se impostato false non mostra i messaggi di alert quando viene ricaricato un dataset che ha subito modifiche (ad esempio sono cambiati i layer utente).
+Il valore di default &egrave; <strong>datasetChange.alert: true</strong>;</p>
+<p>es.:
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;datasetChange&quot;</span><span class="p">:{</span>
+<span class="w">    </span><span class="nt">&quot;alert&quot;</span><span class="p">:</span><span class="kc">false</span>
 <span class="p">}</span>
 </code></pre></div></p>
 </li>

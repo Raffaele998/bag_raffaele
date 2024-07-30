@@ -297,3 +297,19 @@ changeLOG:
         Aggiunta la possibilità di fare incluede con replace per il datasets.json
         Aggiornata la documentazione.
         Versione 2.17.0
+    20240712
+        Aggiunto l'attributo "role" (un intero), per gli utenti il valore -1 è riservato ad un utente con un ruolo di massimo livello; 0 è il valore di default per gli utenti normali.
+        Aggiunta il manuale di configurazione e la lista dei "changelog" per gli utenti con "role" = -1.
+        Aggironate le fontawesome alla versione 6.5.2
+    20240716
+        Corretto un baco nell'estrazione del bounding box e la proiezione del getCapabilities in caso di un unico layer.
+    20240722
+        Corretto un problema alla versione mobiel per il quale non scorrevano le info.
+    20240724
+        Aggiunto grafici con zoom e marker
+    20240725
+        Aggiunte alcune correzioni e miglioramenti sul layer editabile
+        Versione 2.17.1
+    20240720
+        Modificata la req.php in modo che produca l'xls della tabella degli attributi con gli stessi campi visualizzati sull'MTE
+        Versione 2.17.2

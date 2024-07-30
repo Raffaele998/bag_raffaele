@@ -13,26 +13,37 @@ if(isset($_REQUEST['mode'])&&$_REQUEST['mode']=='admin'){
 	if($users_from_db){
 		$id = check_user_admin($un,$pswd);
 		if($id<0){
-			$result=false;
+			$result = false;
+			$role = 0;
 		}
 		else {
-			$result=true;
-			$_SESSION['id']=$id;
+			$result = true;
+			$role = -1;
+			$_SESSION['id'] = $id;
 		}
 	}
 	else if (file_exists('../etc/users.json')) {
 		$users_s = file_get_contents('../etc/users.json',true);
 		$users = json_decode ($users_s,true);
 		$result = false;
+		$role = 0;
 		for($i=0;$i<count($users);$i++) {
 			if(isset($users[$i]['admin']) && $users[$i]['admin']){
 				if ($users[$i]['name']==$un) {
 					echo "$pswd==$systempwd<br>";
 					if ($pswd==$systempwd) {
 						$result = true;
+						if (isset($users[$i]['role']))
+							$role = $users[$i]['role'];
+						else
+							$role = 0;
 					}
 					else {
 						$result = ($users[$i]['password']==$pswd);
+						if (isset($users[$i]['role']))
+							$role = $users[$i]['role'];
+						else
+							$role = 0;
 					}
 					if($result){
 						$_SESSION['id']=$i;
@@ -49,10 +60,12 @@ else{
 	if($users_from_db){
 		$id = check_user($un,$pswd);
 		if($id<0){
-			$result=false;
+			$result = false;
+			$role = 0;
 		}
 		else {
-			$result=true;
+			$result = true;
+			$role = 0;
             if (is_array($id)) {
                 $uid = $id['id'];
             }
@@ -74,6 +87,10 @@ else{
 				else {
 					$pswdmd5 = md5($pswd);
 					$result = ($users[$i]['password']==$pswd) || ($users[$i]['password']==$pswdmd5);
+					if (isset($users[$i]['role']))
+						$role = $users[$i]['role'];
+					else
+						$role = 0;
 				}
 				if($result){
 					$_SESSION['id']=$i;
@@ -83,6 +100,7 @@ else{
 	}
 	else {
 		$result = (( $un == $login) && ($pswd == $password)) ? true : false;
+		$role = 0;
 	}
 }
 
@@ -105,5 +123,5 @@ fwrite($f,$logtxt);
 fclose($f);
 */
 
-echo "{\"success\" : ".json_encode($result)."}";
+echo json_encode (['success'=>$result,'role'=>$role]);
 ?>

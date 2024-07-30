@@ -1955,6 +1955,7 @@ function MapManager()
                         };
                     break;
                 }
+                myConfig.MTConfig.qtip = (items.qtip === undefined) ? items.title : items.qtip;
                 if(typeof items.toolActions != 'undefined'){
                     myConfig.MTConfig.toolActions=items.toolActions;
                 }
@@ -2158,6 +2159,7 @@ function MapManager()
                 var ccConfig={
                     name : myConfig.MTConfig.name,
                     text : myConfig.MTConfig.title,
+                    qtip: myConfig.MTConfig.qtip,
                     idx : Number(myConfig.MTConfig.idx),
                     id: myConfig.MTConfig.name,
                     group : myConfig.MTConfig.group,
@@ -2245,6 +2247,7 @@ function MapManager()
 
             node.appendChild({
                 text: Config.title,
+                qtip: Config.qtip === undefined ? Config.title : Config.qtip,
                 iconCls: "fas fa-folders layerTreeBlue",
                 //idx: count,
                 id: Config.name,
@@ -6248,6 +6251,85 @@ function MapManager()
             });
         }
 
+        var manual={   
+            text: (config.button.text) ? locale.manual : '',
+            iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+            textAlign:config.button.textAlign,
+            iconAlign:config.button.iconAlign,
+            tooltip: locale.manual,
+            locales: ['manual','manual'],
+            id: 'manual',
+            disabled: false,
+            hidden: false,
+            handler: function(btn,eOpts){
+                if(getCookie('langId')=='it'){
+                    //window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                    window.open('docs/docit/', '_blank');
+                }
+                else{
+                    //window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                    window.open('docs/docen/', '_blank');
+                }
+            }
+        }
+
+        if(localStore.getItem('role') == '-1'){
+            manual={   
+                text: (config.button.text) ? locale.manual : '',
+                iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+                textAlign:config.button.textAlign,
+                iconAlign:config.button.iconAlign,
+                tooltip: locale.manual,
+                locales: ['manual','manual'],
+                disabled: false,
+                hidden: false,
+                menu:[
+                    {
+                        text: (config.button.text) ? locale.userManual : '',
+                        iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+                        tooltip: locale.userManual,
+                        locales: ['userManual','userManual'],
+                        handler: function(btn,eOpts){
+                            if(getCookie('langId')=='it'){
+                                //window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                                window.open('docs/docit/', '_blank');
+                            }
+                            else{
+                                //window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                                window.open('docs/docen/', '_blank');
+                            }
+                        }
+                    },
+                    {
+                        text: (config.button.text) ? locale.configurationManual : '',
+                        iconCls: (config.button.icon) ? 'fas fa-books layerTreeBlue' : '',
+                        tooltip: locale.configurationManual,
+                        locales: ['configurationManual','configurationManual'],
+                        handler: function(btn,eOpts){
+                            window.open('docs/MTEDoc/', '_blank');
+                        }
+                    },
+                    {   text: (config.button.text) ? locale.changeLog : '',
+                        iconCls: (config.button.icon) ? 'fas fa-list-timeline layerTreeBlue' : '',
+                        tooltip: locale.changeLog,
+                        locales: ['changeLog','changeLog'],
+                        handler: function(btn,eOpts){
+                            Ext.Ajax.request({
+                                url: 'app/change.md',                   
+                                success: function(response, opts) {
+                                    MM.changeLog(response.responseText);
+                                },                   
+                                failure: function(response, opts) {
+                                    console.log('server-side failure with status code ' + response.status);
+                                }
+                            });
+                        }
+                    },
+                ]
+                
+            }
+        }
+
         mapToolBarItems=mapToolBarItems.concat([
             "-",
             {   text: (config.button.text) ? locale.download: '',
@@ -6296,26 +6378,7 @@ function MapManager()
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.print.hidden: false,
                 handler: MM.print
             },
-            {   text: (config.button.text) ? locale.manual : '',
-                iconCls: (config.button.icon) ? 'leaf' : '',
-                textAlign:config.button.textAlign,
-                iconAlign:config.button.iconAlign,
-                tooltip: locale.print,
-                locales: ['manual','manual'],
-                id: 'manual',
-                disabled: false,
-                hidden: false,
-                handler: function(btn,eOpts){
-                    if(getCookie('langId')=='it'){
-                        //window.open('docs/MTE_essential_guide_it.pdf','_blank');
-                        window.open('docs/docit/', '_blank');
-                    }
-                    else{
-                        //window.open('docs/MTE_essential_guide_en.pdf','_blank');
-                        window.open('docs/docen/', '_blank');
-                    }
-                }
-            },
+            manual,
             "-",
             {   text: (config.button.text) ? locale.logout : '',
                 iconCls: (config.button.icon) ? 'logout' : '',
@@ -6349,6 +6412,25 @@ function MapManager()
         });
         return tb;
     };
+
+    this.changeLog= function(logs)
+    {
+        //var logs=marked.parse('# Marked in browser\n\n * Rendered by\n* marked.');
+
+        var changeLogPanel=Ext.create('Ext.panel.Panel', {
+            scrollable:true,
+            html: marked.parse(logs)
+        });
+
+        Ext.create('Ext.window.Window', {
+            title: locale.changeLog,
+            locales:['changeLog'],
+            height: 600,
+            width: 800,
+            layout: 'fit',
+            items: changeLogPanel
+        }).show();
+    }
 
     this.logout = function()
     {
@@ -6705,70 +6787,12 @@ function MapManager()
         if(xmlJSON!=null){
             if(xmlJSON.Capability != undefined){
                 var layers = xmlJSON.Capability.Layer.Layer;
-                for (var i = 0; i < layers.length; i++) {
-                    s0 = layers[i].Name; //WMS layer name
-                    attr = layers[i].BoundingBox;
-                    var bboxId=MM._bboxToSet(s0);
-                    if((bboxId!=null)&&(MM.bboxesMissed!=0)){
-                        if(Array.isArray(attr)){
-                            for (var j = 0; j < attr.length; j++) {
-                                if(attr[j].CRS.split(':')[0] == 'EPSG'){
-                                    s1 = attr[j].CRS;
-                                    if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
-                                        s2 = [
-                                            Number(attr[j].miny),
-                                            Number(attr[j].minx),
-                                            Number(attr[j].maxy),
-                                            Number(attr[j].maxx)
-                                        ];
-                                    }
-                                    else{
-                                        s2 = [
-                                            Number(attr[j].minx),
-                                            Number(attr[j].miny),
-                                            Number(attr[j].maxx),
-                                            Number(attr[j].maxy)
-                                        ];
-                                    }
-                                    //data.push({name: s0, epsg: s1, bbox: s2});
-                                    console.groupCollapsed('layerName: '+s0+' set!');
-                                    console.table(s2);
-                                    console.info('epsg: '+s1);
-                                    console.groupEnd('layerName: '+s0+' set!');
-                                }
-                            }
-                        }
-                        else{
-                            if(attr.CRS.split(':')[0] == 'EPSG'){
-                                s1 = attr.CRS;
-                                if(attr.CRS.split(':')[1] == '4326'){
-                                    s2 = [
-                                        Number(attr.miny),
-                                        Number(attr.minx),
-                                        Number(attr.maxy),
-                                        Number(attr.maxx)
-                                    ];
-                                }
-                                else{
-                                    s2 = [
-                                        Number(attr.minx),
-                                        Number(attr.miny),
-                                        Number(attr.maxx),
-                                        Number(attr.maxy)
-                                    ];
-                                }
-                                //data.push({name: s0, epsg: s1, bbox: s2});
-                                console.groupCollapsed('layerName: '+s0+' set!');
-                                console.table(s2);
-                                console.info('epsg: '+s1);
-                                console.groupEnd('layerName: '+s0+' set!');
-                            }
-                        }
-                        MM.bboxes[bboxId].epsg=s1;
-                        MM.bboxes[bboxId].bbox=s2;
-                        MM.bboxes[bboxId].meta=layers[i]; //it stores getCapabilities info in MM.bboxess
-                        MM.bboxesMissed--;
+                if(Array.isArray(layers)){
+                    for (var i = 0; i < layers.length; i++) {
+                        this._bboxFill(layers[i]);
                     }
+                } else {
+                    this._bboxFill(layers);
                 }
                 console.time(layers.length+' layers in ');
             }
@@ -6779,6 +6803,72 @@ function MapManager()
         Ext.getBody().unmask();
     };
 
+
+    this._bboxFill=function(layer){
+        s0 = layer.Name; //WMS layer name
+        attr = layer.BoundingBox;
+        var bboxId=MM._bboxToSet(s0);
+        if((bboxId!=null)&&(MM.bboxesMissed!=0)){
+            if(Array.isArray(attr)){
+                for (var j = 0; j < attr.length; j++) {
+                    if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                        s1 = attr[j].CRS;
+                        if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
+                            s2 = [
+                                Number(attr[j].miny),
+                                Number(attr[j].minx),
+                                Number(attr[j].maxy),
+                                Number(attr[j].maxx)
+                            ];
+                        }
+                        else{
+                            s2 = [
+                                Number(attr[j].minx),
+                                Number(attr[j].miny),
+                                Number(attr[j].maxx),
+                                Number(attr[j].maxy)
+                            ];
+                        }
+                        //data.push({name: s0, epsg: s1, bbox: s2});
+                        console.groupCollapsed('layerName: '+s0+' set!');
+                        console.table(s2);
+                        console.info('epsg: '+s1);
+                        console.groupEnd('layerName: '+s0+' set!');
+                    }
+                }
+            }
+            else{
+                if(attr.CRS.split(':')[0] == 'EPSG'){
+                    s1 = attr.CRS;
+                    if(attr.CRS.split(':')[1] == '4326'){
+                        s2 = [
+                            Number(attr.miny),
+                            Number(attr.minx),
+                            Number(attr.maxy),
+                            Number(attr.maxx)
+                        ];
+                    }
+                    else{
+                        s2 = [
+                            Number(attr.minx),
+                            Number(attr.miny),
+                            Number(attr.maxx),
+                            Number(attr.maxy)
+                        ];
+                    }
+                    //data.push({name: s0, epsg: s1, bbox: s2});
+                    console.groupCollapsed('layerName: '+s0+' set!');
+                    console.table(s2);
+                    console.info('epsg: '+s1);
+                    console.groupEnd('layerName: '+s0+' set!');
+                }
+            }
+            MM.bboxes[bboxId].epsg=s1;
+            MM.bboxes[bboxId].bbox=s2;
+            MM.bboxes[bboxId].meta=layer; //it stores getCapabilities info in MM.bboxess
+            MM.bboxesMissed--;
+        }
+    }
 
     this._getMeta = function(layerName)
     {

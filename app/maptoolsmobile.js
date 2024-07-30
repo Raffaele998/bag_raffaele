@@ -140,6 +140,8 @@ function MapManagerMobile()
 
     this.layerTreePanel=Ext.create(Ext.grid.Tree, {
         store: this.layerStore,
+        scrollable:true,
+        width: 300,
         listeners:{
             checkchange: function( cell, checked, record, e, eOpts ){
                 MMM.treeRecourse(record,checked);
@@ -1327,6 +1329,10 @@ function MapManagerMobile()
             minWidth: 300,
             fullscreen:true,
             insetPadding: '20 20 10 10',
+            interactions: [{
+                type: 'crosszoom',
+                zoomOnPanGesture: true
+            }],
             axes:[
                 {   title: layerName,
                     type: 'numeric',
@@ -1343,12 +1349,24 @@ function MapManagerMobile()
             series: [
                 {   type: chartType,
                     xField: xAxisFields,
-                    yField: 'value'
+                    yField: 'value',
+                    marker: {
+                        type: 'circle',
+                        radius: 4
+                    }
                 }
             ]
         });
 
+        var interaction=chart.getInteractions('crosszoom');
+
         Ext.getCmp('chartPanel').add(chart);
+
+        var button=interaction[0].getUndoButton();
+
+        button.setText(locale.undoZoom);
+
+        Ext.getCmp('chartPanel').getTbar().insert(0,button);
 
         Ext.getCmp('chartPanel').tab.setBadgeText('1')
     }
@@ -1607,6 +1625,7 @@ function layoutInit()
                         xtype:'panel',
                         id:'infoPanel',
                         cls:'card',
+                        scrollable:true,
                         layout:'center',
                         tbar:[
                             "->",
@@ -1638,7 +1657,8 @@ function layoutInit()
                 locales:["layers"],
                 id:'layerTreePanel',
                 docked: 'left',
-                minWidth: 350,
+                crollable:true,
+                width: 350,
                 layout: 'fit',
                 hidden: true,
                 tbar:[

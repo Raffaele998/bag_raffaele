@@ -836,18 +836,45 @@ switch($mode){
 		}
 	break;
 	case 'build_xls':
+		$layer_name = $params['layer_name'];
+		//echo "CC ".count($datasets)."<br/>";
+		$datas = find('datasets','layer_name',$layer_name);
+		//echo json_encode($datas);
+		//echo "<br/><br/>";
+		//echo "<br/>".$layer_name."<br/>";
 		$url = build_url($base,$params,$limit,$start,$sort,$filter,true);
 		if($dbg) debugging("url", $url);
 		$res = json_decode(file_get_contents($url),true);
 		$resexport = $res['features'];
 		$rescount = $res['totalFeatures'];
 		$xls = xls_header();
-		for($i=0;$i<count($resexport);$i++) {
-			if ($i==0) {
-				$xls .= xls_head($resexport[$i]['properties']);
+		if(isset($datas['grid'])){
+			//echo "GRID ".json_encode($datas['grid'])."<br/>";
+			for($i=0;$i<count($datas['grid']['fields']); $i++){
+				$flds[]=['name'=>$datas['grid']['fields'][$i]['text'], 'field'=>$datas['grid']['fields'][$i]['dataIndex']];
 			}
-			$xls .= xls_row($resexport[$i]['properties']);
+			for($i=0;$i<count($resexport);$i++) {
+				//echo "property: ".json_encode($resexport[$i]['properties'])."<br/>";
+				$data=[];
+				for($j=0;$j<count($flds);$j++){
+					$data[$flds[$j]['name']]=$resexport[$i]['properties'][$flds[$j]['field']];
+				}
+				if ($i==0) {
+					$xls .= xls_head($data);
+				}
+				//echo "new Data. ".json_encode($data)."<br/>";
+				$xls .= xls_row($data);
+			}
 		}
+		else{
+			//echo "NO GRID <br/>";
+			for($i=0;$i<count($resexport);$i++) {
+				if ($i==0) {
+					$xls .= xls_head($resexport[$i]['properties']);
+				}
+				$xls .= xls_row($resexport[$i]['properties']);
+			}
+		}		
 		if ($dbg)
 			exit(0);
 		$xls .= xls_footer();
@@ -1009,6 +1036,8 @@ switch($mode){
 				$flds = ( $sorter == null ? "$reference_fid" : "$reference_fid,$field" );
 				$srt =  ( $sorter == null ? "$reference_fid" : "$field $dir,$reference_fid" );
 				if (isset($params['viewparams'])) {
+					$sqlp = $params['sqlparams'];
+//					echo "<b>$sqlp</b><br>";
 					$n = strpos($params['viewparams'],':');
 					$nm = substr($params['viewparams'],0,$n);
 					$nv = substr($params['viewparams'],$n+1);
@@ -1017,10 +1046,12 @@ switch($mode){
 					}
 					if($nm=='where') {	// viewparams particolare
 						$nv = str_replace("\\,",',',$nv);
-						$sql = "SELECT $flds FROM $table WHERE $nv AND $sqlfilter AND $delwhere ORDER BY $srt";
+//						$sql = "SELECT $flds FROM $table WHERE $nv AND $sqlfilter AND $delwhere ORDER BY $srt";
+						$sql = "SELECT $flds FROM $table WHERE (($sqlp)) AND $sqlfilter AND $delwhere ORDER BY $srt";
 					}
 					else {
-						$sql =  "SELECT $flds FROM $table WHERE $nm='$nv' AND $sqlfilter AND $delwhere ORDER BY $srt";
+//						$sql =  "SELECT $flds FROM $table WHERE $nm='$nv' AND $sqlfilter AND $delwhere ORDER BY $srt";
+						$sql =  "SELECT $flds FROM $table WHERE (($sqlp)) AND $sqlfilter AND $delwhere ORDER BY $srt";
 					}								
 				}
 				else {
