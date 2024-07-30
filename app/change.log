@@ -310,3 +310,5 @@ changeLOG:
     20240725
         Aggiunte alcune correzioni e miglioramenti sul layer editabile
         Versione 2.17.1
+    20240720
+        Modificata la req.php in modo che produca l'xls della tabella degli attributi con gli stessi campi visualizzati sull'MTE
