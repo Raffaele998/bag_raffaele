@@ -513,7 +513,8 @@ function MapManager()
                 extraParams:{
                     act:'combo',
                     sub:'layers',
-                    geometrytype:MM.drawGeometry
+                    geometrytype:MM.drawGeometry,
+                    env:localStore.getItem('env')
                 },
                 reader: {
                     type: 'json',
@@ -2392,16 +2393,19 @@ function MapManager()
             var featT=MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures());
             var textF=featT.features.length>1?locale.saveUserPolygonsMsg:locale.saveUserPolygonMsg
             if(config.userGeometrySave.remote){
-                /*fields=[
-                    {   xtype:'displayfield',
-                        fieldLabel: 'would you like to save drawn polygon/s?',
-                        labelAlign: 'top',
-                        hideLabel: 'true',
-                        value: textF
-                    }
-                ]*/
-                fields=[this.field2GeometryCombo()];
-
+                if(config.userGeometrySave.addToCustomLayers == undefined || config.userGeometrySave.addToCustomLayers == true){
+                    fields=[this.field2GeometryCombo()];  
+                } else{                    
+                    fields=[
+                        {
+                            fieldLabel: locale.layerName,
+                            locales:['layerName'],
+                            name: 'layername',
+                            id: 'layerName',
+                            allowBlank: false
+                        }
+                    ];
+                }
             }
             else {
                 fields=[{
@@ -2540,7 +2544,7 @@ function MapManager()
                 MM._updateDrawed(uLName);
                 Ext.getCmp('userLayerName').close();
             }
-            else{
+            else if(config.userGeometrySave.addToCustomLayers == undefined || config.userGeometrySave.addToCustomLayers == true){
                 config.userGeometrySave.params.geojson=Ext.util.JSON.encode(MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures()));
                 var window=this.up('window');
                 form.submit({
@@ -2607,6 +2611,93 @@ function MapManager()
                               var lay=MM._findLayerByName(layerName);
                               lay.getSource().updateParams({"time":now.toISOString()});
                           }*/
+                          MM._clearDrawd();
+                          MM.drawMenuReset(btn.b)
+                        }
+                        else{
+                            Ext.Mslg.alert(locale.warning,result.errors.reason);
+                        }
+                    },
+                    failure: function(form, action) {
+                        switch (action.failureType) {
+                            case Ext.form.action.Action.CLIENT_INVALID:
+                                Ext.Msg.alert('Failure', 'Form fields may not be submitted with invalid values');
+                                break;
+                            case Ext.form.action.Action.CONNECT_FAILURE:
+                                Ext.Msg.alert('Failure', 'Ajax communication failed');
+                                break;
+                            case Ext.form.action.Action.SERVER_INVALID:
+                               Ext.Msg.alert('Failure', action.result.errors.reason);
+                       }
+                    }
+                });
+            } else {
+                config.userGeometrySave.params.geojson=Ext.util.JSON.encode(MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures()));
+                var window=this.up('window');
+                form.submit({
+                    clientValidation: true,
+                    url: config.userGeometrySave.url,
+                    params: config.userGeometrySave.params,
+                    success: function(form, action) {
+                        var result=action.result;
+                        if(result.success){
+                          window.close();
+                          Ext.Msg.alert('Success', "Success");
+                          //MM.afterUserLayerSave(action.result);
+
+                          var item=action.result.item;
+                          if(action.result.new){
+                              var params={'LAYERS': item.references.geoserver, 'TILED': true};
+                              if(typeof item.references.extraParams!= 'undefined'){
+                                  var xPar=item.references.extraParams;
+                                  for(var k in xPar){
+                                      params[k]=xPar[k];
+                                  }
+                              }
+                              var geoserverurl=(typeof item.references.geoserverurl != 'undefined')?item.references.geoserverurl:config.geoserver.url;
+                              var geoserverurlsrv=(typeof item.references.geoserverurlsrv != 'undefined')?item.references.geoserverurlsrv: config.geoserver.urlsrv;
+                              var MConfig={
+                                  source:new ol.source.TileWMS(({
+                                      url: geoserverurl,
+                                      params: params,
+                                      crossOrigin: (typeof item.references.cors == 'undefined') ? null : item.references.cors,
+                                      zIndex:MM.HzIndex-1,
+                                      serverType: 'geoserver'
+                                  })),
+                                  MTConfig: {
+                                      zIndex:MM.HzIndex-1,
+                                      group: action.result.group,
+                                      groupTitle: action.result.grouptitle,
+                                      groupExpanded: true,
+                                      type: item.type,
+                                      name: item.name,
+                                      title: item.title,
+                                      titlePrefix: item.title,
+                                      tools: item.tools,
+                                      cors: (typeof item.references.cors == 'undefined') ? null : item.references.cors,
+                                      actioncolumn: item.actioncolumn,
+                                      toolbar:item.toolbar,
+                                      idfield: item.references.idfield,
+                                      references: item.references,
+                                      grid:item.grid,
+                                      default: true,
+                                      timeGroup: null,
+                                      geoserverurlsrv:geoserverurlsrv
+                                  }
+                              }
+                              MM.addLayerContainer({
+                                  title: action.result.grouptitle,
+                                  name: action.result.group,
+                                  expanded: true
+                              });
+                              MM.addLayer(0,MConfig, action.result.group, action.result.grouptitle)
+                          }
+                          else{
+                              var now=new Date;
+                              var layerName=item.name;
+                              var lay=MM._findLayerByName(layerName);
+                              lay.getSource().updateParams({"time":now.toISOString()});
+                          }
                           MM._clearDrawd();
                           MM.drawMenuReset(btn.b)
                         }
@@ -11912,7 +12003,11 @@ function layersPosition()
         this.reloadUserLoadedLayers();
         registerLayerMove=true;
         if(datasetChanged){
-            Ext.Msg.alert(locale.alert,locale.someChangeInDataset);
+            if(config.datasetChange != undefined && config.datasetChange.alert === false){
+
+            } else {
+                Ext.Msg.alert(locale.alert,locale.someChangeInDataset);
+            }
         }
     }
     this.reloadUserLayers=function(){
