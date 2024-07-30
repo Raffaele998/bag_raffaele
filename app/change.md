@@ -1,5 +1,9 @@
 # Changelog
 
+* ##### 20240720
+    Modificata la req.php in modo che produca l&apos;xls della tabella degli attributi con gli stessi campi visualizzati sull&apos;MTE.<br/>
+    <h6>Versione 2.17.2</h6><br/>
+
 * ##### 20240725
     Aggiunto l'attributo "role" (un intero), per gli utenti il valore -1 è riservato ad un utente con un ruolo di massimo livello; 0 è il valore di default per gli utenti normali.<br/>
     Aggiunta il manuale di configurazione e la lista dei "changelog" per gli utenti con "role" = -1.<br/>
