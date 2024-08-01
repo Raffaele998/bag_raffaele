@@ -4,7 +4,10 @@ var __labelFormat=0;
 var __pendingTiles=0;
 var __maxPendigTiles=0;
 
+var __numberOfDate = 30;
+
 var p;
+var geolocation;
 
 Ext.define('comboModel', {
     extend: 'Ext.data.Model',
@@ -595,7 +598,56 @@ function MapManagerMobile()
         p.setText('Ready');
 
         MMM.addMarkerLayer();
+
+        //goelocation;
+        geolocation = new ol.Geolocation({
+            projection: view.getProjection()
+        });
+        accuracyFeature = new ol.Feature();
+        trackPositionFeature = new ol.Feature();
+        trackPositionFeature.setStyle(new ol.style.Style({
+            image: new ol.style.Circle({
+                radius: 6,
+                fill: new ol.style.Fill({
+                    color: '#3399CC'
+                }),
+                stroke: new ol.style.Stroke({
+                    color: '#fff',
+                    width: 2
+                })
+            })
+        }));
+        geolocation.on('change:position', function() {
+            var coordinates = geolocation.getPosition();
+            trackPositionFeature.setGeometry(coordinates ? new ol.geom.Point(coordinates) : null);
+            if((lastTrack == null)||((coordinates[0]!=lastTrack[0])&&(coordinates[1]!=lastTrack[1]))){
+                map.getView().setCenter(coordinates);
+                lastTrack=coordinates;
+            }
+        });
     };
+
+    this.startTrack= function(boolean)
+    {
+        if(boolean){
+            if(!geolocation.getTracking()){
+                trackVector=new ol.layer.Vector({
+                    map: MMM.map,
+                    source: new ol.source.Vector({
+                        features: [accuracyFeature, trackPositionFeature]
+                    })
+                });
+                geolocation.setTracking(true);
+            }
+        }
+        else{
+            if(geolocation.getTracking()){
+                geolocation.setTracking(false);
+                lastTrack=null;
+                trackVector.getSource().clear();
+            }
+        }
+    }
     
     this.onMapClick=function(evt){
         var ctrlKey= evt.originalEvent.ctrlKey;
@@ -1290,7 +1342,18 @@ function MapManagerMobile()
         var y=coor[1];
         var srs= MMM.map.getView().getProjection().getCode();
         var url="server/graph.php";
-        var chartType=lay.getProperties().MTConfig.chart;
+        var MTConfig=lay.getProperties().MTConfig;
+        var chartType=MTConfig.chart;
+        var precision=MTConfig.decimalPrecision == undefined ? 2: MTConfig.decimaPrecision;
+        var currentDate=MTConfig.data;
+        var numberOfDate=MTConfig.numberOfDate == undefined ? __numberOfDate : MTConfig.numberOfDate;
+        var date=MTConfig.date;
+        var currentPos=date.indexOf(currentDate);
+        var toEnd= (date.length - currentPos) < numberOfDate/2 ? (date.length - currentPos -1) : numberOfDate/2;
+        var fromStart = currentPos - (numberOfDate - toEnd) + 1;
+        var start=date[fromStart];
+        var end = date[currentPos + toEnd]; 
+        //debugger;
         if(chartType != null && chartType  == 'column'){
             chartType = 'bar';
             xAxisType = 'category';
@@ -1314,7 +1377,9 @@ function MapManagerMobile()
                     layer:layerName,
                     x:x,
                     y:y,
-                    srs:srs
+                    srs:srs,
+                    start:start,
+                    end:end
                 },
                 reader: {
                     type: 'json',
@@ -1323,6 +1388,7 @@ function MapManagerMobile()
             }
         });
 
+        var um=MTConfig.um;
         var chart=Ext.create('Ext.chart.CartesianChart', {
             store: store,
             reference: 'chart',
@@ -1334,7 +1400,7 @@ function MapManagerMobile()
                 zoomOnPanGesture: true
             }],
             axes:[
-                {   title: layerName,
+                {   title: layerName + ' ' +um,
                     type: 'numeric',
                     position: 'left',
                     fields: 'value'
@@ -1353,6 +1419,16 @@ function MapManagerMobile()
                     marker: {
                         type: 'circle',
                         radius: 4
+                    },
+                    tooltip : {
+                        trackMouse: true,
+                        renderer: function(toolTip, record, item){
+                            var value = record.get('value');
+                            if(!Number.isInteger(value)){
+                                value=value.toFixed(precision);
+                            }
+                            toolTip.setHtml(Ext.Date.format(record.get('date'), 'd/M/Y')+ ' : ' + value + ' ' + um);                            
+                        }
                     }
                 }
             ]
@@ -1507,6 +1583,9 @@ function MapManagerMobile()
 function layoutInit()
 {
 
+    var mapHTML='<div id="progressbar" class="progressbar"></div><div id="map" style="width: 100%; height: 880px"></div>';
+        mapHTML += '<div id="raster-legend" class="legend"></div>';
+        mapHTML += '<div id="geolocation" class="geolocation"><h3><span class="fa-solid fa-crosshairs"></span></h3></div>';
     var panel=Ext.create('Ext.Panel',{
         autoSize: true,
         id:'MAINPanel',
@@ -1559,7 +1638,7 @@ function layoutInit()
                     //}
                 },
                 items:[
-                    {   html: '<div id="progressbar" class="progressbar"></div><div id="map" style="width: 100%; height: 880px"></div><div id="raster-legend" class="legend"></div>',
+                    {   html: mapHTML,
                         title: 'Map',
                         xtype:'panel',
                         id:'mapPanel',
@@ -1708,6 +1787,9 @@ function layoutInit()
                 if(firstLayout){
                     MMM.map.getView().fit(MMM.extent, MMM.map.getSize());
                     firstLayout=false;
+                    $('#geolocation').on("click",function(){
+                        MMM.startTrack(true);
+                    })
                 }
             }
         }

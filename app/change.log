@@ -310,6 +310,9 @@ changeLOG:
     20240725
         Aggiunte alcune correzioni e miglioramenti sul layer editabile
         Versione 2.17.1
-    20240720
+    20240730
         Modificata la req.php in modo che produca l'xls della tabella degli attributi con gli stessi campi visualizzati sull'MTE
         Versione 2.17.2
+    20240801
+        Grafico multitemporale mobile con 30 date intorno alla data visualizzata (il numero di date è configurabile dal parametro numberOfDate nel custom.json). 
+        Aggiunto il tracking al mobile.
