@@ -8,6 +8,7 @@ var __numberOfDate = 30;
 
 var p;
 var geolocation;
+var lastTrack;
 
 Ext.define('comboModel', {
     extend: 'Ext.data.Model',
@@ -638,6 +639,9 @@ function MapManagerMobile()
                     })
                 });
                 geolocation.setTracking(true);
+            }
+            else if(lastTrack != null){
+                map.getView().setCenter(lastTrack);
             }
         }
         else{
