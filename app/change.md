@@ -1,5 +1,10 @@
 # Changelog
 
+* ##### 20240801
+    Grafico multitemporale mobile con 30 date intorno alla data visualizzata (il numero di date è configurabile dal parametro numberOfDate nel custom.json).<br> 
+    Aggiunto il tracking al mobile.<br>
+    <h6>Versione 2.17.3</h6><br/>
+
 * ##### 20240730
     Modificata la req.php in modo che produca l&apos;xls della tabella degli attributi con gli stessi campi visualizzati sull&apos;MTE.<br/>
     <h6>Versione 2.17.2</h6><br/>

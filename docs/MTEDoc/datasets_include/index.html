@@ -678,7 +678,7 @@ Inoltre utilizando la parola chiave <strong>REPLACE</strong> seguita da un ogget
 <span class="p">}</span>
 </code></pre></div></p>
 <blockquote>
-<p>Notare che La parole chiave <strong>INCLUDE</strong> e <strong>REPLACE</strong> devono essere in maiuscolo e le <strong>chiavi</strong> tra parentesi graffe anche nel json da includere (vedi esempio).</p>
+<p>Notare che La parole chiave <strong>INCLUDE</strong> e <strong>REPLACE</strong> devono essere in maiuscolo e le <strong>chiavi</strong> tra parentesi graffe anche nel json da includere (vedi esempio). Inoltre devono rispettare il tipo da includere: ad esempio un buleano o un numero non deve essere scritto con gli apici nel prototipo nel quale deve essere sostituito (Vedi essemprio di <a href="#replace">REPLACE</a>.).</p>
 </blockquote>
 <h3 id="esempi">Esempi</h3>
 <h4 id="include">INCLUDE</h4>
@@ -827,6 +827,8 @@ Il file <em>datasets_1.json</em>, invece contiene:</p>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">]</span>
 </code></pre></div>
+<div id="replace"></div>
+
 <h4 id="replace">REPLACE</h4>
 <p>Sia:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w">   </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Punti&quot;</span><span class="p">,</span>
