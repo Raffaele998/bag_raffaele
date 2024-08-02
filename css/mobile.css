@@ -29,3 +29,36 @@
     margin-right: 5px;
     width: 10px;
 }
+
+.geolocation {
+    background-color: 
+    #00000070;
+    border-radius: 3px;
+    bottom: 30px;
+    box-shadow: 0 1px 2px 
+    rgba(0, 0, 0, 0.1);
+    color: 
+    #fff ;
+    font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    padding: 10px;
+    position: absolute;
+    left: 10px;
+    z-index: 1;
+    word-wrap: break-word;      /* IE 5.5-7 */
+    white-space: -moz-pre-wrap; /* Firefox 1.0-2.0 */
+    white-space: pre-wrap;      /* current browsers */
+    /*max-width: 150px;*/
+}
+  
+.geolocation h3 {
+    border-radius: 50%;
+    margin: 5px;
+}
+  
+/*.geolocation div span {
+    border-radius: 50%;
+    display: inline-block;
+    height: 10px;
+    margin-right: 5px;
+    width: 10px;
+}*/
