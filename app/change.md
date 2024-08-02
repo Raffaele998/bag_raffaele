@@ -1,6 +1,6 @@
 # Changelog
 
-* ##### 20240720
+* ##### 20240730
     Modificata la req.php in modo che produca l&apos;xls della tabella degli attributi con gli stessi campi visualizzati sull&apos;MTE.<br/>
     <h6>Versione 2.17.2</h6><br/>
 
