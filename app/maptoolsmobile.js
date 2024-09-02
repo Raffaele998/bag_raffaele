@@ -133,9 +133,11 @@ function MapManagerMobile()
     this.setFirstDate=function(){
         MMM.layerStore.each(function(record){
             if(record.isLeaf()){
-                if(record.get('dataset').type=='tsraster' || record.get('dataset').type=='tsvector'){
-                    if(record.get('checked')){
-                        MMM.showSouth(record.get('data'));
+                if(record.get('dataset') != undefined){
+                    if(record.get('dataset').type=='tsraster' || record.get('dataset').type=='tsvector'){
+                        if(record.get('checked')){
+                            MMM.showSouth(record.get('data'));
+                        }
                     }
                 }
             }
@@ -188,10 +190,12 @@ function MapManagerMobile()
     this._uncheckTSRastr=function(id){
         this.layerStore.each(function(record){
             if(record.isLeaf()){
-                if((record.get('dataset').type=='tsraster' || record.get('dataset').type=='raster') && record.get('id')!=id){
-                    var layer=MMM.findLayerByName(record.get('id'));
-                    MMM.showMap(layer,false);
-                    record.set('checked',false);
+                if(record.get('dataset') != undefined){
+                    if((record.get('dataset').type=='tsraster' || record.get('dataset').type=='raster') && record.get('id')!=id){
+                        var layer=MMM.findLayerByName(record.get('id'));
+                        MMM.showMap(layer,false);
+                        record.set('checked',false);
+                    }
                 }
             }
         },this,{filtered:true,collapsed:true});

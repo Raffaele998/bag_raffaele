@@ -316,3 +316,5 @@ changeLOG:
     20240801
         Grafico multitemporale mobile con 30 date intorno alla data visualizzata (il numero di date è configurabile dal parametro numberOfDate nel custom.json). 
         Aggiunto il tracking al mobile.
+    20240902
+        Corretto baco nel mobile in caso di folder vuoto nel layerTree.
