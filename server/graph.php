@@ -224,9 +224,18 @@ $show_time = false;
 	$c_w = $_REQUEST['w'];
 	$c_h = $_REQUEST['h'];
 	$c_bb = str_replace(['[',']'],['',''],$_REQUEST['bbox']);
+	$c_bbx = explode(',',$c_bb);
+	$c_minx = floatval($c_bbx[0]);
+	$c_miny = floatval($c_bbx[1]);
+	$c_maxx = floatval($c_bbx[2]);
+	$c_maxy = floatval($c_bbx[3]);
 
 	if ($dbg) {
-		echo "<b>C:</b> $c_i $c_j $c_w $c_h $c_bb<br>";
+		echo "<b>C:</b> $x $y $c_i $c_j $c_w $c_h $c_bb<br>";
+		echo "<b>C:</b> $c_minx $c_miny $c_maxx $c_maxy<br>";
+		$xx = $c_minx+$c_i*($c_maxx-$c_minx)/$c_w;
+		$yy = $c_miny+($c_h-$c_j)*($c_maxy-$c_miny)/$c_h;
+		echo "<b>C:</b> $xx $yy<br>";
 	}
 	// numero dei pixel d'intorno ( solo per raster tif )
 	$pixels = (isset($_REQUEST['pixels']) ?  $_REQUEST['pixels'] : 0);

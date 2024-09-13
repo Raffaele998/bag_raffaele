@@ -7370,16 +7370,16 @@ function MapManager()
     }
 
     this.totalPoint=0;
-    this._graphRequestParse = function(url,lay,coor,srs)
+    this._graphRequestParse = function(gconfig) //,lay,coor,srs)
     {
         //debugger;
         //if(typeof url=="object"){
             //{url:MM_graphServer,layer:lay,coordinate:coor,srs:srs,color:color}
-            var gconfig=url;
-            url=gconfig.url;
-            lay=gconfig.layer;
-            coor=gconfig.coordinate;
-            srs=gconfig.srs;
+            //var gconfig=url;
+            var url=gconfig.url;
+            var lay=gconfig.layer;
+            var coor=gconfig.coordinate;
+            var srs=gconfig.srs;
             var color=gconfig.color;
         /*}
         else{
