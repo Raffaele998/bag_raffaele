@@ -817,7 +817,7 @@ function MapManager()
             var aTEnabled, zSTEnabled;
 
             var lay= MM.selectedLayer;
-
+            
             if(MM.clickOnMapMode==null){
 
             }
@@ -927,7 +927,18 @@ function MapManager()
                                 MM._getTsFeatures(lay,coor,srs);
                             }
                             else{
-                                MM._graphRequestParse(MM._graphServer,lay,coor,srs);
+                                var gconfig={
+                                    url:MM._graphServer, 
+                                    layer:lay, 
+                                    coordinate:coor ,
+                                    srs:srs, color:null,
+                                    I:pixel[0],
+                                    J:pixel[1],
+                                    W:MM.map.getView().getViewportSize_()[0],
+                                    H:MM.map.getView().getViewportSize_()[1],
+                                    bbox: MM.map.getView().calculateExtent()
+                                }
+                                MM._graphRequestParse(gconfig);
                             }
                         }
                     }
@@ -1833,6 +1844,7 @@ function MapManager()
                             	xdatex = date; // dateToRas(date);
                         	}
                         	else if(items.references.type=='imagemosaic'){
+                                //debugger;
                             	xdatex = dateToRas(date);
 							}
 							else {
@@ -6103,7 +6115,6 @@ function MapManager()
                                     baseUrl+='&';
                                 }
                                 var url= baseUrl + 'service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName + '&viewParams='+viewParams+'&outputFormat=json';
-
                                 MM._requestParse('wfs',url,lay,title,null,false);
                             }
                             else if(MM.selectedLayer.getProperties().MTConfig.type == 'GeoJSON'){
@@ -7361,7 +7372,8 @@ function MapManager()
     this.totalPoint=0;
     this._graphRequestParse = function(url,lay,coor,srs)
     {
-        if(typeof url=="object"){
+        //debugger;
+        //if(typeof url=="object"){
             //{url:MM_graphServer,layer:lay,coordinate:coor,srs:srs,color:color}
             var gconfig=url;
             url=gconfig.url;
@@ -7369,10 +7381,10 @@ function MapManager()
             coor=gconfig.coordinate;
             srs=gconfig.srs;
             var color=gconfig.color;
-        }
+        /*}
         else{
             color=null;
-        }
+        }*/
 
         var start=(getCookie('from') == null) ? '' : dateToString(new Date(getCookie('from')));
         var end=(getCookie('to') == null) ? '' : dateToString(new Date(getCookie('to')));
@@ -7416,7 +7428,12 @@ function MapManager()
                 pixels: getCookie('pixelvalue'),
                 start: start,
                 end: end,
-                env:localStore.getItem('env')
+                env:localStore.getItem('env'),
+                i:gconfig.I,
+                j:gconfig.J,
+                w:gconfig.W,
+                h:gconfig.H,
+                bbox:"["+gconfig.bbox[0]+","+gconfig.bbox[1]+","+gconfig.bbox[2]+","+gconfig.bbox[3]+"]"
             },
             callback: function(option,success,faillure){
                 var idC=option.idContainer;
@@ -8184,17 +8201,35 @@ function MapManager()
                     if (lay.getProperties().MTConfig.graphParams!=undefined){
                         var l=btns.length-1;
                         coor=btns[l].getGeometry().getCoordinates();
+
+                        var pixel=MM.map.getPixelFromCoordinate(coor);
+
                         srs=MM.map.getView().getProjection().getCode();
                         color=btns[l].getStyle().getStroke().getColor();
-                        var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color};
+                        var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color,
+                            I:pixel[0],
+                            J:pixel[1],
+                            W:MM.map.getView().getViewportSize_()[0],
+                            H:MM.map.getView().getViewportSize_()[1],
+                            bbox: MM.map.getView().calculateExtent()
+                        };
                         MM._graphRequestParse(gconfig);
                     }
                     else{
                         for(var i in btns){
                             coor=btns[i].getGeometry().getCoordinates();
+
+                            var pixel=MM.map.getPixelFromCoordinate(coor);
+
                             srs=MM.map.getView().getProjection().getCode();
                             color=btns[i].getStyle().getStroke().getColor();
-                            var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color};
+                            var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color,
+                                I:pixel[0],
+                                J:pixel[1],
+                                W:MM.map.getView().getViewportSize_()[0],
+                                H:MM.map.getView().getViewportSize_()[1],
+                                bbox: MM.map.getView().calculateExtent()
+                            };
                             MM._graphRequestParse(gconfig);
                         }
                     }
