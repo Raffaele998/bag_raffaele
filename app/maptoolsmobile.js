@@ -133,9 +133,11 @@ function MapManagerMobile()
     this.setFirstDate=function(){
         MMM.layerStore.each(function(record){
             if(record.isLeaf()){
-                if(record.get('dataset').type=='tsraster' || record.get('dataset').type=='tsvector'){
-                    if(record.get('checked')){
-                        MMM.showSouth(record.get('data'));
+                if(record.get('dataset') != undefined){
+                    if(record.get('dataset').type=='tsraster' || record.get('dataset').type=='tsvector'){
+                        if(record.get('checked')){
+                            MMM.showSouth(record.get('data'));
+                        }
                     }
                 }
             }
@@ -188,10 +190,12 @@ function MapManagerMobile()
     this._uncheckTSRastr=function(id){
         this.layerStore.each(function(record){
             if(record.isLeaf()){
-                if((record.get('dataset').type=='tsraster' || record.get('dataset').type=='raster') && record.get('id')!=id){
-                    var layer=MMM.findLayerByName(record.get('id'));
-                    MMM.showMap(layer,false);
-                    record.set('checked',false);
+                if(record.get('dataset') != undefined){
+                    if((record.get('dataset').type=='tsraster' || record.get('dataset').type=='raster') && record.get('id')!=id){
+                        var layer=MMM.findLayerByName(record.get('id'));
+                        MMM.showMap(layer,false);
+                        record.set('checked',false);
+                    }
                 }
             }
         },this,{filtered:true,collapsed:true});
@@ -660,6 +664,7 @@ function MapManagerMobile()
         var srs= MMM.map.getView().getProjection().getCode();
         var viewResolution= MMM.map.getView().getResolution();
         var visibles=MMM.visibleLayers();
+
         MMM.setWinPos(0,0);
         if(visibles!=-1){
             Ext.getCmp('MAINPanel').setMasked(true);
@@ -678,7 +683,17 @@ function MapManagerMobile()
                     }
                     var url= visibles[i].getSource().getFeatureInfoUrl(evt.coordinate, viewResolution, srs, {'INFO_FORMAT': 'application/json'});
                     if(visibles[i].getProperties().MTConfig.type=='tsraster'){
-                        MMM.showTimeSeries(visibles[i],url,coor);
+                        var gconfig={
+                            visibles:visibles[i],
+                            url:url,
+                            coordinate:coor,
+                            i:pixel[0],
+                            j:pixel[1],
+                            w:MMM.map.getView().getViewportSize_()[0],
+                            h:MMM.map.getView().getViewportSize_()[1],
+                            bbox: MMM.map.getView().calculateExtent()
+                        }
+                        MMM.showTimeSeries(gconfig); //visibles[i],url,coor);
                     }
                     else{
                         MMM.showLayerInfo(visibles[i],url,coor);
@@ -1338,7 +1353,10 @@ function MapManagerMobile()
         }
     }
 
-    this.showTimeSeries=function(lay, url, coor){
+    this.showTimeSeries=function(gconfig){//lay, url, coor){
+        var lay=gconfig.visibles;
+        var url=gconfig.url;
+        var coor=gconfig.coordinate
         MMM.showLayerInfo(lay,url,coor);
         var layerName = lay.getProperties().MTConfig.name;
         var env=localStore.getItem('env');
@@ -1383,7 +1401,12 @@ function MapManagerMobile()
                     y:y,
                     srs:srs,
                     start:start,
-                    end:end
+                    end:end,
+                    i: gconfig.i,
+                    j: gconfig.j,
+                    w: gconfig.w,
+                    h: gconfig.h,
+                    bbox:"["+gconfig.bbox[0]+","+gconfig.bbox[1]+","+gconfig.bbox[2]+","+gconfig.bbox[3]+"]"
                 },
                 reader: {
                     type: 'json',

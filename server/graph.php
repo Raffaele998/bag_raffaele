@@ -47,6 +47,9 @@ require_once('debug.php');
 
 global $connection;
 
+function YYYYMMDD_to_($d) {
+	return substr($d,0,4) . '-' . substr($d,4,2) . '-' . substr($d,6,2);
+}
 require_once('build_lib.php');
 if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
@@ -214,6 +217,26 @@ $show_time = false;
 		if ($dbg)
 			echo "<b>SRS</b> UNSET<br>";
 	}
+
+	// per il  ncWMS
+	$c_i = $_REQUEST['i'];
+	$c_j = $_REQUEST['j'];
+	$c_w = $_REQUEST['w'];
+	$c_h = $_REQUEST['h'];
+	$c_bb = str_replace(['[',']'],['',''],$_REQUEST['bbox']);
+	$c_bbx = explode(',',$c_bb);
+	$c_minx = floatval($c_bbx[0]);
+	$c_miny = floatval($c_bbx[1]);
+	$c_maxx = floatval($c_bbx[2]);
+	$c_maxy = floatval($c_bbx[3]);
+
+	if ($dbg) {
+		echo "<b>C:</b> $x $y $c_i $c_j $c_w $c_h $c_bb<br>";
+		echo "<b>C:</b> $c_minx $c_miny $c_maxx $c_maxy<br>";
+		$xx = $c_minx+$c_i*($c_maxx-$c_minx)/$c_w;
+		$yy = $c_miny+($c_h-$c_j)*($c_maxy-$c_miny)/$c_h;
+		echo "<b>C:</b> $xx $yy<br>";
+	}
 	// numero dei pixel d'intorno ( solo per raster tif )
 	$pixels = (isset($_REQUEST['pixels']) ?  $_REQUEST['pixels'] : 0);
 	switch($pixels) {
@@ -357,6 +380,7 @@ $show_time = false;
 				}
 				if(true) {
 					$resfld = 'value'; // ERA 20230613 :'mean';
+					$xdates = [];
 					foreach($dates as $dt) {
 						$dtx = new DateTime($dt);
 						$ok = true;
@@ -624,113 +648,176 @@ $show_time = false;
 
 		}
 		else {
-			if ($dbg) {
-				echo "<b>TIF MODE</b><br>";
-				if (is_array($basename)) {
-					echo "<b>BASENAME ARRAY:</b> count=" . count($basename) . "<br>";
-					foreach($basename as $idx=>$bn) {
-						echo "<b>.. $idx</b> $bn<br>";
-					}
-				}
-				else {
-					echo "<b>BASENAME SINGLE</b><br>";
-						echo ".. $basename<br>";
-				}
-			}
-			if (is_array($basename)) {			// DA COMPLETARE
+			$ncp = strpos($basename,"ncWMS://");
+			if ($ncp===0) {
+				$datum = substr($basename,strlen("ncWMS://"));
+				$gsurl = $dataset['references']['geoserverurlsrv'];
 				if ($dbg) {
-					$sf = ($start!='' ?  $start->format("Y-m-d") : 'unset');
-					$ef = ($end!='' ? $end->format("Y-m-d") : 'unset' );
-					echo "--- datelimit $sf, $ef<br>";
+					echo "<b>ncWMS MODE</b> $datum @ $gsurl<br>";
 				}
-				$basenames = $basename;
-				$result = '{';
-				for($u=0;$u<count($basenames);$u++) {
-					$basename = $basenames[$u];
-					$reftype = $basereftype[$u];
-					$dates = $basedates[$u];
-					if ($dbg) {
-						echo "<b>DOING</b> ($reftype) $basename(" . count($dates) . ")<br>";
+				$dates = $dataset['date'];
+				$xdates = [];
+				foreach($dates as $dt) {
+					$dtx = new DateTime($dt);
+					$ok = true;
+					if ($teststart) {
+						if ($dtx<$start)
+							$ok = false;
 					}
-					$result .= "\"$baselayers[$u]\":";
-					if ($reftype=='postgis') {
-						if ($dbg) {
-							echo "<b>MASTER</b> " . $dataset['name'] . ' - ' . $dataset['date'][0] . ' - ' . $dataset['date'][count($dataset['date'])-1] . "<br>";
-							echo "<b>DS</b> " . json_encode($baseds[$u]['references']) . "<br>";
-							echo "<b>DATUM</b> " . $baseds[$u]['references']['datum'] ."<br>";
-							echo "<b>DATUMDB</b> " . $baseds[$u]['references']['datumdb'] ."<br>";
-						}
-						$datelow = $dataset['date'][0];
-						$datehigh = $dataset['date'][count($dataset['date'])-1];
-						$x = $_REQUEST['x'];
-						$y = $_REQUEST['y'];
-						$srid = explode(':',$_REQUEST['srs'])[1];
-						if ($dbg) {
-							echo "<b>POSTGIS MODE</b><br>";
-						}
-
-						$pp = "st_makepoint($x,$y),$srid)";
-						$sql = str_replace('%pp%',$pp,$baseds[$u]['references']['datum']);
-						$sql .= " ORDER BY date";
-						$myhost = $host;
-						if (isset($baseds[$u]['references']['datumdb'])) {
-							$dbnamex = $baseds[$u]['references']['datumdb'];
-							$dbnamey = explode('@',$dbnamex);
-							$dbname = $dbnamey[0];
-							if (count($dbnamey)>1) {
-								$myhost = $dbnamey[1];
-							}
-							$ccx = "host=$myhost port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
-						}
-						else {
-							$ccx = $connection;
-						}
-						if ($dbg) {
-							echo "<b>HOST</b> $myhost<br>";
-							echo "<b>DB</b> $dbname<br>"; 
-							echo "<b>CCX</b> $ccx<br>";
-							echo "<b>SQL</b> $sql<br>";
-						}
-						$conn = pg_connect($ccx);
-						$res = pg_query($conn,$sql);
-						if ($dbg) {
-							echo "<b>SQL_NO</b> " . pg_num_rows($res) . "<br>";
-							echo "<b>DATE_NO</b> " . count($dataset['date']) . "<br>";
-							echo "<b>DATELIMIT</b>  $datelow - $datehigh<br>";
-						}
-
-						$result .= '[';
-						$comma = '';
-						while($r=pg_fetch_assoc($res)) {
-							if ($dbg) {
-								echo "<b>..R</b> $r[date] , $r[v]<br>";
-							}
-							
-							$dt = $r['date'];
-							$rr = $r['v'];
-							if ($dt>=$datelow && $dt<=$datehigh) {
-								$result .= $comma . '[' . "\"$dt\"" . ',' . $rr . ']';
-								$comma = ',';
-							}
-						}
-						$result .= '],';
+					if ($testend) {
+						if ($dtx>$end)
+							$ok = false;
+					}
+					if ($ok) {
+						if ($dbg) { echo "--- adding $dt <br>";}
+						$xdates[] = $dt;
+						$xres[$dt] = null;
 					}
 					else {
-						$srcfile1 = tempnam("/tmp", "DAT");
-						$f1 = fopen($srcfile1,"w");
-						$xdates = array();
-						foreach($dates as $dt) {
-							$dtx = new DateTime($dt);
-							$ok = true;
-							if ($teststart) {
-								if ($dtx<$start)
-									$ok = false;
+						if ($dbg) { echo "--- skipping $dt by date <br>";}
+					}
+				}
+				if (count($xdates)>0) {
+					$sst = YYYYMMDD_to_($xdates[0]);
+					$sen = YYYYMMDD_to_($xdates[count($xdates)-1]);
+					$url = sprintf("%s?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetTimeSeries&FORMAT=image/jpeg&TIME=%sT00:00:00.000Z/%sT00:00:00.000Z&QUERY_LAYERS=%s&STYLES&LAYERS=%s&INFO_FORMAT=text/csv&FEATURE_COUNT=1000&X=%d&Y=%d&SRS=%s&WIDTH=%d&HEIGHT=%s&BBOX=%s",
+						$gsurl,$sst,$sen,$datum,$datum,$c_i,$c_j,$srs,$c_w,$c_h,$c_bb);
+					if ($dbg) {
+						echo "<b>DATE</b> " . count($xdates) . " " . $xdates[0] . " " . $xdates[count($dates)-1] . "<br>"; 
+						echo "<b>DATE</b> $sst $sen<br>";
+						echo "<b>URL</b> $url<br>";
+					}
+					$res = file($url,FILE_IGNORE_NEW_LINES);
+					if ($dbg) {
+						echo "<b>RES_C</b> " . count($res) ."<br>";
+					}
+					$result = '[';
+					$comma = '';
+					for($i=3;$i<count($res);$i++) {
+						$ln = explode(',',$res[$i]);
+						$dtx = str_replace('-','',substr($ln[0],0,10));
+						$vvx = $ln[1];
+						if ($vvx=='')
+							$rr = 'null';
+						else
+							$rr = $vvx;
+						$result .= $comma.'{"date":' . "\"$dtx\"" . ',"value":' . $rr . '}';
+						$comma = ',';
+					}
+					$result .= ']';
+				}
+				else {
+					$result = '[]';
+				}
+			}
+			else {
+				if ($dbg) {
+					echo "<b>TIF MODE</b><br>";
+					if (is_array($basename)) {
+						echo "<b>BASENAME ARRAY:</b> count=" . count($basename) . "<br>";
+						foreach($basename as $idx=>$bn) {
+							echo "<b>.. $idx</b> $bn<br>";
+						}
+					}
+					else {
+						echo "<b>BASENAME SINGLE</b><br>";
+							echo ".. $basename<br>";
+					}
+				}
+				if (is_array($basename)) {			// DA COMPLETARE
+					if ($dbg) {
+						$sf = ($start!='' ?  $start->format("Y-m-d") : 'unset');
+						$ef = ($end!='' ? $end->format("Y-m-d") : 'unset' );
+						echo "--- datelimit $sf, $ef<br>";
+					}
+					$basenames = $basename;
+					$result = '{';
+					for($u=0;$u<count($basenames);$u++) {
+						$basename = $basenames[$u];
+						$reftype = $basereftype[$u];
+						$dates = $basedates[$u];
+						if ($dbg) {
+							echo "<b>DOING</b> ($reftype) $basename(" . count($dates) . ")<br>";
+						}
+						$result .= "\"$baselayers[$u]\":";
+						if ($reftype=='postgis') {
+							if ($dbg) {
+								echo "<b>MASTER</b> " . $dataset['name'] . ' - ' . $dataset['date'][0] . ' - ' . $dataset['date'][count($dataset['date'])-1] . "<br>";
+								echo "<b>DS</b> " . json_encode($baseds[$u]['references']) . "<br>";
+								echo "<b>DATUM</b> " . $baseds[$u]['references']['datum'] ."<br>";
+								echo "<b>DATUMDB</b> " . $baseds[$u]['references']['datumdb'] ."<br>";
 							}
-							if ($testend) {
-								if ($dtx>$end)
-									$ok = false;
+							$datelow = $dataset['date'][0];
+							$datehigh = $dataset['date'][count($dataset['date'])-1];
+							$x = $_REQUEST['x'];
+							$y = $_REQUEST['y'];
+							$srid = explode(':',$_REQUEST['srs'])[1];
+							if ($dbg) {
+								echo "<b>POSTGIS MODE</b><br>";
 							}
-							if ($ok) {
+
+							$pp = "st_makepoint($x,$y),$srid)";
+							$sql = str_replace('%pp%',$pp,$baseds[$u]['references']['datum']);
+							$sql .= " ORDER BY date";
+							$myhost = $host;
+							if (isset($baseds[$u]['references']['datumdb'])) {
+								$dbnamex = $baseds[$u]['references']['datumdb'];
+								$dbnamey = explode('@',$dbnamex);
+								$dbname = $dbnamey[0];
+								if (count($dbnamey)>1) {
+									$myhost = $dbnamey[1];
+								}
+								$ccx = "host=$myhost port=$dbport user=$dbuser password=$dbpwd dbname=$dbname";
+							}
+							else {
+								$ccx = $connection;
+							}
+							if ($dbg) {
+								echo "<b>HOST</b> $myhost<br>";
+								echo "<b>DB</b> $dbname<br>"; 
+								echo "<b>CCX</b> $ccx<br>";
+								echo "<b>SQL</b> $sql<br>";
+							}
+							$conn = pg_connect($ccx);
+							$res = pg_query($conn,$sql);
+							if ($dbg) {
+								echo "<b>SQL_NO</b> " . pg_num_rows($res) . "<br>";
+								echo "<b>DATE_NO</b> " . count($dataset['date']) . "<br>";
+								echo "<b>DATELIMIT</b>  $datelow - $datehigh<br>";
+							}
+
+							$result .= '[';
+							$comma = '';
+							while($r=pg_fetch_assoc($res)) {
+								if ($dbg) {
+									echo "<b>..R</b> $r[date] , $r[v]<br>";
+								}
+							
+								$dt = $r['date'];
+								$rr = $r['v'];
+								if ($dt>=$datelow && $dt<=$datehigh) {
+									$result .= $comma . '[' . "\"$dt\"" . ',' . $rr . ']';
+									$comma = ',';
+								}
+							}
+							$result .= '],';
+						}
+						else {
+							$srcfile1 = tempnam("/tmp", "DAT");
+							$f1 = fopen($srcfile1,"w");
+							$xdates = array();
+							foreach($dates as $dt) {
+								$dtx = new DateTime($dt);
+								$ok = true;
+								if ($teststart) {
+									if ($dtx<$start)
+										$ok = false;
+								}
+								if ($testend) {
+									if ($dtx>$end)
+										$ok = false;
+								}
+								if ($ok) {
 								if ($dbg) { echo "--- adding ../$datapath/$basename$dt.tif <br>";}
 								fwrite($f1,"../$datapath/$basename$dt.tif\n");
 								$xdates[] = $dt;
@@ -773,55 +860,57 @@ $show_time = false;
 					$sf = ($start!='' ?  $start->format("Y-m-d") : 'unset');
 					$ef = ($end!='' ? $end->format("Y-m-d") : 'unset' );
 					echo "--- datelimit $sf, $ef<br>";
-				}
-				$srcfile1 = tempnam("/tmp", "DAT");
-				$f1 = fopen($srcfile1,"w");
-				$n = 1;
-				foreach($dates as $dt) {
-					$dtx = new DateTime($dt);
-					$ok = true;
-					if ($teststart) {
-						if ($dtx<$start)
-							$ok = false;
 					}
-					if ($testend) {
-						if ($dtx>$end)
-							$ok = false;
+					$srcfile1 = tempnam("/tmp", "DAT");
+					$f1 = fopen($srcfile1,"w");
+					$n = 1;
+					$xdates = [];
+					foreach($dates as $dt) {
+						$dtx = new DateTime($dt);
+						$ok = true;
+						if ($teststart) {
+							if ($dtx<$start)
+								$ok = false;
+						}
+						if ($testend) {
+							if ($dtx>$end)
+								$ok = false;
+						}
+						if ($ok) {
+							if ($dbg) { echo "--- adding $n ../$datapath/$basename$dt.tif <br>";}
+							fwrite($f1,"../$datapath/$basename$dt.tif\n");
+							$xdates[] = $dt;
+						}
+						else {
+							if ($dbg) { echo "--- skipping ../$datapath/$basename$dt.tif by date <br>";}
+						}
+						$n++;
 					}
-					if ($ok) {
-						if ($dbg) { echo "--- adding $n ../$datapath/$basename$dt.tif <br>";}
-						fwrite($f1,"../$datapath/$basename$dt.tif\n");
-						$xdates[] = $dt;
+					fclose($f1);
+					chmod($srcfile1,0644);
+					if ($dbg) {
+						echo "--- srcfile '$srcfile1'dump<br>";
+						readfile($srcfile1);
+						echo "<br>";
 					}
-					else {
-						if ($dbg) { echo "--- skipping ../$datapath/$basename$dt.tif by date <br>";}
+					$cmd = "/opt/gdalx/gdallocationinfoex -valonly $pixels $extraparm -f $srcfile1 $x $y";
+					//$cmd = "cat $srcfile1";
+					$cmdreply = exec($cmd,$res,$cmdrc);
+					if ($dbg) { echo "--- CMD '$cmd'<br>";echo "--- CMDRC '$cmdrc'<br>--- CMDREPLY '$cmdreply'<br>";echo "--- RESDUMP " . count($res) . "<br>";var_dump($res);echo "<br>";}
+					$result = '[';
+					$comma = '';
+					if ($dbg) { echo "---C_XDATES " . count($xdates) . "<br>";}
+					for($i=0;$i<count($xdates);$i++) {
+						$dt = $xdates[$i];
+						if ($res[$i]=='')
+							$rr = 'null';
+						else
+							$rr = $scale * ( isset($res[$i]) ? $res[$i] : 0 );
+						$result .= $comma.'{"date":' . "\"$dt\"" . ',"value":' . $rr . '}';
+						$comma = ',';
 					}
-					$n++;
+					$result .= ']';
 				}
-				fclose($f1);
-				chmod($srcfile1,0644);
-				if ($dbg) {
-					echo "--- srcfile '$srcfile1'dump<br>";
-					readfile($srcfile1);
-					echo "<br>";
-				}
-				$cmd = "/opt/gdalx/gdallocationinfoex -valonly $pixels $extraparm -f $srcfile1 $x $y";
-				//$cmd = "cat $srcfile1";
-				$cmdreply = exec($cmd,$res,$cmdrc);
-				if ($dbg) { echo "--- CMD '$cmd'<br>";echo "--- CMDRC '$cmdrc'<br>--- CMDREPLY '$cmdreply'<br>";echo "--- RESDUMP " . count($res) . "<br>";var_dump($res);echo "<br>";}
-				$result = '[';
-				$comma = '';
-				if ($dbg) { echo "---C_XDATES " . count($xdates) . "<br>";}
-				for($i=0;$i<count($xdates);$i++) {
-					$dt = $xdates[$i];
-					if ($res[$i]=='')
-						$rr = 'null';
-					else
-						$rr = $scale * ( isset($res[$i]) ? $res[$i] : 0 );
-					$result .= $comma.'{"date":' . "\"$dt\"" . ',"value":' . $rr . '}';
-					$comma = ',';
-				}
-				$result .= ']';
 			}
 		}
 		$endtime = microtime(true);

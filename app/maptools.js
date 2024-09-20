@@ -817,7 +817,7 @@ function MapManager()
             var aTEnabled, zSTEnabled;
 
             var lay= MM.selectedLayer;
-
+            
             if(MM.clickOnMapMode==null){
 
             }
@@ -927,7 +927,18 @@ function MapManager()
                                 MM._getTsFeatures(lay,coor,srs);
                             }
                             else{
-                                MM._graphRequestParse(MM._graphServer,lay,coor,srs);
+                                var gconfig={
+                                    url:MM._graphServer, 
+                                    layer:lay, 
+                                    coordinate:coor ,
+                                    srs:srs, color:null,
+                                    I:pixel[0],
+                                    J:pixel[1],
+                                    W:MM.map.getView().getViewportSize_()[0],
+                                    H:MM.map.getView().getViewportSize_()[1],
+                                    bbox: MM.map.getView().calculateExtent()
+                                }
+                                MM._graphRequestParse(gconfig);
                             }
                         }
                     }
@@ -1833,6 +1844,7 @@ function MapManager()
                             	xdatex = date; // dateToRas(date);
                         	}
                         	else if(items.references.type=='imagemosaic'){
+                                //debugger;
                             	xdatex = dateToRas(date);
 							}
 							else {
@@ -2151,6 +2163,8 @@ function MapManager()
                         layer=new ol.layer.Tile(myConfig);
                     break;
                 }
+
+
                 map.addLayer(layer);
 
                 var node=this.layerStore.getNodeById(datasetsName);
@@ -3817,6 +3831,56 @@ function MapManager()
                             }
                         }
                     ]
+                },
+                {   xtype:'toolbar',
+                    dock: 'bottom',
+                    scrollable:true,
+                    items:[
+                        {   fieldLabel:locale.swipe,
+                            locales:['swipe'],
+                            xtype: 'slider',
+                            id:'MTEMainSliderSwipe',
+                            labelWidth: 50,
+                            minValue: 0,
+                            maxValue: 1,
+                            increment:0.01,
+                            disabled:true,
+                            animate:false,
+                            decimalPrecision: 2,
+                            value: 0,
+                            flex:10,
+                            listeners: {
+                                change: function(slider, value) {
+                                    var lay=MM.selectedLayer;
+                                    if(lay != null){
+                                        MM.map.render();
+                                    }
+                                }
+                            }
+                        },
+                        "-",
+                        "->",
+                        {   id: 'MTESwipeOnOffButton',
+                            xtype:'segmentedbutton',
+                            hidden: (config.mapToolBar!=undefined&&config.mapToolBar.metadata!=undefined)? config.mapToolBar.metadata.hidden: false,
+                            items:[
+                                {   text:'On',
+                                    id:'MTESwipeOnButton',
+                                    handler: function(b,e){
+                                        var lay=MM.selectedLayer;
+                                        MM.swipe(lay, true);
+                                    }
+                                },
+                                {   text:'Off',
+                                    id:'MTESwipeOffButton',
+                                    pressed:true,
+                                    handler: function(b,e){
+                                        MM.swipe(null, false)
+                                    }
+                                }
+                            ]
+                        }
+                    ]
                 }
             ],
             bbar:[
@@ -3896,12 +3960,15 @@ function MapManager()
                 select:function(treePanel, record, index, eOpts){
                     var layer=null;
                     if(record.isLeaf()){
+                        MM.swipe(null, false);
                         layer=record.get('layer');
                         MM.selectedLayer = layer;
                         //var tb = Ext.getCmp('mapToolBar');
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(false);
                         Ext.getCmp('MTEMainSliderOpacity').setValue(layer.getOpacity());
                         Ext.getCmp('MTEMetaDataButton').setDisabled(false);
+                        Ext.getCmp('MTESwipeOnOffButton').setDisabled(false);
+                        Ext.getCmp('MTESwipeOffButton').setPressed(true);
                         if(record.get('group')!='baselayer'){
                             var type = layer.getProperties().MTConfig.type;
                             var layerNAME;
@@ -3969,8 +4036,11 @@ function MapManager()
                         }
                     }
                     else{
+                        MM.swipe(null, false);
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(true);
                         Ext.getCmp('MTEMetaDataButton').setDisabled(true);
+                        Ext.getCmp('MTESwipeOffButton').setPressed(true);
+                        Ext.getCmp('MTESwipeOnOffButton').setDisabled(true);
                         MM.selectedLayer = null;
                         Ext.getCmp('mapToolBar').getComponent('ZoomToLayerExtent').setDisabled(true);
                         Ext.getCmp('dynamicStyle').setDisabled(true);
@@ -4034,6 +4104,55 @@ function MapManager()
 
         return panel;
     };
+
+    this.swipedLayer=null;
+    this.swipe=function(layer, active){
+        //debugger;
+        if(active){
+            if(!layer.isVisible()){
+                MM.checkLayerByName(layer.getProperties().MTConfig.name);
+            }
+            Ext.getCmp('MTEMainSliderSwipe').setDisabled(false);
+            layer.on('prerender', MM.preswipe);
+            layer.on('postrender', MM.postswipe);
+            console.info("Swipe active on "+layer.getProperties().MTConfig.title)
+        } else {
+            Ext.getCmp('MTEMainSliderSwipe').setValue(0);
+            Ext.getCmp('MTEMainSliderSwipe').setDisabled(true);
+            if(MM.swipedLayer!=null){
+                MM.swipedLayer.un('prerender', MM.preswipe);
+                MM.swipedLayer.un('postrender', MM.postswipe);
+                console.info('Swipe inactive on '+MM.swipedLayer.getProperties().MTConfig.title);
+            }
+        }
+        MM.swipedLayer=layer;
+    }
+
+    //swipe
+    this.preswipe=function (event) {
+        var swipe=Ext.getCmp('MTEMainSliderSwipe');
+        const ctx = event.context;
+        const mapSize = map.getSize();
+        const width = mapSize[0] * swipe.getValue();
+        const tl = ol.render.getRenderPixel(event, [width, 0]);
+        const tr = ol.render.getRenderPixel(event, [mapSize[0], 0]);
+        const bl = ol.render.getRenderPixel(event, [width, mapSize[1]]);
+        const br = ol.render.getRenderPixel(event, mapSize);
+      
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(tl[0], tl[1]);
+        ctx.lineTo(bl[0], bl[1]);
+        ctx.lineTo(br[0], br[1]);
+        ctx.lineTo(tr[0], tr[1]);
+        ctx.closePath();
+        ctx.clip();
+    }
+
+    this.postswipe=function (event) {
+        const ctx = event.context;
+        ctx.restore();
+    }
 
     this._metaDataWindow=function(lay)
     {
@@ -6103,7 +6222,6 @@ function MapManager()
                                     baseUrl+='&';
                                 }
                                 var url= baseUrl + 'service=WFS&version=1.1.0&request=GetFeature&typeName=' + typeName + '&viewParams='+viewParams+'&outputFormat=json';
-
                                 MM._requestParse('wfs',url,lay,title,null,false);
                             }
                             else if(MM.selectedLayer.getProperties().MTConfig.type == 'GeoJSON'){
@@ -7359,20 +7477,21 @@ function MapManager()
     }
 
     this.totalPoint=0;
-    this._graphRequestParse = function(url,lay,coor,srs)
+    this._graphRequestParse = function(gconfig) //,lay,coor,srs)
     {
-        if(typeof url=="object"){
+        //debugger;
+        //if(typeof url=="object"){
             //{url:MM_graphServer,layer:lay,coordinate:coor,srs:srs,color:color}
-            var gconfig=url;
-            url=gconfig.url;
-            lay=gconfig.layer;
-            coor=gconfig.coordinate;
-            srs=gconfig.srs;
+            //var gconfig=url;
+            var url=gconfig.url;
+            var lay=gconfig.layer;
+            var coor=gconfig.coordinate;
+            var srs=gconfig.srs;
             var color=gconfig.color;
-        }
+        /*}
         else{
             color=null;
-        }
+        }*/
 
         var start=(getCookie('from') == null) ? '' : dateToString(new Date(getCookie('from')));
         var end=(getCookie('to') == null) ? '' : dateToString(new Date(getCookie('to')));
@@ -7416,7 +7535,12 @@ function MapManager()
                 pixels: getCookie('pixelvalue'),
                 start: start,
                 end: end,
-                env:localStore.getItem('env')
+                env:localStore.getItem('env'),
+                i:gconfig.I,
+                j:gconfig.J,
+                w:gconfig.W,
+                h:gconfig.H,
+                bbox:"["+gconfig.bbox[0]+","+gconfig.bbox[1]+","+gconfig.bbox[2]+","+gconfig.bbox[3]+"]"
             },
             callback: function(option,success,faillure){
                 var idC=option.idContainer;
@@ -8184,17 +8308,35 @@ function MapManager()
                     if (lay.getProperties().MTConfig.graphParams!=undefined){
                         var l=btns.length-1;
                         coor=btns[l].getGeometry().getCoordinates();
+
+                        var pixel=MM.map.getPixelFromCoordinate(coor);
+
                         srs=MM.map.getView().getProjection().getCode();
                         color=btns[l].getStyle().getStroke().getColor();
-                        var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color};
+                        var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color,
+                            I:pixel[0],
+                            J:pixel[1],
+                            W:MM.map.getView().getViewportSize_()[0],
+                            H:MM.map.getView().getViewportSize_()[1],
+                            bbox: MM.map.getView().calculateExtent()
+                        };
                         MM._graphRequestParse(gconfig);
                     }
                     else{
                         for(var i in btns){
                             coor=btns[i].getGeometry().getCoordinates();
+
+                            var pixel=MM.map.getPixelFromCoordinate(coor);
+
                             srs=MM.map.getView().getProjection().getCode();
                             color=btns[i].getStyle().getStroke().getColor();
-                            var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color};
+                            var gconfig={url:MM._graphServer,layer:lay,coordinate:coor,srs:srs,color:color,
+                                I:pixel[0],
+                                J:pixel[1],
+                                W:MM.map.getView().getViewportSize_()[0],
+                                H:MM.map.getView().getViewportSize_()[1],
+                                bbox: MM.map.getView().calculateExtent()
+                            };
                             MM._graphRequestParse(gconfig);
                         }
                     }
@@ -11953,6 +12095,20 @@ function MapManager()
         var layerTreeRecord=MM._getLayerStoreRecordByName(layerName);
         if(layerTreeRecord!=null){
             Ext.getCmp('layerpanel').setSelection(layerTreeRecord);
+        }
+        else{
+            //Ext.Msg.alert('Warning','No layer named '+layerName+' found!');
+        }
+    }
+
+    this.checkLayerByName=function(layerName)
+    {
+        var layerTreeRecord=MM._getLayerStoreRecordByName(layerName);
+        if(layerTreeRecord!=null){
+            Ext.getCmp('layerpanel').setSelection(layerTreeRecord);
+            var rec=Ext.getCmp('layerpanel').getSelection()[0]
+            rec.set('checked',true);
+            rec.get('layer').setVisible(true);
         }
         else{
             //Ext.Msg.alert('Warning','No layer named '+layerName+' found!');
