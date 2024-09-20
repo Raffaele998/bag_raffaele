@@ -320,3 +320,6 @@ changeLOG:
         Corretto baco nel mobile in caso di folder vuoto nel layerTree.
     20240913
         Introdotta la possibilità di richiedere i dati delle serie temporale direttamente a GeoServer con l'estensione ncwms
+    20240920
+        Aggiunto lo swipe.
+        Versione 2.18.0

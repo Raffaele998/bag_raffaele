@@ -1,8 +1,20 @@
 # Changelog
 
+* ##### 20240920
+    Aggiunto lo swipe.<br/>
+    <h6>Versione 2.18.0</h6>
+
+* ##### 20240913
+    Introdotta la possibilità di richiedere i dati delle serie temporale direttamente a GeoServer con l'estensione ncwms.<br/>
+    <h6>Versione 2.18.0</h6>
+
+* ##### 20240902
+    Corretto baco nel mobile in caso di folder vuoto nel layerTree.<br/>
+    <h6>Versione 2.18.0</h6>
+
 * ##### 20240801
-    Grafico multitemporale mobile con 30 date intorno alla data visualizzata (il numero di date è configurabile dal parametro numberOfDate nel custom.json).<br> 
-    Aggiunto il tracking al mobile.<br>
+    Grafico multitemporale mobile con 30 date intorno alla data visualizzata (il numero di date è configurabile dal parametro numberOfDate nel custom.json).<br/> 
+    Aggiunto il tracking al mobile.<br/>
     <h6>Versione 2.17.3</h6><br/>
 
 * ##### 20240730
