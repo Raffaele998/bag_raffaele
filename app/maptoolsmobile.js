@@ -1230,7 +1230,7 @@ function MapManagerMobile()
                 html+="<thead><tr style='background-color:"+/*infoMarker.color+*/" !important;'><th colspan='2'>"+/*infoMarker.number+"Info - "+*/newTitle+"</th></tr></thead>";
                 for(var j in record){
                     if(j!='geometry'){
-                        if(j=='id' && record[j].indexOf('extModel')!=-1){
+                        if(j=='id' && typeof(record[j])=='string' && record[j].indexOf('extModel')!=-1){
                             
                         } else if(j=="GRAY_INDEX"){
                             html+='<tr><td><b>Pixel value</b></td><td>'+record[j]+'</td></tr>';

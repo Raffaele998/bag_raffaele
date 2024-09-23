@@ -25,6 +25,13 @@ then
                 mkdir $1/plugins
                 echo "done"
             fi
+            if [ ! -d "$1/log" ]
+            then
+                echo "Creating log directory"
+                mkdir $1/log
+                chmod 777 $1/log
+                echo "done"
+            fi
             echo "Done"
         else
             echo "$2 does not exist!"

@@ -104,24 +104,24 @@ else{
 	}
 }
 
-/*
+
 // salvataggio dei tentativi d'accesso
 $ip = $_SERVER['REMOTE_ADDR'];
-$nm = $_SERVER['REMOTE_HOST'];
+$nm = (isset($_SERVER['REMOTE_HOST'])?$_SERVER['REMOTE_HOST'] : '---');
 $dt = date('Y-m-d H:i:s');
 $logarr = array(
 	'time'=> $dt,
 	'ip'=> $ip,
 	'host'=> $nm,
 	'user'=> $un,
-	'pwd'=> $pswd,
+	'pwd'=> '---', // $pswd,
 	'result'=> $result
 );
 $logtxt = json_encode($logarr) . ",\n";
 $f = fopen("../log/login_log.txt","a");
 fwrite($f,$logtxt);
 fclose($f);
-*/
+
 
 echo json_encode (['success'=>$result,'role'=>$role]);
 ?>

@@ -25,6 +25,8 @@ then
             mkdir $1/plugins
             mkdir $1/userlayers
             chmod 777 $1/userlayers
+            mkdir $1/log
+            chmod 777 $1/log
             echo "Done"
         else
             echo "$2 does not exist!"

@@ -323,3 +323,6 @@ changeLOG:
     20240920
         Aggiunto lo swipe.
         Versione 2.18.0
+    20240923
+        Corretto baco sulle info di dati vettoriali.
+        Aggiunto log accessi.
