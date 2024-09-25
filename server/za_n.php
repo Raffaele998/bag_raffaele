@@ -598,7 +598,7 @@ $zatable = "zaresults";
 
 				// esegue lo zonal statistics
 				$cmd = "$codepath/gdal_za -jj -s -z $tmpdst $srcraster";
-				@fwrite(flog,"$cmd\n");
+				@fwrite($flog,"$cmd\n");
 				if ($dbg)
 					echo "GDAL_ZA CMD: $cmd<br>";
 				$res = array();
