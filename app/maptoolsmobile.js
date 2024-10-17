@@ -222,8 +222,10 @@ function MapManagerMobile()
 
                     var HTML="<h6>"+layerTitle.replaceAll(' ','\n')+"</h6><img src='"+legendUrl+"'>";
                     $('#raster-legend').html(HTML);
+                    $('#fullLegend').show();
                 } else {
                     $('#raster-legend').html('');
+                    $('#fullLegend').hide();
                 }
             }
             layer.setVisible(visible);
@@ -1611,8 +1613,12 @@ function layoutInit()
 {
 
     var mapHTML='<div id="progressbar" class="progressbar"></div><div id="map" style="width: 100%; height: 880px"></div>';
-        mapHTML += '<div id="raster-legend" class="legend"></div>';
+        mapHTML +=  '<div id="fullLegend" class="legend">'                
+                +   '<p id="raster-legend"></p>'
+                +   '<h6 id="showhide"><i class="fa-solid fa-up-right-and-down-left-from-center fa-beat-fade"></i>&nbsp;&nbsp;'+locale.legend+'</h6>'
+                +   '</div>';
         mapHTML += '<div id="geolocation" class="geolocation"><h3><span class="fa-solid fa-crosshairs"></span></h3></div>';
+
     var panel=Ext.create('Ext.Panel',{
         autoSize: true,
         id:'MAINPanel',
@@ -1809,6 +1815,7 @@ function layoutInit()
                 MMM.map.updateSize();
             },
             show: function(sender, eOpts){
+                $('#fullLegend').hide();
                 Ext.getCmp('mapPanel').getTbar().setHidden(true);
                 MMM.mapInit();
                 if(firstLayout){
@@ -1818,11 +1825,25 @@ function layoutInit()
                         MMM.startTrack(true);
                     })
                 }
+                activateHideLegend();
             }
         }
     });
     panel.show();
 
+}
+
+var legendHidden=false;
+function activateHideLegend(){
+    $("#showhide").on("click",function(){
+        if(legendHidden){
+            legendHidden=false;
+            $("#raster-legend").show();
+        } else {
+            legendHidden=true;
+            $("#raster-legend").hide();
+        }
+    });
 }
 
 function rasCheck(url)

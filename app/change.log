@@ -326,3 +326,7 @@ changeLOG:
     20240923
         Corretto baco sulle info di dati vettoriali.
         Aggiunto log accessi.
+    20240925
+        Correzioni varie sullo zonastatistics.
+    20241017
+        Aggiunta la possibilità di nascondere la legenda nella versione mobile.
