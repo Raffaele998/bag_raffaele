@@ -330,3 +330,7 @@ changeLOG:
         Correzioni varie sullo zonastatistics.
     20241017
         Aggiunta la possibilità di nascondere la legenda nella versione mobile.
+    20241031
+        Corretto baco sulla funzionalità zoom sul layer
+    20241104
+        OpenLayers aggiornato alla versione 10.2.1

@@ -8,21 +8,29 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
     /**
      * @param {import("../../layer/BaseVector.js").default} vectorLayer Vector layer.
      */
-    constructor(vectorLayer: import("../../layer/BaseVector.js").default<any, any>);
+    constructor(vectorLayer: import("../../layer/BaseVector.js").default<any, any, any>);
     /** @private */
     private boundHandleStyleImageChange_;
     /**
+     * @private
      * @type {boolean}
      */
-    animatingOrInteracting_: boolean;
+    private animatingOrInteracting_;
     /**
+     * @private
      * @type {ImageData|null}
      */
-    hitDetectionImageData_: ImageData | null;
+    private hitDetectionImageData_;
     /**
+     * @private
+     * @type {boolean}
+     */
+    private clipped_;
+    /**
+     * @private
      * @type {Array<import("../../Feature.js").default>}
      */
-    renderedFeatures_: Array<import("../../Feature.js").default>;
+    private renderedFeatures_;
     /**
      * @private
      * @type {number}
@@ -70,6 +78,11 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
     private renderedRenderOrder_;
     /**
      * @private
+     * @type {boolean}
+     */
+    private renderedFrameDeclutter_;
+    /**
+     * @private
      * @type {import("../../render/canvas/ExecutorGroup").default}
      */
     private replayGroup_;
@@ -87,7 +100,7 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
      * @private
      * @type {CanvasRenderingContext2D}
      */
-    private compositionContext_;
+    private targetContext_;
     /**
      * @private
      * @type {number}
@@ -100,8 +113,14 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
      *     `false` to only render non-declutterable items, `undefined` to render all.
      */
     renderWorlds(executorGroup: ExecutorGroup, frameState: import("../../Map.js").FrameState, declutterable?: boolean | undefined): void;
-    setupCompositionContext_(): void;
-    releaseCompositionContext_(): void;
+    /**
+     * @private
+     */
+    private setDrawContext_;
+    /**
+     * @private
+     */
+    private resetDrawContext_;
     /**
      * Render declutter items for this layer
      * @param {import("../../Map.js").FrameState} frameState Frame state.
@@ -112,8 +131,9 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
      * @param {import("../../pixel.js").Pixel} pixel Pixel.
      * @return {Promise<Array<import("../../Feature").default>>} Promise
      * that resolves with an array of features.
+     * @override
      */
-    getFeatures(pixel: import("../../pixel.js").Pixel): Promise<Array<import("../../Feature").default>>;
+    override getFeatures(pixel: import("../../pixel.js").Pixel): Promise<Array<import("../../Feature").default>>;
     /**
      * Handle changes in image style state.
      * @param {import("../../events/Event.js").default} event Image style change event.

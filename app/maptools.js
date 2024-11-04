@@ -158,6 +158,15 @@ function MapManager()
             ]
         },
         listeners:{
+            /**
+             * Handles the event when a node is moved to a new position in the
+             * tree.
+             * @param  {Ext.data.Model} node The node that is moved.
+             * @param  {Ext.data.Model} oldParent The parent of the node before the move.
+             * @param  {Ext.data.Model} newParent The parent of the node after the move.
+             * @param  {Number} index The index of the node in the new parent.
+             * @param  {Object} eOpts The options of the event.
+             */
             nodemove(node,oldParent,newParent,index,eOpts){
                 var config={
                     node:node.id,
@@ -172,6 +181,20 @@ function MapManager()
                 }
                 MM.setZIndexies();
             },
+            /**
+             * Handles the removal of a node from the tree structure.
+             *
+             * @param {Ext.data.Model} nodeA - The node being acted upon.
+             * @param {Ext.data.Model} node - The node that is removed.
+             * @param {Boolean} isMove - Indicates whether the node is being moved.
+             * @param {Object} context - The context of the removal, including the parent node.
+             *
+             * This function checks if the node's layer has a 'removed' property in its MTConfig.
+             * If not, it initializes it to false. If the 'removed' property is true and the
+             * parent node is not 'user', it creates a configuration object to log the removal
+             * action and updates the layer's 'removed' status to false. It also adjusts the
+             * Z-indexes of the layers.
+             */
             noderemove(nodeA,node,isMove,context){
                 if(node.get('layer')!=undefined){
                     if(node.get('layer').getProperties().MTConfig.removed==undefined){
@@ -195,6 +218,21 @@ function MapManager()
                     }
                 }
             },
+            /**
+             * Handles the event when a node is appended to the tree structure.
+             *
+             * @param {Ext.data.Model} nodeA - The node being acted upon.
+             * @param {Ext.data.Model} node - The node that is appended.
+             * @param {Number} index - The index of the node in the parent.
+             * @param {Object} eOpts - The options of the event.
+             *
+             * This function checks if the node's layer has a 'fromHiddenRecords'
+             * property in its MTConfig. If not, it initializes it to false. If
+             * the 'fromHiddenRecords' property is true, it creates a
+             * configuration object to log the add action and updates the
+             * layer's 'fromHiddenRecords' status to false. It also adjusts the
+             * Z-indexes of the layers.
+             */
             nodeappend(nodea,node,index,eOpts){
                 if(node.get('layer')!=undefined){
                     if(node.get('layer').getProperties().MTConfig.fromHiddenRecords==undefined){
@@ -3977,7 +4015,7 @@ function MapManager()
                             } else {
                                 layerNAME = layer.getProperties().MTConfig.references.geoserver;
                             }
-                            if(MM.getBboxes(layerNAME) != -1){
+                            if(MM.getBboxes('name',layerNAME) != -1){
                                 Ext.getCmp('ZoomToLayerExtent').setDisabled(false);
                             }
                             else{
@@ -5760,7 +5798,7 @@ function MapManager()
                         var layerName,bbox,extention;
                         if(MM.selectedLayer.getProperties().MTConfig.type == 'GeoJSON'){
                             layerName = MM.selectedLayer.getProperties().MTConfig.name;
-                            bbox = MM.bboxes[MM.getBboxes(layerName)];
+                            bbox = MM.bboxes[MM.getBboxes('name',layerName)];
                         }
                         else if((MM.selectedLayer.getProperties().MTConfig.references.extraParams!=undefined)&&(MM.selectedLayer.getProperties().MTConfig.references.extraParams.viewparams!=undefined)){
                             var name=MM.selectedLayer.getProperties().MTConfig.name;
@@ -5791,7 +5829,7 @@ function MapManager()
                         }
                         else {
                             layerName = MM.selectedLayer.getSource().getParams().LAYERS;
-                            bbox = MM.bboxes[MM.getBboxes(layerName)];
+                            bbox = MM.bboxes[MM.getBboxes('name',layerName)];
                         }
                         extention = (bbox != null) ? ol.proj.transformExtent(bbox.bbox, bbox.epsg, MM.map.getView().getProjection().getCode()) : MM.extent;
                         MM.map.getView().fit(extention, {size: MM.map.getSize()});

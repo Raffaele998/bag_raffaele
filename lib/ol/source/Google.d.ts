@@ -41,9 +41,9 @@ export type Options = {
      */
     styles?: any[] | undefined;
     /**
-     * Attributions.
+     * Allow the attributions to be collapsed.
      */
-    attributions?: import("./Source.js").AttributionLike | undefined;
+    attributionsCollapsible?: boolean | undefined;
     /**
      * Use interpolated values when resampling.  By default,
      * linear interpolation is used when resampling.  Set to false to use the nearest neighbor instead.
@@ -67,6 +67,10 @@ export type Options = {
      * ```
      */
     tileLoadFunction?: import("../Tile.js").LoadFunction | undefined;
+    /**
+     * An array of values specifying additional options to apply.
+     */
+    apiOptions?: string[] | undefined;
     /**
      * Wrap the world horizontally.
      */
@@ -119,6 +123,10 @@ export type SessionTokenRequest = {
      * The styles.
      */
     styles?: any[] | undefined;
+    /**
+     * An array of values specifying additional options to apply.
+     */
+    apiOptions?: string[] | undefined;
 };
 export type SessionTokenResponse = {
     /**
@@ -154,7 +162,7 @@ export type SessionTokenResponse = {
  * @property {Array<string>} [layerTypes] The layer types added to the map (e.g. `'layerRoadmap'`, `'layerStreetview'`, or `'layerTraffic'`).
  * @property {boolean} [overlay=false] Display only the `layerTypes` and not the underlying `mapType` (only works if `layerTypes` is provided).
  * @property {Array<Object>} [styles] [Custom styles](https://developers.google.com/maps/documentation/tile/style-reference) applied to the map.
- * @property {import("./Source.js").AttributionLike} [attributions] Attributions.
+ * @property {boolean} [attributionsCollapsible=true] Allow the attributions to be collapsed.
  * @property {boolean} [interpolate=true] Use interpolated values when resampling.  By default,
  * linear interpolation is used when resampling.  Set to false to use the nearest neighbor instead.
  * @property {number} [cacheSize] Initial tile cache size. Will auto-grow to hold at least the number of tiles in the viewport.
@@ -166,6 +174,7 @@ export type SessionTokenResponse = {
  *   imageTile.getImage().src = src;
  * };
  * ```
+ * @property {Array<string>} [apiOptions] An array of values specifying additional options to apply.
  * @property {boolean} [wrapX=true] Wrap the world horizontally.
  * @property {number} [transition] Duration of the opacity transition for rendering.
  * To disable the opacity transition, pass `transition: 0`.
@@ -184,6 +193,7 @@ export type SessionTokenResponse = {
  * @property {Array<string>} [layerTypes] The layer types.
  * @property {boolean} [overlay] The overlay.
  * @property {Array<Object>} [styles] The styles.
+ * @property {Array<string>} [apiOptions] An array of values specifying additional options to apply.
  */
 /**
  * @typedef {Object} SessionTokenResponse
@@ -213,18 +223,34 @@ declare class Google extends TileImage {
     private apiKey_;
     /**
      * @type {Error|null}
+     * @private
      */
-    error_: Error | null;
+    private error_;
     /**
      * @type {SessionTokenRequest}
      * @private
      */
     private sessionTokenRequest_;
     /**
+     * @type {string}
+     * @private
+     */
+    private sessionTokenValue_;
+    /**
      * @type {ReturnType<typeof setTimeout>}
      * @private
      */
     private sessionRefreshId_;
+    /**
+     * @type {string}
+     * @private
+     */
+    private previousViewportAttribution_;
+    /**
+     * @type {string}
+     * @private
+     */
+    private previousViewportExtent_;
     /**
      * @return {Error|null} A source loading error. When the source state is `error`, use this function
      * to get more information about the error. To debug a faulty configuration, you may want to use
@@ -250,6 +276,12 @@ declare class Google extends TileImage {
      * @private
      */
     private createSession_;
+    /**
+     * @param {import('../Map.js').FrameState} frameState The frame state.
+     * @return {Promise<string>} The attributions.
+     * @private
+     */
+    private fetchAttributions_;
 }
 import TileImage from './TileImage.js';
 //# sourceMappingURL=Google.d.ts.map

@@ -85,9 +85,10 @@ declare class ExecutorGroup {
      */
     private renderedContext_;
     /**
-     * @type {Array<Array<import("./ZIndexContext.js").default>>}
+     * @private
+     * @type {Object<number, Array<import("./ZIndexContext.js").default>>}
      */
-    deferredZIndexContexts_: Array<Array<import("./ZIndexContext.js").default>>;
+    private deferredZIndexContexts_;
     /**
      * @param {CanvasRenderingContext2D} context Context.
      * @param {import("../../transform.js").Transform} transform Transform.
@@ -133,11 +134,13 @@ declare class ExecutorGroup {
      * @param {boolean} snapToPixel Snap point symbols and test to integer pixel.
      * @param {Array<import("../canvas.js").BuilderType>} [builderTypes] Ordered replay types to replay.
      *     Default is {@link module:ol/render/replay~ALL}
-     * @param {import("rbush").default|null} [declutterTree] Declutter tree.
+     * @param {import("rbush").default<import('./Executor.js').DeclutterEntry>|null} [declutterTree] Declutter tree.
      *     When set to null, no decluttering is done, even when the executor group has a `ZIndexContext`.
      */
-    execute(targetContext: CanvasRenderingContext2D, scaledCanvasSize: import('../../size.js').Size, transform: import("../../transform.js").Transform, viewRotation: number, snapToPixel: boolean, builderTypes?: import("../canvas.js").BuilderType[] | undefined, declutterTree?: any | null): void;
-    getDeferredZIndexContexts(): import("./ZIndexContext.js").default[][];
+    execute(targetContext: CanvasRenderingContext2D, scaledCanvasSize: import("../../size.js").Size, transform: import("../../transform.js").Transform, viewRotation: number, snapToPixel: boolean, builderTypes?: import("../canvas.js").BuilderType[] | undefined, declutterTree?: import("rbush").default<import("./Executor.js").DeclutterEntry> | null | undefined): void;
+    getDeferredZIndexContexts(): {
+        [x: number]: import("./ZIndexContext.js").default[];
+    };
     getRenderedContext(): CanvasRenderingContext2D;
     renderDeferred(): void;
 }
