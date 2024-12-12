@@ -7,7 +7,7 @@ var __maxPendigTiles=0;
 var __numberOfDate = 30;
 
 var p;
-var geolocation;
+var geolocation,accuracyFeature,trackPositionFeature,trackVector,lastTrack=null;
 var lastTrack;
 
 Ext.define('comboModel', {
@@ -610,23 +610,26 @@ function MapManagerMobile()
         });
         accuracyFeature = new ol.Feature();
         trackPositionFeature = new ol.Feature();
-        trackPositionFeature.setStyle(new ol.style.Style({
-            image: new ol.style.Circle({
-                radius: 6,
-                fill: new ol.style.Fill({
-                    color: '#3399CC'
-                }),
-                stroke: new ol.style.Stroke({
-                    color: '#fff',
-                    width: 2
-                })
-            })
-        }));
         geolocation.on('change:position', function() {
             var coordinates = geolocation.getPosition();
+            var accuracy = geolocation.getAccuracy();
+            trackPositionFeature.setStyle(new ol.style.Style({
+                image: new ol.style.Circle({
+                    radius: accuracy,
+                    fill: new ol.style.Fill({
+                        color: 'rgba(51, 153, 204, 0.40)'
+                    }),
+                    stroke: new ol.style.Stroke({
+                        //color: '#fff',
+                        color: '#3399CC',
+                        width: 3
+                    })
+                })
+            }));
             trackPositionFeature.setGeometry(coordinates ? new ol.geom.Point(coordinates) : null);
             if((lastTrack == null)||((coordinates[0]!=lastTrack[0])&&(coordinates[1]!=lastTrack[1]))){
-                map.getView().setCenter(coordinates);
+                MMM.map.getView().setCenter(coordinates);
+                MMM.map.getView().setZoom(18);
                 lastTrack=coordinates;
             }
         });
@@ -645,7 +648,7 @@ function MapManagerMobile()
                 geolocation.setTracking(true);
             }
             else if(lastTrack != null){
-                map.getView().setCenter(lastTrack);
+                MMM.map.getView().setCenter(lastTrack);
             }
         }
         else{
@@ -1230,7 +1233,7 @@ function MapManagerMobile()
                 html+="<thead><tr style='background-color:"+/*infoMarker.color+*/" !important;'><th colspan='2'>"+/*infoMarker.number+"Info - "+*/newTitle+"</th></tr></thead>";
                 for(var j in record){
                     if(j!='geometry'){
-                        if(j=='id' && record[j].indexOf('extModel')!=-1){
+                        if(j=='id' && typeof(record[j])=='string' && record[j].indexOf('extModel')!=-1){
                             
                         } else if(j=="GRAY_INDEX"){
                             html+='<tr><td><b>Pixel value</b></td><td>'+record[j]+'</td></tr>';
@@ -1815,7 +1818,13 @@ function layoutInit()
                     MMM.map.getView().fit(MMM.extent, MMM.map.getSize());
                     firstLayout=false;
                     $('#geolocation').on("click",function(){
-                        MMM.startTrack(true);
+                        console.log(lastTrack);
+                        if(lastTrack!=null){
+                            MMM.startTrack(false);
+                        }
+                        else{
+                            MMM.startTrack(true);
+                        }
                     })
                 }
             }

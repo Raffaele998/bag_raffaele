@@ -70,8 +70,8 @@
 
 .map {
   width: 100%;
-  height: 880px; /*100%;*/
-  /*padding-bottom: 20px !important;*/
+  height: inherit; /*100%;*/
+  padding-bottom: 20px !important;
 }
 
 /* css list with numeber circle background -------------- */

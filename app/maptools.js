@@ -318,8 +318,9 @@ function MapManager()
         //var reg=new RegExp(value);
         var idx=this.bboxes.findIndex(function(bbox, index, arr){
             if(bbox[this.key]==this.value){
-                return index;
+                return true;
             }
+            else return false;
             /*if(bbox.epsg!=undefined)
                 debugger;
             if(this.reg.test(bbox[this.key])){
@@ -776,23 +777,26 @@ function MapManager()
         });
         accuracyFeature = new ol.Feature();
         trackPositionFeature = new ol.Feature();
-        trackPositionFeature.setStyle(new ol.style.Style({
-            image: new ol.style.Circle({
-                radius: 6,
-                fill: new ol.style.Fill({
-                    color: '#3399CC'
-                }),
-                stroke: new ol.style.Stroke({
-                    color: '#fff',
-                    width: 2
-                })
-            })
-        }));
         geolocation.on('change:position', function() {
             var coordinates = geolocation.getPosition();
+            var accuracy = geolocation.getAccuracy();
+            trackPositionFeature.setStyle(new ol.style.Style({
+                image: new ol.style.Circle({
+                    radius: accuracy,
+                    fill: new ol.style.Fill({
+                        color: 'rgba(51, 153, 204, 0.40)'
+                    }),
+                    stroke: new ol.style.Stroke({
+                        //color: '#fff',
+                        color: '#3399CC',
+                        width: 3
+                    })
+                })
+            }));
             trackPositionFeature.setGeometry(coordinates ? new ol.geom.Point(coordinates) : null);
             if((lastTrack == null)||((coordinates[0]!=lastTrack[0])&&(coordinates[1]!=lastTrack[1]))){
-                map.getView().setCenter(coordinates);
+                MM.map.getView().setCenter(coordinates);
+                MM.map.getView().setZoom(18);
                 lastTrack=coordinates;
             }
         });
@@ -1232,8 +1236,7 @@ function MapManager()
                             fields=MM._armonizeFields(tblFields,lay.getProperties().MTConfig.grid.fields);
                         }
                         buttons = [
-                            {
-                                text: locale.cancel,
+                            {   text: locale.cancel,
                                 locales:['cancel'],
                                 handler: function() {
                                     var button = Ext.getCmp('DrawTools');
@@ -1252,8 +1255,8 @@ function MapManager()
                                     MM._clearDrawd();
                                     Ext.getCmp('AttrInfo').close();
                                 }
-                            }, {
-                                text: locale.submit,
+                            }, 
+                            {   text: locale.submit,
                                 locales:['submit'],
                                 formBind: true, //only enabled once the form is valid
                                 disabled: true,
@@ -1769,10 +1772,18 @@ function MapManager()
                 if(typeof items.references.download=='undefined'){
                     items.references.download='service';
                 }
+
+                if(typeof items.references.userStyle=='undefined'){
+                    items.references.userStyle=null;
+                }
+
                 switch (items.type) {
                     case 'raster':
                     case 'vector':
                         params={'LAYERS': items.references.geoserver, 'TILED': true};
+                        if(items.references.userStyle!=null){
+                            params['STYLES'] = items.references.userStyle;
+                        }
                         if(typeof items.references.extraParams!= 'undefined'){
                             var xPar=items.references.extraParams;
                             for(var k in xPar){
@@ -1863,6 +1874,9 @@ function MapManager()
 						else {
     	                    params = {'LAYERS': items.references.geoserver + xdatex, 'TILED': true};
 						}
+                        if(items.references.userStyle!=null){
+                            params['STYLES'] = items.references.userStyle;
+                        }
                         var source={};
                         if((items.references.type!=undefined)&&(items.references.type=='xyz')){
                             var xyzdate=dateToRas(date);
@@ -1928,6 +1942,9 @@ function MapManager()
                     break;
                     case 'tsvector':
                         params={'LAYERS': items.references.geoserver, 'TILED': true};
+                        if(items.references.userStyle!=null){
+                            params['STYLES'] = items.references.userStyle;
+                        }
                         if(typeof items.references.extraParams!= 'undefined'){
                             var xPar=items.references.extraParams;
                             for(var k in xPar){
@@ -1962,7 +1979,7 @@ function MapManager()
                                 grid:items.grid,
                                 default: def,
                                 timeGroup: timeGroup,
-                                geoserverurlsrv:geoserverurlsrv
+                                geoserverurlsrv:geoserverurlsrv,
                             }
                         };
                     break;
@@ -2628,6 +2645,7 @@ function MapManager()
                               var lay=MM._findLayerByName(layerName);
                               lay.getSource().updateParams({"time":now.toISOString()});
                           }*/
+                          
                           MM._clearDrawd();
                           MM.drawMenuReset(btn.b)
                         }
@@ -2709,11 +2727,15 @@ function MapManager()
                               });
                               MM.addLayer(0,MConfig, action.result.group, action.result.grouptitle)
                           }
-                          else{
+                          else if(action.result.item != undefined){
                               var now=new Date;
                               var layerName=item.name;
                               var lay=MM._findLayerByName(layerName);
                               lay.getSource().updateParams({"time":now.toISOString()});
+                          }
+                          else{
+                            localStore.setItem('layersPosition','[]'); //remove all userlayer
+                            location.reload();
                           }
                           MM._clearDrawd();
                           MM.drawMenuReset(btn.b)
@@ -3471,9 +3493,8 @@ function MapManager()
     this.layerPanel = function(lconfig)
     {
         var store=this.layerStore;
-        var search={   //fieldLabel: locale.search,
-            //labelAlign:'top',
-            //labelWidth: 50,
+
+        var search={
             disabled:false,
             xtype: 'textfield', //'triggerfield',
             locales:["search"],
@@ -3532,6 +3553,7 @@ function MapManager()
                 buffer: 250
             }
         };
+
         var fileupload={   //text:locale.upload,
             tooltip:locale.upload,
             locales:["upload","upload"],
@@ -3668,6 +3690,126 @@ function MapManager()
             }
         }
 
+        //primo blocco della layersToolBar fisso
+        var itemsStart=[
+            search,
+            {   tooltip:locale.addLayer,
+                iconAlign:'bottom',
+                locales:['addLayer'],
+                iconCls:'fas fa-layer-plus layerTreeBlue',
+                handler:function(btn,eOpts){
+                    MM._layerSelector(true);
+                }
+            },
+            {   tooltip:locale.removeLayer,
+                iconAlign:'bottom',
+                locales:['removeLayer'],
+                iconCls:'fas fa-layer-minus layerTreeBlue',
+                handler:function(btn,eOpts){
+                    //MM._layerSelector(false);
+                    if(MM.selectedLayer!=null){
+                        var config=MM.selectedLayer.getProperties().MTConfig;
+                        if((config.group!='baselayer')&&(config.group!='user')){
+                            Ext.Msg.show({
+                                title:locale.info,
+                                locales:['info'],
+                                message: locale.removeLayer+' '+config.title,
+                                buttons: Ext.Msg.YESNO,
+                                icon: Ext.Msg.QUESTION,
+                                fn: function(btn) {
+                                    if (btn === 'yes') {
+                                        MM.selectedLayer.getProperties().MTConfig.default=false;
+                                        MM.removeLayer(config);
+                                    } else {
+
+                                    }
+                                }
+                            });
+                        } else {
+                            Ext.Msg.alert(locale.info,locale.layersUnavailableFeature);
+                        }
+                    }
+                    else{
+                        Ext.Msg.alert(locale.info,locale.selectLayer);
+                    }
+                }
+            },                        
+            fileupload,
+            "-"
+        ];
+
+        //ultimo blocco della layersToolBar fisso
+        var itemsEnd=[   "->",
+            {   tooltip: locale.expandAll,
+                //locales: ["expandAll"],
+                iconCls: 'fas fa-chevron-down layerTreeBlue',
+                handler:function(btn,eOpts){
+                    btn.up('treepanel').expandAll();
+                }
+            },
+            {   tooltip: locale.collapseAll,
+                //locales: ["collapseAll"],
+                iconCls: 'fas fa-chevron-right layerTreeBlue',
+                handler:function(btn,eOpts){
+                    btn.up('treepanel').collapseAll();
+                }
+            },
+            "-",
+            {   tooltip: locale.uncheckAll,
+                //locales: ["uncheckAll"],
+                iconCls: 'fas fa-tasks layerTreeBlue',
+                handler:function(btn, eOpts){
+                    var checkedNode=btn.up('treepanel').getChecked();
+                    var noneFound=true;
+                    if(checkedNode.length>0){
+                        for(var i in checkedNode){
+                            var record=checkedNode[i];
+                            if(record.isLeaf()){
+                                var layer=record.get('layer');
+                                if(record.get('group')!='baselayer'){
+                                    checkedNode[i].set('checked',false);
+                                    noneFound=false;
+                                    layer.setVisible(false);
+                                    if(layer.getProperties().MTConfig.type != 'GeoJSON'){
+                                        MM._legendRemove(layer)
+                                    }
+                                } else {
+
+                                }
+                            } else {
+                                checkedNode[i].set('checked',false);
+                                noneFound=false;
+                            }
+                        }
+                    }
+                    if(noneFound){
+                        Ext.Msg.alert(locale.alert,locale.noLayerSelected);
+                    }
+                }
+            }
+        ];
+
+        var items=itemsStart.concat(itemsEnd);
+
+        var layersToolbar={
+            xtype:'toolbar',
+            dock: 'top',
+            scrollable:true,
+            items:items,
+            minPosAvailable:itemsStart.length,
+            listeners:{
+                afterrender: function(tbar,eOpts){
+                    for(var i in plugins.plugins){
+                        // Se esiste un plugin di tipo 'layertoolbar'
+                        if(plugins.plugins[i].type=='layertoolbar'){
+                            //inserisce il tasto del plugins, definito dal metodo button, nella posizione definita dal metodo position (relativo alla fine del primo blocco di tasti fissi)
+                            tbar.items.items.splice(tbar.minPosAvailable , 0, plugins_data[plugins.plugins[i].id].getButton());
+                        }
+                    }
+                }
+            }
+        }
+
         var layersConfig={
             layout:'fit',
             id: 'layerpanel',
@@ -3689,105 +3831,7 @@ function MapManager()
                     ]
                 },
                 periodToolbar,
-                {   xtype:'toolbar',
-                    dock: 'top',
-                    scrollable:true,
-                    items:[
-                        search,
-                        {   //text:locale.addLayer,
-                            tooltip:locale.addLayer,
-                            iconAlign:'bottom',
-                            locales:['addLayer'],
-                            iconCls:'fas fa-layer-plus layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                MM._layerSelector(true);
-                            }
-                        },
-                        {   //text:locale.removeLayer,
-                            tooltip:locale.removeLayer,
-                            iconAlign:'bottom',
-                            locales:['removeLayer'],
-                            iconCls:'fas fa-layer-minus layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                //MM._layerSelector(false);
-                                if(MM.selectedLayer!=null){
-                                    var config=MM.selectedLayer.getProperties().MTConfig;
-                                    if((config.group!='baselayer')&&(config.group!='user')){
-                                        Ext.Msg.show({
-                                            title:locale.info,
-                                            locales:['info'],
-                                            message: locale.removeLayer+' '+config.title,
-                                            buttons: Ext.Msg.YESNO,
-                                            icon: Ext.Msg.QUESTION,
-                                            fn: function(btn) {
-                                                if (btn === 'yes') {
-                                                    MM.selectedLayer.getProperties().MTConfig.default=false;
-                                                    MM.removeLayer(config);
-                                                } else {
-
-                                                }
-                                            }
-                                        });
-                                    } else {
-                                        Ext.Msg.alert(locale.info,locale.layersUnavailableFeature);
-                                    }
-                                }
-                                else{
-                                    Ext.Msg.alert(locale.info,locale.selectLayer);
-                                }
-                            }
-                        },                        
-                        fileupload,
-                        "->",
-                        {   tooltip: locale.expandAll,
-                            //locales: ["expandAll"],
-                            iconCls: 'fas fa-chevron-down layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                btn.up('treepanel').expandAll();
-                            }
-                        },
-                        {   tooltip: locale.collapseAll,
-                            //locales: ["collapseAll"],
-                            iconCls: 'fas fa-chevron-right layerTreeBlue',
-                            handler:function(btn,eOpts){
-                                btn.up('treepanel').collapseAll();
-                            }
-                        },
-                        "-",
-                        {   tooltip: locale.uncheckAll,
-                            //locales: ["uncheckAll"],
-                            iconCls: 'fas fa-tasks layerTreeBlue',
-                            handler:function(btn, eOpts){
-                                var checkedNode=btn.up('treepanel').getChecked();
-                                var noneFound=true;
-                                if(checkedNode.length>0){
-                                    for(var i in checkedNode){
-                                        var record=checkedNode[i];
-                                        if(record.isLeaf()){
-                                            var layer=record.get('layer');
-                                            if(record.get('group')!='baselayer'){
-                                                checkedNode[i].set('checked',false);
-                                                noneFound=false;
-                                                layer.setVisible(false);
-                                                if(layer.getProperties().MTConfig.type != 'GeoJSON'){
-                                                    MM._legendRemove(layer)
-                                                }
-                                            } else {
-
-                                            }
-                                        } else {
-                                            checkedNode[i].set('checked',false);
-                                            noneFound=false;
-                                        }
-                                    }
-                                }
-                                if(noneFound){
-                                    Ext.Msg.alert(locale.alert,locale.noLayerSelected);
-                                }
-                            }
-                        }
-                    ]
-                },
+                layersToolbar,
                 {   xtype:'toolbar',
                     dock: 'bottom',
                     scrollable:true,
@@ -3963,7 +4007,6 @@ function MapManager()
                         MM.swipe(null, false);
                         layer=record.get('layer');
                         MM.selectedLayer = layer;
-                        //var tb = Ext.getCmp('mapToolBar');
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(false);
                         Ext.getCmp('MTEMainSliderOpacity').setValue(layer.getOpacity());
                         Ext.getCmp('MTEMetaDataButton').setDisabled(false);
@@ -3977,7 +4020,7 @@ function MapManager()
                             } else {
                                 layerNAME = layer.getProperties().MTConfig.references.geoserver;
                             }
-                            if(MM.getBboxes(layerNAME) != -1){
+                            if(MM.getBboxes('name',layerNAME) != -1){
                                 Ext.getCmp('ZoomToLayerExtent').setDisabled(false);
                             }
                             else{
@@ -4176,7 +4219,7 @@ function MapManager()
                         html: "<div>"+meta.Name+"</div>",
                         xtype: "panel"
                     },
-                    {   title: "Abstract",
+                    {   //title: "Abstract",
                         html: "<div>"+meta.Abstract+"</div>",
                         xtype: "panel"
                     },
@@ -5715,15 +5758,6 @@ function MapManager()
             }
         }
 
-        /*Ext.create('Ext.window.Window', {
-            title: 'Hello',
-            id:'TimeToolsWindow',
-            height: 200,
-            width: 400,
-            layout: 'fit',
-            items: [dateFld,pl,rew,pause,ff,geometryReturn]
-        });*/
-
         var infoDisabled=true;
         if(config.infoMultiLayer!=undefined){
             if(config.infoMultiLayer){
@@ -5760,7 +5794,7 @@ function MapManager()
                         var layerName,bbox,extention;
                         if(MM.selectedLayer.getProperties().MTConfig.type == 'GeoJSON'){
                             layerName = MM.selectedLayer.getProperties().MTConfig.name;
-                            bbox = MM.bboxes[MM.getBboxes(layerName)];
+                            bbox = MM.bboxes[MM.getBboxes('name',layerName)];
                         }
                         else if((MM.selectedLayer.getProperties().MTConfig.references.extraParams!=undefined)&&(MM.selectedLayer.getProperties().MTConfig.references.extraParams.viewparams!=undefined)){
                             var name=MM.selectedLayer.getProperties().MTConfig.name;
@@ -5789,12 +5823,37 @@ function MapManager()
                                 }
                            });
                         }
+                        else if(MM.selectedLayer.getProperties().MTConfig.references.getBboxURI != undefined){
+                            Ext.Ajax.request({
+                                async: false,
+                                url: MM.selectedLayer.getProperties().MTConfig.references.getBboxURI,
+                                timeout : timeout,
+                                success: function (response, opts) {
+                                    var result=Ext.JSON.decode(response.responseText);
+                                    if(result.success){
+                                        bbox=result.bbox;
+                                    }
+                                    else{
+                                        Ext.Msg.alert(locale.alert,result.errors.reason);
+                                    }
+                                },
+                                failure: function (response, opts) {
+                                    console.error('server-side failure with status code ' + response.status);
+                                }
+                            }); 
+                        }
                         else {
                             layerName = MM.selectedLayer.getSource().getParams().LAYERS;
-                            bbox = MM.bboxes[MM.getBboxes(layerName)];
+                            bbox = MM.bboxes[MM.getBboxes('name',layerName)];
                         }
-                        extention = (bbox != null) ? ol.proj.transformExtent(bbox.bbox, bbox.epsg, MM.map.getView().getProjection().getCode()) : MM.extent;
-                        MM.map.getView().fit(extention, {size: MM.map.getSize()});
+                        if(bbox!=undefined){
+                            extention = (bbox != null) ? ol.proj.transformExtent(bbox.bbox, bbox.epsg, MM.map.getView().getProjection().getCode()) : MM.extent;
+                            MM.map.getView().fit(extention, {size: MM.map.getSize()});
+                        }
+                        else{
+                            console.info('No bbox foud');
+                        }
+                        
                     }
                     else{
                         Ext.Msg.alert(locale.alert,locale.noLayerSelected);
@@ -5811,36 +5870,40 @@ function MapManager()
                 id: 'MeasureTools',
                 hidden: config.mapToolBar!=undefined? config.mapToolBar.measureActivate.hidden: false,
                 handler: function(b,e) {
-                    if(MM.measureActive){
-                        MM._removeInteraction();
-                        if(config.button.text){
-                            b.setText(locale.measureActivate);
-                            b.setTooltip(locale.measureActivate);
-                            b.locales=['measureActivate','measureActivate'];
+                    if(MM.drawingActive){
+                        Ext.Msg.alert(locale.alert,locale.drawingActive);
+                    } else {
+                        if(MM.measureActive){
+                            MM._removeInteraction();
+                            if(config.button.text){
+                                b.setText(locale.measureActivate);
+                                b.setTooltip(locale.measureActivate);
+                                b.locales=['measureActivate','measureActivate'];
+                            }
+                            if(config.button.icon){
+                                b.setIconCls("measureNotActivate");
+                            }
+                            var items=b.getMenu().items.items;
+                            for(var i in items){
+                                items[i].setDisabled(true);
+                            }
                         }
-                        if(config.button.icon){
-                            b.setIconCls("measureNotActivate");
-                        }
-                        var items=b.getMenu().items.items;
-                        for(var i in items){
-                            items[i].setDisabled(true);
-                        }
+                        else{
+                            MM._addInteraction();
+                            if(config.button.text){
+                                b.setText(locale.measureDeactivate);
+                                b.setTooltip(locale.measureDeactivate);
+                                b.locales=['measureDeactivate','measureDeactivate'];
+                            }
+                            if(config.button.icon){
+                                b.setIconCls("measureActivate");
+                            }
+                            var items=b.getMenu().items.items;
+                            for(var i in items){
+                                items[i].setDisabled(false);
+                            }
+                        };
                     }
-                    else{
-                        MM._addInteraction();
-                        if(config.button.text){
-                            b.setText(locale.measureDeactivate);
-                            b.setTooltip(locale.measureDeactivate);
-                            b.locales=['measureDeactivate','measureDeactivate'];
-                        }
-                        if(config.button.icon){
-                            b.setIconCls("measureActivate");
-                        }
-                        var items=b.getMenu().items.items;
-                        for(var i in items){
-                            items[i].setDisabled(false);
-                        }
-                    };
                 },
                 menu: new Ext.menu.Menu({
                     items: [
@@ -6369,6 +6432,7 @@ function MapManager()
             });
         }
 
+        /*
         var manual={   
             text: (config.button.text) ? locale.manual : '',
             iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
@@ -6447,6 +6511,9 @@ function MapManager()
                 
             }
         }
+        */
+
+        var manual=this._manualButtonConfig();
 
         mapToolBarItems=mapToolBarItems.concat([
             "-",
@@ -6530,6 +6597,114 @@ function MapManager()
         });
         return tb;
     };
+
+    this._manualButtonConfig=function(){
+        var menu=[{   text: (config.button.text) ? locale.userManual : '',
+            iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+            tooltip: locale.userManual,
+            locales: ['userManual','userManual'],
+            handler: function(btn,eOpts){
+                MM.manualLocate();
+            }
+        }];
+        var manual;
+        if(config.manual==undefined || config.manual.length==0){
+            manual={   
+                text: (config.button.text) ? locale.manual : '',
+                iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+                textAlign:config.button.textAlign,
+                tooltip: locale.manual,
+                locales: ['manual','manual'],
+                id: 'manual',
+                disabled: false,
+                hidden: false,
+                handler: function(btn,eOpts){
+                    MM.manualLocate();
+                }
+            }
+        }
+        if(config.manual instanceof Object){
+            if(config.manual.length>0){
+                menu=[];
+                for(var i in config.manual){
+                    if(config.manual[i][getCookie('langId')] != undefined){
+                        manualConfig=config.manual[i][getCookie('langId')];
+                    } else if(config.manual[i]['default'] == undefined){
+                        console.alert('default manual not defined')
+                    } else {
+                        manualConfig=config.manual[i]['default'];
+                    }
+                    menu.push(
+                        {   text: (config.button.text) ? manualConfig.text : '',
+                            iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+                            tooltip: manualConfig.text,
+                            manualConfig:manualConfig,
+                            handler: function(btn,eOpts){
+                                MM.manualLocate(btn.manualConfig.url);
+                            }
+                        }
+                    )
+                }
+            }
+        }
+        if(localStore.getItem('role') == '-1'){
+            menu.push(
+                {   text: (config.button.text) ? locale.configurationManual : '',
+                    iconCls: (config.button.icon) ? 'fas fa-books layerTreeBlue' : '',
+                    tooltip: locale.configurationManual,
+                    locales: ['configurationManual','configurationManual'],
+                    handler: function(btn,eOpts){
+                        window.open('docs/MTEDoc/', '_blank');
+                    }
+                }
+            );
+            menu.push(
+                {   text: (config.button.text) ? locale.changeLog : '',
+                    iconCls: (config.button.icon) ? 'fas fa-list-timeline layerTreeBlue' : '',
+                    tooltip: locale.changeLog,
+                    locales: ['changeLog','changeLog'],
+                    handler: function(btn,eOpts){
+                        Ext.Ajax.request({
+                            url: 'app/change.md',                   
+                            success: function(response, opts) {
+                                MM.changeLog(response.responseText);
+                            },                   
+                            failure: function(response, opts) {
+                                console.log('server-side failure with status code ' + response.status);
+                            }
+                        });
+                    }
+                }
+            );
+        }
+        manual={   
+            text: (config.button.text) ? locale.manual : '',
+            iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
+            textAlign:config.button.textAlign,
+            tooltip: locale.manual,
+            locales: ['manual','manual'],
+            disabled: false,
+            hidden: false,
+            menu:menu            
+        }
+        return manual;
+    }
+
+    this.manualLocate= function(url){
+        if(url==undefined){
+            if(getCookie('langId')=='it'){
+                //window.open('docs/MTE_essential_guide_it.pdf','_blank');
+                window.open('docs/docit/', '_blank');
+            }
+            else{
+                //window.open('docs/MTE_essential_guide_en.pdf','_blank');
+                window.open('docs/docen/', '_blank');
+            }
+        } else {
+            window.open(url, '_blank');
+        }
+        
+    }
 
     this.changeLog= function(logs)
     {
@@ -6784,14 +6959,6 @@ function MapManager()
         }
     }
 
-    /*this._mapToolBarAddFromPlugin(mtbItems){
-        for(var i in plugins.plugins){
-            if(plugins.plugins[i].type=='maptoolbar'){
-                mtbItems.splice()
-            }
-        }
-    }*/
-
     this.deleteLayerFeature=function(layer,coor)
     {
         var prjCode=map.getView().getProjection().getCode();
@@ -6929,7 +7096,21 @@ function MapManager()
         if((bboxId!=null)&&(MM.bboxesMissed!=0)){
             if(Array.isArray(attr)){
                 for (var j = 0; j < attr.length; j++) {
-                    if(attr[j].CRS.split(':')[0] == 'EPSG'){
+                    if(attr[j].CRS == 'CRS:84'){
+                        s1 = 'EPSG:4326';
+                        s2 = [
+                            Number(attr[j].minx),
+                            Number(attr[j].miny),
+                            Number(attr[j].maxx),
+                            Number(attr[j].maxy)
+                        ];
+                        console.groupCollapsed('layerName: '+s0+' set!');
+                        console.table(s2);
+                        console.info('CRS:84 '+s1);
+                        console.groupEnd('layerName: '+s0+' set!');
+                        break;
+                    }
+                    else if(attr[j].CRS.split(':')[0] == 'EPSG'){
                         s1 = attr[j].CRS;
                         if((attr[j].CRS.split(':')[1] == '4326')||(attr[j].CRS.split(':')[1] == BaseProj)){
                             s2 = [
@@ -6956,7 +7137,19 @@ function MapManager()
                 }
             }
             else{
-                if(attr.CRS.split(':')[0] == 'EPSG'){
+                if(attr.CRS == 'CRS:84'){
+                    s1 = 'EPSG:4326';
+                    s2 = [
+                        Number(attr.minx),
+                        Number(attr.miny),
+                        Number(attr.maxx),
+                        Number(attr.maxy)
+                    ];
+                    console.groupCollapsed('layerName: '+s0+' set!');
+                    console.table(s2);
+                    console.info('CRS:84 '+s1);
+                    console.groupEnd('layerName: '+s0+' set!');
+                } else if (attr.CRS.split(':')[0] == 'EPSG'){
                     s1 = attr.CRS;
                     if(attr.CRS.split(':')[1] == '4326'){
                         s2 = [
@@ -7056,7 +7249,7 @@ function MapManager()
                         if(MTConfig.references.type=='rasdaman'){
                             legendURL=config.geoserver.url;
                             layers=config.geoserver.defaultWorkspace+':fake';//&STYLE='+layer.getSource().getParams().LAYERS;
-                            style=layer.getSource().getParams().LAYERS;
+                            //style=layer.getSource().getParams().LAYERS;
                             style=layer.getSource().getParams().STYLES==undefined?'':layer.getSource().getParams().STYLES;
                         }
                         else if(MTConfig.references.type=="xyz"){
@@ -7075,6 +7268,11 @@ function MapManager()
                         }
                         legendURL+="REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png" +
                         "&WIDTH="+WIDTH+"&HEIGHT="+HEIGHT+LEGEND_OPTIONS+"&LAYER="+layers+"&STYLE="+style;
+                        if(MTConfig.references.extraParams!=undefined){
+                            for(var i in MTConfig.references.extraParams){
+                                legendURL+="&"+i+"="+MTConfig.references.extraParams[i];
+                            }
+                        }
                     }
                     else{
                         legendURL=MTConfig.references.styleUrl;
@@ -7082,7 +7280,8 @@ function MapManager()
                 }
             }
         }
-        return legendURL;
+        var now=new Date();
+        return legendURL+'&dc='+now.toISOString();
     };
 
     this._legendAdd = function(layer)
@@ -12023,19 +12222,25 @@ function MapManager()
                 var downloadType= lay.getProperties().MTConfig.references.download;
                 var layerName= lay.getProperties().MTConfig.name
                 var typeName = lay.getSource().getParams().LAYERS;
+                
                 var names=typeName.split(':');
                 var name=names[names.length-1];
                 var time='';
                 if(lay.getSource().getParams().TIME != undefined)
                         time='_'+lay.getSource().getParams().TIME;
                 if(downloadType=='local'){
-                    url='server/download.php?layer='+layerName+ '&filename=' + name+time+'.tif';
+                    url='server/download.php?layer='+layerName+ '&filename=' + name+time+'.tif&datum='+lay.getProperties().MTConfig.references.datum;
                 }
                 else{
                     url= baseUrl + 'service=WCS&version=2.0.0&request=GetCoverage&coverageId=' + typeName + '&filename=' + name+time+'.tif';
                 }
+                if(lay.getSource().getParams().elevation != undefined){
+                    var elv=lay.getSource().getParams().elevation;
+                    url=url+'&subset=elevation('+elv+')';
+                }
             break;
         }
+        console.log(url);
         return url;
     }
 
@@ -12389,4 +12594,574 @@ function map2Pdf()
       MM.map.updateSize();
       MM.map.getView().setResolution(scaleResolution);
 
+}
+
+/** styleWindows */
+// stores & models
+
+Ext.define('SWRasterStylesColorsStoreModel', {
+    extend: 'Ext.data.Model',
+    fields: [
+        { name: 'id', type: 'integer' },
+        { name: 'color', type: 'string' },
+        { name: 'quantity', type: 'number' },
+        { name: 'opacity', type: 'number' },
+        { name: 'label', type: 'string' }
+    ]
+});
+
+Ext.create('Ext.data.ArrayStore',{
+    storeId: 'SWRasterStylesColorsStore',
+    model: 'SWRasterStylesColorsStoreModel',
+    data:[]
+});
+
+Ext.create('Ext.data.Store',{
+    storeId: 'SWPointSymbols',
+    fields: ['id','name'],
+    autoLoad: true,
+    data: [
+        { id:'circle', name: 'circle' },
+        { id:'square', name: 'square' },
+        { id:'triangle', name: 'triangle' }
+    ]
+})
+
+
+Ext.create('Ext.data.Store', {
+    storeId: 'SWRasterStylesTypeStore',
+    fields: ['id', 'name'],
+    autoLoad: true,
+    data: [
+        { id: 'gradient', name: 'Gradient' },
+        { id: 'intervals', name: 'Intervals' }
+    ]
+});
+
+// UI
+var styleWindows={
+    setStyle: function(record,servUrl){
+
+        var id=record.get('id');
+        var resourcename=record.get('resourcename');
+        var type=record.get('type');
+        var height=300;
+        var width=450;
+
+        if(Ext.getCmp('SWsetStyleWindow')){
+            Ext.getCmp('SWsetStyleWindow').close();
+        }
+        switch(type){
+            case 'raster':
+                var form = this.rasterStyleForm({record:record,servUrl:servUrl});
+                height=400;
+                width=550;
+                break;
+            case 'vector':
+                var form= this.vectorStyleForm({record:record,servUrl:servUrl});
+                height=400;
+                width=320;
+                break;
+        }
+
+        Ext.create('Ext.window.Window', {
+            id:'SWsetStyleWindow',
+            title: 'Set style',
+            height: height,
+            width: width,
+            scrollable:true,
+            layout: 'fit',
+            collapsible:true,
+            items: form
+        }).show();
+    },
+    rasterStyleForm: function(config){
+        var record=config.record;
+        var store=Ext.StoreManager.lookup('SWRasterStylesColorsStore');
+        store.removeAll();
+        var form = Ext.create('Ext.form.Panel', {
+            frame: true,
+            title:config.record.get('title'),
+            bodyPadding: '10 10 0',
+            scrollable: true,
+            url: config.servUrl,
+            id:'SWayerForm',
+            lay:config.record.get('sourcename'),
+            baseParams:{
+                act:'updatestyle',
+                env:localStore.getItem('env'),
+                resourcename:record.get('resourcename')
+            },
+            defaults: {
+                msgTarget: 'side',
+                labelAlign: 'top'
+            },
+            
+            items: [
+                //seletore del tipo di stile,
+                {   fieldLabel: 'Style type',
+                    xtype: 'combobox',
+                    id: 'rasterFieldFormStyleType',
+                    name: 'styletype',
+                    allowBlank: false,
+                    displayField: 'name',
+                    valueField: 'id',
+                    store: Ext.StoreManager.lookup('SWRasterStylesTypeStore'),
+                    queryMode: 'local',
+                    emptyText: 'Select a style type',
+                    valueField: 'id',
+                    displayField: 'name',
+                    value:'gradient',
+                    allowBlank: false
+                },
+                //grid con le scelte valori, colore, opacità
+                {   title: 'Style',
+                    xtype: 'gridpanel',
+                    scrollable: true,
+                    minHeight: 250,
+                    //bodyBorder:false,
+                    border:false,
+                    store: store,
+                    plugins: {
+                        rowediting: {
+                            clicksToMoveEditor: 1,
+                            autoUpdate: false
+                        }
+                    },
+                    flex: 1,
+                    tbar:[
+                        {   xtype:'numberfield',
+                            id:'rasterFieldFormLevels',
+                            allowDecima:false,
+                            minValue:0,
+                            emptyText: 'Number of colours / classes',
+                            listeners: {
+                                change: function(field, newValue, oldValue, eOpts){
+                                    console.log(newValue);
+                                    if(newValue==0 || newValue == null){   
+                                        Ext.getCmp('rasterFieldFormCalculate').setDisabled(true);
+                                    } else {
+                                        Ext.getCmp('rasterFieldFormCalculate').setDisabled(false);
+                                    }
+                                    
+                                }
+                            }
+                        },
+                        {   text: 'calculate',
+                            id: 'rasterFieldFormCalculate',
+                            disabled: true,
+                            record:record,
+                            handler: function(btn, eOpts){
+                                var grid=btn.up('gridpanel');
+                                var store=grid.getStore();
+                                store.removeAll();
+
+                                var record=btn.record;
+                                console.log(record);
+                                var min=quantity=record.get('minv');
+                                var max=record.get('maxv');
+                                var interval=Ext.getCmp('rasterFieldFormLevels').getValue();
+                                var delta=(max-min)/interval;
+                                for (var i=0; i<interval; i++){
+                                    quantity+=delta;
+                                    var rec= Ext.create('SWRasterStylesColorsStoreModel', {
+                                        id: i,
+                                        label: quantity,
+                                        quantity: quantity,
+                                        color: 'ff0000',
+                                        opacity:1
+                                    });
+                                    store.add(rec);
+                                }
+                            }
+                        },
+                        "-",
+                        {   text: 'Unique values',
+                            disabled: record.get('subtype')=='integer' ? false : true,
+                            record:record,
+                            handler: function(btn, eOpts){
+                                var layer=record.get('resourcename');
+                                Ext.getCmp('rasterFieldFormStyleType').setValue('intervals');
+                                var grid=btn.up('gridpanel');
+                                var store=grid.getStore();
+                                store.removeAll();
+
+                                var resp= styleWindows.rangeClassCalculator('tif_values',layer,config.servUrl);
+                                var records = resp.data;
+                                for (var i in records) {
+                                    var rec= Ext.create('SWRasterStylesColorsStoreModel', {
+                                        id: i,
+                                        label: records[i],
+                                        quantity: records[i],
+                                        color: 'ff0000',
+                                        opacity:1
+                                    });
+                                    store.add(rec);
+                                }
+                            }
+                        },
+                        "->",
+                        {   text: 'add',
+                            handler: function(btn, eOpts){
+                                var grid=btn.up('gridpanel');
+                                var store=grid.getStore();
+                                var id=store.getCount();
+                                var rec= Ext.create('SWRasterStylesColorsStoreModel', {
+                                    id: id,
+                                    label: null,
+                                    quantity: null,
+                                    color: null,
+                                    opacity:1
+                                });
+                                store.add(rec);
+                                grid.findPlugin('rowediting').startEdit(rec,0);
+                            }
+                        },
+                        {   text: 'Remove',
+                            handler: function(btn, eOpts){
+                                var grid=btn.up('gridpanel');
+                                var store=grid.getStore();
+                                store.removeAll();
+                            }
+                        }
+                    ],
+                    columns: [
+                        {   header: 'Label',
+                            dataIndex: 'label',
+                            decimalSeparator: '.',
+                            flex:1,
+                            submitLocaleSeparator:false,
+                            xtype: 'numbercolumn',
+                            editor: {
+                                xtype: 'numberfield',
+                                allowBlank: false
+                            }
+                        },
+                        {   header: 'Value',
+                            dataIndex: 'quantity',
+                            decimalSeparator: '.',
+                            flex:2,
+                            submitLocaleSeparator:false,
+                            xtype: 'numbercolumn',
+                            editor: {
+                                xtype: 'numberfield',
+                                allowBlank: false
+                            }
+                        },
+                        {   header: 'Color',
+                            dataIndex: 'color',
+                            editor: {
+                                xtype: 'colorfield',
+                                allowBlank: false
+                            }
+                        },
+                        {   header: 'Opacity',
+                            dataIndex: 'opacity',
+                            decimalSeparator: '.',
+                            submitLocaleSeparator:false,
+                            xtype: 'numbercolumn',
+                            editor: {
+                                xtype: 'numberfield',
+                                allowBlank: false,
+                                minValue: 0,
+                                maxValue: 1
+                            }
+                        },
+                        {   text: 'Actions',
+                            tooltip: 'Actions',
+                            xtype: 'actioncolumn',
+                            width: 80,
+                            menuDisabled:true,
+                            sortable:false,
+                            items:[
+                                {   tooltip: 'Remove',
+                                    iconCls: 'pl_delete',
+                                    handler: function(grid, rowIndex, colIndex, item, e, record){
+                                        grid.getStore().remove(record);
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            buttons: [
+                {   text: 'Register',
+                    handler: function(btn, eOpts){
+                        var form = btn.up('form').getForm();
+                        var store=Ext.StoreManager.lookup('SWRasterStylesColorsStore');
+                        var data=[];
+                        if (store.getCount()>0){
+                            store.each(function(rec){
+                                data.push(rec.data);
+                            });
+                            form.baseParams.data= Ext.JSON.encode(data);
+                            if (form.isValid()) {   
+                                Ext.getCmp('SWayerForm').mask('registering....');
+                                form.submit({
+                                    success: function(form, action) {     
+                                        Ext.getCmp('SWayerForm').unmask();        
+                                        Ext.Msg.alert('Success', "Style in publishing ...");
+                                        //Ext.data.StoreManager.lookup('enea-jobsStore').reload();
+                                        //var res=Ext.JSON.decode(response.responseText);
+                                        var res=action.result;
+                                        var layName=action.getParams().resourcename;
+                                        if(res.userStyle != undefined){
+                                            var layer=MM._getLayerByName(layName);
+                                            if(layer != null){
+                                                layer.getSource().updateParams({'STYLES':res.userStyle});
+                                                layer.getProperties().MTConfig.references.userStyle=res.userStyle;
+                                            }
+                                        }
+                                        styleWindows.legendUpdate(layName);
+                                    },
+                                    failure: function(form, action) {
+                                        Ext.getCmp('SWayerForm').unmask();
+                                        Ext.Msg.alert('Failure', "An error occoured!");
+                                    }
+                                });
+                            }
+                        } else {
+                            Ext.Msg.alert('Info', "No coulors selected");
+                        }
+                    }
+                }
+            ]
+        });
+        return form;
+    },
+    vectorStyleForm: function(config){
+        var geometype=config.record.get('subtype');
+        switch (geometype) {
+            case 'polygon':
+            default:
+                items=[
+                    {   xtype: 'fieldset',
+                        title: 'Fill',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                        items: [
+                            {   xtype: 'colorfield',
+                                fieldLabel: 'Color',
+                                name: 'fill',
+                                allowBlank: false,
+                                listeners:{
+                                    change: function(picker) {
+                                        console.log('#'+picker.getValue());
+                                    }
+                                }
+                            },
+                            {   xtype: 'numberfield',
+                                allowBlank: false,
+                                decimalSeparator: '.',
+                                decimalPrecision: 1,
+                                minValue: 0,
+                                maxValue: 1,
+                                fieldLabel: 'Opacity',
+                                name: 'fill-opacity',
+                                value: 1
+                            }
+                        ]
+                    },
+                    {   xtype: 'fieldset',
+                        title: 'Stroke',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                        items: [
+                            {   xtype: 'colorfield',
+                                fieldLabel: 'Color',
+                                name: 'stroke',
+                                allowBlank: false
+                            },
+                            {   xtype: 'numberfield',
+                                allowBlank: false,
+                                allowDecimal: false,
+                                minValue: 0,
+                                fieldLabel: 'Width',
+                                name: 'stroke-width',
+                                value: 1
+                            }
+                        ]
+                    }
+                ]
+                break;
+            case 'line':
+                items=[
+                    {   xtype: 'fieldset',
+                        title: 'Stroke',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                        items: [
+                            {   xtype: 'colorfield',
+                                fieldLabel: 'Color',
+                                name: 'stroke',
+                                allowBlank: false
+                            },
+                            {   xtype: 'numberfield',
+                                allowBlank: false,
+                                allowDecimal: false,
+                                minValue: 0,
+                                fieldLabel: 'Width',
+                                name: 'stroke-width',
+                                value: 1
+                            }
+                        ]
+                    }
+                ]
+                break;
+            case 'point':
+                items=[
+                    {   xtype: 'fieldset',
+                        title: 'Symbol',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                        items: [
+                            {   xtype: 'combobox',
+                                fieldLabel: 'Symbol type',
+                                name: 'mark',
+                                store:Ext.StoreManager.lookup('SWPointSymbols'),
+                                queryMode: 'local',
+                                value:'circle',
+                                displayField: 'name',
+                                valueField: 'id',
+                                allowBlank: false
+                            },
+                            {   xtype: 'numberfield',
+                                allowBlank: false,
+                                allowDecimal: false,
+                                minValue: 0,
+                                fieldLabel: 'Width',
+                                name: 'size',
+                                value: 1
+                            }
+                        ]
+                    },
+                    {   xtype: 'fieldset',
+                        title: 'Fill',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                        items: [
+                            {   xtype: 'colorfield',
+                                fieldLabel: 'Color',
+                                name: 'fill',
+                                allowBlank: false
+                            }
+                        ]
+                    },
+                    {   xtype: 'fieldset',
+                        title: 'Stroke',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                        items: [
+                            {   xtype: 'colorfield',
+                                fieldLabel: 'Color',
+                                name: 'stroke',
+                                allowBlank: false
+                            },
+                            {   xtype: 'numberfield',
+                                allowBlank: false,
+                                allowDecimal: false,
+                                minValue: 0,
+                                fieldLabel: 'Width',
+                                name: 'stroke-width',
+                                value: 1
+                            }
+                        ]
+                    }
+                ]
+                break;
+        }
+        
+        var form = Ext.create('Ext.form.Panel', {
+            frame: true,
+            title:config.record.get('title'),
+            bodyPadding: 10,
+            scrollable: true,
+            id: 'SWayerVSForm',
+            url: config.servUrl,
+            baseParams: {
+                act: 'updatestyle',
+                env:localStore.getItem('env'),
+                styletype:config.record.get('subtype'),
+                resourcename:config.record.get('resourcename')
+            },
+            defaults: {
+                msgTarget: 'side',
+                labelAlign: 'top'
+            },
+            items: items,
+
+            buttons: [{
+                text: 'Register',
+                handler: function(btn, eOpts){
+                    var form= btn.up('form').getForm();
+                    if(form.isValid()){
+                        Ext.getCmp('SWayerVSForm').mask('registering....')
+                        form.submit({
+                            success: function(form, action) {
+                                Ext.getCmp('SWayerVSForm').unmask()
+                                Ext.Msg.alert('Success', "Style in publishing ...");
+                                //Ext.data.StoreManager.lookup('enea-jobsStore').reload();
+                                //var res=Ext.JSON.decode(response.responseText);
+                                var res=action.result;
+                                var layName=action.getParams().resourcename;
+                                //MTConfig.references.styleUrl
+                                if(res.userStyle != undefined){
+                                    var layer=MM._getLayerByName(layName);
+                                    if(layer != null){
+                                        layer.getSource().updateParams({'STYLES':res.userStyle});
+                                        layer.getProperties().MTConfig.references.userStyle=res.userStyle;
+                                    }
+                                }
+                                styleWindows.legendUpdate(layName);
+                            },
+                            failure: function(form, action) {
+                                Ext.getCmp('SWayerForm').unmask()
+                                Ext.Msg.alert('Failure', "Style in publishing ...");
+                            }
+                        });
+                    }
+                }
+            }]
+        });
+        return form;
+    },
+    rangeClassCalculator:function(act,layer,sevUrl){
+        var resp;
+        Ext.Ajax.request({
+            async: false,
+            url:sevUrl,
+            params:{
+                act: act,
+                layer:layer,
+                env:localStore.getItem('env')
+            },
+            success: function(response, opts) {
+                resp = Ext.JSON.decode(response.responseText);
+            },
+            failure: function(response, opts) {
+                console.error('server-side failure with status code ' + response.status);
+            }
+        });
+        return resp;
+    },
+    legendUpdate(layerName){
+        var now=new Date();
+        var layer=MM._getLayerByName(layerName);
+        var visible=false;
+        if(layer.isVisible()){
+            MM._legendRemove(layer);
+            visible=true;
+        }
+        layer.getSource().updateParams({"time":now.toISOString()});
+        if(visible){
+            MM._legendAdd(layer);
+        }
+    }
 }

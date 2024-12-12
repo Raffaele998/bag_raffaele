@@ -18,6 +18,7 @@
     "cancel": "Cancella",
     "changeLog": "Changelog",
     "changPassword": "Modifica la Password",
+    "clickToSelectDate": "Click per selezionare la data",
     "close": "Chiudi",
     "collapseAll": "Chiudi tutto",
     "configurationManual": "Manuale di configurazione",
@@ -39,6 +40,7 @@
     "displayedArea": "Area visualizzata",
     "download": "Download",
     "draw": "Disegna",
+    "drawingActive": "Disegno attivo. Terminare il disegno prima di proseguire! Grazie.",
     "drawWorning":"Per favore, Disegna un altro poligono/punto o salva il layer.",
     "dynamicStyle":"Stile dinamico",
 
