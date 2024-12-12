@@ -524,6 +524,7 @@ $zatable = "zaresults";
 				$sx = '';				// raccoglie l'output lo concatena e lo decodifica
 				foreach($res as $v)
 					$sx .= $v;
+				$sx = str_replace('nan','0',$sx);
 				$outputv = json_decode($sx,true);
 				if ($dbg) {
 					echo "GDAL_ZA OUT: " . json_encode($outputv) . "<br>";
