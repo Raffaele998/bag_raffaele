@@ -334,3 +334,8 @@ changeLOG:
         Corretto baco sulla funzionalità zoom sul layer
     20241104
         OpenLayers aggiornato alla versione 10.2.1
+    20241212
+        Aggiunto la possibilità di avere più manuali (configurazione nel custom.json)
+    20241213
+        Aggiunto il plugin publishLayer fisso nella directory dei plugin
+        
