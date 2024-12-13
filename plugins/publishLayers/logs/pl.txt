@@ -1,0 +1,42 @@
+upload_tif(players_65)
+	Byte,255=>integer
+SQL UPDATE mte.players SET subtype='integer',datatype='Byte',ndv=255 WHERE id=65
+publish_ras(65)
+CMD python3 publish_ras.py enea ../../raster/players/players_65.tif players_65 enea_genraster
+
+upload_tif(players_66)
+	Byte,null=>rgb
+SQL UPDATE mte.players SET subtype='rgb',datatype='Byte',ndv=null WHERE id=66
+publish_ras(66)
+CMD python3 publish_ras.py enea ../../raster/players/players_66.tif players_66 raster
+
+upload_tif(players_67)
+	Float32,-9999=>real
+SQL UPDATE mte.players SET subtype='real',datatype='Float32',ndv=-9999 WHERE id=67
+publish_ras(67)
+CMD python3 publish_ras.py enea ../../raster/players/players_67.tif players_67 enea_genraster
+
+upload_tif(players_69)
+	Float32,null=>real
+SQL UPDATE mte.players SET subtype='real',datatype='Float32',ndv=null WHERE id=69
+publish_ras(69)
+CMD python3 publish_ras.py enea ../../raster/players/players_69.tif players_69 enea_genraster
+
+upload_tif(players_70)
+	Float32,null=>real
+SQL UPDATE mte.players SET subtype='real',datatype='Float32',ndv=null WHERE id=70
+publish_ras(70)
+CMD python3 publish_ras.py enea ../../raster/players/players_70.tif players_70 enea_genraster
+
+upload_tif(players_71)
+	Float32,null=>real
+SQL UPDATE mte.players SET subtype='real',datatype='Float32',ndv=null WHERE id=71
+publish_ras(71)
+CMD python3 publish_ras.py enea ../../raster/players/players_71.tif players_71 enea_genraster
+
+upload_tif(players_72)
+	Float32,null=>real
+SQL UPDATE mte.players SET subtype='real',datatype='Float32',ndv=null WHERE id=72
+publish_ras(72)
+CMD python3 publish_ras.py enea ../../raster/players/players_72.tif players_72 enea_genraster
+

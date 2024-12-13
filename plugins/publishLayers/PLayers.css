@@ -1,0 +1,32 @@
+.pl_delete{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/trash.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/trash.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 20 !important;
+    width: 14px !important;
+}
+
+.pl_style_edit{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/money-check-pen.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/money-check-pen.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 20 !important;
+    width: 18px !important;
+}
+
+.pl_change_title{
+    background-color: #454545 !important;
+    -webkit-mask-image: url("../../lib/fontawesome/svgs/solid/input-text.svg") !important;
+    mask-image: url("../../lib/fontawesome/svgs/solid/input-text.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    margin: 0 !important;
+    padding: 20 !important;
+    width: 18px !important;
+}

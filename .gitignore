@@ -1,6 +1,7 @@
 raster/**/*
 vector/**/*
 etc/
-plugins/
+plugins/*
+!plugins/publishLayers
 userlayers/**/*
 log/**/*

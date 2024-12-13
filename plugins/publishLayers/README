@@ -1,0 +1,20 @@
+setup del plugin
+
+1) creazione directory in players in raster
+1b) la directory deve essere scrivibile per www-data
+
+2) creazione della tabella mte.players
+
+CREATE TABLE mte.players
+(
+  id serial NOT NULL,
+  title character varying,
+  type character varying,
+  filename character varying,
+  datacreation timestamp without time zone DEFAULT now(),
+  deleted boolean DEFAULT false,
+  resourcename character varying,
+  owner_id integer,
+  CONSTRAINT "players_PK" PRIMARY KEY (id)
+)
+

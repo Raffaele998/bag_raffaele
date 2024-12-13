@@ -6470,87 +6470,6 @@ function MapManager()
             });
         }
 
-        /*
-        var manual={   
-            text: (config.button.text) ? locale.manual : '',
-            iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
-            textAlign:config.button.textAlign,
-            iconAlign:config.button.iconAlign,
-            tooltip: locale.manual,
-            locales: ['manual','manual'],
-            id: 'manual',
-            disabled: false,
-            hidden: false,
-            handler: function(btn,eOpts){
-                if(getCookie('langId')=='it'){
-                    //window.open('docs/MTE_essential_guide_it.pdf','_blank');
-                    window.open('docs/docit/', '_blank');
-                }
-                else{
-                    //window.open('docs/MTE_essential_guide_en.pdf','_blank');
-                    window.open('docs/docen/', '_blank');
-                }
-            }
-        }
-
-        if(localStore.getItem('role') == '-1'){
-            manual={   
-                text: (config.button.text) ? locale.manual : '',
-                iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
-                textAlign:config.button.textAlign,
-                iconAlign:config.button.iconAlign,
-                tooltip: locale.manual,
-                locales: ['manual','manual'],
-                disabled: false,
-                hidden: false,
-                menu:[
-                    {
-                        text: (config.button.text) ? locale.userManual : '',
-                        iconCls: (config.button.icon) ? 'fas fa-book-blank layerTreeBlue' : '',
-                        tooltip: locale.userManual,
-                        locales: ['userManual','userManual'],
-                        handler: function(btn,eOpts){
-                            if(getCookie('langId')=='it'){
-                                //window.open('docs/MTE_essential_guide_it.pdf','_blank');
-                                window.open('docs/docit/', '_blank');
-                            }
-                            else{
-                                //window.open('docs/MTE_essential_guide_en.pdf','_blank');
-                                window.open('docs/docen/', '_blank');
-                            }
-                        }
-                    },
-                    {
-                        text: (config.button.text) ? locale.configurationManual : '',
-                        iconCls: (config.button.icon) ? 'fas fa-books layerTreeBlue' : '',
-                        tooltip: locale.configurationManual,
-                        locales: ['configurationManual','configurationManual'],
-                        handler: function(btn,eOpts){
-                            window.open('docs/MTEDoc/', '_blank');
-                        }
-                    },
-                    {   text: (config.button.text) ? locale.changeLog : '',
-                        iconCls: (config.button.icon) ? 'fas fa-list-timeline layerTreeBlue' : '',
-                        tooltip: locale.changeLog,
-                        locales: ['changeLog','changeLog'],
-                        handler: function(btn,eOpts){
-                            Ext.Ajax.request({
-                                url: 'app/change.md',                   
-                                success: function(response, opts) {
-                                    MM.changeLog(response.responseText);
-                                },                   
-                                failure: function(response, opts) {
-                                    console.log('server-side failure with status code ' + response.status);
-                                }
-                            });
-                        }
-                    },
-                ]
-                
-            }
-        }
-        */
-
         var manual=this._manualButtonConfig();
 
         mapToolBarItems=mapToolBarItems.concat([
@@ -12677,7 +12596,15 @@ Ext.create('Ext.data.Store', {
 });
 
 // UI
+/**
+ * styleWindows class to create windows to set style of a layer.
+ */
 var styleWindows={
+    /**
+     * Show a window to set style of a layer
+     * @param {Ext.data.Model} record - Model of the layer
+     * @param {string} servUrl - URL of the server
+     */
     setStyle: function(record,servUrl){
 
         var id=record.get('id');
@@ -12713,6 +12640,13 @@ var styleWindows={
             items: form
         }).show();
     },
+    /**
+     * Function to create a window to set style of a raster layer
+     * @param {object} config - object with the following properties:
+     *   - record: model of the layer
+     *   - servUrl: URL of the server
+     * @return {Ext.form.Panel} - form with the elements to set style
+     */
     rasterStyleForm: function(config){
         var record=config.record;
         var store=Ext.StoreManager.lookup('SWRasterStylesColorsStore');
@@ -12968,6 +12902,17 @@ var styleWindows={
         });
         return form;
     },
+
+    /**
+     * Creates a form for setting vector styles based on the geometry type.
+     * The form includes fields for configuring fill, stroke, and symbol properties.
+     * 
+     * @param {Object} config - Configuration object containing layer details.
+     * @param {Ext.data.Model} config.record - Model of the layer with subtype and title.
+     * @param {string} config.servUrl - Server URL for form submission.
+     * 
+     * @returns {Ext.form.Panel} An ExtJS form panel for vector style configuration.
+     */
     vectorStyleForm: function(config){
         var geometype=config.record.get('subtype');
         switch (geometype) {
@@ -13170,6 +13115,24 @@ var styleWindows={
         });
         return form;
     },
+    
+    /**
+     * Given an action (e.g. 'getClassRange'), a layer name, and a service URL,
+     * this function makes an AJAX request to the server to calculate the range
+     * of values for the given action and layer. 
+     * 
+     * The request is synchronous, so the function waits for the response
+     * before returning.
+     * 
+     * If the request is successful, the response is JSON-decoded and returned.
+     * If the request fails, an error is logged to the console, and null is
+     * returned.
+     * 
+     * @param {String} act The action to perform on the server.
+     * @param {String} layer The name of the layer for which to calculate the range.
+     * @param {String} sevUrl The URL of the server to make the request to.
+     * @return {Object|null} The response from the server, or null if the request failed.
+     */
     rangeClassCalculator:function(act,layer,sevUrl){
         var resp;
         Ext.Ajax.request({
@@ -13189,6 +13152,13 @@ var styleWindows={
         });
         return resp;
     },
+    /**
+     * Given a layer name, this function updates the legend for the layer by first
+     * removing the legend, then updating the layer's time parameter to the current
+     * date and time, and finally adding the legend back.
+     * 
+     * @param {String} layerName The name of the layer to update the legend for.
+     */
     legendUpdate(layerName){
         var now=new Date();
         var layer=MM._getLayerByName(layerName);
