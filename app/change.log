@@ -338,4 +338,6 @@ changeLOG:
         Aggiunto la possibilità di avere più manuali (configurazione nel custom.json)
     20241213
         Aggiunto il plugin publishLayer fisso nella directory dei plugin
+    20241223
+        Aggiunta la possibilità di creare un nuovo dataset da parte dell'utente (è sempre necessario il un plugin specifico ad esempio puglishLayer).
         
