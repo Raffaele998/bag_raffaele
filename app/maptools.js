@@ -2619,10 +2619,12 @@ function MapManager()
             else if(config.userGeometrySave.addToCustomLayers == undefined || config.userGeometrySave.addToCustomLayers == true){
                 config.userGeometrySave.params.geojson=Ext.util.JSON.encode(MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures()));
                 var window=this.up('window');
+                var params=config.userGeometrySave.params;
+                params.env=localStore.getItem('env');
                 form.submit({
                     clientValidation: true,
                     url: config.userGeometrySave.url,
-                    params: config.userGeometrySave.params,
+                    params: params,
                     success: function(form, action) {
                         var result=action.result;
                         if(result.success){
@@ -2706,11 +2708,13 @@ function MapManager()
                 });
             } else {
                 config.userGeometrySave.params.geojson=Ext.util.JSON.encode(MM._features2GeoJSON(MM.measureLayer.getSource().getFeatures()));
+                var params=config.userGeometrySave.params;
+                params.env=localStore.getItem('env');
                 var window=this.up('window');
                 form.submit({
                     clientValidation: true,
                     url: config.userGeometrySave.url,
-                    params: config.userGeometrySave.params,
+                    params: params,
                     success: function(form, action) {
                         var result=action.result;
                         if(result.success){
@@ -2823,11 +2827,13 @@ function MapManager()
         var MTConfig=layer.getProperties().MTConfig;
         if(config.userGeometryDelete.remote){
             config.userGeometryDelete.params.layername=MTConfig.name;
+            var params=config.userGeometryDelete.params;
+            params.env=localStore.getItem('env');
             Ext.Ajax.request({
                 async: true,
                 url: config.userGeometryDelete.url,
                 timeout : timeout,
-                params: config.userGeometryDelete.params,
+                params: params,
                 success: function (response, opts) {
                     var resp= Ext.JSON.decode(response.responseText);
                     if(resp.success){
@@ -3840,7 +3846,7 @@ function MapManager()
                     for(var i in plugins.plugins){
                         // Se esiste un plugin di tipo 'layertoolbar'
                         if(plugins.plugins[i].type=='layertoolbar'){
-                            //inserisce il tasto del plugins, definito dal metodo button, nella posizione definita dal metodo position (relativo alla fine del primo blocco di tasti fissi)
+                            //inserisce il tasto del plugins, definito dal metodo getButton, nella posizione definita dal metodo position (relativo alla fine del primo blocco di tasti fissi)
                             tbar.items.items.splice(tbar.minPosAvailable , 0, plugins_data[plugins.plugins[i].id].getButton());
                         }
                     }
@@ -10408,6 +10414,7 @@ function MapManager()
         var infoMarker=this._gridInfoShowMarker(1, store.getAt(0), mconfig.lay, mconfig.pixelCoor);
         var infoWinHeight=125;
         var html='<table class="info-table">';
+        var nRow=0;
         for(var i=0; i<store.getCount(); i++){
             var record=store.getAt(i).data;
             var newTitle=mconfig.lay.getProperties().MTConfig.title;
@@ -10416,7 +10423,6 @@ function MapManager()
             }
             html+="<thead><tr style='background-color:"+infoMarker.color+" !important;'><th colspan='2'>"+infoMarker.number+" - "+newTitle+"</th></tr></thead>";
             html+="<tbody>";
-            var nRow=0;
             for(var j in record){
                 for (var k in columns){
                     if(j==columns[k].dataIndex){
@@ -12111,6 +12117,7 @@ function MapManager()
 
                         if(form.getValues().outformat=='full'){
                             Ext.Msg.alert(locale.alert,locale.waitDownloadFile);
+                            console.info(url);
                             location.href=url;
                         }
                         else{
@@ -13171,5 +13178,88 @@ var styleWindows={
         if(visible){
             MM._legendAdd(layer);
         }
+    },
+    dataset: function(config){
+        /*
+            config={
+                act: 'new',
+                url: 'url',
+                baseParams:{
+                    act:'createenv'
+                }
+            }
+         */
+        if(config.act==undefined){
+            Ext.Msg.alert('warning','Undefined action');
+        } else {
+            switch(config.act){
+                case 'new':
+                default:
+                    var form=Ext.create('Ext.form.Panel', {
+                        bodyPadding: 5,
+
+                        url: config.url,
+                        baseParams:config.baseParams,
+
+                        layout: 'anchor',
+                        defaults: {
+                            anchor: '100%'
+                        },
+                    
+                        // The fields
+                        defaultType: 'textfield',
+                        items: [{
+                            fieldLabel: 'Dataset name',
+                            name: 'name',
+                            allowBlank: false
+                        }],
+                    
+                        // Reset and Submit buttons
+                        buttons: [{
+                            text: 'Reset',
+                            handler: function() {
+                                this.up('form').getForm().reset();
+                            }
+                        }, {
+                            text: 'Submit',
+                            formBind: true, //only enabled once the form is valid
+                            disabled: true,
+                            handler: function() {
+                                var form = this.up('form').getForm();
+                                if (form.isValid()) {
+                                    form.submit({
+                                        success: function(form, action) {
+                                            localStore.setItem('env',action.result.envno);
+                                            Ext.Msg.alert('Success', "New dataset created");
+                                            location.reload();
+                                        },
+                                        failure: function(form, action) {
+                                            Ext.Msg.alert('Failed', action.result.msg);
+                                        }
+                                    });
+                                }
+                            }
+                        }]
+                    });
+                    styleWindows.datasetWindow(form,'New Dataset');
+                    break
+            }
+        }
+    },
+    datasetWindow: function(form, title){
+        if(Ext.getCmp('SWDatasetWin') != undefined){
+            Ext.getCmp('SWDatasetWin').close();
+        }
+
+        Ext.create('Ext.window.Window', {
+            id:'SWDatasetWin',
+            title: title,
+            height: 200,
+            width: 300,
+            scrollable:true,
+            layout: 'fit',
+            collapsible:true,
+            items: form
+        }).show();
     }
 }
