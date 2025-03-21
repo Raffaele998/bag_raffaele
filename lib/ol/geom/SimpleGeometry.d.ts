@@ -71,9 +71,8 @@ declare class SimpleGeometry extends Geometry {
      * Create a simplified version of this geometry using the Douglas Peucker algorithm.
      * @param {number} squaredTolerance Squared tolerance.
      * @return {SimpleGeometry} Simplified geometry.
-     * @override
      */
-    override getSimplifiedGeometry(squaredTolerance: number): SimpleGeometry;
+    getSimplifiedGeometry(squaredTolerance: number): SimpleGeometry;
     /**
      * @param {number} squaredTolerance Squared tolerance.
      * @return {SimpleGeometry} Simplified geometry.

@@ -5,7 +5,7 @@
  * @param {WriteOptions|ReadOptions} [options] Options.
  * @return {T} Transformed geometry.
  */
-export function transformGeometryWithOptions<T extends import("../geom/Geometry.js").default | RenderFeature>(geometry: T, write: boolean, options?: ReadOptions | WriteOptions | undefined): T;
+export function transformGeometryWithOptions<T extends import("../geom.js").Geometry | RenderFeature>(geometry: T, write: boolean, options?: ReadOptions | WriteOptions | undefined): T;
 /**
  * @param {import("../extent.js").Extent} extent Extent.
  * @param {ReadOptions} [options] Read options.
@@ -83,12 +83,12 @@ export type WriteOptions = {
      */
     decimals?: number | undefined;
 };
-export type Type = "arraybuffer" | "json" | "text" | "xml";
+export type Type = 'arraybuffer' | 'json' | 'text' | 'xml';
 export type SimpleGeometryObject = {
     /**
      * Type.
      */
-    type: import("../geom/Geometry.js").Type;
+    type: import('../geom/Geometry.js').Type;
     /**
      * Flat coordinates.
      */
@@ -103,7 +103,7 @@ export type SimpleGeometryObject = {
     layout?: import("../geom/Geometry.js").GeometryLayout | undefined;
 };
 export type GeometryCollectionObject = Array<GeometryObject>;
-export type GeometryObject = SimpleGeometryObject | GeometryCollectionObject;
+export type GeometryObject = SimpleGeometryObject | GeometryObject[];
 export type FeatureObject = {
     /**
      * Id.
@@ -123,7 +123,7 @@ export type FeatureObject = {
 /**
  * *
  */
-export type FeatureToFeatureClass<T extends import("../Feature.js").FeatureLike> = T extends RenderFeature ? typeof RenderFeature : typeof Feature;
+export type FeatureToFeatureClass<T extends Feature<import("../geom.js").Geometry> | RenderFeature> = T extends RenderFeature ? typeof RenderFeature : typeof Feature;
 /**
  * *
  */
@@ -191,7 +191,7 @@ import RenderFeature from '../render/Feature.js';
  * @property {Object<string, *>} [properties] Properties.
  */
 /***
- * @template {import('../Feature.js').FeatureLike} T
+ * @template {Feature|RenderFeature} T
  * @typedef {T extends RenderFeature ? typeof RenderFeature : typeof Feature} FeatureToFeatureClass
  */
 /***
@@ -207,11 +207,11 @@ import RenderFeature from '../render/Feature.js';
  * {@link module:ol/Feature~Feature} objects from a variety of commonly used geospatial
  * file formats.  See the documentation for each format for more details.
  *
- * @template {import('../Feature.js').FeatureLike} [FeatureType=import("../Feature.js").default]
+ * @template {import('../Feature.js').FeatureClass} [T=typeof import('../Feature.js').default]
  * @abstract
  * @api
  */
-declare class FeatureFormat<FeatureType extends import("../Feature.js").FeatureLike = Feature<import("../geom.js").Geometry>> {
+declare class FeatureFormat<T extends import("../Feature.js").FeatureClass = typeof Feature> {
     /**
      * @protected
      * @type {import("../proj/Projection.js").default|undefined}
@@ -224,9 +224,9 @@ declare class FeatureFormat<FeatureType extends import("../Feature.js").FeatureL
     protected defaultFeatureProjection: import("../proj/Projection.js").default | undefined;
     /**
      * @protected
-     * @type {FeatureToFeatureClass<FeatureType>}
+     * @type {T}
      */
-    protected featureClass: FeatureToFeatureClass<FeatureType>;
+    protected featureClass: T;
     /**
      * A list media types supported by the format in descending order of preference.
      * @type {Array<string>}
@@ -261,18 +261,18 @@ declare class FeatureFormat<FeatureType extends import("../Feature.js").FeatureL
      * @abstract
      * @param {Document|Element|Object|string} source Source.
      * @param {ReadOptions} [options] Read options.
-     * @return {FeatureType|Array<FeatureType>} Feature.
+     * @return {import("../Feature.js").FeatureLike|Array<import("../render/Feature.js").default>} Feature.
      */
-    readFeature(source: Document | Element | any | string, options?: ReadOptions | undefined): FeatureType | Array<FeatureType>;
+    readFeature(source: Document | Element | any | string, options?: ReadOptions | undefined): import("../Feature.js").FeatureLike | Array<import("../render/Feature.js").default>;
     /**
      * Read all features from a source.
      *
      * @abstract
      * @param {Document|Element|ArrayBuffer|Object|string} source Source.
      * @param {ReadOptions} [options] Read options.
-     * @return {Array<FeatureType>} Features.
+     * @return {Array<import('../Feature.js').FeatureLike|FeatureClassToFeature<T>>} Features.
      */
-    readFeatures(source: Document | Element | ArrayBuffer | any | string, options?: ReadOptions | undefined): Array<FeatureType>;
+    readFeatures(source: Document | Element | ArrayBuffer | any | string, options?: ReadOptions | undefined): Array<import('../Feature.js').FeatureLike | FeatureClassToFeature<T>>;
     /**
      * Read a single geometry from a source.
      *

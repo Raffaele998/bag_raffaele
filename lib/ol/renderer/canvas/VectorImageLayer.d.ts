@@ -8,7 +8,7 @@ declare class CanvasVectorImageLayerRenderer extends CanvasImageLayerRenderer {
     /**
      * @param {import("../../layer/VectorImage.js").default} layer Vector image layer.
      */
-    constructor(layer: import("../../layer/VectorImage.js").default);
+    constructor(layer: import("../../layer/VectorImage.js").default<any>);
     /**
      * @private
      * @type {import("./VectorLayer.js").default}
@@ -33,17 +33,14 @@ declare class CanvasVectorImageLayerRenderer extends CanvasImageLayerRenderer {
      * Asynchronous layer level hit detection.
      * @param {import("../../pixel.js").Pixel} pixel Pixel.
      * @return {Promise<Array<import("../../Feature").default>>} Promise that resolves with an array of features.
-     * @override
      */
-    override getFeatures(pixel: import("../../pixel.js").Pixel): Promise<Array<import("../../Feature").default>>;
+    getFeatures(pixel: import("../../pixel.js").Pixel): Promise<Array<import("../../Feature").default>>;
     /**
-     * @override
      */
-    override preRender(): void;
+    preRender(): void;
     /**
-     * @override
      */
-    override postRender(): void;
+    postRender(): void;
     /**
      */
     renderDeclutter(): void;

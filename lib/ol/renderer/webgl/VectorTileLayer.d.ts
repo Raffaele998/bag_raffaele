@@ -7,6 +7,24 @@ export const Uniforms: {
     RENDER_EXTENT: string;
     PATTERN_ORIGIN: string;
     RESOLUTION: string;
+    /**
+     * @typedef {import('../../render/webgl/VectorStyleRenderer.js').VectorStyle} VectorStyle
+     */
+    /**
+     * @typedef {Object} Options
+     * @property {VectorStyle|Array<VectorStyle>} style Vector style as literal style or shaders; can also accept an array of styles
+     * @property {boolean} [disableHitDetection=false] Setting this to true will provide a slight performance boost, but will
+     * prevent all hit detection on the layer.
+     * @property {number} [cacheSize=512] The vector tile cache size.
+     */
+    /**
+     * @typedef {import("../../layer/BaseTile.js").default} LayerType
+     */
+    /**
+     * @classdesc
+     * WebGL renderer for vector tile layers. Experimental.
+     * @extends {WebGLBaseTileLayerRenderer<LayerType>}
+     */
     ZOOM: string;
     GLOBAL_ALPHA: string;
     PROJECTION_MATRIX: string;
@@ -16,7 +34,7 @@ export namespace Attributes {
     let POSITION: string;
 }
 export default WebGLVectorTileLayerRenderer;
-export type VectorStyle = import("../../render/webgl/VectorStyleRenderer.js").VectorStyle;
+export type VectorStyle = import('../../render/webgl/VectorStyleRenderer.js').VectorStyle;
 export type Options = {
     /**
      * Vector style as literal style or shaders; can also accept an array of styles
@@ -56,7 +74,7 @@ declare class WebGLVectorTileLayerRenderer extends WebGLBaseTileLayerRenderer<im
      * @param {LayerType} tileLayer Tile layer.
      * @param {Options} options Options.
      */
-    constructor(tileLayer: LayerType, options: Options);
+    constructor(tileLayer: import("../../layer/BaseTile.js").default<any, any>, options: Options);
     /**
      * @type {boolean}
      * @private
@@ -80,14 +98,8 @@ declare class WebGLVectorTileLayerRenderer extends WebGLBaseTileLayerRenderer<im
      * @private
      */
     private currentFrameStateTransform_;
-    /**
-     * @private
-     */
-    private tmpTransform_;
-    /**
-     * @private
-     */
-    private tmpMat4_;
+    tmpTransform_: number[];
+    tmpMat4_: number[];
     /**
      * @type {WebGLRenderTarget}
      * @private
@@ -104,14 +116,12 @@ declare class WebGLVectorTileLayerRenderer extends WebGLBaseTileLayerRenderer<im
     private tileMaskAttributes_;
     /**
      * @type {WebGLProgram}
-     * @private
      */
-    private tileMaskProgram_;
+    tileMaskProgram_: WebGLProgram;
     /**
      * @param {Options} options Options.
-     * @override
      */
-    override reset(options: Options): void;
+    reset(options: Options): void;
     /**
      * @param {Options} options Options.
      * @private
@@ -125,22 +135,10 @@ declare class WebGLVectorTileLayerRenderer extends WebGLBaseTileLayerRenderer<im
      * @private
      */
     private initTileMask_;
-    /**
-     * @override
-     */
-    override createTileRepresentation(options: any): TileGeometry;
-    /**
-     * @override
-     */
-    override beforeTilesRender(frameState: any, tilesWithAlpha: any): void;
-    /**
-     * @override
-     */
-    override beforeTilesMaskRender(frameState: any): boolean;
-    /**
-     * @override
-     */
-    override renderTileMask(tileRepresentation: any, tileZ: any, extent: any, depth: any): void;
+    createTileRepresentation(options: any): TileGeometry;
+    beforeTilesRender(frameState: any, tilesWithAlpha: any): void;
+    beforeTilesMaskRender(frameState: any): boolean;
+    renderTileMask(tileRepresentation: any, tileZ: any, extent: any, depth: any): void;
     /**
      * @param {number} alpha Alpha value of the tile
      * @param {import("../../extent.js").Extent} renderExtent Which extent to restrict drawing to
@@ -150,10 +148,7 @@ declare class WebGLVectorTileLayerRenderer extends WebGLBaseTileLayerRenderer<im
      * @private
      */
     private applyUniforms_;
-    /**
-     * @override
-     */
-    override renderTile(tileRepresentation: any, tileTransform: any, frameState: any, renderExtent: any, tileResolution: any, tileSize: any, tileOrigin: any, tileExtent: any, depth: any, gutter: any, alpha: any): void;
+    renderTile(tileRepresentation: any, tileTransform: any, frameState: any, renderExtent: any, tileResolution: any, tileSize: any, tileOrigin: any, tileExtent: any, depth: any, gutter: any, alpha: any): void;
     /**
      * Render declutter items for this layer
      * @param {import("../../Map.js").FrameState} frameState Frame state.

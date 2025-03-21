@@ -9,7 +9,7 @@ export type Options = {
      */
     attributionsCollapsible?: boolean | undefined;
     /**
-     * Deprecated.  Use the cacheSize option on the layer instead.
+     * Size of the cache.
      */
     cacheSize?: number | undefined;
     /**

@@ -53,10 +53,7 @@ declare class MapBrowserEventHandler extends Target {
      * @private
      */
     private trackedTouches_;
-    /**
-     * @private
-     */
-    private element_;
+    element_: HTMLElement;
     /**
      * @type {?import("./events.js").EventsKey}
      * @private

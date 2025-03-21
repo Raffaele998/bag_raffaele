@@ -2,13 +2,9 @@ export default VectorTileLayer;
 /**
  * *
  */
-export type VectorTileLayerOnSignature<Return> = import("../Observable").OnSignature<import("../Observable").EventTypes, import("../events/Event.js").default, Return> & import("../Observable").OnSignature<import("./Base").BaseLayerObjectEventTypes | import("./Layer.js").LayerEventType | "change:preload" | "change:useInterimTilesOnError", import("../Object").ObjectEvent, Return> & import("../Observable").OnSignature<import("../render/EventType").LayerRenderEventTypes, import("../render/Event").default, Return> & import("../Observable").CombinedOnSignature<import("../Observable").EventTypes | import("./Base").BaseLayerObjectEventTypes | import("./Layer.js").LayerEventType | "change:preload" | "change:useInterimTilesOnError" | import("../render/EventType").LayerRenderEventTypes, Return>;
-export type VectorTileRenderType = "hybrid" | "vector";
-/**
- * *
- */
-export type ExtractedFeatureType<T> = T extends import("../source/VectorTile.js").default<infer U extends import("../Feature.js").FeatureLike> ? U : never;
-export type Options<VectorTileSourceType extends import("../source/VectorTile.js").default<FeatureType> = import("../source/VectorTile.js").default<any>, FeatureType extends import("../Feature").FeatureLike = ExtractedFeatureType<VectorTileSourceType>> = {
+export type VectorTileLayerOnSignature<Return> = import("../Observable").OnSignature<import("../Observable").EventTypes, import("../events/Event.js").default, Return> & import("../Observable").OnSignature<import("./Base").BaseLayerObjectEventTypes | import("./Layer.js").LayerEventType | 'change:preload' | 'change:useInterimTilesOnError', import("../Object").ObjectEvent, Return> & import("../Observable").OnSignature<import("../render/EventType").LayerRenderEventTypes, import("../render/Event").default, Return> & import("../Observable").CombinedOnSignature<import("../Observable").EventTypes | import("./Base").BaseLayerObjectEventTypes | import("./Layer.js").LayerEventType | 'change:preload' | 'change:useInterimTilesOnError' | import("../render/EventType").LayerRenderEventTypes, Return>;
+export type VectorTileRenderType = 'hybrid' | 'vector';
+export type Options<FeatureType extends import("../Feature").FeatureLike> = {
     /**
      * A CSS class name to set to the layer element.
      */
@@ -81,7 +77,7 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
     /**
      * Source.
      */
-    source?: VectorTileSourceType | undefined;
+    source?: import("../source/VectorTile.js").default<FeatureType> | undefined;
     /**
      * Sets the layer as overlay on a map. The map will not manage
      * this layer in its layers collection, and the layer will be rendered on top. This is useful for
@@ -126,7 +122,7 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
      */
     preload?: number | undefined;
     /**
-     * Deprecated.  Use interim tiles on error.
+     * Use interim tiles on error.
      */
     useInterimTilesOnError?: boolean | undefined;
     /**
@@ -135,11 +131,6 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
     properties?: {
         [x: string]: any;
     } | undefined;
-    /**
-     * The internal tile cache size.  If too small, this will auto-grow to hold
-     * two zoom levels worth of tiles.
-     */
-    cacheSize?: number | undefined;
 };
 /***
  * @template Return
@@ -153,13 +144,8 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
 /**
  * @typedef {'hybrid' | 'vector'} VectorTileRenderType
  */
-/***
- * @template T
- * @typedef {T extends import("../source/VectorTile.js").default<infer U extends import("../Feature.js").FeatureLike> ? U : never} ExtractedFeatureType
- */
 /**
- * @template {import("../source/VectorTile.js").default<FeatureType>} [VectorTileSourceType=import("../source/VectorTile.js").default<*>]
- * @template {import("../Feature").FeatureLike} [FeatureType=ExtractedFeatureType<VectorTileSourceType>]
+ * @template {import('../Feature').FeatureLike} FeatureType
  * @typedef {Object} Options
  * @property {string} [className='ol-layer'] A CSS class name to set to the layer element.
  * @property {number} [opacity=1] Opacity (0, 1).
@@ -194,7 +180,7 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
  *    this mode for improved performance and visual epxerience on vector tile layers with not too many
  *    rendered features (e.g. for highlighting a subset of features of another layer with the same
  *    source).
- * @property {VectorTileSourceType} [source] Source.
+ * @property {import("../source/VectorTile.js").default<FeatureType>} [source] Source.
  * @property {import("../Map.js").default} [map] Sets the layer as overlay on a map. The map will not manage
  * this layer in its layers collection, and the layer will be rendered on top. This is useful for
  * temporary layers. The standard way to add a layer to a map and have it managed by the map is to
@@ -217,10 +203,8 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
  * recreated during interactions. See also `updateWhileAnimating`.
  * @property {number} [preload=0] Preload. Load low-resolution tiles up to `preload` levels. `0`
  * means no preloading.
- * @property {boolean} [useInterimTilesOnError=true] Deprecated.  Use interim tiles on error.
+ * @property {boolean} [useInterimTilesOnError=true] Use interim tiles on error.
  * @property {Object<string, *>} [properties] Arbitrary observable properties. Can be accessed with `#get()` and `#set()`.
- * @property {number} [cacheSize=0] The internal tile cache size.  If too small, this will auto-grow to hold
- * two zoom levels worth of tiles.
  */
 /**
  * @classdesc
@@ -229,16 +213,15 @@ export type Options<VectorTileSourceType extends import("../source/VectorTile.js
  * property on the layer object; for example, setting `title: 'My Title'` in the
  * options means that `title` is observable, and has get/set accessors.
  *
- * @template {import("../source/VectorTile.js").default<FeatureType>} [VectorTileSourceType=import("../source/VectorTile.js").default<*>]
- * @template {import("../Feature.js").FeatureLike} [FeatureType=ExtractedFeatureType<VectorTileSourceType>]
- * @extends {BaseVectorLayer<FeatureType, VectorTileSourceType, CanvasVectorTileLayerRenderer>}
+ * @template {import('../Feature').FeatureLike} FeatureType
+ * @extends {BaseVectorLayer<import("../source/VectorTile.js").default<FeatureType>, CanvasVectorTileLayerRenderer>}
  * @api
  */
-declare class VectorTileLayer<VectorTileSourceType extends import("../source/VectorTile.js").default<FeatureType> = import("../source/VectorTile.js").default<any>, FeatureType extends import("../Feature.js").FeatureLike = ExtractedFeatureType<VectorTileSourceType>> extends BaseVectorLayer<FeatureType, VectorTileSourceType, CanvasVectorTileLayerRenderer> {
+declare class VectorTileLayer<FeatureType extends import("../Feature").FeatureLike> extends BaseVectorLayer<import("../source/VectorTile.js").default<FeatureType>, CanvasVectorTileLayerRenderer> {
     /**
-     * @param {Options<VectorTileSourceType, FeatureType>} [options] Options.
+     * @param {Options<FeatureType>} [options] Options.
      */
-    constructor(options?: Options<VectorTileSourceType, FeatureType> | undefined);
+    constructor(options?: Options<FeatureType> | undefined);
     /***
      * @type {VectorTileLayerOnSignature<import("../events").EventsKey>}
      */
@@ -252,28 +235,10 @@ declare class VectorTileLayer<VectorTileSourceType extends import("../source/Vec
      */
     un: VectorTileLayerOnSignature<void>;
     /**
-     * @type {number|undefined}
-     * @private
-     */
-    private cacheSize_;
-    /**
      * @private
      * @type {VectorTileRenderType}
      */
     private renderMode_;
-    /**
-     * Get features whose bounding box intersects the provided extent. Only features for cached
-     * tiles for the last rendered zoom level are available in the source. So this method is only
-     * suitable for requesting tiles for extents that are currently rendered.
-     *
-     * Features are returned in random tile order and as they are included in the tiles. This means
-     * they can be clipped, duplicated across tiles, and simplified to the render resolution.
-     *
-     * @param {import("../extent.js").Extent} extent Extent.
-     * @return {Array<FeatureType>} Features.
-     * @api
-     */
-    getFeaturesInExtent(extent: import("../extent.js").Extent): Array<FeatureType>;
     /**
      * @return {VectorTileRenderType} The render mode.
      */
@@ -286,7 +251,7 @@ declare class VectorTileLayer<VectorTileSourceType extends import("../source/Vec
      */
     getPreload(): number;
     /**
-     * Deprecated.  Whether we use interim tiles on error.
+     * Whether we use interim tiles on error.
      * @return {boolean} Use interim tiles on error.
      * @observable
      * @api
@@ -300,7 +265,7 @@ declare class VectorTileLayer<VectorTileSourceType extends import("../source/Vec
      */
     setPreload(preload: number): void;
     /**
-     * Deprecated.  Set whether we use interim tiles on error.
+     * Set whether we use interim tiles on error.
      * @param {boolean} useInterimTilesOnError Use interim tiles on error.
      * @observable
      * @api

@@ -265,7 +265,7 @@ declare class KML extends XMLFeature {
      * @return {Array<KMLCamera>} Cameras.
      * @api
      */
-    readCamera(source: Document | Element | string): Array<{
+    readCamera(source: Document | Element | string): {
         /**
          * Latitude of the camera.
          */
@@ -294,12 +294,12 @@ declare class KML extends XMLFeature {
          * Vertical camera rotation.
          */
         Roll?: number | undefined;
-    }>;
+    }[];
     /**
      * @param {Document} doc Document.
      * @return {Array<KMLCamera>} Cameras.
      */
-    readCameraFromDocument(doc: Document): Array<{
+    readCameraFromDocument(doc: Document): {
         /**
          * Latitude of the camera.
          */
@@ -328,13 +328,13 @@ declare class KML extends XMLFeature {
          * Vertical camera rotation.
          */
         Roll?: number | undefined;
-    }>;
+    }[];
     /**
      * @param {Element} node Node.
      * @return {Array<KMLCamera>} Cameras.
      * @api
      */
-    readCameraFromNode(node: Element): Array<{
+    readCameraFromNode(node: Element): {
         /**
          * Latitude of the camera.
          */
@@ -363,7 +363,7 @@ declare class KML extends XMLFeature {
          * Vertical camera rotation.
          */
         Roll?: number | undefined;
-    }>;
+    }[];
 }
 import XMLFeature from './XMLFeature.js';
 //# sourceMappingURL=KML.d.ts.map

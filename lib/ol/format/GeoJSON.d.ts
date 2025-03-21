@@ -10,7 +10,7 @@ export type GeoJSONMultiPoint = import("geojson").MultiPoint;
 export type GeoJSONMultiLineString = import("geojson").MultiLineString;
 export type GeoJSONMultiPolygon = import("geojson").MultiPolygon;
 export type GeoJSONGeometryCollection = import("geojson").GeometryCollection;
-export type Options<FeatureType extends import("../Feature.js").FeatureLike = Feature<import("../geom/Geometry.js").default>> = {
+export type Options<FeatureClassToFeature extends import("../Feature.js").FeatureClass> = {
     /**
      * Default data projection.
      */
@@ -37,7 +37,7 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = Fe
      * the primary concern, and features are not going to be modified or round-tripped through the format,
      * consider using {@link module :ol/render/Feature~RenderFeature}
      */
-    featureClass?: import("./Feature.js").FeatureToFeatureClass<FeatureType> | undefined;
+    featureClass?: FeatureClassToFeature | undefined;
 };
 /**
  * @typedef {import("geojson").GeoJSON} GeoJSONObject
@@ -53,7 +53,7 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = Fe
  * @typedef {import("geojson").GeometryCollection} GeoJSONGeometryCollection
  */
 /**
- * @template {import("../Feature.js").FeatureLike} [FeatureType=import("../Feature.js").default]
+ * @template {import("../Feature.js").FeatureClass} FeatureClassToFeature
  * @typedef {Object} Options
  *
  * @property {import("../proj.js").ProjectionLike} [dataProjection='EPSG:4326'] Default data projection.
@@ -64,7 +64,7 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = Fe
  * the geometry_name field in the feature GeoJSON. If set to `true` the GeoJSON reader
  * will look for that field to set the geometry name. If both this field is set to `true`
  * and a `geometryName` is provided, the `geometryName` will take precedence.
- * @property {import('./Feature.js').FeatureToFeatureClass<FeatureType>} [featureClass] Feature class
+ * @property {FeatureClassToFeature} [featureClass] Feature class
  * to be used when reading features. The default is {@link module:ol/Feature~Feature}. If performance is
  * the primary concern, and features are not going to be modified or round-tripped through the format,
  * consider using {@link module:ol/render/Feature~RenderFeature}
@@ -73,15 +73,15 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = Fe
  * @classdesc
  * Feature format for reading and writing data in the GeoJSON format.
  *
- * @template {import('../Feature.js').FeatureLike} [FeatureType=import("../Feature.js").default]
- * @extends {JSONFeature<FeatureType>}
+ * @template {import('../Feature.js').FeatureClass} [T=typeof Feature]
+ * @extends {JSONFeature<T>}
  * @api
  */
-declare class GeoJSON<FeatureType extends import("../Feature.js").FeatureLike = Feature<import("../geom/Geometry.js").default>> extends JSONFeature<FeatureType> {
+declare class GeoJSON<T extends import("../Feature.js").FeatureClass = typeof Feature> extends JSONFeature<T> {
     /**
-     * @param {Options<FeatureType>} [options] Options.
+     * @param {Options<T>} [options] Options.
      */
-    constructor(options?: Options<FeatureType> | undefined);
+    constructor(options?: Options<T> | undefined);
     /**
      * Name of the geometry attribute for features.
      * @type {string|undefined}
@@ -99,9 +99,8 @@ declare class GeoJSON<FeatureType extends import("../Feature.js").FeatureLike = 
      * @param {import("./Feature.js").ReadOptions} [options] Read options.
      * @protected
      * @return {import("../geom/Geometry.js").default} Geometry.
-     * @override
      */
-    protected override readGeometryFromObject(object: GeoJSONGeometry, options?: import("./Feature.js").ReadOptions | undefined): import("../geom/Geometry.js").default;
+    protected readGeometryFromObject(object: GeoJSONGeometry, options?: import("./Feature.js").ReadOptions | undefined): import("../geom/Geometry.js").default;
     /**
      * Encode a feature as a GeoJSON Feature object.
      *
@@ -109,9 +108,8 @@ declare class GeoJSON<FeatureType extends import("../Feature.js").FeatureLike = 
      * @param {import("./Feature.js").WriteOptions} [options] Write options.
      * @return {GeoJSONFeature} Object.
      * @api
-     * @override
      */
-    override writeFeatureObject(feature: import("../Feature.js").default, options?: import("./Feature.js").WriteOptions | undefined): GeoJSONFeature;
+    writeFeatureObject(feature: import("../Feature.js").default, options?: import("./Feature.js").WriteOptions | undefined): GeoJSONFeature;
     /**
      * Encode an array of features as a GeoJSON object.
      *
@@ -119,9 +117,8 @@ declare class GeoJSON<FeatureType extends import("../Feature.js").FeatureLike = 
      * @param {import("./Feature.js").WriteOptions} [options] Write options.
      * @return {GeoJSONFeatureCollection} GeoJSON Object.
      * @api
-     * @override
      */
-    override writeFeaturesObject(features: Array<import("../Feature.js").default>, options?: import("./Feature.js").WriteOptions | undefined): GeoJSONFeatureCollection;
+    writeFeaturesObject(features: Array<import("../Feature.js").default>, options?: import("./Feature.js").WriteOptions | undefined): GeoJSONFeatureCollection;
     /**
      * Encode a geometry as a GeoJSON object.
      *
@@ -129,9 +126,8 @@ declare class GeoJSON<FeatureType extends import("../Feature.js").FeatureLike = 
      * @param {import("./Feature.js").WriteOptions} [options] Write options.
      * @return {GeoJSONGeometry|GeoJSONGeometryCollection} Object.
      * @api
-     * @override
      */
-    override writeGeometryObject(geometry: import("../geom/Geometry.js").default, options?: import("./Feature.js").WriteOptions | undefined): GeoJSONGeometry | GeoJSONGeometryCollection;
+    writeGeometryObject(geometry: import("../geom/Geometry.js").default, options?: import("./Feature.js").WriteOptions | undefined): GeoJSONGeometry | GeoJSONGeometryCollection;
 }
 import Feature from '../Feature.js';
 import JSONFeature from './JSONFeature.js';

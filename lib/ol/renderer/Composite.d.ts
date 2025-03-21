@@ -6,10 +6,9 @@ export default CompositeMapRenderer;
  */
 declare class CompositeMapRenderer extends MapRenderer {
     /**
-     * @private
      * @type {import("../events.js").EventsKey}
      */
-    private fontChangeListenerKey_;
+    fontChangeListenerKey_: import("../events.js").EventsKey;
     /**
      * @private
      * @type {HTMLDivElement}
@@ -29,7 +28,7 @@ declare class CompositeMapRenderer extends MapRenderer {
      * @param {import("../Map.js").FrameState} frameState Frame state.
      * @param {Array<import('../layer/Layer.js').State>} layerStates Layers.
      */
-    declutter(frameState: import("../Map.js").FrameState, layerStates: Array<import("../layer/Layer.js").State>): void;
+    declutter(frameState: import("../Map.js").FrameState, layerStates: Array<import('../layer/Layer.js').State>): void;
 }
 import MapRenderer from './Map.js';
 //# sourceMappingURL=Composite.d.ts.map

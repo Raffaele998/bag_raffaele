@@ -72,9 +72,8 @@ declare class ReprojImage extends ImageWrapper {
     private sourceListenerKey_;
     /**
      * @return {HTMLCanvasElement} Image.
-     * @override
      */
-    override getImage(): HTMLCanvasElement;
+    getImage(): HTMLCanvasElement;
     /**
      * @return {import("../proj/Projection.js").default} Projection.
      */

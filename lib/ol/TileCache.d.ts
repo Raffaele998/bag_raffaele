@@ -3,9 +3,8 @@ declare class TileCache extends LRUCache<any> {
     constructor(highWaterMark?: number | undefined);
     /**
      * @param {!Object<string, boolean>} usedTiles Used tiles.
-     * @override
      */
-    override expireCache(usedTiles: {
+    expireCache(usedTiles: {
         [x: string]: boolean;
     }): void;
     /**

@@ -1,5 +1,5 @@
 export default Heatmap;
-export type Options<FeatureType extends import("../Feature.js").FeatureLike = import("../Feature.js").default<import("../geom.js").Geometry>, VectorSourceType extends import("../source/Vector.js").default<FeatureType> = import("../source/Vector.js").default<FeatureType>> = {
+export type Options<FeatureType extends import("../Feature.js").FeatureLike> = {
     /**
      * A CSS class name to set to the layer element.
      */
@@ -66,7 +66,7 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = im
     /**
      * Point source.
      */
-    source?: VectorSourceType | undefined;
+    source?: import("../source/Vector.js").default<FeatureType> | undefined;
     /**
      * Arbitrary observable properties. Can be accessed with `#get()` and `#set()`.
      */
@@ -82,25 +82,21 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = im
  * options means that `title` is observable, and has get/set accessors.
  *
  * @fires import("../render/Event.js").RenderEvent
- * @template {import("../Feature.js").FeatureLike} [FeatureType=import("../Feature.js").default]
- * @template {import("../source/Vector.js").default<FeatureType>} [VectorSourceType=import("../source/Vector.js").default<FeatureType>]
- * @extends {BaseVector<FeatureType, VectorSourceType, WebGLPointsLayerRenderer>}
+ * @template {import("../Feature.js").FeatureLike} FeatureType
+ * @extends {BaseVector<import("../source/Vector.js").default<FeatureType>, WebGLPointsLayerRenderer>}
  * @api
  */
-declare class Heatmap<FeatureType extends import("../Feature.js").FeatureLike = import("../Feature.js").default<import("../geom.js").Geometry>, VectorSourceType extends import("../source/Vector.js").default<FeatureType> = import("../source/Vector.js").default<FeatureType>> extends BaseVector<FeatureType, VectorSourceType, WebGLPointsLayerRenderer> {
+declare class Heatmap<FeatureType extends import("../Feature.js").FeatureLike> extends BaseVector<import("../source/Vector.js").default<FeatureType>, WebGLPointsLayerRenderer> {
     /**
-     * @param {Options<FeatureType, VectorSourceType>} [options] Options.
+     * @param {Options<FeatureType>} [options] Options.
      */
-    constructor(options?: Options<FeatureType, VectorSourceType> | undefined);
+    constructor(options?: Options<FeatureType> | undefined);
     /**
      * @private
      * @type {HTMLCanvasElement}
      */
     private gradient_;
-    /**
-     * @private
-     */
-    private weightFunction_;
+    weightFunction_: (feature: any) => any;
     /**
      * Return the blur size in pixels.
      * @return {number} Blur size in pixels.
@@ -147,10 +143,8 @@ declare class Heatmap<FeatureType extends import("../Feature.js").FeatureLike = 
      * @observable
      */
     setRadius(radius: number): void;
-    /**
-     * @override
-     */
-    override renderDeclutter(): void;
+    createRenderer(): any;
+    renderDeclutter(): void;
 }
 import WebGLPointsLayerRenderer from '../renderer/webgl/PointsLayer.js';
 import BaseVector from './BaseVector.js';

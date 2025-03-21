@@ -18,6 +18,35 @@ if(file_exists('../etc/blddatasets.php')){
    	include('../etc/blddatasets.php');
 }
 
+// disabilita la verifica dei certificati SSL nei download ( file_get_contents )
+function disable_ssl_veryfy() {
+	$zzzarrContextOptions = [
+  		'ssl' => [
+   			'verify_peer' => false,
+   			'verify_peer_name' => false,
+   		]
+	]; 
+	stream_context_set_default($zzzarrContextOptions);
+}
+
+// download di una immagine da server remoto
+// bypassa malfunzionamenti
+function imagecreatefrompng_ex($url) {
+global $debug;
+	if ($debug) {
+		echo "<b>ICFP URL</b> (" . strlen($url) . ') #' . $url . "#<br>";
+	}
+	$sss = file_get_contents($url);
+	$size = strlen($sss);
+	if ($debug) {
+		echo "<b>ICFP Ba SIZE</b> " . $size . "<br>";
+	}
+	if (true)
+		$bg = imagecreatefromstring($sss);
+	else
+		$bg = imagecreatefrompng($url);
+	return $bg;
+}
 
 define("LEGEND_ONMAPTOPLEFT",1);
 define("LEGEND_ONMAPBOTOMLEFT",2);
@@ -122,6 +151,7 @@ $customs = json_decode($custom_s,true);
 
 $glgeoserver = $customs['geoserver']['urlsrv'];
 
+disable_ssl_veryfy();
 
 $dopng = ( isset($_REQUEST['dopng']) && $_REQUEST['dopng']=='true' ? true : false );
 $transparency = ( isset($_REQUEST['transparency']) ? $_REQUEST['transparency'] : 60 );
@@ -223,12 +253,12 @@ else
 
 	$osmurl = osmurl($w,$h,$srid,$bbox);
 	if ($debug) {
-		echo "BBOX $bbox<br>";
+		echo "<b>BBOX</b> $bbox<br>";
 		echo "<b>OSM</b> $osmurl<br>";
 	}
 
 // fetch image in GD
-	$bg = imagecreatefrompng($osmurl);
+	$bg = imagecreatefrompng_ex($osmurl);
 	$trbg = imagecolortransparent($bg);
 	$xrbg = $trbg & 0x7fffffff;
 	imagealphablending($bg,true);
@@ -296,7 +326,7 @@ else
 			echo "<b>$i WMS</b> $wmsurl<br>";
 		}
 // fetch image in GD and overlay to bg
-		$fgn = imagecreatefrompng($wmsurl);
+		$fgn = imagecreatefrompng_ex($wmsurl);
 		imagealphablending($fgn,true);
 		$trfg = imagecolortransparent($fgn);
 		$xrfg = $trfg & 0x7fffffff;
@@ -326,7 +356,7 @@ else
 				$legurl = legurlst($gshost,$userlayer,$userlayervp,$sty,30);
 		}
 
-		$legn = imagecreatefrompng($legurl);
+		$legn = imagecreatefrompng_ex($legurl);
 		$size = imagesx($legn) . 'x' . imagesy($legn);
 		if ($debug) {
 			echo "<b>$i LEG_URL</b> $legurl<br>";

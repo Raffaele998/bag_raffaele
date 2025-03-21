@@ -31,6 +31,7 @@ export function isType(type: number, expected: number): boolean;
  * @property {Set<string>} properties Properties referenced with the 'get' operator.
  * @property {boolean} featureId The style uses the feature id.
  * @property {boolean} geometryType The style uses the feature geometry type.
+ * @property {import("../style/flat.js").FlatStyle|import("../style/webgl.js").WebGLStyle} style The style being parsed
  */
 /**
  * @return {ParsingContext} A new parsing context.
@@ -41,17 +42,17 @@ export function newParsingContext(): ParsingContext;
  */
 /**
  * @param {EncodedExpression} encoded The encoded expression.
- * @param {number} expectedType The expected type.
  * @param {ParsingContext} context The parsing context.
+ * @param {number} [typeHint] Optional type hint
  * @return {Expression} The parsed expression result.
  */
-export function parse(encoded: EncodedExpression, expectedType: number, context: ParsingContext): Expression;
+export function parse(encoded: EncodedExpression, context: ParsingContext, typeHint?: number | undefined): Expression;
 /**
  * Returns a simplified geometry type suited for the `geometry-type` operator
  * @param {import('../geom/Geometry.js').default|import('../render/Feature.js').default} geometry Geometry object
  * @return {'Point'|'LineString'|'Polygon'|''} Simplified geometry type; empty string of no geometry found
  */
-export function computeGeometryType(geometry: import("../geom/Geometry.js").default | import("../render/Feature.js").default): "Point" | "LineString" | "Polygon" | "";
+export function computeGeometryType(geometry: import('../geom/Geometry.js').default | import('../render/Feature.js').default): 'Point' | 'LineString' | 'Polygon' | '';
 export const NoneType: 0;
 export const BooleanType: number;
 export const NumberType: number;
@@ -107,13 +108,19 @@ export type ParsingContext = {
      * The style uses the feature geometry type.
      */
     geometryType: boolean;
+    /**
+     * The style being parsed
+     */
+    style: import("../style/flat.js").FlatStyle | import("../style/webgl.js").WebGLStyle;
 };
 export type EncodedExpression = LiteralValue | any[];
 /**
- * An argument validator applies various checks to an encoded expression arguments and
- * returns the parsed arguments if any.  The second argument is the return type of the call expression.
+ * An argument validator applies various checks to an encoded expression arguments
+ * Returns the parsed arguments if any.
+ * Third argument is the array of parsed arguments from previous validators
+ * Fourth argument is an optional type hint
  */
-export type ArgValidator = (arg0: Array<EncodedExpression>, arg1: number, arg2: ParsingContext) => Array<Expression> | void;
+export type ArgValidator = (arg0: Array<EncodedExpression>, arg1: ParsingContext, arg2: Array<Expression>, arg3: number | null) => Array<Expression> | void;
 /**
  * Base type used for literal style parameters; can be a number literal or the output of an operator,
  * which in turns takes {@link import ("./expression.js").ExpressionValue} arguments.
@@ -128,9 +135,9 @@ export type ArgValidator = (arg0: Array<EncodedExpression>, arg1: number, arg2: 
  *     of bands, depending on the underlying data source and
  *     {@link import ("../source/GeoTIFF.js").Options configuration}. `xOffset` and `yOffset` are optional
  *     and allow specifying pixel offsets for x and y. This is used for sampling data from neighboring pixels (WebGL only).
- *   * `['get', attributeName]` fetches a feature property value, similar to `feature.get('attributeName')`.
- *   * `['get', attributeName, keyOrArrayIndex, ...]` (Canvas only) Access nested properties and array items of a
- *     feature property. The result is `undefined` when there is nothing at the specified key or index.
+ *   * `['get', 'attributeName', typeHint]` fetches a feature property value, similar to `feature.get('attributeName')`
+ *     A type hint can optionally be specified, in case the resulting expression contains a type ambiguity which
+ *     will make it invalid. Type hints can be one of: 'string', 'color', 'number', 'boolean', 'number[]'
  *   * `['geometry-type']` returns a feature's geometry type as string, either: 'LineString', 'Point' or 'Polygon'
  *     `Multi*` values are returned as their singular equivalent
  *     `Circle` geometries are returned as 'Polygon'
@@ -139,9 +146,6 @@ export type ArgValidator = (arg0: Array<EncodedExpression>, arg1: number, arg2: 
  *   * `['time']` The time in seconds since the creation of the layer (WebGL only).
  *   * `['var', 'varName']` fetches a value from the style variables; will throw an error if that variable is undefined
  *   * `['zoom']` The current zoom level (WebGL only).
- *   * `['line-metric']` returns the M component of the current point on a line (WebGL only); in case where the geometry layout of the line
- *      does not contain an M component (e.g. XY or XYZ), 0 is returned; 0 is also returned for geometries other than lines.
- *      Please note that the M component will be linearly interpolated between the two points composing a segment.
  *
  * * Math operators:
  *   * `['*', value1, value2, ...]` multiplies the values (either numbers or colors)
@@ -196,8 +200,6 @@ export type ArgValidator = (arg0: Array<EncodedExpression>, arg1: number, arg2: 
  *   * `['!', value1]` returns `false` if `value1` is `true` or greater than `0`, or `true` otherwise.
  *   * `['all', value1, value2, ...]` returns `true` if all the inputs are `true`, `false` otherwise.
  *   * `['any', value1, value2, ...]` returns `true` if any of the inputs are `true`, `false` otherwise.
- *   * `['has', attributeName, keyOrArrayIndex, ...]` returns `true` if feature properties include the (nested) key `attributeName`,
- *     `false` otherwise.
  *   * `['between', value1, value2, value3]` returns `true` if `value1` is contained between `value2` and `value3`
  *     (inclusively), or `false` otherwise.
  *   * `['in', needle, haystack]` returns `true` if `needle` is found in `haystack`, and
@@ -234,7 +236,7 @@ export type ArgValidator = (arg0: Array<EncodedExpression>, arg1: number, arg2: 
 export type ExpressionValue = Array<any> | import("../color.js").Color | string | number | boolean;
 export type LiteralValue = boolean | number | string | Array<number>;
 /**
- * Second argument is the expected type.
+ * Third argument is a type hint
  */
-export type Parser = (arg0: any[], arg1: number, arg2: ParsingContext) => Expression;
+export type Parser = (arg0: any[], arg1: ParsingContext, arg2: number) => Expression;
 //# sourceMappingURL=expression.d.ts.map

@@ -4123,6 +4123,7 @@ function MapManager()
                         }
                     }
                     else{
+                        MM._resetToolBar();
                         MM.swipe(null, false);
                         Ext.getCmp('MTEMainSliderOpacity').setDisabled(true);
                         Ext.getCmp('MTEMetaDataButton').setDisabled(true);
@@ -11322,6 +11323,12 @@ function MapManager()
                     case 'gridpanel':
                     case 'grid':
                         v.setTitle(locale[v.locales[0]]);
+                    break;
+                    case 'radiogroup':
+                        v.setFieldLabel(locale[v.locales[0]]);
+                    break;
+                    case 'radiofield':
+                        v.setBoxLabel(locale[v.locales[0]]);
                     break;
                     default:
                         console.info('xtype not in list: '+v.xtype);

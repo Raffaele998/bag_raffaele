@@ -34,7 +34,7 @@ export type TileRepresentationLookup = {
      * Tile representations by zoom level.
      */
     representationsByZ: {
-        [x: number]: Set<AbstractTileRepresentation>;
+        [x: number]: Set<import("../../webgl/BaseTileRepresentation.js").default<import("../../Tile.js").default>>;
     };
 };
 export type Options = {
@@ -73,7 +73,7 @@ export type BaseLayerType = import("../../layer/BaseTile.js").default<any, any>;
  * @template {import("../../webgl/BaseTileRepresentation.js").default<TileType>} TileRepresentation
  * @extends {WebGLLayerRenderer<LayerType>}
  */
-declare class WebGLBaseTileLayerRenderer<LayerType extends BaseLayerType, TileType extends import("../../Tile.js").default, TileRepresentation extends import("../../webgl/BaseTileRepresentation.js").default<TileType>> extends WebGLLayerRenderer<LayerType> {
+declare class WebGLBaseTileLayerRenderer<LayerType extends import("../../layer/BaseTile.js").default<any, any>, TileType extends import("../../Tile.js").default, TileRepresentation extends import("../../webgl/BaseTileRepresentation.js").default<TileType>> extends WebGLLayerRenderer<LayerType> {
     /**
      * @param {LayerType} tileLayer Tile layer.
      * @param {Options} options Options.
@@ -124,12 +124,17 @@ declare class WebGLBaseTileLayerRenderer<LayerType extends BaseLayerType, TileTy
      * @private
      * @type {import("../../proj/Projection.js").default}
      */
-    private renderedProjection_;
+    private projection_;
     /**
      * @param {Options} options Options.
-     * @override
      */
-    override reset(options: Options): void;
+    reset(options: Options): void;
+    /**
+     * @param {TileType} tile Tile.
+     * @return {boolean} Tile is drawable.
+     * @private
+     */
+    private isDrawableTile_;
     /**
      * @abstract
      * @param {import("../../webgl/BaseTileRepresentation.js").TileRepresentationOptions<TileType>} options tile representation options
@@ -185,14 +190,8 @@ declare class WebGLBaseTileLayerRenderer<LayerType extends BaseLayerType, TileTy
      * Render the layer.
      * @param {import("../../Map.js").FrameState} frameState Frame state.
      * @return {HTMLElement} The rendered element.
-     * @override
      */
-    override renderFrame(frameState: import("../../Map.js").FrameState): HTMLElement;
-    /**
-     * @param {import("../../Map.js").FrameState} frameState Frame state.
-     * @protected
-     */
-    protected beforeFinalize(frameState: import("../../Map.js").FrameState): void;
+    renderFrame(frameState: import("../../Map.js").FrameState): HTMLElement;
     /**
      * Look for tiles covering the provided tile coordinate at an alternate
      * zoom level.  Loaded tiles will be added to the provided tile representation lookup.
@@ -205,6 +204,7 @@ declare class WebGLBaseTileLayerRenderer<LayerType extends BaseLayerType, TileTy
      * @private
      */
     private findAltTiles_;
+    clearCache(): void;
 }
 import WebGLLayerRenderer from './Layer.js';
 //# sourceMappingURL=TileLayerBase.d.ts.map

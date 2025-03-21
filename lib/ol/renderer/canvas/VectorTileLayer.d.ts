@@ -3,14 +3,13 @@ export default CanvasVectorTileLayerRenderer;
  * @classdesc
  * Canvas renderer for vector tile layers.
  * @api
- * @extends {CanvasTileLayerRenderer<import("../../layer/VectorTile.js").default<import('../../source/VectorTile.js').default<import('../../Feature.js').FeatureLike>>>}
+ * @extends {CanvasTileLayerRenderer<import("../../layer/VectorTile.js").default>}
  */
-declare class CanvasVectorTileLayerRenderer extends CanvasTileLayerRenderer<import("../../layer/VectorTile.js").default<import("../../source/VectorTile.js").default<import("../../Feature.js").FeatureLike>, import("../../Feature.js").FeatureLike>> {
+declare class CanvasVectorTileLayerRenderer extends CanvasTileLayerRenderer<import("../../layer/VectorTile.js").default<any>> {
     /**
      * @param {import("../../layer/VectorTile.js").default} layer VectorTile layer.
-     * @param {import("./TileLayer.js").Options} options Options.
      */
-    constructor(layer: import("../../layer/VectorTile.js").default, options: import("./TileLayer.js").Options);
+    constructor(layer: import("../../layer/VectorTile.js").default<any>);
     /** @private */
     private boundHandleStyleImageChange_;
     /**
@@ -45,16 +44,20 @@ declare class CanvasVectorTileLayerRenderer extends CanvasTileLayerRenderer<impo
     private tileClipContexts_;
     /**
      * @param {import("../../VectorRenderTile.js").default} tile Tile.
-     * @param {import("../../Map.js").FrameState} frameState Frame state.
-     * @param {number} x Left of the tile.
-     * @param {number} y Top of the tile.
-     * @param {number} w Width of the tile.
-     * @param {number} h Height of the tile.
-     * @param {number} gutter Tile gutter.
-     * @param {boolean} transition Apply an alpha transition.
-     * @override
+     * @param {number} pixelRatio Pixel ratio.
+     * @param {import("../../proj/Projection").default} projection Projection.
+     * @return {boolean|undefined} Tile needs to be rendered.
      */
-    override drawTile(tile: import("../../VectorRenderTile.js").default, frameState: import("../../Map.js").FrameState, x: number, y: number, w: number, h: number, gutter: number, transition: boolean): void;
+    prepareTile(tile: import("../../VectorRenderTile.js").default, pixelRatio: number, projection: import("../../proj/Projection").default): boolean | undefined;
+    /**
+     * @param {import("../../VectorRenderTile.js").default} tile Tile.
+     * @return {boolean} Tile is drawable.
+     */
+    isDrawableTile(tile: import("../../VectorRenderTile.js").default): boolean;
+    /**
+     * @inheritDoc
+     */
+    getTileImage(tile: any): any;
     /**
      * @param {import("../../VectorRenderTile.js").default} tile Tile.
      * @param {number} pixelRatio Pixel ratio.
@@ -62,11 +65,6 @@ declare class CanvasVectorTileLayerRenderer extends CanvasTileLayerRenderer<impo
      * @private
      */
     private updateExecutorGroup_;
-    /**
-     * @param {import("../../extent.js").Extent} extent Extent.
-     * @return {Array<import('../../Feature.js').FeatureLike>} Features.
-     */
-    getFeaturesInExtent(extent: import("../../extent.js").Extent): Array<import("../../Feature.js").FeatureLike>;
     /**
      * Handle changes in image style state.
      * @param {import("../../events/Event.js").default} event Image style change event.

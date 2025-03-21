@@ -51,7 +51,7 @@ export type Options = {
  *
  * @api
  */
-declare class WKB extends FeatureFormat<Feature<import("../geom/Geometry.js").default>> {
+declare class WKB extends FeatureFormat<typeof Feature> {
     /**
      * @param {Options} [options] Optional configuration object.
      */
@@ -72,9 +72,8 @@ declare class WKB extends FeatureFormat<Feature<import("../geom/Geometry.js").de
      * @param {import("./Feature.js").ReadOptions} [options] Read options.
      * @return {import("../Feature.js").default} Feature.
      * @api
-     * @override
      */
-    override readFeature(source: string | ArrayBuffer | ArrayBufferView, options?: import("./Feature.js").ReadOptions | undefined): import("../Feature.js").default;
+    readFeature(source: string | ArrayBuffer | ArrayBufferView, options?: import("./Feature.js").ReadOptions | undefined): import("../Feature.js").default;
     /**
      * Read all features from a source.
      *
@@ -82,9 +81,8 @@ declare class WKB extends FeatureFormat<Feature<import("../geom/Geometry.js").de
      * @param {import("./Feature.js").ReadOptions} [options] Read options.
      * @return {Array<import("../Feature.js").default>} Features.
      * @api
-     * @override
      */
-    override readFeatures(source: string | ArrayBuffer | ArrayBufferView, options?: import("./Feature.js").ReadOptions | undefined): Array<import("../Feature.js").default>;
+    readFeatures(source: string | ArrayBuffer | ArrayBufferView, options?: import("./Feature.js").ReadOptions | undefined): Array<import("../Feature.js").default>;
     /**
      * Read a single geometry from a source.
      *
@@ -92,18 +90,16 @@ declare class WKB extends FeatureFormat<Feature<import("../geom/Geometry.js").de
      * @param {import("./Feature.js").ReadOptions} [options] Read options.
      * @return {import("../geom/Geometry.js").default} Geometry.
      * @api
-     * @override
      */
-    override readGeometry(source: string | ArrayBuffer | ArrayBufferView, options?: import("./Feature.js").ReadOptions | undefined): import("../geom/Geometry.js").default;
+    readGeometry(source: string | ArrayBuffer | ArrayBufferView, options?: import("./Feature.js").ReadOptions | undefined): import("../geom/Geometry.js").default;
     /**
      * Read the projection from a source.
      *
      * @param {string|ArrayBuffer|ArrayBufferView} source Source.
      * @return {import("../proj/Projection.js").default|undefined} Projection.
      * @api
-     * @override
      */
-    override readProjection(source: string | ArrayBuffer | ArrayBufferView): import("../proj/Projection.js").default | undefined;
+    readProjection(source: string | ArrayBuffer | ArrayBufferView): import("../proj/Projection.js").default | undefined;
 }
 import Feature from '../Feature.js';
 import FeatureFormat from './Feature.js';

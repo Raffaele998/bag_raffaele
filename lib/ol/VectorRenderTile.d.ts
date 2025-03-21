@@ -34,20 +34,22 @@ declare class VectorRenderTile extends Tile {
      * @param {import("./tilecoord.js").TileCoord} tileCoord Tile coordinate.
      * @param {import("./TileState.js").default} state State.
      * @param {import("./tilecoord.js").TileCoord} urlTileCoord Wrapped tile coordinate for source urls.
-     * @param {function(VectorRenderTile):Array<import("./VectorTile").default>} getSourceTiles Function.
-     * @param {function(VectorRenderTile):void} removeSourceTiles Function.
+     * @param {function(VectorRenderTile):Array<import("./VectorTile").default>} getSourceTiles Function
+     * to get source tiles for this tile.
      */
-    constructor(tileCoord: import("./tilecoord.js").TileCoord, state: any, urlTileCoord: import("./tilecoord.js").TileCoord, getSourceTiles: (arg0: VectorRenderTile) => Array<import("./VectorTile").default<any>>, removeSourceTiles: (arg0: VectorRenderTile) => void);
+    constructor(tileCoord: import("./tilecoord.js").TileCoord, state: any, urlTileCoord: import("./tilecoord.js").TileCoord, getSourceTiles: (arg0: VectorRenderTile) => Array<import("./VectorTile").default>);
     /**
      * @private
-     * @type {CanvasRenderingContext2D|null}
+     * @type {!Object<string, CanvasRenderingContext2D>}
      */
     private context_;
     /**
-     * Executor groups. Read/written by the renderer.
-     * @type {Array<import("./render/canvas/ExecutorGroup.js").default>}
+     * Executor groups by layer uid. Entries are read/written by the renderer.
+     * @type {Object<string, Array<import("./render/canvas/ExecutorGroup.js").default>>}
      */
-    executorGroups: Array<import("./render/canvas/ExecutorGroup.js").default>;
+    executorGroups: {
+        [x: string]: Array<import("./render/canvas/ExecutorGroup.js").default>;
+    };
     /**
      * Number of loading source tiles. Read/written by the source.
      * @type {number}
@@ -67,7 +69,7 @@ declare class VectorRenderTile extends Tile {
     /**
      * @type {Array<import("./VectorTile.js").default>}
      */
-    sourceTiles: Array<import("./VectorTile").default<any>>;
+    sourceTiles: Array<import("./VectorTile.js").default>;
     /**
      * @type {Object<string, boolean>}
      */
@@ -81,29 +83,27 @@ declare class VectorRenderTile extends Tile {
     /**
      * @type {!function():Array<import("./VectorTile.js").default>}
      */
-    getSourceTiles: () => Array<import("./VectorTile").default<any>>;
-    /**
-     * @type {!function(VectorRenderTile):void}
-     * @private
-     */
-    private removeSourceTiles_;
+    getSourceTiles: () => Array<import("./VectorTile.js").default>;
     /**
      * @type {import("./tilecoord.js").TileCoord}
      */
     wrappedTileCoord: import("./tilecoord.js").TileCoord;
     /**
+     * @param {import("./layer/Layer.js").default} layer Layer.
      * @return {CanvasRenderingContext2D} The rendering context.
      */
-    getContext(): CanvasRenderingContext2D;
+    getContext(layer: import("./layer/Layer.js").default): CanvasRenderingContext2D;
     /**
-     * @return {boolean} Tile has a rendering context.
+     * @param {import("./layer/Layer.js").default} layer Layer.
+     * @return {boolean} Tile has a rendering context for the given layer.
      */
-    hasContext(): boolean;
+    hasContext(layer: import("./layer/Layer.js").default): boolean;
     /**
      * Get the Canvas for this tile.
+     * @param {import("./layer/Layer.js").default} layer Layer.
      * @return {HTMLCanvasElement} Canvas.
      */
-    getImage(): HTMLCanvasElement;
+    getImage(layer: import("./layer/Layer.js").default): HTMLCanvasElement;
     /**
      * @param {import("./layer/Layer.js").default} layer Layer.
      * @return {ReplayState} The replay state.

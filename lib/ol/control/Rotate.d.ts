@@ -75,10 +75,7 @@ declare class Rotate extends Control {
      * @private
      */
     private label_;
-    /**
-     * @private
-     */
-    private callResetNorth_;
+    callResetNorth_: (() => void) | undefined;
     /**
      * @type {number}
      * @private

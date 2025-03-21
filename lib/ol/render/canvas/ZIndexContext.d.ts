@@ -22,10 +22,9 @@ declare class ZIndexContext {
      */
     private offset_;
     /**
-     * @private
      * @type {ZIndexContextProxy}
      */
-    private context_;
+    context_: ZIndexContextProxy;
     /**
      * @private
      * @param {...*} args Args.

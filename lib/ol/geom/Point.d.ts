@@ -15,16 +15,14 @@ declare class Point extends SimpleGeometry {
      * Make a complete copy of the geometry.
      * @return {!Point} Clone.
      * @api
-     * @override
      */
-    override clone(): Point;
+    clone(): Point;
     /**
      * Return the coordinate of the point.
      * @return {import("../coordinate.js").Coordinate} Coordinates.
      * @api
-     * @override
      */
-    override getCoordinates(): import("../coordinate.js").Coordinate;
+    getCoordinates(): import("../coordinate.js").Coordinate;
 }
 import SimpleGeometry from './SimpleGeometry.js';
 //# sourceMappingURL=Point.d.ts.map

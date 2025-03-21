@@ -1,12 +1,12 @@
 export default MVT;
-export type Options<FeatureType extends import("../Feature.js").FeatureLike = RenderFeature> = {
+export type Options<FeatureClassToFeature extends import("../Feature.js").FeatureClass> = {
     /**
      * Class for features returned by
      * {@link module :ol/format/MVT~MVT#readFeatures}. Set to {@link module :ol/Feature~Feature} to get full editing and geometry
      * support at the cost of decreased rendering performance. The default is
      * {@link module :ol/render/Feature~RenderFeature}, which is optimized for rendering and hit detection.
      */
-    featureClass?: import("./Feature.js").FeatureToFeatureClass<FeatureType> | undefined;
+    featureClass?: FeatureClassToFeature | undefined;
     /**
      * Geometry name to use when creating features.
      */
@@ -26,9 +26,9 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = Re
     idProperty?: string | undefined;
 };
 /**
- * @template {import("../Feature.js").FeatureLike} [FeatureType=import("../render/Feature.js").default]
+ * @template {import("../Feature.js").FeatureClass} FeatureClassToFeature
  * @typedef {Object} Options
- * @property {import('./Feature.js').FeatureToFeatureClass<FeatureType>} [featureClass] Class for features returned by
+ * @property {FeatureClassToFeature} [featureClass] Class for features returned by
  * {@link module:ol/format/MVT~MVT#readFeatures}. Set to {@link module:ol/Feature~Feature} to get full editing and geometry
  * support at the cost of decreased rendering performance. The default is
  * {@link module:ol/render/Feature~RenderFeature}, which is optimized for rendering and hit detection.
@@ -42,15 +42,15 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = Re
  * @classdesc
  * Feature format for reading data in the Mapbox MVT format.
  *
- * @template {import('../Feature.js').FeatureLike} [FeatureType=RenderFeature]
- * @extends {FeatureFormat<FeatureType>}
+ * @template {import('../Feature.js').FeatureClass} [T=typeof import("../render/Feature.js").default]
+ * @extends {FeatureFormat<T>}
  * @api
  */
-declare class MVT<FeatureType extends import("../Feature.js").FeatureLike = RenderFeature> extends FeatureFormat<FeatureType> {
+declare class MVT<T extends import("../Feature.js").FeatureClass = typeof RenderFeature> extends FeatureFormat<T> {
     /**
-     * @param {Options<FeatureType>} [options] Options.
+     * @param {Options<T>} [options] Options.
      */
-    constructor(options?: Options<FeatureType> | undefined);
+    constructor(options?: Options<T> | undefined);
     /**
      * @private
      * @type {string|undefined}
@@ -86,7 +86,7 @@ declare class MVT<FeatureType extends import("../Feature.js").FeatureLike = Rend
      * @param {PBF} pbf PBF
      * @param {Object} rawFeature Raw Mapbox feature.
      * @param {import("./Feature.js").ReadOptions} options Read options.
-     * @return {FeatureType|null} Feature.
+     * @return {import("../Feature.js").FeatureLike|null} Feature.
      */
     private createFeature_;
     /**
@@ -94,20 +94,18 @@ declare class MVT<FeatureType extends import("../Feature.js").FeatureLike = Rend
      *
      * @param {ArrayBuffer} source Source.
      * @param {import("./Feature.js").ReadOptions} [options] Read options.
-     * @return {Array<FeatureType>} Features.
+     * @return {Array<import('./Feature.js').FeatureClassToFeature<T>>} Features.
      * @api
-     * @override
      */
-    override readFeatures(source: ArrayBuffer, options?: import("./Feature.js").ReadOptions | undefined): Array<FeatureType>;
+    readFeatures(source: ArrayBuffer, options?: import("./Feature.js").ReadOptions | undefined): Array<import('./Feature.js').FeatureClassToFeature<T>>;
     /**
      * Read the projection from the source.
      *
      * @param {Document|Element|Object|string} source Source.
      * @return {import("../proj/Projection.js").default} Projection.
      * @api
-     * @override
      */
-    override readProjection(source: Document | Element | any | string): import("../proj/Projection.js").default;
+    readProjection(source: Document | Element | any | string): import("../proj/Projection.js").default;
     /**
      * Sets the layers that features will be read from.
      * @param {Array<string>} layers Layers.

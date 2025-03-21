@@ -527,16 +527,21 @@ function myProvider(options) {
  * @return {void} This function does not return anything.
  */
 function chkEditableLayers(datasets) {
-    for (var i = 0; i < datasets.length; i++) {
-        for (var j = 0; j < datasets[i].items.length; j++) {
-            if ((datasets[i].items[j].type == 'tsvector') || (datasets[i].items[j].type == 'vector')) {
-                if (datasets[i].items[j].edit != undefined) {
-                    if (datasets[i].items[j].edit.editable == true) {
-                        drawOnUserLayer = false;
+    try{
+        for (var i = 0; i < datasets.length; i++) {
+            for (var j = 0; j < datasets[i].items.length; j++) {
+                if ((datasets[i].items[j].type == 'tsvector') || (datasets[i].items[j].type == 'vector')) {
+                    if (datasets[i].items[j].edit != undefined) {
+                        if (datasets[i].items[j].edit.editable == true) {
+                            drawOnUserLayer = false;
+                        }
                     }
                 }
             }
         }
+    }
+    catch(e){
+        console.error(e);
     }
 }
 

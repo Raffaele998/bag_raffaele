@@ -1,12 +1,11 @@
 /**
  * Sets the loader for a tile.
- * @template {import("../Feature.js").FeatureLike} [FeatureType=import("../render/Feature.js").default]
- * @param {import("../VectorTile.js").default<FeatureType>} tile Vector tile.
+ * @param {import("../VectorTile.js").default} tile Vector tile.
  * @param {string} url URL.
  */
-export function defaultLoadFunction<FeatureType extends import("../Feature.js").FeatureLike = import("../render/Feature.js").default>(tile: import("../VectorTile.js").default<FeatureType>, url: string): void;
+export function defaultLoadFunction(tile: import("../VectorTile.js").default, url: string): void;
 export default VectorTile;
-export type Options<FeatureType extends import("../Feature.js").FeatureLike = import("../render/Feature.js").default> = {
+export type Options<FeatureType extends import("../Feature.js").FeatureLike> = {
     /**
      * Attributions.
      */
@@ -26,7 +25,7 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = im
     /**
      * Feature format for tiles. Used and required by the default.
      */
-    format?: import("../format/Feature.js").default<FeatureType> | undefined;
+    format?: import("../format/Feature.js").default<import("../format/Feature.js").FeatureToFeatureClass<FeatureType>> | undefined;
     /**
      * This source may have overlapping geometries. Setting this
      * to `false` (e.g. for sources with polygons that represent administrative
@@ -43,7 +42,7 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = im
      */
     state?: import("./Source.js").State | undefined;
     /**
-     * Class used to instantiate tiles.
+     * Class used to instantiate image tiles.
      * Default is {@link module :ol/VectorTile~VectorTile}.
      */
     tileClass?: typeof Tile | undefined;
@@ -131,20 +130,20 @@ export type Options<FeatureType extends import("../Feature.js").FeatureLike = im
     zDirection?: number | import("../array.js").NearestDirectionFunction | undefined;
 };
 /**
- * @template {import("../Feature.js").FeatureLike} [FeatureType=import("../render/Feature.js").default]
+ * @template {import("../Feature.js").FeatureLike} FeatureType
  * @typedef {Object} Options
  * @property {import("./Source.js").AttributionLike} [attributions] Attributions.
  * @property {boolean} [attributionsCollapsible=true] Attributions are collapsible.
  * @property {number} [cacheSize] Initial tile cache size. Will auto-grow to hold at least twice the number of tiles in the viewport.
  * @property {import("../extent.js").Extent} [extent] Extent.
- * @property {import("../format/Feature.js").default<FeatureType>} [format] Feature format for tiles. Used and required by the default.
+ * @property {import("../format/Feature.js").default<import("../format/Feature.js").FeatureToFeatureClass<FeatureType>>} [format] Feature format for tiles. Used and required by the default.
  * @property {boolean} [overlaps=true] This source may have overlapping geometries. Setting this
  * to `false` (e.g. for sources with polygons that represent administrative
  * boundaries or TopoJSON sources) allows the renderer to optimise fill and
  * stroke operations.
  * @property {import("../proj.js").ProjectionLike} [projection='EPSG:3857'] Projection of the tile grid.
  * @property {import("./Source.js").State} [state] Source state.
- * @property {typeof import("../VectorTile.js").default} [tileClass] Class used to instantiate tiles.
+ * @property {typeof import("../VectorTile.js").default} [tileClass] Class used to instantiate image tiles.
  * Default is {@link module:ol/VectorTile~VectorTile}.
  * @property {number} [maxZoom=22] Optional max zoom level. Not used if `tileGrid` is provided.
  * @property {number} [minZoom] Optional min zoom level. Not used if `tileGrid` is provided.
@@ -216,20 +215,14 @@ declare class VectorTile<FeatureType extends import("../Feature.js").FeatureLike
     constructor(options: Options<FeatureType>);
     /**
      * @private
-     * @type {import("../format/Feature.js").default<FeatureType>|null}
+     * @type {import("../format/Feature.js").default<import("../format/Feature.js").FeatureToFeatureClass<FeatureType>>|null}
      */
     private format_;
     /**
-     * @type {Object<string, Array<string>>}
      * @private
+     * @type {TileCache}
      */
-    private tileKeysBySourceTileUrl_;
-    /**
-     @type {Object<string, Tile<FeatureType>>}
-     */
-    sourceTiles_: {
-        [x: string]: Tile<FeatureType>;
-    };
+    private sourceTileCache;
     /**
      * @private
      * @type {boolean}
@@ -239,12 +232,25 @@ declare class VectorTile<FeatureType extends import("../Feature.js").FeatureLike
      * @protected
      * @type {typeof import("../VectorTile.js").default}
      */
-    protected tileClass: typeof Tile;
+    protected tileClass: typeof import("../VectorTile.js").default;
     /**
      * @private
      * @type {Object<string, import("../tilegrid/TileGrid.js").default>}
      */
     private tileGrids_;
+    /**
+     * Get features whose bounding box intersects the provided extent. Only features for cached
+     * tiles for the last rendered zoom level are available in the source. So this method is only
+     * suitable for requesting tiles for extents that are currently rendered.
+     *
+     * Features are returned in random tile order and as they are included in the tiles. This means
+     * they can be clipped, duplicated across tiles, and simplified to the render resolution.
+     *
+     * @param {import("../extent.js").Extent} extent Extent.
+     * @return {Array<FeatureType>} Features.
+     * @api
+     */
+    getFeaturesInExtent(extent: import("../extent.js").Extent): Array<FeatureType>;
     /**
      * @return {boolean} The source can have overlapping geometries.
      */
@@ -252,14 +258,10 @@ declare class VectorTile<FeatureType extends import("../Feature.js").FeatureLike
     /**
      * @param {number} pixelRatio Pixel ratio.
      * @param {import("../proj/Projection").default} projection Projection.
-     * @param {VectorRenderTile} tile Vector render tile.
+     * @param {VectorRenderTile} tile Vector image tile.
      * @return {Array<import("../VectorTile").default>} Tile keys.
      */
-    getSourceTiles(pixelRatio: number, projection: import("../proj/Projection").default, tile: VectorRenderTile): Array<Tile<any>>;
-    /**
-     * @param {VectorRenderTile} tile Vector render tile.
-     */
-    removeSourceTiles(tile: VectorRenderTile): void;
+    getSourceTiles(pixelRatio: number, projection: import("../proj/Projection").default, tile: VectorRenderTile): Array<import("../VectorTile").default>;
     /**
      * @param {number} z Tile coordinate z.
      * @param {number} x Tile coordinate x.
@@ -267,9 +269,8 @@ declare class VectorTile<FeatureType extends import("../Feature.js").FeatureLike
      * @param {number} pixelRatio Pixel ratio.
      * @param {import("../proj/Projection.js").default} projection Projection.
      * @return {!VectorRenderTile} Tile.
-     * @override
      */
-    override getTile(z: number, x: number, y: number, pixelRatio: number, projection: import("../proj/Projection.js").default): VectorRenderTile;
+    getTile(z: number, x: number, y: number, pixelRatio: number, projection: import("../proj/Projection.js").default): VectorRenderTile;
 }
 import Tile from '../VectorTile.js';
 import TileGrid from '../tilegrid/TileGrid.js';

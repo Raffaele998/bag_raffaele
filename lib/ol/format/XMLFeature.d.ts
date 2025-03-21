@@ -7,7 +7,7 @@ export default XMLFeature;
  *
  * @abstract
  */
-declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<import("../geom/Geometry.js").default>> {
+declare class XMLFeature extends FeatureFormat<typeof import("../Feature.js").default> {
     constructor();
     /**
      * @type {XMLSerializer}
@@ -21,9 +21,8 @@ declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<i
      * @param {import("./Feature.js").ReadOptions} [options] Read options.
      * @return {import("../Feature.js").default} Feature.
      * @api
-     * @override
      */
-    override readFeature(source: Document | Element | any | string, options?: import("../format/Feature.js").ReadOptions | undefined): import("../Feature.js").default;
+    readFeature(source: Document | Element | any | string, options?: import("../format/Feature.js").ReadOptions | undefined): import("../Feature.js").default;
     /**
      * @param {Document} doc Document.
      * @param {import("./Feature.js").ReadOptions} [options] Options.
@@ -36,6 +35,15 @@ declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<i
      * @return {import("../Feature.js").default} Feature.
      */
     readFeatureFromNode(node: Element, options?: import("../format/Feature.js").ReadOptions | undefined): import("../Feature.js").default;
+    /**
+     * Read all features from a feature collection.
+     *
+     * @param {Document|Element|Object|string} source Source.
+     * @param {import("./Feature.js").ReadOptions} [options] Options.
+     * @return {Array<import("../Feature.js").default>} Features.
+     * @api
+     */
+    readFeatures(source: Document | Element | any | string, options?: import("../format/Feature.js").ReadOptions | undefined): Array<import("../Feature.js").default>;
     /**
      * @param {Document} doc Document.
      * @param {import("./Feature.js").ReadOptions} [options] Options.
@@ -71,9 +79,8 @@ declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<i
      * @param {Document|Element|Object|string} source Source.
      * @return {import("../proj/Projection.js").default} Projection.
      * @api
-     * @override
      */
-    override readProjection(source: Document | Element | any | string): import("../proj/Projection.js").default;
+    readProjection(source: Document | Element | any | string): import("../proj/Projection.js").default;
     /**
      * @param {Document} doc Document.
      * @protected
@@ -92,9 +99,8 @@ declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<i
      * @param {import("../Feature.js").default} feature Feature.
      * @param {import("./Feature.js").WriteOptions} [options] Write options.
      * @return {string} Encoded feature.
-     * @override
      */
-    override writeFeature(feature: import("../Feature.js").default, options?: import("../format/Feature.js").WriteOptions | undefined): string;
+    writeFeature(feature: import("../Feature.js").default, options?: import("../format/Feature.js").WriteOptions | undefined): string;
     /**
      * @param {import("../Feature.js").default} feature Feature.
      * @param {import("./Feature.js").WriteOptions} [options] Options.
@@ -109,9 +115,8 @@ declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<i
      * @param {import("./Feature.js").WriteOptions} [options] Write options.
      * @return {string} Result.
      * @api
-     * @override
      */
-    override writeFeatures(features: Array<import("../Feature.js").default>, options?: import("../format/Feature.js").WriteOptions | undefined): string;
+    writeFeatures(features: Array<import("../Feature.js").default>, options?: import("../format/Feature.js").WriteOptions | undefined): string;
     /**
      * @param {Array<import("../Feature.js").default>} features Features.
      * @param {import("./Feature.js").WriteOptions} [options] Options.
@@ -124,9 +129,8 @@ declare class XMLFeature extends FeatureFormat<import("../Feature.js").default<i
      * @param {import("../geom/Geometry.js").default} geometry Geometry.
      * @param {import("./Feature.js").WriteOptions} [options] Write options.
      * @return {string} Encoded geometry.
-     * @override
      */
-    override writeGeometry(geometry: import("../geom/Geometry.js").default, options?: import("../format/Feature.js").WriteOptions | undefined): string;
+    writeGeometry(geometry: import("../geom/Geometry.js").default, options?: import("../format/Feature.js").WriteOptions | undefined): string;
     /**
      * @param {import("../geom/Geometry.js").default} geometry Geometry.
      * @param {import("./Feature.js").WriteOptions} [options] Options.

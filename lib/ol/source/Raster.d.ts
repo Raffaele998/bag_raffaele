@@ -1,4 +1,11 @@
 /**
+ * @param {Uint8ClampedArray} data Image data.
+ * @param {number} width Number of columns.
+ * @param {number} height Number of rows.
+ * @return {ImageData} Image data.
+ */
+export function newImageData(data: Uint8ClampedArray, width: number, height: number): ImageData;
+/**
  * @typedef {function(Error, ImageData, (Object|Array<Object>)): void} JobCallback
  */
 /**
@@ -24,41 +31,25 @@ export class Processor extends Disposable {
      * @param {ProcessorOptions} config Configuration.
      */
     constructor(config: ProcessorOptions);
-    /**
-     * @type {boolean}
-     * @private
-     */
-    private imageOps_;
-    /**
-     * @type {Array<Worker>}
-     * @private
-     */
-    private workers_;
+    _imageOps: boolean;
+    _workers: Worker[];
     /**
      * @type {Array<Job>}
      * @private
      */
-    private queue_;
-    /**
-     * @type {number}
-     * @private
-     */
-    private maxQueueLength_;
-    /**
-     * @type {number}
-     * @private
-     */
-    private running_;
+    private _queue;
+    _maxQueueLength: number;
+    _running: number;
     /**
      * @type {Object<number, any>}
      * @private
      */
-    private dataLookup_;
+    private _dataLookup;
     /**
-     * @type {Job|null}
+     * @type {Job}
      * @private
      */
-    private job_;
+    private _job;
     /**
      * Run operation on input data.
      * @param {Array<ImageData>} inputs Array of image data.
@@ -73,22 +64,22 @@ export class Processor extends Disposable {
      * Add a job to the queue.
      * @param {Job} job The job.
      */
-    enqueue_(job: Job): void;
+    _enqueue(job: Job): void;
     /**
      * Dispatch a job.
      */
-    dispatch_(): void;
+    _dispatch(): void;
     /**
      * Handle messages from the worker.
      * @param {number} index The worker index.
      * @param {MessageEvent} event The message event.
      */
-    onWorkerMessage_(index: number, event: MessageEvent): void;
+    _onWorkerMessage(index: number, event: MessageEvent): void;
     /**
      * Resolve a job.  If there are no more worker threads, the processor callback
      * will be called.
      */
-    resolveJob_(): void;
+    _resolveJob(): void;
 }
 /**
  * @typedef {'pixel' | 'image'} RasterOperationType
@@ -217,8 +208,8 @@ export type Operation = (arg0: (Array<Array<number>> | Array<ImageData>), arg1: 
 /**
  * Raster operation type. Supported values are `'pixel'` and `'image'`.
  */
-export type RasterOperationType = "pixel" | "image";
-export type RasterSourceEventTypes = import("./Image.js").ImageSourceEventTypes | "beforeoperations" | "afteroperations";
+export type RasterOperationType = 'pixel' | 'image';
+export type RasterSourceEventTypes = import("./Image.js").ImageSourceEventTypes | 'beforeoperations' | 'afteroperations';
 export type Options = {
     /**
      * Input
@@ -341,11 +332,8 @@ declare class RasterSource extends ImageSource {
      * @type {Array<import("../layer/Layer.js").default>}
      */
     private layers_;
-    /**
-     * @private
-     * @type {boolean}
-     */
-    private useResolutions_;
+    /** @type {boolean} */
+    useResolutions_: boolean;
     /**
      * @private
      * @type {import("../TileQueue.js").default}
@@ -366,9 +354,8 @@ declare class RasterSource extends ImageSource {
     /**
      * The most recently rendered revision.
      * @type {number}
-     * @private
      */
-    private renderedRevision_;
+    renderedRevision_: number;
     /**
      * @private
      * @type {import("../Map.js").FrameState}
@@ -403,9 +390,8 @@ declare class RasterSource extends ImageSource {
      * @param {number} pixelRatio Pixel ratio.
      * @param {import("../proj/Projection.js").default} projection Projection.
      * @return {import("../ImageCanvas.js").default} Single image.
-     * @override
      */
-    override getImage(extent: import("../extent.js").Extent, resolution: number, pixelRatio: number, projection: import("../proj/Projection.js").default): import("../ImageCanvas.js").default;
+    getImage(extent: import("../extent.js").Extent, resolution: number, pixelRatio: number, projection: import("../proj/Projection.js").default): import("../ImageCanvas.js").default;
     /**
      * Start processing source data.
      * @private
@@ -423,9 +409,8 @@ declare class RasterSource extends ImageSource {
     /**
      * @param {import("../proj/Projection").default} [projection] Projection.
      * @return {Array<number>|null} Resolutions.
-     * @override
      */
-    override getResolutions(projection?: import("../proj/Projection.js").default | undefined): Array<number> | null;
+    getResolutions(projection?: import("../proj/Projection.js").default | undefined): Array<number> | null;
 }
 import ImageSource from './Image.js';
 //# sourceMappingURL=Raster.d.ts.map

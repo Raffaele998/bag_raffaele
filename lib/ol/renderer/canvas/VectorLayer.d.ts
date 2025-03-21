@@ -8,19 +8,17 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
     /**
      * @param {import("../../layer/BaseVector.js").default} vectorLayer Vector layer.
      */
-    constructor(vectorLayer: import("../../layer/BaseVector.js").default<any, any, any>);
+    constructor(vectorLayer: import("../../layer/BaseVector.js").default<any, any>);
     /** @private */
     private boundHandleStyleImageChange_;
     /**
-     * @private
      * @type {boolean}
      */
-    private animatingOrInteracting_;
+    animatingOrInteracting_: boolean;
     /**
-     * @private
      * @type {ImageData|null}
      */
-    private hitDetectionImageData_;
+    hitDetectionImageData_: ImageData | null;
     /**
      * @private
      * @type {boolean}
@@ -131,9 +129,8 @@ declare class CanvasVectorLayerRenderer extends CanvasLayerRenderer<any> {
      * @param {import("../../pixel.js").Pixel} pixel Pixel.
      * @return {Promise<Array<import("../../Feature").default>>} Promise
      * that resolves with an array of features.
-     * @override
      */
-    override getFeatures(pixel: import("../../pixel.js").Pixel): Promise<Array<import("../../Feature").default>>;
+    getFeatures(pixel: import("../../pixel.js").Pixel): Promise<Array<import("../../Feature").default>>;
     /**
      * Handle changes in image style state.
      * @param {import("../../events/Event.js").default} event Image style change event.

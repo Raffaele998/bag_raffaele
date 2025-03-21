@@ -1,33 +1,55 @@
 export default RBush;
-export type Entry<T> = import("rbush").BBox & {
-    value: T;
+export type Entry = {
+    /**
+     * MinX.
+     */
+    minX: number;
+    /**
+     * MinY.
+     */
+    minY: number;
+    /**
+     * MaxX.
+     */
+    maxX: number;
+    /**
+     * MaxY.
+     */
+    maxY: number;
+    /**
+     * Value.
+     */
+    value?: any;
 };
 /**
- * @typedef {import("rbush").BBox & {value: T}} Entry
- * @template T
+ * @typedef {Object} Entry
+ * @property {number} minX MinX.
+ * @property {number} minY MinY.
+ * @property {number} maxX MaxX.
+ * @property {number} maxY MaxY.
+ * @property {Object} [value] Value.
  */
 /**
  * @classdesc
  * Wrapper around the RBush by Vladimir Agafonkin.
  * See https://github.com/mourner/rbush.
  *
- * @template {Object} T
+ * @template T
  */
-declare class RBush<T extends unknown> {
+declare class RBush<T> {
     /**
      * @param {number} [maxEntries] Max entries.
      */
     constructor(maxEntries?: number | undefined);
     /**
      * @private
-     * @type {RBush_<Entry<T>>}
      */
     private rbush_;
     /**
      * A mapping between the objects added to this rbush wrapper
      * and the objects that are actually added to the internal rbush.
      * @private
-     * @type {Object<string, Entry<T>>}
+     * @type {Object<string, Entry>}
      */
     private items_;
     /**
@@ -101,8 +123,8 @@ declare class RBush<T extends unknown> {
      */
     getExtent(extent?: import("../extent.js").Extent | undefined): import("../extent.js").Extent;
     /**
-     * @param {RBush<T>} rbush R-Tree.
+     * @param {RBush} rbush R-Tree.
      */
-    concat(rbush: RBush<T>): void;
+    concat(rbush: RBush<any>): void;
 }
 //# sourceMappingURL=RBush.d.ts.map

@@ -340,4 +340,6 @@ changeLOG:
         Aggiunto il plugin publishLayer fisso nella directory dei plugin
     20241223
         Aggiunta la possibilità di creare un nuovo dataset da parte dell'utente (è sempre necessario il un plugin specifico ad esempio puglishLayer).
+    20250321
+        Aggiornato openLayers
         

@@ -22,16 +22,14 @@ declare class MultiPoint extends SimpleGeometry {
      * Make a complete copy of the geometry.
      * @return {!MultiPoint} Clone.
      * @api
-     * @override
      */
-    override clone(): MultiPoint;
+    clone(): MultiPoint;
     /**
      * Return the coordinates of the multipoint.
      * @return {Array<import("../coordinate.js").Coordinate>} Coordinates.
      * @api
-     * @override
      */
-    override getCoordinates(): Array<import("../coordinate.js").Coordinate>;
+    getCoordinates(): Array<import("../coordinate.js").Coordinate>;
     /**
      * Return the point at the specified index.
      * @param {number} index Index.
@@ -50,9 +48,8 @@ declare class MultiPoint extends SimpleGeometry {
      * @param {!Array<import("../coordinate.js").Coordinate>} coordinates Coordinates.
      * @param {import("./Geometry.js").GeometryLayout} [layout] Layout.
      * @api
-     * @override
      */
-    override setCoordinates(coordinates: Array<import("../coordinate.js").Coordinate>, layout?: import("./Geometry.js").GeometryLayout | undefined): void;
+    setCoordinates(coordinates: Array<import("../coordinate.js").Coordinate>, layout?: import("./Geometry.js").GeometryLayout | undefined): void;
 }
 import SimpleGeometry from './SimpleGeometry.js';
 import Point from './Point.js';

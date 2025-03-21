@@ -58,9 +58,8 @@ declare class MultiPolygon extends SimpleGeometry {
      * Make a complete copy of the geometry.
      * @return {!MultiPolygon} Clone.
      * @api
-     * @override
      */
-    override clone(): MultiPolygon;
+    clone(): MultiPolygon;
     /**
      * Return the area of the multipolygon on projected plane.
      * @return {number} Area (on projected plane).
@@ -79,9 +78,8 @@ declare class MultiPolygon extends SimpleGeometry {
      *     constructed.
      * @return {Array<Array<Array<import("../coordinate.js").Coordinate>>>} Coordinates.
      * @api
-     * @override
      */
-    override getCoordinates(right?: boolean | undefined): Array<Array<Array<import("../coordinate.js").Coordinate>>>;
+    getCoordinates(right?: boolean | undefined): Array<Array<Array<import("../coordinate.js").Coordinate>>>;
     /**
      * @return {Array<Array<number>>} Endss.
      */
@@ -105,9 +103,8 @@ declare class MultiPolygon extends SimpleGeometry {
      * @param {number} squaredTolerance Squared tolerance.
      * @return {MultiPolygon} Simplified MultiPolygon.
      * @protected
-     * @override
      */
-    protected override getSimplifiedGeometryInternal(squaredTolerance: number): MultiPolygon;
+    protected getSimplifiedGeometryInternal(squaredTolerance: number): MultiPolygon;
     /**
      * Return the polygon at the specified index.
      * @param {number} index Index.
@@ -126,9 +123,8 @@ declare class MultiPolygon extends SimpleGeometry {
      * @param {!Array<Array<Array<import("../coordinate.js").Coordinate>>>} coordinates Coordinates.
      * @param {import("./Geometry.js").GeometryLayout} [layout] Layout.
      * @api
-     * @override
      */
-    override setCoordinates(coordinates: Array<Array<Array<import("../coordinate.js").Coordinate>>>, layout?: import("./Geometry.js").GeometryLayout | undefined): void;
+    setCoordinates(coordinates: Array<Array<Array<import("../coordinate.js").Coordinate>>>, layout?: import("./Geometry.js").GeometryLayout | undefined): void;
 }
 import SimpleGeometry from './SimpleGeometry.js';
 import Polygon from './Polygon.js';

@@ -39,9 +39,8 @@ declare class MultiLineString extends SimpleGeometry {
      * Make a complete copy of the geometry.
      * @return {!MultiLineString} Clone.
      * @api
-     * @override
      */
-    override clone(): MultiLineString;
+    clone(): MultiLineString;
     /**
      * Returns the coordinate at `m` using linear interpolation, or `null` if no
      * such coordinate exists.
@@ -69,9 +68,8 @@ declare class MultiLineString extends SimpleGeometry {
      * Return the coordinates of the multilinestring.
      * @return {Array<Array<import("../coordinate.js").Coordinate>>} Coordinates.
      * @api
-     * @override
      */
-    override getCoordinates(): Array<Array<import("../coordinate.js").Coordinate>>;
+    getCoordinates(): Array<Array<import("../coordinate.js").Coordinate>>;
     /**
      * @return {Array<number>} Ends.
      */
@@ -97,17 +95,15 @@ declare class MultiLineString extends SimpleGeometry {
      * @param {number} squaredTolerance Squared tolerance.
      * @return {MultiLineString} Simplified MultiLineString.
      * @protected
-     * @override
      */
-    protected override getSimplifiedGeometryInternal(squaredTolerance: number): MultiLineString;
+    protected getSimplifiedGeometryInternal(squaredTolerance: number): MultiLineString;
     /**
      * Set the coordinates of the multilinestring.
      * @param {!Array<Array<import("../coordinate.js").Coordinate>>} coordinates Coordinates.
      * @param {import("./Geometry.js").GeometryLayout} [layout] Layout.
      * @api
-     * @override
      */
-    override setCoordinates(coordinates: Array<Array<import("../coordinate.js").Coordinate>>, layout?: import("./Geometry.js").GeometryLayout | undefined): void;
+    setCoordinates(coordinates: Array<Array<import("../coordinate.js").Coordinate>>, layout?: import("./Geometry.js").GeometryLayout | undefined): void;
 }
 import SimpleGeometry from './SimpleGeometry.js';
 import LineString from './LineString.js';

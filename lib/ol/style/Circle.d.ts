@@ -64,9 +64,8 @@ declare class CircleStyle extends RegularShape {
      * Clones the style.
      * @return {CircleStyle} The cloned style.
      * @api
-     * @override
      */
-    override clone(): CircleStyle;
+    clone(): CircleStyle;
     /**
      * Set the circle radius.
      *

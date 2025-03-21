@@ -1036,8 +1036,9 @@ switch($mode){
 				$flds = ( $sorter == null ? "$reference_fid" : "$reference_fid,$field" );
 				$srt =  ( $sorter == null ? "$reference_fid" : "$field $dir,$reference_fid" );
 				if (isset($params['viewparams'])) {
-					$sqlp = $params['sqlparams'];
-//					echo "<b>$sqlp</b><br>";
+					$sqlp = $datas['references']['sqlparams']; // $params['sqlparams'];
+					if ($dbg)
+						echo "<b>SQLPARAMS '$sqlp'</b><br>";
 					$n = strpos($params['viewparams'],':');
 					$nm = substr($params['viewparams'],0,$n);
 					$nv = substr($params['viewparams'],$n+1);

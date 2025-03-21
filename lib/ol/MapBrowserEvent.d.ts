@@ -25,15 +25,13 @@ declare class MapBrowserEvent<EVENT extends UIEvent> extends MapEvent {
     /**
      * The map pixel relative to the viewport corresponding to the original browser event.
      * @type {?import("./pixel.js").Pixel}
-     * @private
      */
-    private pixel_;
+    pixel_: import("./pixel.js").Pixel | null;
     /**
      * The coordinate in the user projection corresponding to the original browser event.
      * @type {?import("./coordinate.js").Coordinate}
-     * @private
      */
-    private coordinate_;
+    coordinate_: import("./coordinate.js").Coordinate | null;
     /**
      * Indicates if the map is currently being dragged. Only set for
      * `POINTERDRAG` and `POINTERMOVE` events. Default is `false`.

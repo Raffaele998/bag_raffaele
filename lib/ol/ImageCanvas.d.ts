@@ -53,9 +53,8 @@ declare class ImageCanvas extends ImageWrapper {
     private handleLoad_;
     /**
      * @return {HTMLCanvasElement} Canvas element.
-     * @override
      */
-    override getImage(): HTMLCanvasElement;
+    getImage(): HTMLCanvasElement;
 }
 import ImageWrapper from './Image.js';
 //# sourceMappingURL=ImageCanvas.d.ts.map

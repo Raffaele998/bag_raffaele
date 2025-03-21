@@ -274,19 +274,18 @@ export type Options = {
  * Note that the view projection must define both extent and worldExtent.
  *
  * @fires import("../render/Event.js").RenderEvent
- * @extends {VectorLayer<VectorSource<Feature>>}
+ * @extends {VectorLayer<Feature>}
  * @api
  */
-declare class Graticule extends VectorLayer<VectorSource<Feature<import("../geom.js").Geometry>>, Feature<import("../geom.js").Geometry>> {
+declare class Graticule extends VectorLayer<Feature<import("../geom.js").Geometry>> {
     /**
      * @param {Options} [options] Options.
      */
     constructor(options?: Options | undefined);
     /**
      * @type {import("../proj/Projection.js").default}
-     * @private
      */
-    private projection_;
+    projection_: import("../proj/Projection.js").default;
     /**
      * @type {number}
      * @private
@@ -588,7 +587,6 @@ import Point from '../geom/Point.js';
 import Stroke from '../style/Stroke.js';
 import Text from '../style/Text.js';
 import Feature from '../Feature.js';
-import VectorSource from '../source/Vector.js';
 import VectorLayer from './Vector.js';
 import LineString from '../geom/LineString.js';
 //# sourceMappingURL=Graticule.d.ts.map
