@@ -965,7 +965,7 @@ switch($mode){
 				$response = $datas['references']['infofields'];
 			}
 			else {
-				$response = array(array("name"=>"GRAY_INDEX", "type" => "float"));
+				$response =[["name"=>"GRAY_INDEX", "type" => "string"]];
 			}
 		}
 	break;

@@ -7054,6 +7054,7 @@ function MapManager()
 
 
     this._bboxFill=function(layer){
+        //debugger;
         s0 = layer.Name; //WMS layer name
         attr = layer.BoundingBox;
         var bboxId=MM._bboxToSet(s0);

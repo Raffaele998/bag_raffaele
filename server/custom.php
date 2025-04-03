@@ -2,7 +2,7 @@
 	session_start();
 
 function get_userid($un) {
-global $users_from_db;
+	global $users_from_db;
 	if($users_from_db){
 		$id = get_user($un);
 		if($id<0){
@@ -32,7 +32,6 @@ global $users_from_db;
 	}
 	return $uid;
 }
-
 	require_once('../etc/dbconfig.php');
 	if(file_exists('../etc/buildcustom.php')){
 		include('../etc/buildcustom.php');
