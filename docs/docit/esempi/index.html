@@ -12,23 +12,27 @@
         <link rel="prev" href="../gettingstarted/">
       
       
+      
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.5.1, mkdocs-material-9.1.21">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.11">
     
     
       
-        <title>Esempi di utilizzo - MTE Essential</title>
+        <title>Esempi di utilizzo - MTE Guida Rapida</title>
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.eebd395e.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.4af4bdda.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ecc896b0.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
       
       
 
+
     
+    
+      
     
     
       
@@ -40,7 +44,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -60,16 +64,13 @@
     <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
   
     
-    
-      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
-    
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
         
-        <a href="#esplorare-una-serie-temporale" class="md-skip">
+        <a href="#3-esempi-di-utilizzo" class="md-skip">
           Vai al contenuto
         </a>
       
@@ -85,20 +86,21 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Intestazione">
-    <a href=".." title="MTE Essential" class="md-header__button md-logo" aria-label="MTE Essential" data-md-component="logo">
+    <a href=".." title="MTE Guida Rapida" class="md-header__button md-logo" aria-label="MTE Guida Rapida" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            MTE Essential
+            MTE Guida Rapida
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -113,64 +115,73 @@
     
       
         <form class="md-header__option" data-md-component="palette">
-          
-            
-            
-            
-            <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
-            
-              <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_3" hidden>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9h-1.9M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69m-9.15 3.96h2.3L12 9l-1.15 3.65Z"/></svg>
-              </label>
-            
-          
-            
-            
-            
-            <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_2">
-            
-              <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
-              </label>
-            
-          
-            
-            
-            
-            <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_3">
-            
-              <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_2" hidden>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
-              </label>
-            
-          
-        </form>
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
       
     
     
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Cerca">
         
         <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Inizializza la ricerca
@@ -181,6 +192,7 @@
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -205,29 +217,37 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="MTE Essential" class="md-nav__button md-logo" aria-label="MTE Essential" data-md-component="logo">
+    <a href=".." title="MTE Guida Rapida" class="md-nav__button md-logo" aria-label="MTE Guida Rapida" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    MTE Essential
+    MTE Guida Rapida
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href=".." class="md-nav__link">
-        Introduzione
+        
+  
+  
+  <span class="md-ellipsis">
+    Sommario
+    
+  </span>
+  
+
       </a>
     </li>
   
@@ -235,14 +255,43 @@
     
       
       
-      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduzione
+    
+  </span>
+  
 
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
   
   
   
     <li class="md-nav__item">
       <a href="../gettingstarted/" class="md-nav__link">
-        Getting started
+        
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
       </a>
     </li>
   
@@ -250,11 +299,10 @@
     
       
       
-      
-
   
   
     
+  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -262,14 +310,32 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Esempi di utilizzo
+          
+  
+  
+  <span class="md-ellipsis">
+    Esempi di utilizzo
+    
+  </span>
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Esempi di utilizzo
+        
+  
+  
+  <span class="md-ellipsis">
+    Esempi di utilizzo
+    
+  </span>
+  
+
       </a>
       
         
@@ -277,6 +343,8 @@
 <nav class="md-nav md-nav--secondary" aria-label="Indice">
   
   
+  
+    
   
   
     <label class="md-nav__title" for="__toc">
@@ -286,22 +354,55 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#esplorare-una-serie-temporale" class="md-nav__link">
-    Esplorare una serie temporale
+  <a href="#31-esplorare-una-serie-temporale-indice-ndvi-in-un-punto" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Esplorare una serie temporale: indice NDVI in un punto
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#selezione-e-filtro-su-tabella-degli-attributi-di-un-layer-vettoriale" class="md-nav__link">
-    Selezione e Filtro su tabella degli attributi di un layer vettoriale
+  <a href="#32-controllo-in-real-time-della-domanda-irrigua" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Controllo in real-time della domanda irrigua
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#zonal-statistic-di-una-feature-vettoriale-su-una-serie-temporale-raster" class="md-nav__link">
-    Zonal statistic di una feature vettoriale su una serie temporale raster
+  <a href="#33-selezione-e-filtro-su-tabella-degli-attributi-di-un-vectorlayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Selezione e Filtro su tabella degli attributi di un vectorlayer
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-strato-informativo-vettoriale-modificabile" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Strato informativo vettoriale modificabile
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-disegnare-un-nuovo-poligono-e-calcolarne-larea" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Disegnare un nuovo poligono e calcolarne l’area
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-zonal-statistics-di-una-feature-vettoriale-su-una-serie-temporale-raster" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Zonal statistics di una feature vettoriale su una serie temporale raster
+    </span>
   </a>
   
 </li>
@@ -331,6 +432,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -339,22 +442,55 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#esplorare-una-serie-temporale" class="md-nav__link">
-    Esplorare una serie temporale
+  <a href="#31-esplorare-una-serie-temporale-indice-ndvi-in-un-punto" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Esplorare una serie temporale: indice NDVI in un punto
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#selezione-e-filtro-su-tabella-degli-attributi-di-un-layer-vettoriale" class="md-nav__link">
-    Selezione e Filtro su tabella degli attributi di un layer vettoriale
+  <a href="#32-controllo-in-real-time-della-domanda-irrigua" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Controllo in real-time della domanda irrigua
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#zonal-statistic-di-una-feature-vettoriale-su-una-serie-temporale-raster" class="md-nav__link">
-    Zonal statistic di una feature vettoriale su una serie temporale raster
+  <a href="#33-selezione-e-filtro-su-tabella-degli-attributi-di-un-vectorlayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Selezione e Filtro su tabella degli attributi di un vectorlayer
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-strato-informativo-vettoriale-modificabile" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Strato informativo vettoriale modificabile
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-disegnare-un-nuovo-poligono-e-calcolarne-larea" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Disegnare un nuovo poligono e calcolarne l’area
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-zonal-statistics-di-una-feature-vettoriale-su-una-serie-temporale-raster" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Zonal statistics di una feature vettoriale su una serie temporale raster
+    </span>
   </a>
   
 </li>
@@ -374,29 +510,284 @@
                   
 
 
-  <h1>Esempi di utilizzo</h1>
 
-<h2 id="esplorare-una-serie-temporale">Esplorare una serie temporale</h2>
+<h1 id="3-esempi-di-utilizzo">3 Esempi di utilizzo</h1>
+<p>Di seguito sono riportati una serie di casi d’uso ideati per andare oltre la mera spiegazione ad elenco dei comandi dell’applicazione, per cercare di mostrare la reale potenzialità di MTE e di esaltare la ricchezza di informazioni che l’utente può ottenere dall’esplorazione dei dati attraverso gli speciali strumenti e plugin disponibili nell’applicazione. </p>
+<p>La descrizione delle modalità di utilizzo del sistema basata sui casi d’uso permette di capire cosa fa il sistema molto più velocemente e in profondità, rispetto alle tradizionali documentazioni di requisiti o specifiche di analisi.</p>
+<p>I seguenti casi d’uso descrivono, in modo concreto, delle storie di utilizzo: mettendosi nei panni dell’utilizzatore, viene descritto un tipico flusso di lavoro necessario ad ottenere utili informazioni.  </p>
+<h2 id="31-esplorare-una-serie-temporale-indice-ndvi-in-un-punto">3.1 Esplorare una serie temporale: indice NDVI in un punto</h2>
+<p>La principale funzione del WebGIS MTE che lo differenzia da tutte le altre piattaforme GIS non specificatamente dedicate all’agricoltura e alla gestione degli ambiti territoriali, è proprio l’esplorazione delle serie temporali. In effetti MTE stora intere serie temporali di raster: non solo il singolo raster derivante dalla singola acquisizione satellitare o la singola elaborazione, ma il susseguirsi di mappe che in differenti momenti temporali ritraggono l’evolversi di una stessa porzione del territorio. Questo è il tipico esempio delle acquisizioni satellitari e delle mappe di indici elaborate (LAI, NDVI, ecc..): per esse non è importante conoscere solo il valore assunto da un certo indice in un certo punto in un certo momento, ma anche analizzarne l’andamento nel tempo e mettere a confronto diversi trend di diversi punti. In poche parole, da un grafico come il sottostante (Figura 16), si possono dedurre molte informazioni!</p>
+<figure>
+    <img alt="Figura 16 – Serie temporale" src="../images/image14.png" />
+    <figcaption>Figura 16 – Serie temporale</figcaption>
+</figure>
+<p>Anche senza essere esperti di remote sensing e di fasi fenologiche di crescita delle colture, è intuitivo comprendere come il campo con il pallino rosso è stato coltivato nel periodo da inizio di giugno a inizio ottobre. Per il periodo dell’anno in cui si sviluppa la coltura, per la rapidità di crescita e uniformità sull’intero campo, si può facilmente ipotizzare che si tratta di una coltura irrigua (probabilmente mais), salvo poi verificare con ulteriori informazioni collaterali.</p>
+<p>Il campo con il pallino blu sembra proprio essere rimasto incolto per l’intero periodo osservato.</p>
+<p>Di seguito tutti i passaggi necessari per plottare i trend delle serie temporali.</p>
+<p>Si noti che i layer per cui sono disponibili le serie temporali, nell’albero dei layer sono evidenziati con l’icona.</p>
+<p>Ogni volta che si attiva un “<em>layer temporale</em>” appare come pop app il relativo “<em>time slider</em>” che permette di far scorrere velocemente le mappe nel tempo o di selezionare una precisa data. Il pop app del time slider può essere spostato o chiuso e ricompare disattivando e ri-attivando il layer temporale.</p>
+<figure>
+    <img alt="Figura 17 – Time slider dei layer temporali per scorrere le mappe nel tempo o per scegliere una data" src="../images/image15.png" />
+    <figcaption>Figura 17 – Time slider dei layer temporali per scorrere le mappe nel tempo o per scegliere una data</figcaption>
+</figure>
 <ul>
-<li>Attivare il layer temporale NDVI e quindi selezionarlo. Si noti che i layer per cui sono disponibili le serie temporali sono evidenziati dall&apos;icona <img alt="Timeseries" src="../images/icons/timeseries.png" />. <br/> <img alt="" src="../images/fig3b.png" /></li>
-<li>Scegliere dalla Toolbar lo strumento serie temporale <img alt="" src="../images/icons/stn.png" />. Una volta selezionato il tasto apparir&agrave; grigio <img alt="" src="../images/icons/sts.png" />. <br/> <figure markdown> <img alt="figura6" src="../images/fig6.png" /> <figcation><em>Fig. 6 - Esempio serie temporale</em></figcaption> </figure> </li>
-<li>Cliccare sulla mappa nel punto di interesse. Dopo alcuni istanti apparir&agrave; in basso il grafico dell&apos;andamento temporale dell&apos;indice NDVI nel punto richiesto. Il punto viene evidenziato sulla mappa con un numero e un colore (0 e rosso, in questo caso). <br/> <figure markdown> <img alt="figura7" src="../images/fig7.png" /> <figcation><em>Fig. 7 - Esempio di grafico temporale</em></figcaption> </figure> <br/> Cliccando su un punto corrispondente del grafico si visualizza la mappa a quella data. Si noti che la data accanto al nome del Layer NDVI si aggiorna corrispondentemente. Ad esempio nella figura seguente &egrave; stata richiesta la mappa del 16 agosto 2014. <br/> <figure markdown> <img alt="figura8" src="../images/fig8.png" /> <figcation><em>Fig. 8 - Esempio di visualizzazione mappa grafico temporale</em></figcaption> </figure></li>
-<li>Cliccando su un altro punto della mappa si visualizza un nuovo grafico. Il punto viene indicato con il numero 1 e con il colore azzurro. <br/> <figure markdown> <img alt="figura9" src="../images/fig9.png" /> <figcation><em>Fig. 9 - Esempio di visualizzazione di grafico temporale per due punti</em></figcaption> </figure></li>
-<li>Sia il grafico che i dati possono essere facilmente esportati in diversi formati. <br/> <figure markdown> <img alt="figura10" src="../images/fig10.png" /> <figcation><em>Fig. 10 - Esempio di visualizzazione di grafico temporale per due punti</em></figcaption> </figure></li>
+<li>Attivare il layer temporale NDVI e quindi selezionarlo (evidenziarlo in azzurro come in figura 16).</li>
 </ul>
-<h2 id="selezione-e-filtro-su-tabella-degli-attributi-di-un-layer-vettoriale">Selezione e Filtro su tabella degli attributi di un layer vettoriale</h2>
+<figure>
+    <img alt="Figura 18 – Attivazione layer temporale" src="../images/image16.png" />
+    <figcaption>Figura 18 – Attivazione layer temporale</figcaption>
+</figure>
 <ul>
-<li>Dalla Tab dei Layers, attivare il layer vettoriale presente nella cartella catastro, El Campillo e selezionarlo. Premere sul tasto zoom all&apos;estensione del layers presente nella toolbar. Il map-viewer si posiziona  sul layer attivo e selezionato. <br/> <figure markdown> <img alt="figura11" src="../images/fig11.png" /> <figcation><em>Fig. 11 - Zoom su un layer</em></figcaption> </figure></li>
-<li>Nella toolbar premere sul tasto <img alt="" src="../images/icons/tabattbtn.png" />. La tabella corrispondente appare al di sotto del map viewer. Dall&apos;intestazione di un campo della tabella è possibile ordinare (in ordine crescente o decrescente) oppure filtrare su dei valori.  Se si seleziona (doppio click) una riga il sistema mostra la parcella corrispondente. &Egrave; possibile, all’inverso, cliccare sulla mappa e il sistema restituisce il record corrispondente alla parcella selezionata sulla mappa. <br/> <figure markdown> <img alt="figura12" src="../images/fig12.png" /> <figcation><em>Fig. 12 - Tabella attributi, ordinamento, filtro</em></figcaption> </figure></li>
+<li>Scegliere dalla toolbar lo strumento serie temporale (figura 18).</li>
 </ul>
-<h2 id="zonal-statistic-di-una-feature-vettoriale-su-una-serie-temporale-raster">Zonal statistic di una feature vettoriale su una serie temporale raster</h2>
+<figure>
+     <img alt="Figura 19  – Esempio serie temporale" src="../images/image17.png" />
+    <figcaption>Figura 19  – Esempio serie temporale</figcaption>
+</figure>
 <ul>
-<li>Selezionare una feature come nell’esempio precedente.</li>
-<li>Nel campo <em><strong>Raster per lo zonal statistic</strong></em> scegliere NDVI (tutta la serie temporale). <br/> <figure markdown> <img alt="figura13" src="../images/fig13.png" /> <figcation><em>Fig. 13 - Zonal statistic temporale</em></figcaption> </figure> </li>
-<li>Premere il pulsante <em><strong>Zonal Statistic</strong></em>. <br/> <figure markdown> <img alt="figura14" src="../images/fig14.png" /> <figcation><em>Fig. 14 - Esecuzione dello Zonal statistic temporale</em></figcaption> </figure> </li>
-<li>Dopo alcuni istanti compare la tabella con le statistiche estratte. Si otiene un record per ogni data con il minimo, massimo, media e deviazione standard dei valori dei pixel racchiusi nella parcella (feature) selezionata. <br/> <figure markdown> <img alt="figura15" src="../images/fig15.png" /> <figcation><em>Fig. 15 - Zonal statistic temporale per una parcella, tabella dei risultati</em></figcaption> </figure></li>
-<li>Premendo il tasto azzurro <em><strong>Mostra il grafico</strong></em> appare l’andamento temporale della media (AVG). Cliccando su un punto del grafico la mappa si aggiorna alla data corrispondente. <br/> <figure markdown> <img alt="figura16" src="../images/fig16.png" /> <figcation><em>Fig. 16 - Zonal statistic temporale per una parcella. Grafico</em></figcaption> </figure></li>
+<li>Cliccare sulla mappa nel punto di interesse. Dopo alcuni istanti, in basso apparirà il grafico dell’andamento dell’indice NDVI nel tempo per il punto richiesto. Il punto viene evidenziato sulla mappa con un numero e un colore come in Figura 20, gli stessi riportati anche nel grafico (0 e rosso, in questo caso).  </li>
 </ul>
+<figure>
+     <img alt="Figura 20 – Esempio grafico temporale" src="../images/image18.png" />
+    <figcaption>Figura 20 – Esempio grafico temporale</figcaption>
+</figure>
+<ul>
+<li>
+<p>I puntini del grafico rappresentano i valori assunti dall’indice nel punto interrogato nelle singole date di acquisizione. Questo è proprio il concetto di serie temporale: una serie di mappe singole tenute insieme tra loro, che con il loro susseguirsi restituiscono l’evoluzione di un fenomeno, in questo caso l’evoluzione colturale in ogni singolo pixel. Cliccando su uno dei punti del grafico, nel mapviewer si visualizza la mappa a quella data. Si noti che, nella TOC, la data accanto al nome del Layer NDVI si aggiorna corrispondentemente. Ad esempio, nella figura precedente è stata richiesta la mappa del 18 agosto 2023. </p>
+</li>
+<li>
+<p>Cliccando su un altro punto della mappa si visualizza un nuovo grafico. Il punto viene indicato con il numero 1 e con il colore azzurro. Dal grafico si può facilmente evincere che nel campo in cui è stato preso il punto 0 è stata messa a coltura da inizio giugno a inizio ottobre (probabilmente mais), invece il campo 1 è rimasto incolto nel periodo estivo.</p>
+</li>
+</ul>
+<figure>
+     <img alt="Figura 21  – Esempio visualizzazione di grafico temporale per due punti" src="../images/image19.png" />
+    <figcaption>Figura 21  – Esempio visualizzazione di grafico temporale per due punti</figcaption>
+</figure>
+<ul>
+<li>
+<p>Nell’area del grafico a sinistra cliccando sulle voci della legenda (NDVI 0; NDVI 1) si possono spegnere e riaccendere gli andamenti dei corrispondenti punti (figura 21).</p>
+</li>
+<li>
+<p>Le serie temporali possono essere esplorate nel tempo attraverso diversi strumenti a disposizione che permettono di scegliere l’intervallo di tempo di interesse in maniera speditiva. Nell’area del grafico (Chart Viewer) dei tasti permettono di selezionare l’intervallo di tempo in cui si desidera visualizzare la serie temporale (box arancione nella figura sottostante): sarà possibile selezionare l’arco temporale di 3mesi (3m), 6 mesi (6m), un anno (1y), o l’intera serie temporale (All). Un’alternativa è specificare direttamente le date desiderate come nel box blu. Nella parte bassa del grafico, facendo slittare la barra evidenziata in verde, sarà possibile inoltre cambiare la visualizzazione del grafico stesso nel tempo (Figura 22).</p>
+</li>
+</ul>
+<figure>
+    <img alt="Figura 22 – Esempio selezione dell’intervallo di tempo per una serie temporale" src="../images/image20.png" />
+    <figcaption>Figura 22 – Esempio selezione dell’intervallo di tempo per una serie temporale</figcaption>
+</figure>
+<ul>
+<li>Sia il grafico che i dati possono essere facilmente esportati in diversi formati (Figura 23, box blu).</li>
+</ul>
+<figure>
+    <img alt="Figura 23 – Download dati" src="../images/image21.png" />
+    <figcaption>Figura 23 – Download dati</figcaption>
+</figure>
+<p>Un piccolo pulsantino in alto a destra del chart view (box arancione di Figura 22) permette di tracciare l’andamento di altri indici (da selezionare in azzurro nella TOC) negli stessi punti già interrogati per il primo indice. Nella figura sottostante, l’indice STR è tracciato negli stessi punti nei quali era stato interrogato l’NDVI.</p>
+<figure>
+    <img alt="Figura 24 – Esempio di tracciamento di un secondo indice negli stessi punti di un altro precedentemente investigato" src="../images/image22.png" />
+    <figcaption>Figura 24 – Esempio di tracciamento di un secondo indice negli stessi punti di un altro precedentemente investigato</figcaption>
+</figure>
+<h2 id="32-controllo-in-real-time-della-domanda-irrigua">3.2 Controllo in real-time della domanda irrigua</h2>
+<p>Una delle finalità più importanti e utili per i Consorzi di Bonifica della piattaforma MTE è quella di permettere il controllo in real-time delle domande irrigue.</p>
+<p><strong>PREMESSA</strong>: in alcuni Consorzi è in uso la cosiddetta “domanda irrigua”: per avere il diritto di praticare l’irrigazione, gli agricoltori devono presentare una domanda in cui dichiarano le particelle catastali (per la loro totale o parziale estensione) su cui intendono praticare l’irrigazione e, eventualmente, la coltura. Compito del Consorzio, nel corso della stagione irrigua, è quello di verificare che la dichiarazione corrisponda alla realtà, ossia che vengano irrigate le sole particelle “prenotate” per l’estensione dichiarata. È molto oneroso svolgere questi controlli “al buio”, senza certezza di successo. Per questo motivo, il supporto delle immagini satellitari e dei dati da esse ricavate sono preziosissimi.  </p>
+<p><strong><span style="color: #e74c3c;">Operazioni preventive</span></strong></p>
+<p><strong><em>Dati da fornire da parte del Consorzio</em></strong></p>
+<p>Il Consorzio deve fornire alcuni dati essenziali per la ricerca delle particelle potenzialmente irrigate, principalmente:</p>
+<ul>
+<li>dati catastali (parte geografica e alfanumerica)</li>
+<li>domande irrigue su base catastale: elenco delle particelle castali con domanda irrigua con relative informazioni (estensione, tipo di coltura …)</li>
+<li>quant’altro serva ad avere un completo quadro conoscitivo: confini dei comprensori e/o distretti e/o comizi, tubazioni, idranti.</li>
+</ul>
+<figure>
+    <img alt="Figura 25 – Download dati" src="../images/image42.png" />
+    <figcaption>Figura 25 – Download dati</figcaption>
+</figure>
+<p>A seconda delle necessità e del regolamento irriguo del consorzio, lo strato informativo delle domande irrigue può essere più o meno articolato. Nell’esempio sotto riportato, è mostrato una domanda irrigua con una leggenda abbastanza articolata: in questo caso, compito del consorzio sarebbe quello di controllare che solo le particelle con domanda totale siano irrigate e che quelle con domanda parziale siano irrigare per una superficie aderente a quando dichiarato in domanda. Le particelle senza domanda o morose non hanno diritto a praticare l’irrigazione.</p>
+<figure>
+    <img alt="Figura 26 – Esempio di layer rappresentante la domanda irrigua" src="../images/image43.png" />
+    <figcaption>Figura 26 – Esempio di layer rappresentante la domanda irrigua</figcaption>
+</figure>
+<p><strong>Dati elaborati da Ariespace</strong>
+Ad ogni acquisizione satellitare, Ariespace si occupa della elaborazione e successiva pubblicazione sulla piattaforma dei prodotti sotto riportati, ognuno dei quali va ad arricchire di un ulteriore elemento, la rispettiva serie temporale. Le serie temporali di mappe derivanti da elaborazioni di immagini satellitari forniscono informazioni sulla crescita della vegetazione:</p>
+<ul>
+<li>immagine in colori naturali</li>
+<li>immagine in falsi colori</li>
+<li>NDVI: quantifica il vigore della vegetazione</li>
+<li>LAI: quantifica lo spessore della copertura vegetale</li>
+<li>STR: quantifica la condizione di umidità del complesso vegetazione-suolo</li>
+<li>Veg-NoVeg: una mappa speditiva delle aree vegetate per evidenziare le potenziali colture in atto</li>
+<li>Alert: mappa raster delle aree con colture in atto che sono state irrigate nei giorni precedenti al passaggio del satellite.</li>
+</ul>
+<p>Sovrapponendo queste informazioni si possono facilmente individuare le particelle che si sospettano non in regola, su cui inviare indirizzare un controllo mirato.</p>
+<p><strong><span style="color:rgb(16, 13, 168);">Definizione dell’elenco delle particelle da consegnare agli operatori di campo per controlli mirati</span></strong></p>
+<p>La figura sottostante mostra la sovrapposizione tra le particelle con domanda (in rosa), la mappa dell’NDVI e l’Alert del 3 agosto. Anche a colpo d’occhio, è facile individuare le particelle probabilmente irrigate ma prive di domanda irrigua su cui inviare un controllo mirato.</p>
+<figure>
+    <img alt="Figura 27 – Particelle senza domanda in cui la mappa di alert suggerisce di effettuare un controllo diretto in campo" src="../images/image44.png" />
+    <figcaption>Figura 27 – Particelle senza domanda in cui la mappa di alert suggerisce di effettuare un controllo diretto in campo</figcaption>
+</figure>
+<p>Per facilitare maggiormente l’operazione, Ariespace crea in automatico uno <strong><em>strato vettoriale delle particelle catastali con alert da sottoporre a controllo in campo</em></strong>.</p>
+<figure>
+    <img alt="Figura 28 –  Preselezione in uno strato vettoriale delle particelle catastali da sottoporre a controllo mirato in campo" src="../images/image45.png" />
+    <figcaption>Figura 28 –  Preselezione in uno strato vettoriale delle particelle catastali da sottoporre a controllo mirato in campo</figcaption>
+</figure>
+<p>Prima di consegnare l’elenco delle particelle al personale di campo preposto al controllo (in formato tabellare o in formato vettoriale tramite un supporto digitale tipo tablet), però, è bene verificare che non ci siano errori. </p>
+<p>Alcune particelle inserite nell’elenco potrebbero essere dei falsi positivi, ossia particelle che per loro natura sono vegetate e umide (per esempio alberi ad alto fusto oppure terreni incolti bagnati da piogge recenti) ma che in realtà non sono irrigate. Per ottimizzare le operazioni di controllo in campo è bene rimuovere tali particelle dall’elenco di quelle preselezionate.   <br />
+Altre particelle potrebbero essere dei falsi negativi, ossia irrigate ma non automaticamente preselezionate, magari perché coperte in piccola percentuale dall’alert o perché di dimensione troppo piccola. Per ottimizzare le operazioni di controllo in campo è bene aggiungere tali particelle dall’elenco di quelle preselezionate.</p>
+<p>La piattaforma MTE fornisce tutti gli strumenti per un controllo a tavolino che gli operatori tecnici del consorzio possono svolgere da remoto per perfezionare l’elenco delle particelle da sottoporre a controllo da consegnare agli operatori di campo.</p>
+<ol>
+<li><strong>Controllo delle serie temporali dei parametri di vegetazioni (NDVI LAI STR ecc…) (cifr. § 3.1)</strong><br />
+ Per le particelle che si sospettano essere falsi positivi oppure dei falsi negativi, si può esplorare l’andamento nel tempo dei parametri biofisici di vegetazione e verificare così se vanno rimosse o aggiunte all’elenco di quelle preselezionate. Ad esempio, cominciamo ad esplorare l’andfamenrto dcell’NDVI.
+ Nella TOC evidenziare la serie temporale dell’NDVI; nella barra degli strumenti cliccare su <img src="/images/b18.png" alt="icona" width="120" height="120">;nel mapviewer cliccare su uno o più punti nel campo o nei campi di interesse. <br />
+ Con il tasto <img src="/images/b19.png" alt="icona" width="40" height="0"> si possono plottare anche altri indici (per esempio STR e LAI, da evidenziare in azzurro nella TOC) negli stessi punti.Nella serie di figure sottostanti (Figura 27, Figura 28, Figura 29) l’andamento degli indici NDVI, STR e LAI mostrano chiaramente come le tre particelle, con il puntino rosso, blu e verde, appartengono ad un unico campo gestito in maniera omogena, e che sono molto probabilmente irrigate (la coltura si sviluppa raggiungendo rapidamente e omogeneamente un elevato vigore in un periodo tipicamente siccitoso)  ed sono prive di domanda irrigua.<br />
+ La particella con il puntino rosso e con il puntino blu sono state già preselezionate automaticamente nel vettoriale delle particelle da sottoporre a controllo. Quella centrale con il puntino verde no, probabilmente per le sue dimensioni sotto soglia. Occorrerà aggiungerla all’elenco.</li>
+</ol>
+<figure>
+    <img alt="Figura 29 –  Andamento dell’NDVI per le 3 particelle investigate" src="../images/image46.png" />
+    <figcaption>Figura 29 –  Andamento dell’NDVI per le 3 particelle investigate</figcaption>
+</figure>
+<figure>
+    <img alt="Figura 30 –  Andamento dell’STR negli stessi 3 punti già interrogati" src="../images/image47.png" />
+    <figcaption>Figura 30 –  Andamento dell’STR negli stessi 3 punti già interrogati</figcaption>
+</figure>
+<figure>
+    <img alt="Figura 31 –  Andamento del LAI negli stessi 3 punti già interrogati" src="../images/image48.png" />
+    <figcaption>Figura 31 –  Andamento del LAI negli stessi 3 punti già interrogati</figcaption>
+</figure>
+<p>2. <strong>Modifica del vettoriale delle particelle preselezionate (cifr. § 3.4)</strong><br />
+Nella TOC selezionare in azzurro il layer vettoriale delle particelle preselezionate e aprirne la tabella attributi. Sulla mappa selezionare la particella non preselezionata che si intende aggiungere all’elenco, la tabella evidenzierà la riga corrispondente.</p>
+<figure>
+    <img alt="Figura 32 –  Tabella attributi – tasto “Modifica”" src="../images/image49.png" />
+    <figcaption>Figura 32 –  Tabella attributi – tasto “Modifica”</figcaption>
+</figure>
+<p>Premere il pulsante di modifica (box arancione di Figura 32) e modificare i campi in modo che compaia tra quelle preselezionate.</p>
+<figure>
+    <img alt="Figura 33 –  Form per la modifica della tabella attribuiti" src="../images/image50.png" />
+    <figcaption>Figura 33 –  Form per la modifica della tabella attribuiti</figcaption>
+</figure>
+<p>A modifica salvata la particella in questione apparirà bordata in rosso come le altre da ispezionare tramite controlli mirati in campo.</p>
+<figure>
+    <img alt="Figura 34 –  Modifica avvenuta nella tabella attributi" src="../images/image51.png" />
+    <figcaption>Figura 34 –  Modifica avvenuta nella tabella attributi</figcaption>
+</figure>
+<p>Altrettanto andrà fatto se sai individua una particella da eliminare dall’elenco: in quel caso, tramite il tasto modifica, si dovrà eliminare la spizza dal campo User Alert.</p>
+<figure>
+    <img alt="Modifica avvenuta nella tabella attributi" src="../images/image52.png" />
+</figure>
+<p>3. <strong>Estrazione delle particelle in formato tabellare o vettoriale (cifr. § 3.6)</strong> <br />
+Una volta definita la lista delle particelle da sottoporre a controllo, questa può essere estratta o in forma tabellare o vettoriale con i comandi esporta o download e portata in locate sul proprio PC. A questo punto, sarà la struttura del consorzio a scegliere la maniera più opportuna per condividerla con gli operatori di campo.</p>
+<figure>
+    <img alt="Figura 35 –  Funzioni di esportazione o download disponibili per tutti i layer vettoriali" src="../images/image53.png" />
+     <figcaption>Figura 35 –   Funzioni di esportazione o download disponibili per tutti i layer vettoriali</figcaption>
+</figure>
+<h2 id="33-selezione-e-filtro-su-tabella-degli-attributi-di-un-vectorlayer">3.3 Selezione e Filtro su tabella degli attributi di un vectorlayer</h2>
+<p>Come in tutti gli ambienti GIS, è possibile consultare la tabella attributi dei layer vettoriali. I vari campi della tabella possono essere ordinati in maniera crescente o decrescente e possono essere filtrati secondo criteri dipendenti dalla natura del campo (numerico o stringa). Inoltre, se con un doppio click si seleziona una riga della tabella, il sistema mostra l’elemento corrispondente sulla mappa. All’inverso, è anche possibile cliccare una feature sulla mappa e il sistema restituisce il corrispondente record in tabella.</p>
+<p>Di seguito sono riportate le istruzioni per consultare la tabella attributi, ordinarla e filtrare gli elementi.</p>
+<ul>
+<li>Nel Tab dei Layers, attivare un layer vettoriale presente nell’elenco (per esempio Distretti) e selezionarlo. Premere sul tasto “Zoom sul layer” presente nella toolbar. Il map-viewer si posiziona sul layer attivo e selezionato (Figura 36). </li>
+</ul>
+<figure>
+    <img alt="Figura 36 –  Zoom sul layer" src="../images/image23.png" />
+     <figcaption>Figura 36 –  Zoom sul layer</figcaption>
+</figure>
+<ul>
+<li>
+<p>Nella toolbar premere sul tasto <img src="/images/b20.png" alt="icona" width="150" height="70">. La tabella corrispondente appare al di sotto del mapviewer. </p>
+</li>
+<li>
+<p>Dall’intestazione di un campo della tabella, un menu a tendina permette di ordinare in maniera crescente o decrescente i campi oppure filtrare su dei valori (box arancione Figura 37).  Invece la voce “<em>Columns</em>” (box verde) permette di far comparire e scomparire interi campi dalla visualizzazione della tabella.</p>
+</li>
+</ul>
+<figure>
+    <img alt="Figura 37 – Opzioni contenute nell’intestazione di un campo della tabella e comandi al di sopra della tabella" src="../images/image54.png" />
+    <figcaption>Figura 37 – Opzioni contenute nell’intestazione di un campo della tabella e comandi al di sopra della tabella</figcaption>
+</figure>
+<ul>
+<li>
+<p>Al di sopra dell’intestazione della tabella, una serie di comandi permettono di selezionare tutti i record insieme, deselezionare quelli selezionati, zoomare la mappa all’estensione dei record selezionati ed esportare la tabella (box giallo).</p>
+</li>
+<li>
+<p>Se con un doppio click si seleziona una riga della tabella, il sistema mostra la parcella corrispondente. È possibile, all’inverso, cliccare sulla mappa e il sistema restituisce il record corrispondente alla parcella selezionata sulla mappa.</p>
+</li>
+</ul>
+<figure>
+    <img alt="Figura 38 – Selezione campo – inquadramento elemento su mappa e viceversa" src="../images/image25.png" />
+    <figcaption>Figura 38 – Selezione campo – inquadramento elemento su mappa e viceversa</figcaption>
+</figure>
+<h2 id="34-strato-informativo-vettoriale-modificabile">3.4 Strato informativo vettoriale modificabile</h2>
+<p>Nell’elenco degli strati informativi riportati nella TOC, quelli con il simbolo <img src="/images/b21.png" alt="icona" width="20" height="20"> sono vettoriali modificabili. Selezionandone uno in azzurro e aprendone la tabella attributi con il pulsante <img src="/images/b20.png" alt="icona" width="150" height="20"> nella barra degli strumenti in alto, nella stessa tabella attributi per ogni riga compaiono due simboli che permettono la modifica di ogni singolo campo. Si possono modificare i valori dei campi tramite la funzione modifica <img src="/images/b7.png" alt="icona" width="20" height="20">,  oppure si possono cancellare interamente con la relativa funzione elimina <img src="/images/b22.png" alt="icona" width="20" height="20">. Ciò comporterà anche l’eliminazione del corrispondente poligono (Figura 39). </p>
+<figure>
+    <img alt="Figura 39 – Strato vettoriale editabile. Aprendo la tabella attributi i singoli campi risultano modificabili nei valori o eliminabili." src="../images/image26.png" />
+    <figcaption>Figura 39 – Strato vettoriale editabile. Aprendo la tabella attributi i singoli campi risultano modificabili nei valori o eliminabili</figcaption>
+</figure>
+<figure>
+    <img alt="Figura 40 - Strato vettoriale editabile. Con lo strumento “disegna poligono” lo strato si arricchisce di un poligono con relativo campo editabile in tabella attributi." src="../images/image27.png" />
+    <figcaption>Figura 40 - Strato vettoriale editabile. Con lo strumento “disegna poligono” lo strato si arricchisce di un poligono con relativo campo editabile in tabella attributi</figcaption>
+</figure>
+<h2 id="35-disegnare-un-nuovo-poligono-e-calcolarne-larea">3.5 Disegnare un nuovo poligono e calcolarne l’area</h2>
+<p>MTE permette di disegnare nuovi poligoni, utili per analisi speditive, che hanno vita fino al successivo refresh: si tratta di features temporanee che rimangono salvate nel sistema finché non si clicca sulla <img src="/images/b23.png" alt="icona" width="30" height="20"> oppure fino al successivo login nella piattaforma.<br />
+Nella toolbar, attivare il tool “<em>Disegna</em>” <img src="/images/b7.png" alt="icona" width="20" height="20">. L’icona si trasformerà e al suo posto apparirà “<em>Salva</em>” <img src="/images/b24.png" alt="icona" width="70" height="20">.Disegnare il poligono di interesse e chiuderlo con un doppio click: apparirà un form da completare inserendo il nome e il valore dell’attributo; successivamente premere invia (Figura 41).<br />
+Se si vogliono inserire ulteriori poligoni, il nome dell’attributo è ormai fissato, e quindi si potrà solo assegnare un valore all’attributo creato. </p>
+<figure>
+    <img alt="Figura 41 – Inserimento di un nuovo poligono" src="../images/image28.png" />
+    <figcaption>Figura 41 – Inserimento di un nuovo poligono</figcaption>
+</figure>
+<p>Quando si è finito di digitare i poligoni di interesse, cliccare sull’icona nella toolbar “<em>Salva</em>” <img src="/images/b24.png" alt="icona" width="70" height="20"> e assegnare un nome al nuovo layer creato. Il nuovo Layer apparirà al fondo dell’elenco degli strati nel tab “Layer” ( Figura 42). </p>
+<figure>
+    <img alt="Figura 42 - Nuovo layer" src="../images/image29.png" />
+    <figcaption>Figura 42 - Nuovo layer</figcaption>
+</figure>
+<p>Evidenziando il nuovo layer in azzurro, se ne può calcolare l’estensione o eseguire statistiche zonali accoppiandolo con un qualsiasi raster o serie temporale, come spiegato nel paragrafo 3.7.<br />
+Per calcolarne l’area, cliccare l’icona “<em>Misura</em>” <img src="/images/b3.png" alt="icona" width="20" height="20"> e nel relativo menu a tendina, scegliere “<em>Area</em>”. Ricalcare il poligono di interesse e fare doppio click per chiudere il poligono al cui centro apparirà il valore dell’area. Ovviamente, la misura dell’area o di una distanza non può essere applicata solo ad un poligono appena disegnato, ma a qualsiasi elemento di interesse sulla mappa (Figura 43).</p>
+<figure>
+    <img alt="Figura 43 - Calcolo dell’area di un poligono" src="../images/image30.png" />
+    <figcaption>Figura 43 - Calcolo dell’area di un poligono</figcaption>
+</figure>
+<h2 id="36-zonal-statistics-di-una-feature-vettoriale-su-una-serie-temporale-raster">3.6 Zonal statistics di una feature vettoriale su una serie temporale raster</h2>
+<p>Su alcune piattaforme MTE, dedicate a clienti che ne hanno espresso l’utilità, è attivo lo zonal statistics: permette di calcolare diverse statistiche per i pixel di un raster, o di una serie temporale di raster, intersecato da uno strato vettoriale poligonale.</p>
+<p>Di seguito sono riportate le istruzioni per fare lo zonal statistics di un raster intersecato con un poligono di un layer vettoriale.</p>
+<ul>
+<li>
+<p>Nel Tab dei Layers, attivare un layer vettoriale presente nell’elenco (per esempio Distretti irrigui) e selezionarlo facendo diventare il suo nome azzurro. Nella toolbar, premere il comando Zoom sul layers: il map-viewer si posiziona sul layer selezionato.</p>
+</li>
+<li>
+<p>Con l’apposito strumento della toolbar, aprire la tabella attributi del vettoriale <img src="/images/b20.png" alt="icona" width="140" height="50">.  La tabella corrispondente appare al di sotto del mapviewer.</p>
+</li>
+<li>
+<p>Essendo per questa piattaforma attivo lo zonal statistics, sopra l’intestazione della tabella appariranno due comandi in più di quelli descritti nel caso precedente. Nella tabella selezionare una o più features. Nel campo <strong>Raster per lo zonal statistic scegliere NDVI</strong> (tutta la serie temporale) come in Figura 44.</p>
+</li>
+</ul>
+<figure>
+    <img alt="Figura 44 – Zonal statistic temporale" src="../images/image31.png" />
+    <figcaption>Figura 44 – Zonal statistic temporale</figcaption>
+</figure>
+<ul>
+<li>Premere il pulsante <strong>zonal statistics</strong> (figura 45).</li>
+</ul>
+<figure>
+    <img alt="Figura 45 – Esecuzione dello zonal statistics temporale" src="../images/image32.png" />
+    <figcaption>Figura 45 – Esecuzione dello zonal statistics temporale</figcaption>
+</figure>
+<ul>
+<li>Dopo alcuni istanti compare la tabella con le statistiche estratte. Avendo scelto di analizzare la serie temporale, per ogni data si ottiene un record con il minimo, massimo, media e deviazione standard dei valori dei pixel racchiusi nella parcella (feature) selezionata (Figura 46).</li>
+</ul>
+<figure>
+    <img alt="Figura 46 – Zonal statistics temporale per una parcella tabella dei risultati" src="../images/image33.png" />
+    <figcaption>Figura 46 – Zonal statistics temporale per una parcella tabella dei risultati</figcaption>
+</figure>
+<ul>
+<li>Premendo il tasto azzurro <strong><span style="color:rgb(16, 13, 168);">Mostra il grafico</span></strong> sotto la tabella (Figura 45) appare l’andamento temporale della media (AVG) (Figura 47). Cliccando su un punto del grafico la mappa si aggiorna alla data corrispondente.</li>
+</ul>
+<figure>
+    <img alt="Figura 47 – Zonal statistics temporale per una parcella grafico" src="../images/image34.png" />
+    <figcaption>Figura 47 – Zonal statistics temporale per una parcella grafico</figcaption>
+</figure>
+
+
+
+
+
+
+
 
 
 
@@ -407,6 +798,7 @@
             </div>
           
           
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
@@ -434,7 +826,7 @@
       
     
     <a href="https://www.facebook.com/ariespace" target="_blank" rel="noopener" title="www.facebook.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg>
     </a>
   
     
@@ -445,7 +837,7 @@
       
     
     <a href="https://twitter.com/ariespacesrl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253"/></svg>
     </a>
   
     
@@ -456,7 +848,7 @@
       
     
     <a href="https://www.instagram.com/ariespace_official/" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141m0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7m146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8m76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
     
@@ -467,7 +859,7 @@
       
     
     <a href="https://www.linkedin.com/company/ariespace-s.r.l./about/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   
 </div>
@@ -481,10 +873,13 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "navigation.instant", "navigation.instant.prefetch", "navigation.path"], "search": "../assets/javascripts/workers/search.74e28a9f.min.js", "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.220ee61c.min.js"></script>
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "navigation.instant", "navigation.instant.prefetch", "navigation.path"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c8b220af.min.js"></script>
       
     
   </body>
