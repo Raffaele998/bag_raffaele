@@ -31,12 +31,37 @@ Ext.create('Ext.data.ArrayStore', {
     ]
 })
 
-function serializer(config){
-    return {value:config.value,property:config.property,operator:this.getOperator()}
+/**
+ * Serializes filter data into the format used by the OpenLayers server.
+ * @param {Object} config - Configuration for the filter.
+ * @param {*} config.value - The value to be used in the filter.
+ * @param {string} config.property - The property to be used in the filter.
+ * @param {string} config.operator - The operator to be used in the filter.
+ * @returns {Object} The serialized filter data.
+ */
+function serializeFilter(config) {
+    return {
+        value: config.value,
+        property: config.property,
+        operator: this.getOperator()
+    };
 }
 
-function serializerData(config){
-    return {value:Ext.Date.dateFormat(config.value,'Y-m-d'),property:config.property,operator:this.getOperator()}
+/**
+ * Serializes filter data into the format used by the OpenLayers server.
+ * The date is serialized as 'YYYY-MM-DD'.
+ * @param {Object} config - Configuration for the filter.
+ * @param {Date} config.value - The value to be used in the filter.
+ * @param {string} config.property - The property to be used in the filter.
+ * @param {string} config.operator - The operator to be used in the filter.
+ * @returns {Object} The serialized filter data.
+ */
+function serializeFilterData(config) {
+    return {
+        value: Ext.Date.dateFormat(config.value, 'Y-m-d'),
+        property: config.property,
+        operator: config.operator
+    };
 }
 
 function MapManager()
@@ -132,8 +157,6 @@ function MapManager()
             {name:'operator',type:'string'}
         ]
     });
-
-
     /** end data models */
 
     /**Internal stores
@@ -144,13 +167,11 @@ function MapManager()
         root: {
             text: locale.layers,
             id:'root',
-            //checked:false,
-            //expanded:true,
             children: [
                 {   text: locale.baseLayers,
                     id:'baselayer',
                     group: 'baselayer',
-                    iconCls: "fas fa-folders layerTreeBlue",//'group',
+                    iconCls: "fas fa-folders layerTreeBlue",
                     expanded:true,
                     children: [],
                     checked:null
@@ -161,24 +182,27 @@ function MapManager()
             /**
              * Handles the event when a node is moved to a new position in the
              * tree.
-             * @param  {Ext.data.Model} node The node that is moved.
-             * @param  {Ext.data.Model} oldParent The parent of the node before the move.
-             * @param  {Ext.data.Model} newParent The parent of the node after the move.
-             * @param  {Number} index The index of the node in the new parent.
-             * @param  {Object} eOpts The options of the event.
+             *
+             * @param  {Ext.data.Model} movedNode The node that is moved.
+             * @param  {Ext.data.Model} oldParentNode The parent of the node before the move.
+             * @param  {Ext.data.Model} newParentNode The parent of the node after the move.
+             * @param  {Number} newIndex The index of the node in the new parent.
+             * @param  {Object} eventOptions The options of the event.
              */
-            nodemove(node,oldParent,newParent,index,eOpts){
-                var config={
-                    node:node.id,
-                    oldParent:oldParent.id,
-                    newParent:newParent.id,
-                    index:node.data.index,
-                    removedIndex:node.previousValues.index,
-                    action:'moved'
+            nodemove(movedNode, oldParentNode, newParentNode, newIndex, eventOptions) {
+                const layerMoveConfig = {
+                    layerId: movedNode.id,
+                    oldParentId: oldParentNode.id,
+                    newParentId: newParentNode.id,
+                    newIndex,
+                    oldIndex: movedNode.previousValues.index,
+                    action: 'moved'
+                };
+
+                if (registerLayerMove) {
+                    LP.push(layerMoveConfig);
                 }
-                if(registerLayerMove){
-                    LP.push(config);
-                }
+
                 MM.setZIndexies();
             },
             /**
@@ -349,31 +373,39 @@ function MapManager()
     this.toolBarSpecialEl= ['info','tS','aT','timetools','downloadlayer','deleteUL'];//['info','tS','aT','timetools','DrawTools','downloadlayer','deleteUL'];
     this.bboxes= []; //boundigboxes container
     this.bboxesMissed=0;
-    this.setBboxes= function(bbox){
+
+    /**
+     * Adds a bounding box to the container.
+     * @param {Object} bbox
+     * @param {string} bbox.name
+     * @param {string} bbox.epsg
+     * @param {Array<number>} bbox.bbox
+     */
+    this.setBboxes = function(bbox) {
         this.bboxes.push(bbox);
-    }
+    };
+
+    /**
+     * Gets the index of a bounding box in the container based on a key/value pair.
+     * @param {string} key
+     * @param {string} value
+     * @returns {number} the index of the bounding box in the container if found, -1 otherwise
+     */
     this.getBboxes= function(key, value){
-        //var reg=new RegExp(value);
         var idx=this.bboxes.findIndex(function(bbox, index, arr){
             if(bbox[this.key]==this.value){
                 return true;
             }
             else return false;
-            /*if(bbox.epsg!=undefined)
-                debugger;
-            if(this.reg.test(bbox[this.key])){
-                console.log(index);
-                return index;
-            }*/
 
-        }, {key:key,value:value/*,reg:reg*/});
+        }, {key:key,value:value});
         return idx;
     }
-    //var layerType = lay.getProperties().MTConfig.type;
 
     this.selectedFeatures= [];
 
     this.measureType= 'LineString';
+
     this.measureActive= false;
 
     this.suspendingDraw= false;
@@ -383,9 +415,11 @@ function MapManager()
     this.layersHooked = (getCookie('layersHooked')!=null) ? getCookie('layersHooked') : true;
 
     this.playing= false;
+    
     this.playRef= null;
 
     this.firstDate= null;
+    
     this.lastDate= null;
 
     /** */
@@ -730,25 +764,32 @@ function MapManager()
         //add legend panel to layout
         if(localStore.getItem('tabLegend')=='true'){
             Ext.getCmp('west').add(MM.layerPanel({title:true}));
-            Ext.getCmp('west').add(MM.legendPanel());
+            if(localStore.getItem('legendInline') == 'false'){
+                Ext.getCmp('west').add(MM.legendPanel());
+            }
         } else {
-            var lp=MM.layerPanel({title:false});
-            lp.setFlex(MM.lpFlex);
-            lp.setIconCls(null);
-            var lgp=MM.legendPanel();
-            lgp.setFlex(MM.lgpFlex);
-            var layerLegend=Ext.create('Ext.panel.Panel',{
-                title: locale.layers,
-                locales: ['layers'],
-                iconCls:'layerPanel',
-                layout:{
-                    type: 'vbox',
-                    pack: 'start',
-                    align: 'stretch'
-                },
-                items:[lp,lgp]
-            });
-            Ext.getCmp('west').add(layerLegend);
+            if(localStore.getItem('legendInline') == 'false'){
+                var lp=MM.layerPanel({title:false});
+                lp.setFlex(MM.lpFlex);
+                lp.setIconCls(null);
+                var lgp=MM.legendPanel();
+                lgp.setFlex(MM.lgpFlex);
+                var layerLegend=Ext.create('Ext.panel.Panel',{
+                    title: locale.layers,
+                    locales: ['layers'],
+                    iconCls:'layerPanel',
+                    layout:{
+                        type: 'vbox',
+                        pack: 'start',
+                        align: 'stretch'
+                    },
+                    items:[lp,lgp]
+                });
+                Ext.getCmp('west').add(layerLegend);
+            }
+            else{
+                Ext.getCmp('west').add(MM.layerPanel({title:true}));
+            }
         }
         //add preferences panel to layout
         Ext.getCmp('west').add(MM.prefPanel());
@@ -4030,6 +4071,132 @@ function MapManager()
                     }
                 }
             },
+
+            /*/legend inline
+            columns:[
+                {   xtype: 'treecolumn', // This is so we know which column will show the tree
+                    text: locale.layer,
+                    dataIndex: 'text',
+                    flex: 1    
+                },
+                {   //text: '',
+                    xtype: 'actioncolumn',
+                    width: 60,
+                    items: [
+                        {   iconCls: 'layer_info',
+                            tooltip: locale.info,
+                            locales: ['info'],
+                            handler: function(grid, rowIndex, colIndex, actionItem, event, record, row) {
+                                switch (record.isLeaf()){
+                                    case true:
+                                        html = "Layer: "+record.get('text')+"<br/>Type: "+ record.get('type');
+                                        break;
+                                    default:
+                                        html = "Container: " + record.get('text');
+                                        break;
+                                }
+                                Ext.Msg.show({
+                                    title: locale.info,
+                                    message: html,
+                                    icon: Ext.Msg.INFO,
+                                });
+                            },
+                            isActionDisabled: function(view, rowIndex, colIndex, item, record) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return true;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return false;
+                                    } else {
+                                        return true;
+                                    }                                    
+                                } else {
+                                    return true;
+                                }
+                            },
+                            getClass: function(value, metaData, record, rowIndex, colIndex, store) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return null;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return 'layer_info';
+                                    } else {
+                                        return null;
+                                    }                                    
+                                } else {
+                                    return null;
+                                }
+                            }
+                        },
+                        {   iconCls: 'layer_legend',
+                            tooltip: locale.legend,
+                            locales: ['legend'],
+                            handler: function(grid, rowIndex, colIndex, actionItem, event, record, row) {
+                                var rowExpander = grid.up('panel').findPlugin('rowexpander');
+                                rowExpander.toggleRow(rowIndex,record);
+                            },
+                            isActionDisabled: function(view, rowIndex, colIndex, item, record) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return true;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return false;
+                                    } else {
+                                        return true;
+                                    }                                    
+                                } else {
+                                    return true;
+                                }
+                            },
+                            getClass: function(value, metaData, record, rowIndex, colIndex, store) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return null;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return 'layer_legend';
+                                    } else {
+                                        return null;
+                                    }                                    
+                                } else {
+                                    return null;
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            plugins: [{
+                ptype:'rowexpander',
+                id:'layersRowExpander',
+                headerWidth: 0,
+                rowBodyTpl: new Ext.XTemplate(
+                    //'<img src="{layer:this.getLegend}" alt="{text} legend">',
+                    '{layer:this.getLegend}',
+                    {
+                        getLegend: function(v){
+                            if(typeof(v)!='undefined'){
+                                const url=MM._legendURL(v);
+                                return '<img src="'+url+'">';
+                            } else {
+                                return null;
+                            }
+                        }
+                    }
+                )
+            }],
+            
+            viewConfig: {
+                getRowClass: function(record, rowIndex, rowParams, store){
+                    if(true){//(!record.isLeaf()){
+                        return 'x-grid-row-expander-hidden';
+                    }
+                }
+            },
+            */
             /*
             viewConfig: {
                 plugins: {
@@ -4180,6 +4347,135 @@ function MapManager()
                    //MM.setZIndexies();
                 }
             }
+        }
+
+        if(localStore.getItem('legendInline') == 'true'){
+            layersConfig.columns=[
+                {   xtype: 'treecolumn', // This is so we know which column will show the tree
+                    text: locale.layer,
+                    dataIndex: 'text',
+                    flex: 1    
+                },
+                {   //text: '',
+                    xtype: 'actioncolumn',
+                    width: 60,
+                    items: [
+                        /*
+                        {   iconCls: 'layer_info',
+                            tooltip: locale.info,
+                            locales: ['info'],
+                            handler: function(grid, rowIndex, colIndex, actionItem, event, record, row) {
+                                switch (record.isLeaf()){
+                                    case true:
+                                        html = "Layer: "+record.get('text')+"<br/>Type: "+ record.get('type');
+                                        break;
+                                    default:
+                                        html = "Container: " + record.get('text');
+                                        break;
+                                }
+                                Ext.Msg.show({
+                                    title: locale.info,
+                                    message: html,
+                                    icon: Ext.Msg.INFO,
+                                });
+                            },
+                            isActionDisabled: function(view, rowIndex, colIndex, item, record) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return true;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return false;
+                                    } else {
+                                        return true;
+                                    }                                    
+                                } else {
+                                    return true;
+                                }
+                            },
+                            getClass: function(value, metaData, record, rowIndex, colIndex, store) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return null;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return 'layer_info';
+                                    } else {
+                                        return null;
+                                    }                                    
+                                } else {
+                                    return null;
+                                }
+                            }
+                        },*/
+                        {   iconCls: 'layer_legend',
+                            tooltip: locale.legend,
+                            locales: ['legend'],
+                            handler: function(grid, rowIndex, colIndex, actionItem, event, record, row) {
+                                var rowExpander = grid.up('panel').findPlugin('rowexpander');
+                                rowExpander.toggleRow(rowIndex,record);
+                            },
+                            isActionDisabled: function(view, rowIndex, colIndex, item, record) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return true;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return false;
+                                    } else {
+                                        return true;
+                                    }                                    
+                                } else {
+                                    return true;
+                                }
+                            },
+                            getClass: function(value, metaData, record, rowIndex, colIndex, store) {
+                                if(record.isLeaf()){
+                                    if(record.get('group') == 'user'){
+                                        return null;
+                                    }
+                                    if(record.get('group')!='baselayer'){
+                                        return 'layer_legend';
+                                    } else {
+                                        return null;
+                                    }                                    
+                                } else {
+                                    return null;
+                                }
+                            }
+                        }
+                    ]
+                }
+            ];
+            
+            layersConfig.plugins= [{
+                ptype:'rowexpander',
+                id:'layersRowExpander',
+                headerWidth: 0,
+                selectRowOnExpand:true, 
+                rowBodyTpl: new Ext.XTemplate(
+                    //'<img src="{layer:this.getLegend}" alt="{text} legend">',
+                    '{layer:this.getLegend}',
+                    {
+                        getLegend: function(v){
+                            if(typeof(v)!='undefined'){
+                                const url=MM._legendURL(v);
+                                return '<div><img style="margin: 10; float:left !important" src="'+url+'"></div>';
+                            } else {
+                                return null;
+                            }
+                        }
+                    }
+                )
+            }];
+            
+            layersConfig.viewConfig= {
+                getRowClass: function(record, rowIndex, rowParams, store){
+                    if(true){//(!record.isLeaf()){
+                        return 'x-grid-row-expander-hidden';
+                    }
+                }
+            };
         }
 
         if(lconfig==undefined || lconfig.title==true){
@@ -5309,28 +5605,31 @@ function MapManager()
             }
         });
 
-        var legendTab = Ext.create('Ext.form.RadioGroup',{
-            fieldLabel: locale.legendLocation,
-            locales: ['legendLocation'],
-            cls: 'x-check-group-alt',
-            name: 'legendLocation',
-            items: [
-                {   boxLabel: locale.legendTab,  
-                    locales: ['legendTab'], inputValue: 2, checked: localStore.getItem('tabLegend') == 'true' ? true: false,
-                    listeners:{
-                        change: function( radio, newValue, oldValue, eOpts){
-                            localStore.setItem('tabLegend', newValue ? 'true' : 'false');
-                            window.location.reload();
+        var legendTab=null;
+        if(localStore.getItem('legendInline')==false){
+            var legendTab = Ext.create('Ext.form.RadioGroup',{
+                fieldLabel: locale.legendLocation,
+                locales: ['legendLocation'],
+                cls: 'x-check-group-alt',
+                name: 'legendLocation',
+                items: [
+                    {   boxLabel: locale.legendTab,  
+                        locales: ['legendTab'], inputValue: 2, checked: localStore.getItem('tabLegend') == 'true' ? true: false,
+                        listeners:{
+                            change: function( radio, newValue, oldValue, eOpts){
+                                localStore.setItem('tabLegend', newValue ? 'true' : 'false');
+                                window.location.reload();
+                            }
                         }
+                    },
+                    {   boxLabel: locale.layersTab, 
+                        locales: ['layersTab'], 
+                        inputValue: 1, 
+                        checked: localStore.getItem('tabLegend') == 'true' ? false: true,
                     }
-                },
-                {   boxLabel: locale.layersTab, 
-                    locales: ['layersTab'], 
-                    inputValue: 1, 
-                    checked: localStore.getItem('tabLegend') == 'true' ? false: true,
-                }
-            ]
-        })
+                ]
+            });
+        }
 
         //pixels for raster samplig
         var defPixelValue;

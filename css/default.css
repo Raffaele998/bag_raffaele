@@ -250,3 +250,27 @@ background-image: url("../resources/icone/icone_attive/16x16_serie_tempo.png") !
   background-repeat: no-repeat !important;
   background-position: center !important;
 }
+
+.x-grid-row-expander-hidden .x-grid-row-expander {
+  visibility: hidden;
+}
+
+.layer_info {
+	background-color: #3892d3 !important;
+	-webkit-mask-image: url("../lib/fontawesome/svgs/solid/circle-info.svg") !important;
+	mask-image: url("../lib/fontawesome/svgs/solid/circle-info.svg") !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+  padding: 2px !important;
+  margin: 2px !important;
+}
+
+.layer_legend {
+	background-color: #3892d3 !important;
+	-webkit-mask-image: url("../lib/fontawesome/svgs/solid/list-timeline.svg") !important;
+	mask-image: url("../lib/fontawesome/svgs/solid/list-timeline.svg") !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+  padding: 2px !important;
+  margin: 2px !important;
+}
