@@ -4474,6 +4474,12 @@ function MapManager()
                     if(true){//(!record.isLeaf()){
                         return 'x-grid-row-expander-hidden';
                     }
+                },
+                listeners:{
+                    expandbody: function(rowNode, record, expandRow, eOpts){
+                        let styleUrl=MM._legendURL(record.get('layer'));
+                        expandRow.getElementsByTagName('img')[0].setAttribute('src',styleUrl);
+                    }
                 }
             };
         }

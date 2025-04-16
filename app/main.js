@@ -379,14 +379,14 @@ function appInit() {
                                 if(config.tabLegend==undefined){
                                     config.tabLegend = true;
                                 }
+                                localStore.setItem('tabLegend',config.tabLegend);
                             }
-                            localStore.setItem('tabLegend',config.tabLegend);
-                            if(config.legendInline==null){
+                            if(localStore.getItem('legendInline')==null){
                                 if(config.legendInline==undefined){
                                     config.legendInline = false;
                                 }
+                                localStore.setItem('legendInline',config.legendInline);
                             }
-                            localStore.setItem('legendInline',config.legendInline);
                             //if(config.dirictOrderLayer==undefined){
                             config.dirictOrderLayer = true
                             //}
