@@ -342,4 +342,7 @@ changeLOG:
         Aggiunta la possibilità di creare un nuovo dataset da parte dell'utente (è sempre necessario il un plugin specifico ad esempio puglishLayer).
     20250321
         Aggiornato openLayers
+    20250508
+        Aggiunta possibilità di avere la legenda nel'albero dei layers
+        Versione 2.19.0
         

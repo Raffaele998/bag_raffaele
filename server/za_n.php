@@ -346,7 +346,7 @@ $zatable = "zaresults";
 		}
 		if ($dbg) 
 			echo "<b>DATUMZA</b> " . $datumza . "<br>";
-		$ssrs = 'test.shp';
+		$ssrs = '';
 //		$cmd = "ogr2ogr -f GeoJSON -a_srs EPSG:3857 -t_srs EPSG:3857 $where /vsistdout $tmpshp $OGRsrc $srclayer";
 		$cmd = "ogr2ogr -f GeoJSON -a_srs EPSG:3857 -t_srs EPSG:3857 $ogrsql /vsistdout $tmpshp $OGRsrc";
 		if ($dbg) 
@@ -482,6 +482,7 @@ $zatable = "zaresults";
 						if ($dbg) {
 							echo "OGR2OGR_B OUT: ";var_dump($rrx);echo "<br>";
 						}
+						// estrae il bounding box del vettoriale
 						$cmd = "$codepath/$extexe -tr $pxszc $tmpshp";
 						if ($dbg) 
 							echo "OGR_EXTENT: $cmd<br>"; 
