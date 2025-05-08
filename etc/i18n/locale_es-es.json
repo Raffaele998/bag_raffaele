@@ -49,6 +49,8 @@
     "envPanel": "Datasets",
     "expandAll": "Expand all",
     "exportData": "Exportacion de datos",
+    "exportTable": "Download table",
+    "exportTable2": "Download table applying filters if present",
     "extraStyles": "Extra Styles",
 
     "filters":"Filters",

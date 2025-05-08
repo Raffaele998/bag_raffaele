@@ -9273,12 +9273,12 @@ function MapManager()
         var xlsExport;
 
         if(lay.getProperties().MTConfig.type!="GeoJSON"){
-            xlsExport={   text: (config.button.text) ? locale.exportData : '',
+            xlsExport={   text: (config.button.text) ? locale.exportTable : '',
                 iconCls: (config.button.icon) ? 'save' : '',
                 textAlign: config.button.textAlign,
                 iconAlign: config.button.iconAlign,
-                tooltip: locale.exportData,
-                locales: ['exportData','exportData'],
+                tooltip: locale.exportTable2,
+                locales: ['exportTable','exportTable2'],
                 xtype: "button",
                 handler:MM.exportXls/*function(b,e){
                     var store = b.ownerCt.ownerCt.getStore();
