@@ -5,3 +5,23 @@ plugins/*
 !plugins/publishLayers
 userlayers/**/*
 log/**/*
+
+# Node modules e React
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+dist-react/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/*
+.idea
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,27 +1,16 @@
 <!DOCTYPE html>
-<html>
-<head lang="en">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<html lang="it">
+<head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="icon" href="favicon.ico" />
-    <title>MTE</title>
-
-    <!-- SCRIPTS -->
-    <script type="text/javascript" src="app/checkMobile.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" />
+    <title>MTE - React Version</title>
 </head>
-<body style = "background-image: url('resources/images/background.png');
-             background-repeat: no-repeat;
-             background-size: cover;
-             background-position: center center;
-             background-attachment: fixed;" 
-        onload="init();">
-    <video autoplay muted loop style="position: fixed;
-                                    right: 0;
-                                    bottom: 0;
-                                    min-width: 100%; 
-                                    min-height: 100%;">
-        <source src="resources/videos/video.mp4" type="video/mp4">
-    </video>  
+<body>
+    <!-- React root element -->
+    <div id="root"></div>
+
+    <!-- Vite entry point -->
+    <script type="module" src="/src-react/main.jsx"></script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" />
+    <title>MTE - Test No Config</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="module">
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+        import AppNoConfig from './src-react/AppNoConfig.jsx';
+        import './src-react/styles/index.css';
+
+        console.log('🔧 Caricamento AppNoConfig (senza caricamento configurazioni)...');
+
+        ReactDOM.createRoot(document.getElementById('root')).render(
+            React.createElement(React.StrictMode, null,
+                React.createElement(AppNoConfig)
+            )
+        );
+
+        console.log('✅ AppNoConfig renderizzata!');
+    </script>
+</body>
+</html>

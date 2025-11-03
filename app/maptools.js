@@ -4354,17 +4354,56 @@ function MapManager()
                 {   xtype: 'treecolumn', // This is so we know which column will show the tree
                     text: locale.layer,
                     dataIndex: 'text',
-                    flex: 1    
+                    flex: 1
                 },
-                {   //text: '',
-                    xtype: 'actioncolumn',
-                    width: 60,
+                {   xtype: 'actioncolumn',
+                    width: 90,
+                    align: 'center',
                     items: [
-                        /*
+                        {   iconCls: 'layer_timeseries',
+                            tooltip: locale.timeSeries,
+                            locales: ['timeSeries'],
+                            handler: function(grid, rowIndex, colIndex, actionItem, event, record, row) {
+                                // Get the layer
+                                var layer = record.get('layer');
+                                if(layer){
+                                    // Select the layer first
+                                    grid.getSelectionModel().select(record);
+                                    // Trigger the timeSeries button
+                                    var tsBtn = Ext.getCmp('tS');
+                                    if(tsBtn && !tsBtn.disabled){
+                                        tsBtn.toggle();
+                                    }
+                                }
+                            },
+                            isActionDisabled: function(view, rowIndex, colIndex, item, record) {
+                                if(record.isLeaf()){
+                                    var layer = record.get('layer');
+                                    if(layer && layer.getProperties().MTConfig){
+                                        var tools = layer.getProperties().MTConfig.tools || [];
+                                        return !tools.includes('infoT');
+                                    }
+                                }
+                                return true;
+                            },
+                            getClass: function(value, metaData, record, rowIndex, colIndex, store) {
+                                if(record.isLeaf()){
+                                    var layer = record.get('layer');
+                                    if(layer && layer.getProperties().MTConfig){
+                                        var tools = layer.getProperties().MTConfig.tools || [];
+                                        if(tools.includes('infoT')){
+                                            return 'layer_timeseries';
+                                        }
+                                    }
+                                }
+                                return null;
+                            }
+                        },
                         {   iconCls: 'layer_info',
                             tooltip: locale.info,
                             locales: ['info'],
                             handler: function(grid, rowIndex, colIndex, actionItem, event, record, row) {
+                                var html;
                                 switch (record.isLeaf()){
                                     case true:
                                         html = "Layer: "+record.get('text')+"<br/>Type: "+ record.get('type');
@@ -4388,7 +4427,7 @@ function MapManager()
                                         return false;
                                     } else {
                                         return true;
-                                    }                                    
+                                    }
                                 } else {
                                     return true;
                                 }
@@ -4402,12 +4441,12 @@ function MapManager()
                                         return 'layer_info';
                                     } else {
                                         return null;
-                                    }                                    
+                                    }
                                 } else {
                                     return null;
                                 }
                             }
-                        },*/
+                        },
                         {   iconCls: 'layer_legend',
                             tooltip: locale.legend,
                             locales: ['legend'],
@@ -4424,7 +4463,7 @@ function MapManager()
                                         return false;
                                     } else {
                                         return true;
-                                    }                                    
+                                    }
                                 } else {
                                     return true;
                                 }
@@ -4438,7 +4477,7 @@ function MapManager()
                                         return 'layer_legend';
                                     } else {
                                         return null;
-                                    }                                    
+                                    }
                                 } else {
                                     return null;
                                 }

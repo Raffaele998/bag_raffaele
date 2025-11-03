@@ -274,3 +274,13 @@ background-image: url("../resources/icone/icone_attive/16x16_serie_tempo.png") !
   padding: 2px !important;
   margin: 2px !important;
 }
+
+.layer_timeseries {
+	background-color: #3892d3 !important;
+	-webkit-mask-image: url("../lib/fontawesome/svgs/solid/chart-line.svg") !important;
+	mask-image: url("../lib/fontawesome/svgs/solid/chart-line.svg") !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+  padding: 2px !important;
+  margin: 2px !important;
+}

@@ -49,12 +49,13 @@ function layoutInit()
     var westTitle=(config.layout.west.title!=undefined)?config.layout.west.title+" ("+MM.Version+")": "MapTime Explorer ("+MM.Version+")"
     if(config.layout.showMTEVersion!=undefined){
         if(!config.layout.showMTEVersion)
-            westTitle=(config.layout.west.title!=undefined)?config.layout.west.title: "MapTime Explorer";    
+            westTitle=(config.layout.west.title!=undefined)?config.layout.west.title: "MapTime Explorer";
     }
 
     Ext.create('Ext.container.Viewport', {
         layout: 'border',
         id : 'main',
+        cls: 'modern-viewport fade-in',
         items: [
             {   region: 'north',
                 id:'north',
@@ -73,6 +74,7 @@ function layoutInit()
                 width: config.layout.west.width,
                 xtype:'panel',
                 layout:'fit',
+                cls: 'modern-panel',
                 header : {
                     title: westTitle,
                     icon : (config.layout.west.icon!=undefined)?config.layout.west.icon: "resources/logos/irrisatth.png",
@@ -82,6 +84,7 @@ function layoutInit()
                     id:'west',
                     xtype : 'tabpanel',
                     activeTab : 0,
+                    cls: 'modern-tabpanel',
                     items:[]
                 }]
             },
@@ -93,11 +96,13 @@ function layoutInit()
                 layout : 'fit',
                 collapsed: true,
                 xtype: 'panel',
+                cls: 'modern-panel',
                 hidden:outersouthIds[3],
                 items:[{
                     id: outersouthIds[1],
                     xtype : 'tabpanel',
                     activeTab : 0,
+                    cls: 'modern-tabpanel',
                     items:[],
                     listeners:{
                         remove: function(container, component, eOpts){
@@ -126,6 +131,7 @@ function layoutInit()
                 width: config.layout.east.width,
                 xtype : 'panel',
                 layout:'fit',
+                cls: 'modern-panel',
                 header : {
                     title : (config.layout.east.title==undefined)?null:config.layout.east.title,
                     icon : (config.layout.east.icon==undefined)?null:config.layout.east.icon
@@ -134,6 +140,7 @@ function layoutInit()
                     id:'east',
                     xtype : 'tabpanel',
                     activeTab : 0,
+                    cls: 'modern-tabpanel',
                     items:[]
                 }]
             },
