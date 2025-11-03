@@ -194,6 +194,24 @@ function readSyncAjaxXML(url)
     return xmlhttp.responseXML;
 }
 
+// Clean JSON response by removing PHP warnings/errors before the actual JSON
+function cleanJSONResponse(responseText) {
+    if (!responseText) return responseText;
+
+    // Find the start of JSON (either { or [)
+    var jsonStart = responseText.indexOf('{');
+    if (jsonStart === -1) {
+        jsonStart = responseText.indexOf('[');
+    }
+
+    // If JSON doesn't start at position 0, remove everything before it
+    if (jsonStart > 0) {
+        return responseText.substring(jsonStart);
+    }
+
+    return responseText;
+}
+
 // esegue una chiamata Ajax
 function readSyncAjax(url)
 {
@@ -211,6 +229,7 @@ function readSyncAjax(url)
 function decodeSyncAjax(url)
 {
     var s = readSyncAjax(url);
+    s = cleanJSONResponse(s);
     return JSON.parse(s);
 }
 
@@ -240,6 +259,7 @@ function getDateIdx(name,date)
 // ritorna dati identificativi dell'utente come fornmiti dal SERVER!!!!
 function whoami() {
 	var resp = readSyncAjax('server/req.php?mode=whoami');
+	resp = cleanJSONResponse(resp);
 	var rr = Ext.JSON.decode(resp);
 	return rr;
 }
@@ -248,6 +268,7 @@ function whoami() {
 function isJson(string,opts){
     var toReturn;
     try{
+        string = cleanJSONResponse(string);
         toReturn=JSON.parse(string);
     }catch(error){
         toReturn=error+"<br>Response: "+string;

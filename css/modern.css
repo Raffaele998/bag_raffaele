@@ -1,0 +1,568 @@
+/* ===================================
+   MODERN UI ENHANCEMENTS - BAG v2.0
+   =================================== */
+
+/* Modern Color Palette */
+:root {
+    --primary-color: #3b82f6;
+    --primary-hover: #60a5fa;
+    --secondary-color: #6366f1;
+    --accent-color: #06b6d4;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================================
+   EXTJS COMPONENT OVERRIDES
+   =================================== */
+
+/* Modern Panel Styling */
+.x-panel-header {
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 12px 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.025em !important;
+}
+
+.x-panel {
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-sm) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.x-panel-body {
+    background: var(--bg-primary) !important;
+}
+
+/* Modern TabPanel Styling */
+.x-tab-bar {
+    background: var(--bg-secondary) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+}
+
+.x-tab {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    transition: var(--transition) !important;
+    margin: 0 4px !important;
+    padding: 10px 20px !important;
+    font-weight: 500 !important;
+}
+
+.x-tab:hover {
+    background: rgba(37, 99, 235, 0.05) !important;
+    border-bottom-color: var(--primary-color) !important;
+}
+
+.x-tab-active {
+    background: var(--bg-primary) !important;
+    border-bottom: 3px solid var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.x-tab-inner {
+    color: var(--text-secondary) !important;
+}
+
+.x-tab-active .x-tab-inner {
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+}
+
+/* Modern Toolbar Styling */
+.x-toolbar {
+    background: var(--bg-primary) !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 8px 12px !important;
+}
+
+.x-btn {
+    border-radius: var(--radius-sm) !important;
+    transition: var(--transition) !important;
+    border: 1px solid var(--border-color) !important;
+    background: var(--bg-primary) !important;
+    font-weight: 500 !important;
+}
+
+.x-btn:hover {
+    background: var(--bg-secondary) !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.x-btn-pressed {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Modern Grid Styling */
+.x-grid-header {
+    background: var(--bg-secondary) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    font-weight: 600 !important;
+}
+
+.x-grid-row {
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: background-color 0.15s ease !important;
+}
+
+.x-grid-row:hover {
+    background: rgba(37, 99, 235, 0.05) !important;
+}
+
+.x-grid-row-alt {
+    background: var(--bg-secondary) !important;
+}
+
+.x-grid-row-selected {
+    background: rgba(37, 99, 235, 0.1) !important;
+    border-left: 3px solid var(--primary-color) !important;
+}
+
+/* Modern Window Styling */
+.x-window {
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xl) !important;
+    border: 1px solid var(--border-color) !important;
+    overflow: hidden !important;
+}
+
+.x-window-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    color: white !important;
+    padding: 16px !important;
+    font-weight: 600 !important;
+}
+
+.x-window-header .x-tool {
+    color: white !important;
+    opacity: 0.8 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+.x-window-header .x-tool:hover {
+    opacity: 1 !important;
+}
+
+/* Modern Form Styling */
+.x-form-item-label {
+    font-weight: 500 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 6px !important;
+}
+
+.x-form-text {
+    border-radius: var(--radius-sm) !important;
+    border: 1.5px solid var(--border-color) !important;
+    padding: 10px 12px !important;
+    transition: var(--transition) !important;
+    background: var(--bg-primary) !important;
+}
+
+.x-form-text:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    outline: none !important;
+}
+
+.x-form-invalid-field {
+    border-color: var(--danger-color) !important;
+}
+
+/* Modern Combo Box */
+.x-form-trigger {
+    background: var(--bg-secondary) !important;
+    border-left: 1px solid var(--border-color) !important;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
+}
+
+/* ===================================
+   LAYER TREE MODERN STYLING
+   =================================== */
+
+.layerTreeBlue {
+    color: var(--primary-color) !important;
+}
+
+.layerTreeViolet {
+    color: #8b5cf6 !important;
+}
+
+.layerTreeRed {
+    color: var(--danger-color) !important;
+}
+
+.Blue {
+    color: var(--primary-color) !important;
+}
+
+/* ===================================
+   MAP COMPONENTS MODERN STYLING
+   =================================== */
+
+/* Modern Tooltips */
+.ol-tooltip {
+    position: relative;
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: var(--radius-md);
+    color: white;
+    padding: 8px 12px;
+    opacity: 0.95;
+    white-space: nowrap;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+}
+
+.ol-tooltip-measure {
+    opacity: 1;
+    font-weight: 600;
+    background: rgba(37, 99, 235, 0.95);
+}
+
+.ol-tooltip-static {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #1f2937;
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+.ol-tooltip-measure:before,
+.ol-tooltip-static:before {
+    border-top: 8px solid rgba(15, 23, 42, 0.95);
+    border-right: 8px solid transparent;
+    border-left: 8px solid transparent;
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    margin-left: -8px;
+    left: 50%;
+}
+
+.ol-tooltip-static:before {
+    border-top-color: #f59e0b;
+}
+
+/* Modern Mouse Position Display */
+.mouse_position {
+    position: absolute;
+    right: 12px;
+    top: 28px;
+    font-size: 14px !important;
+    padding: 8px 12px;
+    color: #ffffff !important;
+    background: rgba(15, 23, 42, 0.85) !important;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+}
+
+/* ===================================
+   INFO TABLES MODERN STYLING
+   =================================== */
+
+.info-table, .info-table-m {
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.95em;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    min-width: 398px;
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.info-table-m {
+    width: 300px;
+}
+
+.info-table thead tr, .info-table-m thead tr {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: #ffffff;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.info-table th,
+.info-table td,
+.info-table-m th,
+.info-table-m td {
+    padding: 14px 18px;
+}
+
+.info-table tbody tr,
+.info-table-m tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.info-table tbody tr:hover,
+.info-table-m tbody tr:hover {
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+.info-table tbody tr:nth-of-type(even),
+.info-table-m tbody tr:nth-of-type(even) {
+    background-color: var(--bg-secondary);
+}
+
+.info-table tbody tr:last-of-type,
+.info-table-m tbody tr:last-of-type {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.info-table tbody tr.active-row,
+.info-table-m tbody tr.active-row {
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.1);
+    border-left: 4px solid var(--primary-color);
+}
+
+/* ===================================
+   INFO NUMBER LIST MODERN STYLING
+   =================================== */
+
+.infonumberlist ol {
+    counter-reset: li;
+    list-style: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    font-size: 16px;
+    padding: 0;
+    margin-bottom: 2em;
+}
+
+.infonumberlist ol ol {
+    margin: 0 0 0 2em;
+}
+
+.infonumberlist a {
+    position: relative;
+    display: block;
+    padding: 12px 12px 12px 64px;
+    margin: 8px 0;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.infonumberlist a:hover {
+    background: rgba(37, 99, 235, 0.05);
+    border-color: var(--primary-color);
+    text-decoration: none;
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+}
+
+.infonumberlist a:before {
+    content: counter(li);
+    counter-increment: li;
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    margin-top: -20px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    height: 40px;
+    width: 40px;
+    line-height: 40px;
+    border: 3px solid var(--bg-primary);
+    text-align: center;
+    font-weight: 700;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease;
+}
+
+.infonumberlist a:hover:before {
+    transform: scale(1.1);
+}
+
+/* ===================================
+   CUSTOM ICONS MODERN STYLING
+   =================================== */
+
+.default_icon, .download_icon, .delete_icon, .timeSeries_icon, .gallery_icon {
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    transition: var(--transition) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 8px !important;
+}
+
+.default_icon:hover, .download_icon:hover, .delete_icon:hover,
+.timeSeries_icon:hover, .gallery_icon:hover {
+    transform: scale(1.1);
+    background-color: rgba(37, 99, 235, 0.05) !important;
+}
+
+.layer_info, .layer_legend, .layer_timeseries {
+    background-color: var(--primary-color) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    padding: 6px !important;
+    margin: 4px !important;
+    border-radius: var(--radius-sm) !important;
+    transition: var(--transition) !important;
+}
+
+.layer_info:hover, .layer_legend:hover, .layer_timeseries:hover {
+    background-color: var(--primary-hover) !important;
+    transform: scale(1.1);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Specific styling for timeseries button */
+.layer_timeseries {
+    -webkit-mask-image: url("../lib/fontawesome/svgs/solid/chart-line.svg") !important;
+    mask-image: url("../lib/fontawesome/svgs/solid/chart-line.svg") !important;
+}
+
+/* When disabled, show with reduced opacity */
+.x-action-col-icon.x-item-disabled.layer_timeseries,
+.x-action-col-icon.x-item-disabled.layer_info,
+.x-action-col-icon.x-item-disabled.layer_legend {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+}
+
+.x-action-col-icon.x-item-disabled.layer_timeseries:hover,
+.x-action-col-icon.x-item-disabled.layer_info:hover,
+.x-action-col-icon.x-item-disabled.layer_legend:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ===================================
+   PROGRESS BAR MODERN STYLING
+   =================================== */
+
+.progressbar {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.progressbar .x-progress-bar {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+/* ===================================
+   SCROLLBAR MODERN STYLING
+   =================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* ===================================
+   ANIMATION UTILITIES
+   =================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ===================================
+   RESPONSIVE UTILITIES
+   =================================== */
+
+@media (max-width: 768px) {
+    .x-panel-header {
+        padding: 10px 12px !important;
+        font-size: 14px !important;
+    }
+
+    .x-tab {
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+    }
+
+    .info-table, .info-table-m {
+        font-size: 0.85em;
+    }
+}
+
+/* ===================================
+   GLASSMORPHISM EFFECTS (OPTIONAL)
+   =================================== */
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ===================================
+   DARK MODE SUPPORT (PREPARED)
+   =================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-primary: #f9fafb;
+        --text-secondary: #d1d5db;
+        --bg-primary: #1f2937;
+        --bg-secondary: #111827;
+        --border-color: #374151;
+    }
+}

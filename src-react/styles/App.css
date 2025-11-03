@@ -1,0 +1,107 @@
+.mte-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--mte-background);
+}
+
+.mte-header {
+  background-color: var(--mte-primary);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.mte-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.mte-header-info {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+.mte-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.mte-footer {
+  background-color: var(--mte-secondary);
+  color: white;
+  padding: 0.75rem 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* Loading state */
+.mte-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(0, 102, 204, 0.1);
+  border-left-color: var(--mte-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.mte-loading p {
+  color: #666;
+  font-size: 1rem;
+}
+
+/* Error state */
+.mte-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.mte-error h2 {
+  color: #d32f2f;
+  margin: 0;
+}
+
+.mte-error p {
+  color: #666;
+  max-width: 500px;
+}
+
+.mte-error button {
+  padding: 0.75rem 1.5rem;
+  background: var(--mte-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.mte-error button:hover {
+  background: var(--mte-secondary);
+}

@@ -461,7 +461,7 @@ if($dbg) {
 	debugging("<b>_REQUEST</b>",$_REQUEST);
 }
 
-$params = json_decode($_REQUEST['params'],true);
+$params = isset($_REQUEST['params']) ? json_decode($_REQUEST['params'],true) : null;
 if (true) {
 	$extraparams = array();
 	if (isset($params)) {

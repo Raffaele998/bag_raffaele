@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTE React - Debug</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui; }
+        .debug-container {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .debug-item {
+            padding: 1rem;
+            margin: 1rem 0;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .loading { background: #fff3cd; color: #856404; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>MTE React - Debug Caricamento</h1>
+
+        <div class="debug-item loading" id="step1">
+            ⏳ Step 1: Caricamento HTML...
+        </div>
+
+        <div class="debug-item loading" id="step2">
+            ⏳ Step 2: Caricamento React...
+        </div>
+
+        <div class="debug-item loading" id="step3">
+            ⏳ Step 3: Caricamento OpenLayers...
+        </div>
+
+        <div class="debug-item loading" id="step4">
+            ⏳ Step 4: Inizializzazione mappa...
+        </div>
+
+        <div id="root"></div>
+    </div>
+
+    <script>
+        // Step 1 completato
+        document.getElementById('step1').className = 'debug-item success';
+        document.getElementById('step1').textContent = '✅ Step 1: HTML caricato!';
+
+        console.log('🔍 Debug: HTML caricato');
+        console.time('React load');
+        console.time('Total load');
+    </script>
+
+    <!-- Vite entry point con debug -->
+    <script type="module">
+        console.log('🔍 Debug: Script module iniziato');
+
+        // Step 2
+        document.getElementById('step2').className = 'debug-item success';
+        document.getElementById('step2').textContent = '✅ Step 2: Module script eseguito!';
+        console.timeEnd('React load');
+
+        // Import con timing
+        console.time('OpenLayers import');
+
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+
+        console.log('🔍 Debug: React importato');
+
+        // Componente semplificato SENZA OpenLayers
+        function DebugApp() {
+            const [counter, setCounter] = React.useState(0);
+
+            React.useEffect(() => {
+                console.log('🔍 Debug: React component mounted');
+                document.getElementById('step3').className = 'debug-item success';
+                document.getElementById('step3').textContent = '✅ Step 3: React renderizzato!';
+
+                // Simula caricamento mappa
+                setTimeout(() => {
+                    document.getElementById('step4').className = 'debug-item success';
+                    document.getElementById('step4').textContent = '✅ Step 4: Tutto pronto!';
+                    console.timeEnd('Total load');
+                }, 500);
+            }, []);
+
+            return React.createElement('div', { style: { padding: '2rem', background: '#e3f2fd', borderRadius: '8px', marginTop: '2rem' } },
+                React.createElement('h2', null, '✅ React Funziona!'),
+                React.createElement('p', null, 'Se vedi questo messaggio, React è caricato correttamente.'),
+                React.createElement('button', {
+                    onClick: () => setCounter(c => c + 1),
+                    style: {
+                        padding: '0.5rem 1rem',
+                        marginTop: '1rem',
+                        background: '#1976d2',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '4px',
+                        cursor: 'pointer'
+                    }
+                }, `Clicks: ${counter}`)
+            );
+        }
+
+        console.log('🔍 Debug: Rendering React app...');
+        ReactDOM.createRoot(document.getElementById('root')).render(
+            React.createElement(DebugApp)
+        );
+    </script>
+</body>
+</html>
